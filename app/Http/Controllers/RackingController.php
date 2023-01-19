@@ -31,11 +31,48 @@ class RackingController extends Controller
     public function get_count_racking(Request $request)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('rackings')
+            $countTotalRacking = DB::table('rackings')
                 ->select('rackings.*')
                 ->count();
-            if ($countTotalSample) {
-                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            if ($countTotalRacking) {
+                return json_encode(['code' => 1, 'count' => $countTotalRacking]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_sack_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $countTotalRacking = DB::table('racking_details')
+                ->select('racking_details.*')
+                ->count();
+            if ($countTotalRacking) {
+                return json_encode(['code' => 1, 'count' => $countTotalRacking]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_weight_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $countTotalRacking = DB::table('racking_details')
+                ->join('rapid_test_details', 'rapid_test_details.id', 'racking_details.id_rapid_test_detail')
+                ->pluck('rapid_test_details.sack_weight')
+                ->sum();
+            if ($countTotalRacking) {
+                return json_encode(['code' => 1, 'count' => $countTotalRacking]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -119,7 +156,7 @@ class RackingController extends Controller
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by');
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by');
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -140,6 +177,11 @@ class RackingController extends Controller
                         ->count();
                     return view('components.warehouse.racking.total', $dataRacking);
                 })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
                 ->addColumn('created', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['created_at'] = $row->created_at;
@@ -149,6 +191,8 @@ class RackingController extends Controller
                 ->addColumn('action', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
                     return view('components.warehouse.racking.action', $dataRacking);
                 })
                 ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -167,10 +211,16 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->today());
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
                 ->addColumn('pallet', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
@@ -184,6 +234,11 @@ class RackingController extends Controller
                         ->count();
                     return view('components.warehouse.racking.total', $dataRacking);
                 })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
                 ->addColumn('created', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['created_at'] = $row->created_at;
@@ -193,6 +248,8 @@ class RackingController extends Controller
                 ->addColumn('action', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
                     return view('components.warehouse.racking.action', $dataRacking);
                 })
                 ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -211,10 +268,16 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->yesterday());
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
                 ->addColumn('pallet', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
@@ -228,6 +291,11 @@ class RackingController extends Controller
                         ->count();
                     return view('components.warehouse.racking.total', $dataRacking);
                 })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
                 ->addColumn('created', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['created_at'] = $row->created_at;
@@ -237,6 +305,8 @@ class RackingController extends Controller
                 ->addColumn('action', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
                     return view('components.warehouse.racking.action', $dataRacking);
                 })
                 ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -255,10 +325,16 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
                 ->addColumn('pallet', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
@@ -272,6 +348,11 @@ class RackingController extends Controller
                         ->count();
                     return view('components.warehouse.racking.total', $dataRacking);
                 })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
                 ->addColumn('created', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['created_at'] = $row->created_at;
@@ -281,6 +362,8 @@ class RackingController extends Controller
                 ->addColumn('action', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
                     return view('components.warehouse.racking.action', $dataRacking);
                 })
                 ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -299,10 +382,16 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
                 ->addColumn('pallet', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
@@ -316,6 +405,11 @@ class RackingController extends Controller
                         ->count();
                     return view('components.warehouse.racking.total', $dataRacking);
                 })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
                 ->addColumn('created', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['created_at'] = $row->created_at;
@@ -325,6 +419,8 @@ class RackingController extends Controller
                 ->addColumn('action', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
                     return view('components.warehouse.racking.action', $dataRacking);
                 })
                 ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -342,6 +438,7 @@ class RackingController extends Controller
         if ($request->ajax()) {
             $pallet = $request['pallet'];
             $rack = $request['rack'];
+            $date = $date('Y-m-d', strtotime($request['date']));
             $getPalletCode = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
                 ->where('pallet_productions.id', $pallet)
@@ -356,6 +453,7 @@ class RackingController extends Controller
                 $addRacking = DB::table('rackings')->insertGetId([
                     'id_pallet_production' => $pallet,
                     'id_pallet_warehouse' => $rack,
+                    'date_movement' => $date,
                     'status' => 0,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -370,7 +468,7 @@ class RackingController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                    $updateRack = DB::table('pallet_warehouse')
+                    $updateRack = DB::table('pallet_warehouses')
                         ->where('id', $pallet)
                         ->update([
                             'status_racking' => 0,
@@ -407,6 +505,7 @@ class RackingController extends Controller
         if ($request->ajax()) {
             $pallet = $request['pallet'];
             $rack = $request['rack'];
+            $date = $date('Y-m-d', strtotime($request['date']));
             $getPalletCode = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
                 ->where('pallet_productions.id', $pallet)
@@ -455,6 +554,7 @@ class RackingController extends Controller
                     ->update([
                         'id_pallet_production' => $pallet,
                         'id_pallet_warehouse' => $rack,
+                        'date_movement' => $date,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);

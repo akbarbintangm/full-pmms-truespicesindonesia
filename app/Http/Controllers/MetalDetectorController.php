@@ -31,11 +31,11 @@ class MetalDetectorController extends Controller
     public function get_count_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('metal_detectors')
+            $countTotalMetalDetector = DB::table('metal_detectors')
                 ->select('metal_detectors.*')
                 ->count();
-            if ($countTotalSample) {
-                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            if ($countTotalMetalDetector) {
+                return json_encode(['code' => 1, 'count' => $countTotalMetalDetector]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -278,7 +278,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', '>=', Carbon::now()->today())
-                ->where('metal_detectors.status',1);
+                ->where('metal_detectors.status',0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -341,7 +341,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', '>=', Carbon::now()->yesterday())
-                ->where('metal_detectors.status',1);
+                ->where('metal_detectors.status',0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -404,7 +404,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
-                ->where('metal_detectors.status',1);
+                ->where('metal_detectors.status',0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -467,7 +467,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-                ->where('metal_detectors.status',1);
+                ->where('metal_detectors.status',0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {

@@ -308,6 +308,12 @@
                             <span class="nk-menu-text">Racking</span>
                         </a>
                     </li>
+                    <li class="nk-menu-item @yield('sp-menu-item')">
+                        <a href="{{ route('okkpd') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-row-view"></em></span>
+                            <span class="nk-menu-text">Shipment</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
             <div class="nk-menu-content @yield('user-menu-content')" data-content="navUser">

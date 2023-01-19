@@ -430,7 +430,7 @@
                     <div class="form-group">
                         <label class="form-label">Tgl. Penempatan</label>
                         <div class="form-control-wrap">
-                            <input class="date-rapid-test date form-control date-picker" type="text">
+                            <input class="date-racking date form-control date-picker" type="text">
                         </div>
                     </div>
                     <div class="form-group mt-3 text-right">
@@ -461,10 +461,25 @@
                         <div class="card-inner">
                             <div class="form-group row">
                                 <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Rack</label>
+                                    <div class="form-control-wrap">
+                                        <input class="form-control old-rack" readonly type="text">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
                                         <input class="old-id-racking d-none" hidden readonly type="number">
                                         <input class="form-control old-pallet" readonly type="text">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg">
+                                    <label class="form-label">Tgl. Penempatan</label>
+                                    <div class="form-control-wrap">
+                                        <input class="old-id-racking d-none" hidden readonly type="number">
+                                        <input class="form-control old-date" readonly type="text">
                                     </div>
                                 </div>
                             </div>
@@ -475,10 +490,22 @@
                         <div class="card-inner">
                             <div class="form-group row">
                                 <div class="col-lg">
+                                    <label class="form-label">Rack</label>
+                                    <div class="form-control-wrap">
+                                        <select class="form-control rack-select edit-rack-racking" data-search="on"></select>
+                                    </div>
+                                </div>
+                                <div class="col-lg">
                                     <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
                                         <select class="form-control pallet-select edit-pallet-racking" data-search="on"></select>
                                     </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Penempatan</label>
+                                <div class="form-control-wrap">
+                                    <input class="edit-date-racking date form-control date-picker" type="text">
                                 </div>
                             </div>
                         </div>
@@ -640,10 +667,18 @@
         function resetInputForm() {
             $('.pallet-select').val(null).trigger("change");
             $('.pallet-select').removeAttr('disabled', 'disabled');
+            $('.rack-select').val(null).trigger("change");
+            $('.rack-select').removeAttr('disabled', 'disabled');
+            $('.date-racking').val('');
             $('.old-id-racking').val('');
-            $('.old-pallet-detector').val('');
+            $('.old-pallet').val('');
+            $('.old-rack').val('');
+            $('.old-date').val('');
             $('.edit-pallet-racking').val(null).trigger("change");
             $('.edit-pallet-racking').removeAttr('disabled', 'disabled');
+            $('.edit-rack-racking').val(null).trigger("change");
+            $('.edit-rack-racking').removeAttr('disabled', 'disabled');
+            $('.edit-date-racking').val('');
             //$('.button-save-racking').removeAttr('data-action');
         }
 
@@ -676,6 +711,64 @@
             return data;
         }
 
+        function reloadCountSackRacking(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-sack-racking') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-sack-racking').html();
+                },
+                success: function(data) {
+                    $('.count-total-sack-racking').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadCountWeightRacking(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-weight-racking') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-weight-racking').html();
+                },
+                success: function(data) {
+                    $('.count-total-weight-racking').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -684,10 +777,31 @@
             });
             var token = '{{ Session::token() }}';
             reloadCountRacking();
+            reloadCountSackRacking();
+            reloadCountWeightRacking();
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
                     url: '{{ route('pallet-racking') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.rack-select').select2({
+                placeholder: 'Pilih Rack',
+                ajax: {
+                    url: '{{ route('pallet-warehouse-racking') }}',
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -730,8 +844,8 @@
                         searchable: true
                     },
                     {
-                        data: 'date-movement',
-                        name: 'date-movement',
+                        data: 'date',
+                        name: 'date',
                         orderable: true,
                         searchable: true
                     },
@@ -753,11 +867,17 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('today-racking') }}',
+                ajax: '{{ route('all-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
                 columns: [{
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'pallet',
                         name: 'pallet',
                         orderable: true,
@@ -766,6 +886,12 @@
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
                         orderable: true,
                         searchable: true
                     },
@@ -787,11 +913,17 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('yesterday-racking') }}',
+                ajax: '{{ route('all-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
                 columns: [{
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'pallet',
                         name: 'pallet',
                         orderable: true,
@@ -800,6 +932,12 @@
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
                         orderable: true,
                         searchable: true
                     },
@@ -821,11 +959,17 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('weekly-racking') }}',
+                ajax: '{{ route('all-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
                 columns: [{
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'pallet',
                         name: 'pallet',
                         orderable: true,
@@ -834,6 +978,12 @@
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
                         orderable: true,
                         searchable: true
                     },
@@ -855,11 +1005,17 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('monthly-racking') }}',
+                ajax: '{{ route('all-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
                 columns: [{
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'pallet',
                         name: 'pallet',
                         orderable: true,
@@ -868,6 +1024,12 @@
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
                         orderable: true,
                         searchable: true
                     },
@@ -892,12 +1054,16 @@
             $(document).on('click', '.button-save-racking', function(e) {
                 e.preventDefault();
                 var pallet = $('.pallet-racking').val();
+                var rack = $('.rack-racking').val();
+                var date = $('.date-racking').val();
                 $.ajax({
                     url: '{{ route('add-racking') }}',
                     method: 'GET',
                     _token: token,
                     data: {
                         pallet: pallet,
+                        rack: rack,
+                        date: date,
                     },
                     async: true,
                     dataType: 'json',
@@ -910,6 +1076,8 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -927,6 +1095,8 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
                             resetInputForm();
                             reloadDotsNotifications();
                             $('.button-close-modal').trigger('click');
@@ -953,14 +1123,20 @@
                 e.preventDefault();
                 var id = $(this).data('id');
                 var pallet = $(this).data('pallet');
+                var rack = $(this).data('rack');
+                var date = $(this).data('date');
                 resetInputForm();
                 $('.old-id-racking').val(id);
                 $('.old-pallet').val(pallet);
+                $('.old-rack').val(rack);
+                $('.old-date').val(date);
             });
             $(document).on('click', '.button-update-racking', function(e) {
                 e.preventDefault();
                 var id = $('.old-id-racking').val();
                 var pallet = $('.edit-pallet-racking').val();
+                var rack = $('.edit-rack-racking').val();
+                var date = $('.edit-date-racking').val();
                 var url = '{{ route('update-racking', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
                 $.ajax({
@@ -969,7 +1145,9 @@
                     _token: token,
                     data: {
                         id: id,
-                        pallet: pallet
+                        pallet: pallet,
+                        rack: rack,
+                        date: date,
                     },
                     async: true,
                     dataType: 'json',
@@ -982,6 +1160,8 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -999,6 +1179,8 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
                             resetInputForm();
                             reloadDotsNotifications();
                             $('.button-close-modal').trigger('click');
@@ -1045,17 +1227,14 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
+                                    reloadCountSackRacking();
+                                    reloadCountWeightRacking();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -1067,17 +1246,14 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
+                                    reloadCountSackRacking();
+                                    reloadCountWeightRacking();
                                     resetInputForm();
                                     reloadDotsNotifications();
                                     $('.button-close-modal').trigger('click');
@@ -1101,6 +1277,8 @@
                         });
                     } else if (result.isDenied) {
                         reloadCountRacking();
+                        reloadCountSackRacking();
+                        reloadCountWeightRacking();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
