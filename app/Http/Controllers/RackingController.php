@@ -185,7 +185,7 @@ class RackingController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
-                ->where('rackings.status',0);
+                ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -242,7 +242,7 @@ class RackingController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
-                ->where('rackings.status',1);
+                ->where('rackings.status', 1);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -300,7 +300,7 @@ class RackingController extends Controller
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->today())
-                ->where('rackings.status',0);
+                ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -358,7 +358,7 @@ class RackingController extends Controller
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->yesterday())
-                ->where('rackings.status',0);
+                ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -416,7 +416,7 @@ class RackingController extends Controller
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
-                ->where('rackings.status',0);
+                ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -474,7 +474,7 @@ class RackingController extends Controller
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-                ->where('rackings.status',0);
+                ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
                 ->addColumn('rack', function ($row) {
@@ -559,7 +559,7 @@ class RackingController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                     $updateRack = DB::table('pallet_warehouses')
-                        ->where('id', $pallet)
+                        ->where('id', $rack)
                         ->update([
                             'status_racking' => 0,
                             'updated_by' => Auth::user()->id,
@@ -633,7 +633,7 @@ class RackingController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 $updateRack = DB::table('pallet_warehouses')
-                    ->where('id', $pallet)
+                    ->where('id', $rack)
                     ->update([
                         'status_racking' => 0,
                         'updated_by' => Auth::user()->id,
