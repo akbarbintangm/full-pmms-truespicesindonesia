@@ -732,7 +732,7 @@ class MetalDetectorController extends Controller
                         ]);
                         return json_encode(['code' => 1, 'message' => 'Hapus Metal Detector Berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector gagal.']);
+                        return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector Gagal.']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Data Detail Metal Detector Masih Ada!']);
