@@ -27,17 +27,17 @@ class WIPReports implements FromView, WithStyles
 {
     use Exportable;
 
-    // public function wip(int $wip)
-    // {
-    //     $this->wip = $wip;
-    //     return $this;
-    // }
+    public function wip(int $wip)
+    {
+        $this->wip = $wip;
+        return $this;
+    }
 
-    // public function date(string $date)
-    // {
-    //     $this->date = $date;
-    //     return $this;
-    // }
+    public function date(string $date)
+    {
+        $this->date = $date;
+        return $this;
+    }
 
     public function styles(Worksheet $sheet)
     {

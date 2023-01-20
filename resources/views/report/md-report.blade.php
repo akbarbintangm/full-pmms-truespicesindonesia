@@ -24,48 +24,50 @@
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="5" align="center">
-                        <h3>PT. Truespices Indonesia</h3>
+                    <th colspan="8" align="center">
+                        <h3>FORM SERAH TERIMA BARANG HASIL PRODUKSI KEPADA WAREHOUSE </h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center">
-                        <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
-                            East Java
-                            61261</p>
-                    </td>
+                    <td colspan="8"></td>
                 </tr>
                 <tr>
-                    <td colspan="5"></td>
+                    <td colspan="8"></td>
                 </tr>
                 <tr>
-                    <th colspan="5" align="center">
-                        <h4>LAPORAN PALLET</h4>
-                    </th>
+                    <th align="left">NAMA PRODUK</th>
+                    <td align="left">: NUTMEG FRUIT</td>
+                    <td align="left">HMD 133</td>
+                    <td></td>
+                    <th align="left">TANGGAL PRODUKSI</th>
+                    <td align="left">: {{ date('l, d M Y') }}</td>
+                    <td align="left">Doc.No.: FRM.PRO.01.02, Rev.03</td>
                 </tr>
                 <tr>
-                    <td colspan="5"></td>
+                    <th align="left">JENIS PRODUK</th>
+                    <td align="left">: <del> NEW PRODUK</del> / REPROSES PRODUK <sup>*) Coret Salah Satu</sup></td>
+                    <td></td>
+                    <td></td>
+                    <th align="left">SHIFT</th>
+                    <td align="left">: 1</td>
+                    {{-- <td align="center"><img src="" alt=""></td>? --}}
                 </tr>
                 <tr>
-                    <th align="left">Pallet Number</th>
-                    <td align="left">: P/1</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <th align="left">SUPERVISOR PRODUKSI</th>
+                    <td align="left">: RIO</td>
                 </tr>
                 <tr>
-                    <th align="left">Rack Number</th>
-                    <td align="left">: </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <th align="left">PALLET</th>
+                    <td align="left">: 94</td>
                 </tr>
-                <tr>
-                    <th align="left">Goods On Pallet Dated</th>
-                    <td align="left">: </td>
-                </tr>
-                <tr>
-                    <th align="left">Goods Name</th>
-                    <td align="left">: </td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                </tr>
-
             </thead>
         </table>
     </div>
@@ -73,30 +75,70 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center">No</th>
-                    <th align="center">Bag Number</th>
-                    <th align="center">Weight (Kg)</th>
-                    <th align="center">Production Date</th>
-                    <th align="center">Reference</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="4">NO</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2" colspan="2">NOMER BAG HASIL PRODUKSI (INPUT BY PRODUCTION DEPT.)</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="3">WAREHOUSE STEP - 1</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="4">WAREHOUSE STEP - 2</th>
+
+                </tr>
+                <tr>
+
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold">VERIFIKASI TIMBANGAN</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="2">METAL DETECTOR CHECKING</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold">JIKA PASS METAL DETECTOR</th>
+                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="3">JIKA NOT PASS METAL DETECTOR</th>
+                </tr>
+                <tr>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">NOMER BAG HASIL PRODUKSI</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">BERAT SAAT TERIMA (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">PASS/ NO PASS (CENTANG/SILANG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">DILAKUKAN OLEH</td>
+                    <td></td>
+                    <td align="center" style="border: 1px solid #000000;" colspan="3">RETUR KE PRODUKSI</td>
+
+                </tr>
+                <tr>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold">NOMOR RACKING</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold">DISERAHKAN OLEH PIC WAREHOUSE</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold">JAM DIKEMBALIKAN KEPADA PRODUCTION</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold">DITERIMA OLEH PIC PRODUCTION</td>
                 </tr>
             </thead>
             <tbody>
-                {{-- @foreach ($dataDetailWIP as $dataDetailWIP) --}}
-                    <tr>
-                        <td style="border: 1px solid #000000" align="center">1</td>
-                        <td style="border: 1px solid #000000" align="center">Y.NMF.HMD.0133/160123/Ai.1/004</td>
-                        <td style="border: 1px solid #000000" align="center"></td>
-                        <td style="border: 1px solid #000000" align="center"></td>
-                        <td style="border: 1px solid #000000" align="center"></td>
-                    </tr>
-                {{-- @endforeach --}}
+                <tr>
+                    <td style="border: 1px solid #000000" align="center">1</td>
+                    <td style="border: 1px solid #000000" align="center">Y.NMF.HMD.0133/160123/Ai.1/004</td>
+                    <td style="border: 1px solid #000000" align="center">10</td>
+                    <td style="border: 1px solid #000000" align="center">10</td>
+                    <td style="border: 1px solid #000000" align="center">&#10004;</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
 
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000000" align="center">2</td>
+                    <td style="border: 1px solid #000000" align="center">Y.NMF.HMD.0133/160123/Ai.1/004</td>
+                    <td style="border: 1px solid #000000" align="center">10</td>
+                    <td style="border: 1px solid #000000" align="center">10</td>
+                    <td style="border: 1px solid #000000" align="center">&#10008;</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+                    <td style="border: 1px solid #000000" align="center">-</td>
+
+                </tr>
             </tbody>
         </table>
     </div>
     <div>
         <table>
             <thead>
+                <tr></tr>
                 <tr>
                     <td align="center">Dibuat oleh,</td>
                 </tr>

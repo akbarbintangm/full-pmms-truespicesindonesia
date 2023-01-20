@@ -195,7 +195,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-print-md btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="button-print-metal-detector btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -663,8 +663,9 @@
                     }
                 });
             });
-            $(document).on('click', '.btn-print-md', function(e) {
+            $(document).on('click', '.button-print-metal-detector', function(e) {
                 e.preventDefault();
+                // need id metal detector
                 var url = '{{ route('metal-detector-report') }}';
                 location.href = url;
                 $('.table').DataTable().ajax.reload(null, false);

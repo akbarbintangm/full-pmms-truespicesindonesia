@@ -1046,6 +1046,23 @@
                     }
                 });
             });
+            $(document).on('click', '.button-print-metal-detector', function(e) {
+                e.preventDefault();
+                // need id metal detector
+                var url = '{{ route('metal-detector-report') }}';
+                location.href = url;
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountMetalDetector(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+            });
         });
     </script>
 @endsection

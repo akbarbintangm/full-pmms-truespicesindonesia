@@ -44,21 +44,69 @@ class MetalDetectorReports implements FromView, WithStyles
         // $fetchCodePallet = DB::table('pallet_productions')->where('id', $this->wip)->pluck('pallet_code')->first();
         // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
 
-        $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A9')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A12')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B12')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C12')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D12')->getFont()->setBold(true)->setSize('12');
+        $sheet
+            ->getStyle('A1')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('18');
+        $sheet
+            ->getStyle('A2')
+            ->getFont()
+            ->setBold(false)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A4')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A6')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('A7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('A8')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('A9')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('A12')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('B12')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('C12')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('D12')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
         // Column Table
-        $sheet->getStyle('E12')->getFont()->setBold(true)->setSize('12');
+        $sheet
+            ->getStyle('E12')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
         // Table TTD
-        foreach (range('A', 'E') as $column) {
+        foreach (range('A', 'J') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         // $sheet->setTitle('WIP '. $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
@@ -68,7 +116,7 @@ class MetalDetectorReports implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
         return $sheet;
     }
@@ -78,7 +126,7 @@ class MetalDetectorReports implements FromView, WithStyles
     //     $drawing = new Drawing();
     //     $drawing->setName('Logo');
     //     $drawing->setDescription('TrueSpices Indonesia');
-    //     $drawing->setPath(public_path('/lib/images/logo-full.png'));
+    //     $drawing->setPath(public_path('lib/images/favicon.png'));
     //     $drawing->setHeight(90);
     //     $drawing->setCoordinates('A1');
 
