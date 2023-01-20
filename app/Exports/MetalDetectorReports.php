@@ -109,7 +109,7 @@ class MetalDetectorReports implements FromView, WithStyles
         foreach (range('A', 'J') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        // $sheet->setTitle('WIP '. $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
+        $sheet->setTitle('Tgl MD_Shift_Pallet Number');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [

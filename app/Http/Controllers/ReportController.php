@@ -208,7 +208,7 @@ class ReportController extends Controller
         // $fetchCodePallet = DB::table('pallet_productions')->where('id', $fetchIDPallet)->pluck('pallet_code')->first();
         // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
         // $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new MetalDetectorReports)->download('Laporan Metal Detector.xlsx');
+        $printExcel = (new MetalDetectorReports)->download('Laporan MD_Tgl MD_Shift_Pallet Number.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
