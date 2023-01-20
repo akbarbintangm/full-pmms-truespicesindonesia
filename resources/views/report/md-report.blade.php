@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="zxx" class="js">
+<html class="js" lang="zxx">
 
 <head>
     <base href="{{ url('/') }}">
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
     {{-- CSRF Token --}}
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta content="{{ csrf_token() }}" name="csrf-token">
     <title>{{ config('app.name', 'TruSpices Indonesia') }}</title>
     {{-- <title>TruSpices Indonesia</title> --}}
     {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
     {{-- Fonts --}}
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="//fonts.gstatic.com" rel="dns-prefetch">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
     {{-- StyleSheets --}}
     {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
@@ -24,7 +24,7 @@
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="8" align="center">
+                    <th align="center" colspan="8">
                         <h3>FORM SERAH TERIMA BARANG HASIL PRODUKSI KEPADA WAREHOUSE </h3>
                     </th>
                 </tr>
@@ -36,11 +36,11 @@
                 </tr>
                 <tr>
                     <th align="left">NAMA PRODUK</th>
-                    <td align="left">: NUTMEG FRUIT</td>
+                    <td align="left">: {{ $dataProduct->produk_bahan_baku }}</td>
                     <td align="left">HMD 133</td>
                     <td></td>
                     <th align="left">TANGGAL PRODUKSI</th>
-                    <td align="left">: {{ date('l, d M Y') }}</td>
+                    <td align="left">: {{ date('l, d M Y', strtotime($dataMetalDetector->date_metal_detector)) }}</td>
                     <td align="left">Doc.No.: FRM.PRO.01.02, Rev.03</td>
                 </tr>
                 <tr>
@@ -49,7 +49,7 @@
                     <td></td>
                     <td></td>
                     <th align="left">SHIFT</th>
-                    <td align="left">: 1</td>
+                    <td align="left">: {{ str_replace('Shift ', '', $dataMetalDetector->shifts) }}</td>
                     {{-- <td align="center"><img src="" alt=""></td>? --}}
                 </tr>
                 <tr>
@@ -58,7 +58,7 @@
                     <td></td>
                     <td></td>
                     <th align="left">SUPERVISOR PRODUKSI</th>
-                    <td align="left">: RIO</td>
+                    <td align="left">: {{ $dataMetalDetector->name }}</td>
                 </tr>
                 <tr>
                     <td></td>
@@ -66,7 +66,7 @@
                     <td></td>
                     <td></td>
                     <th align="left">PALLET</th>
-                    <td align="left">: 94</td>
+                    <td align="left">: {{ $dataMetalDetector->pallet_code }}</td>
                 </tr>
             </thead>
         </table>
@@ -75,28 +75,25 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="4">NO</th>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2" colspan="2">NOMER BAG HASIL PRODUKSI (INPUT BY PRODUCTION DEPT.)</th>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="3">WAREHOUSE STEP - 1</th>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="4">WAREHOUSE STEP - 2</th>
-
+                    <th align="center" rowspan="4" style="border: 1px solid #000000; font-weight: bold">NO</th>
+                    <th align="center" colspan="2" rowspan="2" style="border: 1px solid #000000; font-weight: bold">NOMER BAG HASIL PRODUKSI (INPUT BY PRODUCTION DEPT.)</th>
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold">WAREHOUSE STEP - 1</th>
+                    <th align="center" colspan="4" style="border: 1px solid #000000; font-weight: bold">WAREHOUSE STEP - 2</th>
                 </tr>
                 <tr>
-
                     <th align="center" style="border: 1px solid #000000; font-weight: bold">VERIFIKASI TIMBANGAN</th>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="2">METAL DETECTOR CHECKING</th>
+                    <th align="center" colspan="2" style="border: 1px solid #000000; font-weight: bold">METAL DETECTOR CHECKING</th>
                     <th align="center" style="border: 1px solid #000000; font-weight: bold">JIKA PASS METAL DETECTOR</th>
-                    <th align="center" style="border: 1px solid #000000; font-weight: bold" colspan="3">JIKA NOT PASS METAL DETECTOR</th>
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold">JIKA NOT PASS METAL DETECTOR</th>
                 </tr>
                 <tr>
-                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">NOMER BAG HASIL PRODUKSI</td>
-                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">BERAT (KG)</td>
-                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">BERAT SAAT TERIMA (KG)</td>
-                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">PASS/ NO PASS (CENTANG/SILANG)</td>
-                    <td align="center" style="border: 1px solid #000000; font-weight: bold" rowspan="2">DILAKUKAN OLEH</td>
+                    <td align="center" rowspan="2" style="border: 1px solid #000000; font-weight: bold">NOMER BAG HASIL PRODUKSI</td>
+                    <td align="center" rowspan="2" style="border: 1px solid #000000; font-weight: bold">BERAT (KG)</td>
+                    <td align="center" rowspan="2" style="border: 1px solid #000000; font-weight: bold">BERAT SAAT TERIMA (KG)</td>
+                    <td align="center" rowspan="2" style="border: 1px solid #000000; font-weight: bold">PASS/ NO PASS (CENTANG/SILANG)</td>
+                    <td align="center" rowspan="2" style="border: 1px solid #000000; font-weight: bold">DILAKUKAN OLEH</td>
                     <td></td>
-                    <td align="center" style="border: 1px solid #000000;" colspan="3">RETUR KE PRODUKSI</td>
-
+                    <td align="center" colspan="3" style="border: 1px solid #000000;">RETUR KE PRODUKSI</td>
                 </tr>
                 <tr>
                     <td align="center" style="border: 1px solid #000000; font-weight: bold">NOMOR RACKING</td>
@@ -106,32 +103,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td style="border: 1px solid #000000" align="center">1</td>
-                    <td style="border: 1px solid #000000" align="center">Y.NMF.HMD.0133/160123/Ai.1/004</td>
-                    <td style="border: 1px solid #000000" align="center">10</td>
-                    <td style="border: 1px solid #000000" align="center">10</td>
-                    <td style="border: 1px solid #000000" align="center">&#10004;</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-
-                </tr>
-                <tr>
-                    <td style="border: 1px solid #000000" align="center">2</td>
-                    <td style="border: 1px solid #000000" align="center">Y.NMF.HMD.0133/160123/Ai.1/004</td>
-                    <td style="border: 1px solid #000000" align="center">10</td>
-                    <td style="border: 1px solid #000000" align="center">10</td>
-                    <td style="border: 1px solid #000000" align="center">&#10008;</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-
-                </tr>
+                @foreach ($dataDetailMetalDetector as $key => $dataDetailMetalDetector)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000">{{ $key + 1 }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->label_sample }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000">
+                            @if ($dataDetailMetalDetector->status_sack == 1)
+                                &#10004;
+                            @else
+                                &#10008;
+                            @endif
+                        </td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

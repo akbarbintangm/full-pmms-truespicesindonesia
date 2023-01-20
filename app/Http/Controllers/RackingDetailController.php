@@ -380,7 +380,7 @@ class RackingDetailController extends Controller
                     // ->where('pallet_productions.id', $pallet)
                     // ->where('rackings.id_pallet_production', $pallet)
                     ->where('rackings.status', 0)
-                    ->whereNot('rackings.id', $id)
+                    ->where('rackings.id', $id)
                     ->first();
                 $fetchFormRackingForPallet = DB::table('rackings')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
@@ -390,7 +390,7 @@ class RackingDetailController extends Controller
                     ->where('rackings.status', 0)
                     ->whereNot('rackings.id', $id)
                     ->first();
-                if ($pallet == $getFormRackingForPallet->id_pallet_production) {
+                // if ($pallet == $getFormRackingForPallet->id_pallet_production) {
                     if ($fetchFormRackingForPallet) {
                         $updateDetailRacking = DB::table('racking_details')
                             ->where('id', $sid)
@@ -425,9 +425,9 @@ class RackingDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
                         }
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
-                    }
+                    // } else {
+                    //     return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
+                    // }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Pemindahan Pallet harus beda Code Pallet!']);
                 }

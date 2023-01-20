@@ -1073,7 +1073,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['user'] = $tableSHFinishFromUV->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromUV->created_at;
                 if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld + $getDataSHFinish->sisa_hasil_berat_sh;
+                    $totalWeight = $totalWeightOld /* + $getDataSHFinish->sisa_hasil_berat_sh */;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
                     $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
@@ -1256,7 +1256,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['user'] = $tableSHFinishFromSHFinish->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromSHFinish->created_at;
                 if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld /*  + $getDataSHFinish->sisa_hasil_berat_sh */;
+                    $totalWeight = $totalWeightOld  + $getDataSHFinish->sisa_hasil_berat_sh;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
                     $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);

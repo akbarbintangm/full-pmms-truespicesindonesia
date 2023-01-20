@@ -27,23 +27,14 @@ class MetalDetectorReports implements FromView, WithStyles
 {
     use Exportable;
 
-    // public function md(int $wip)
-    // {
-    //     $this->wip = $wip;
-    //     return $this;
-    // }
-
-    // public function date(string $date)
-    // {
-    //     $this->date = $date;
-    //     return $this;
-    // }
+    public function id(int $id)
+    {
+        $this->id = $id;
+        return $this;
+    }
 
     public function styles(Worksheet $sheet)
     {
-        // $fetchCodePallet = DB::table('pallet_productions')->where('id', $this->wip)->pluck('pallet_code')->first();
-        // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
-
         $sheet
             ->getStyle('A1')
             ->getFont()
@@ -109,7 +100,13 @@ class MetalDetectorReports implements FromView, WithStyles
         foreach (range('A', 'J') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Tgl MD_Shift_Pallet Number');
+        $dataMetalDetector = DB::table('metal_detectors')
+            ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+            ->select('metal_detectors.*', 'pallet_productions.pallet_code_barcode', 'shifts.shift as shifts')
+            ->where('metal_detectors.id', $this->id)
+            ->first();
+        $sheet->setTitle(date('dmy', strtotime($dataMetalDetector->date_metal_detector)) . '_' . $dataMetalDetector->shifts . '_' . $dataMetalDetector->pallet_code_barcode);
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -135,6 +132,30 @@ class MetalDetectorReports implements FromView, WithStyles
 
     public function view(): View
     {
-        return view('report.md-report');
+        $dataMetalDetector = DB::table('metal_detectors')
+            ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+            ->join('users', 'users.id', 'metal_detectors.id_supervisor')
+            ->select('metal_detectors.*', 'pallet_productions.pallet_code', 'shifts.shift as shifts', 'users.name')
+            ->where('metal_detectors.id', $this->id)
+            ->first();
+        $dataDetailMetalDetector = DB::table('metal_detector_details')
+            ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+            ->select('metal_detector_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel')
+            ->where('metal_detector_details.id_metal_detector', $this->id)
+            ->get();
+        $getFirstDataDetailMetalDetector = DB::table('metal_detector_details')
+            ->select('metal_detector_details.*')
+            ->where('metal_detector_details.id_metal_detector', $this->id)
+            ->first();
+        $dataProduct = DB::table('ultraviolets')
+            ->where('ultraviolets.id', $getFirstDataDetailMetalDetector->id_ultraviolet)
+            ->select('ultraviolets.*')
+            ->first();
+        return view('report.md-report', [
+            'dataMetalDetector' => $dataMetalDetector,
+            'dataDetailMetalDetector' => $dataDetailMetalDetector,
+            'dataProduct' => $dataProduct,
+        ]);
     }
 }

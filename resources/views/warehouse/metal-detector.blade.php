@@ -1046,10 +1046,11 @@
                     }
                 });
             });
-            $(document).on('click', '.button-print-metal-detector', function(e) {
+            $(document).on('click', '.print-data', function(e) {
                 e.preventDefault();
-                // need id metal detector
-                var url = '{{ route('metal-detector-report') }}';
+                var id = $(this).data('id');
+                var url = '{{ route('metal-detector-report') }}?id=:id';
+                url = url.replace(':id', id);
                 location.href = url;
                 $('.table').DataTable().ajax.reload(null, false);
                 reloadCountMetalDetector(id);

@@ -665,8 +665,8 @@
             });
             $(document).on('click', '.button-print-metal-detector', function(e) {
                 e.preventDefault();
-                // need id metal detector
-                var url = '{{ route('metal-detector-report') }}';
+                var url = '{{ route('metal-detector-report') }}?id=:id';
+                url = url.replace(':id', id);
                 location.href = url;
                 $('.table').DataTable().ajax.reload(null, false);
                 reloadCountMetalDetector(id);

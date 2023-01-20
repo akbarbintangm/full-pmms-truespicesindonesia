@@ -204,11 +204,13 @@ class ReportController extends Controller
 
     public function metal_detector_report(Request $request)
     {
-        // $fetchIDPallet = DB::table('work_in_progress')->where('id', $request['wip'])->pluck('id_pallet_production')->first();
-        // $fetchCodePallet = DB::table('pallet_productions')->where('id', $fetchIDPallet)->pluck('pallet_code')->first();
-        // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
-        // $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new MetalDetectorReports)->download('Laporan MD_Tgl MD_Shift_Pallet Number.xlsx');
+        $dataMetalDetector = DB::table('metal_detectors')
+            ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+            ->select('metal_detectors.*', 'pallet_productions.pallet_code_barcode', 'shifts.shift as shifts')
+            ->where('metal_detectors.id', $request['id'])
+            ->first();
+        $printExcel = (new MetalDetectorReports)->id($request['id'])->download('Laporan MD_'.date('dmy', strtotime($dataMetalDetector->date_metal_detector)).'_'.$dataMetalDetector->shifts.'_'.$dataMetalDetector->pallet_code_barcode.'.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
