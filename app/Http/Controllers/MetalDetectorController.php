@@ -33,7 +33,7 @@ class MetalDetectorController extends Controller
         if ($request->ajax()) {
             $countTotalMetalDetector = DB::table('metal_detectors')
                 ->select('metal_detectors.*')
-                ->where('metal_detectors.status',0)
+                ->where('metal_detectors.status', 0)
                 ->count();
             if ($countTotalMetalDetector) {
                 return json_encode(['code' => 1, 'count' => $countTotalMetalDetector]);
@@ -119,7 +119,7 @@ class MetalDetectorController extends Controller
             if (empty($term)) {
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
-                    ->where('pallet_productions.status_metal_detector',1)
+                    ->where('pallet_productions.status_metal_detector', 1)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -129,7 +129,7 @@ class MetalDetectorController extends Controller
             }
             $tags = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
-                ->where('pallet_productions.status_metal_detector',1)
+                ->where('pallet_productions.status_metal_detector', 1)
                 ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                 ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
                 ->get();
@@ -154,7 +154,7 @@ class MetalDetectorController extends Controller
                 ->join('shifts', 'shifts.id', 'metal_detectors.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
-                ->where('metal_detectors.status',1);
+                ->where('metal_detectors.status', 1);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -216,7 +216,7 @@ class MetalDetectorController extends Controller
                 ->join('shifts', 'shifts.id', 'metal_detectors.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
-                ->where('metal_detectors.status',0);
+                ->where('metal_detectors.status', 0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -279,7 +279,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', '>=', Carbon::now()->today())
-                ->where('metal_detectors.status',0);
+                ->where('metal_detectors.status', 0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -342,7 +342,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', '>=', Carbon::now()->yesterday())
-                ->where('metal_detectors.status',0);
+                ->where('metal_detectors.status', 0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -405,7 +405,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
-                ->where('metal_detectors.status',0);
+                ->where('metal_detectors.status', 0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -468,7 +468,7 @@ class MetalDetectorController extends Controller
                 ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                 ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                 ->where('metal_detectors.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-                ->where('metal_detectors.status',0);
+                ->where('metal_detectors.status', 0);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -557,12 +557,12 @@ class MetalDetectorController extends Controller
                 ]);
                 if ($addMetalDetector) {
                     $updatePallet = DB::table('pallet_productions')
-                    ->where('id', $pallet)
-                    ->update([
-                        'status_metal_detector' => 0,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
+                        ->where('id', $pallet)
+                        ->update([
+                            'status_metal_detector' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Metal Detector',
                         'content_history' => 'Simpan Metal Detector Berhasil - ' . $date . ' - ' . $getShiftCode->shift . ' - ' . $getPalletCode->pallet_code . ' - ' . $getSupervisorName->name,
@@ -666,65 +666,82 @@ class MetalDetectorController extends Controller
     public function destroy_metal_detector(Request $request, $id)
     {
         if ($request->ajax()) {
-            $checkDataRapidTest = DB::table('rapid_test_details')->where('id_metal_detector', $id)->select('*')->first();
-            $checkDataRacking = DB::table('racking_details')->where('id_metal_detector', $id)->select('*')->first();
-            $checkDataAuthrorityProduct = DB::table('authority_product_details')->where('id_metal_detector', $id)->select('*')->first();
+            $checkDataRapidTest = DB::table('rapid_test_details')
+                ->where('id_metal_detector', $id)
+                ->select('*')
+                ->first();
+            $checkDataRacking = DB::table('racking_details')
+                ->where('id_metal_detector', $id)
+                ->select('*')
+                ->first();
+            $checkDataAuthrorityProduct = DB::table('authority_product_details')
+                ->where('id_metal_detector', $id)
+                ->select('*')
+                ->first();
             if (!$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
-                $getDataMetalDetector = DB::table('metal_detectors')
-                    ->join('shifts', 'shifts.id', 'metal_detectors.shift')
-                    ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
-                    ->select('metal_detectors.*', 'pallet_productions.pallet_code', 'shifts.shift')
-                    ->where('metal_detectors.id', $id)
-                    ->first();
-                $updatePalletFromMetalDetector = DB::table('pallet_productions')
-                    ->where('id', $getDataMetalDetector->id_pallet_production)
-                    ->update([
-                        'status_metal_detector' => 1,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                $getDataDetailMetalDetector = DB::table('metal_detector_details')
-                    ->join('metal_detectors', 'metal_detectors.id', 'metal_detector_details.id_metal_detector')
-                    ->select('*')
+                $checkDataDetail = DB::table('metal_detector_details')
                     ->where('id_metal_detector', $id)
-                    ->get();
-                foreach ($getDataDetailMetalDetector as $key => $getDataDetailMetalDetector) {
-                    $updateUV = DB::table('plug_sample_details')
-                        ->where('id_plug_sample', $getDataDetailMetalDetector->id_plug_sample)
-                        ->where('id', $getDataDetailMetalDetector->id_plug_sample_detail)
+                    ->select('*')
+                    ->first();
+                if (!$checkDataDetail) {
+                    $getDataMetalDetector = DB::table('metal_detectors')
+                        ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                        ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                        ->select('metal_detectors.*', 'pallet_productions.pallet_code', 'shifts.shift')
+                        ->where('metal_detectors.id', $id)
+                        ->first();
+                    $updatePalletFromMetalDetector = DB::table('pallet_productions')
+                        ->where('id', $getDataMetalDetector->id_pallet_production)
                         ->update([
-                            'status' => 0,
+                            'status_metal_detector' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                }
-                $deleteMetalDetector = DB::table('metal_detectors')
-                    ->where('id', $id)
-                    ->delete();
-                $deleteMetalDetectorDetail = DB::table('metal_detector_details')
-                    ->where('id_metal_detector', $id)
-                    ->delete();
-                if ($deleteMetalDetector || $deleteMetalDetectorDetail) {
-                    DB::table('histories')->insert([
-                        'name_history' => 'Delete Metal Detector',
-                        'content_history' => 'Hapus Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
-                        'status' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Metal Detector Berhasil']);
+                    $getDataDetailMetalDetector = DB::table('metal_detector_details')
+                        ->join('metal_detectors', 'metal_detectors.id', 'metal_detector_details.id_metal_detector')
+                        ->select('*')
+                        ->where('id_metal_detector', $id)
+                        ->get();
+                    foreach ($getDataDetailMetalDetector as $key => $getDataDetailMetalDetector) {
+                        $updateUV = DB::table('plug_sample_details')
+                            ->where('id_plug_sample', $getDataDetailMetalDetector->id_plug_sample)
+                            ->where('id', $getDataDetailMetalDetector->id_plug_sample_detail)
+                            ->update([
+                                'status' => 0,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    }
+                    $deleteMetalDetector = DB::table('metal_detectors')
+                        ->where('id', $id)
+                        ->delete();
+                    $deleteMetalDetectorDetail = DB::table('metal_detector_details')
+                        ->where('id_metal_detector', $id)
+                        ->delete();
+                    if ($deleteMetalDetector || $deleteMetalDetectorDetail) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Delete Metal Detector',
+                            'content_history' => 'Hapus Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Metal Detector Berhasil']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector gagal.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector gagal.']);
+                    return json_encode(['code' => 0, 'message' => 'Data Detail Metal Detector Masih Ada!']);
                 }
-            } else if($checkDataRapidTest) {
+            } elseif ($checkDataRapidTest) {
                 return json_encode(['code' => 0, 'message' => 'Data Metal Detector Ada di Rapid Test!']);
-            } else if($checkDataRacking) {
+            } elseif ($checkDataRacking) {
                 return json_encode(['code' => 0, 'message' => 'Data Metal Detector Ada di Racking!']);
-            } else if($checkDataAuthrorityProduct) {
+            } elseif ($checkDataAuthrorityProduct) {
                 return json_encode(['code' => 0, 'message' => 'Data Metal Detector Ada di OKKPD!']);
             }
         } else {

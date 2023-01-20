@@ -704,55 +704,63 @@ class RapidTestController extends Controller
                 ->select('*')
                 ->first();
             if (!$checkDataRacking || !$checkDataAuthrorityProduct) {
-                $getDataRapidTest = DB::table('rapid_tests')
-                    //->join('shifts', 'shifts.id', 'rapid_tests.shift')
-                    ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                    ->select('rapid_tests.*', 'pallet_productions.pallet_code' /* 'shifts.shift', */)
-                    ->where('rapid_tests.id', $id)
-                    ->first();
-                $updatePalletFromRapidTest = DB::table('pallet_productions')
-                    ->where('id', $getDataRapidTest->id_pallet_production)
-                    ->update([
-                        'status_rapid_test' => 1,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                $getDataDetailRapidTest = DB::table('rapid_test_details')
-                    ->join('rapid_tests', 'rapid_tests.id', 'rapid_test_details.id_rapid_test')
-                    ->select('*')
+                $checkDataDetail = DB::table('rapid_test_details')
                     ->where('id_rapid_test', $id)
-                    ->get();
-                foreach ($getDataDetailRapidTest as $key => $getDataDetailRapidTest) {
-                    $updateUV = DB::table('metal_detector_details')
-                        ->where('id_metal_detector', $getDataDetailRapidTest->id_metal_detector)
-                        ->where('id', $getDataDetailRapidTest->id_metal_detector_detail)
+                    ->select('*')
+                    ->first();
+                if (!$checkDataDetail) {
+                    $getDataRapidTest = DB::table('rapid_tests')
+                        //->join('shifts', 'shifts.id', 'rapid_tests.shift')
+                        ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+                        ->select('rapid_tests.*', 'pallet_productions.pallet_code' /* 'shifts.shift', */)
+                        ->where('rapid_tests.id', $id)
+                        ->first();
+                    $updatePalletFromRapidTest = DB::table('pallet_productions')
+                        ->where('id', $getDataRapidTest->id_pallet_production)
                         ->update([
-                            'status' => 0,
+                            'status_rapid_test' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                }
-                $deleteRapidTest = DB::table('rapid_tests')
-                    ->where('id', $id)
-                    ->delete();
-                $deleteRapidTestDetail = DB::table('rapid_test_details')
-                    ->where('id_rapid_test', $id)
-                    ->delete();
-                if ($deleteRapidTest || $deleteRapidTestDetail) {
-                    DB::table('histories')->insert([
-                        'name_history' => 'Delete Rapid Test',
-                        'content_history' => 'Hapus Rapid Test Berhasil - ' . /* $getDataRapidTest->shift */ $getDataRapidTest->date_rapid_test . ' - ' . $getDataRapidTest->pallet_code,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
-                        'status' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Rapid Test Berhasil']);
+                    $getDataDetailRapidTest = DB::table('rapid_test_details')
+                        ->join('rapid_tests', 'rapid_tests.id', 'rapid_test_details.id_rapid_test')
+                        ->select('*')
+                        ->where('id_rapid_test', $id)
+                        ->get();
+                    foreach ($getDataDetailRapidTest as $key => $getDataDetailRapidTest) {
+                        $updateUV = DB::table('metal_detector_details')
+                            ->where('id_metal_detector', $getDataDetailRapidTest->id_metal_detector)
+                            ->where('id', $getDataDetailRapidTest->id_metal_detector_detail)
+                            ->update([
+                                'status' => 0,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    }
+                    $deleteRapidTest = DB::table('rapid_tests')
+                        ->where('id', $id)
+                        ->delete();
+                    $deleteRapidTestDetail = DB::table('rapid_test_details')
+                        ->where('id_rapid_test', $id)
+                        ->delete();
+                    if ($deleteRapidTest || $deleteRapidTestDetail) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Delete Rapid Test',
+                            'content_history' => 'Hapus Rapid Test Berhasil - ' . /* $getDataRapidTest->shift */ $getDataRapidTest->date_rapid_test . ' - ' . $getDataRapidTest->pallet_code,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Rapid Test Berhasil']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Hapus Rapid Test gagal.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Hapus Rapid Test gagal.']);
+                    return json_encode(['code' => 0, 'message' => 'Data Detail Rapid Test Masih Ada!']);
                 }
             } elseif ($checkDataRacking) {
                 return json_encode(['code' => 0, 'message' => 'Data Rapid Test Ada di Racking!']);

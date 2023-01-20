@@ -682,72 +682,80 @@ class RackingController extends Controller
                 ->select('*')
                 ->first();
             if (!$checkDataAuthrorityProduct) {
-                $getDataRacking = DB::table('rackings')
-                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                    ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
-                    ->select('rackings.*', 'pallet_productions.pallet_code as pallet_code', 'pallet_warehouses.pallet_code as rack_code')
-                    ->where('rackings.id', $id)
-                    ->first();
-                $updatePalletFromRacking = DB::table('pallet_productions')
-                    ->where('id', $getDataRacking->id_pallet_production)
-                    ->update([
-                        'status_racking' => 1,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                $updateRackFromRacking = DB::table('pallet_warehouses')
-                    ->where('id', $getDataRacking->id_pallet_warehouse)
-                    ->update([
-                        'status_racking' => 1,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                $getDataDetailRacking = DB::table('racking_details')
-                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                $checkDataDetail = DB::table('racking_details')
+                    ->where('id_racking', $id)
                     ->select('*')
-                    ->where('id_racking', $id)
-                    ->get();
-                foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
-                    $updateRapidTest = DB::table('rapid_test_details')
-                        ->where('id_rapid_test', $getDataDetailRacking->id_rapid_test)
-                        ->where('id', $getDataDetailRacking->id_rapid_test_detail)
-                        ->where('status', 1)
+                    ->first();
+                if (!$checkDataDetail) {
+                    $getDataRacking = DB::table('rackings')
+                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                        ->select('rackings.*', 'pallet_productions.pallet_code as pallet_code', 'pallet_warehouses.pallet_code as rack_code')
+                        ->where('rackings.id', $id)
+                        ->first();
+                    $updatePalletFromRacking = DB::table('pallet_productions')
+                        ->where('id', $getDataRacking->id_pallet_production)
                         ->update([
-                            'status' => 0,
+                            'status_racking' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                    $updateMetalDetector = DB::table('metal_detector_details')
-                        ->where('id_metal_detector', $getDataDetailRacking->id_metal_detector)
-                        ->where('id', $getDataDetailRacking->id_metal_detector_detail)
-                        ->where('status', 2)
+                    $updateRackFromRacking = DB::table('pallet_warehouses')
+                        ->where('id', $getDataRacking->id_pallet_warehouse)
                         ->update([
-                            'status' => 0,
+                            'status_racking' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                }
-                $deleteRacking = DB::table('rackings')
-                    ->where('id', $id)
-                    ->delete();
-                $deleteRackingDetail = DB::table('racking_details')
-                    ->where('id_racking', $id)
-                    ->delete();
-                if ($deleteRacking || $deleteRackingDetail) {
-                    DB::table('histories')->insert([
-                        'name_history' => 'Delete Racking',
-                        'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
-                        'status' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
+                    $getDataDetailRacking = DB::table('racking_details')
+                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                        ->select('*')
+                        ->where('id_racking', $id)
+                        ->get();
+                    foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
+                        $updateRapidTest = DB::table('rapid_test_details')
+                            ->where('id_rapid_test', $getDataDetailRacking->id_rapid_test)
+                            ->where('id', $getDataDetailRacking->id_rapid_test_detail)
+                            ->where('status', 1)
+                            ->update([
+                                'status' => 0,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                        $updateMetalDetector = DB::table('metal_detector_details')
+                            ->where('id_metal_detector', $getDataDetailRacking->id_metal_detector)
+                            ->where('id', $getDataDetailRacking->id_metal_detector_detail)
+                            ->where('status', 2)
+                            ->update([
+                                'status' => 0,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    }
+                    $deleteRacking = DB::table('rackings')
+                        ->where('id', $id)
+                        ->delete();
+                    $deleteRackingDetail = DB::table('racking_details')
+                        ->where('id_racking', $id)
+                        ->delete();
+                    if ($deleteRacking || $deleteRackingDetail) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Delete Racking',
+                            'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
+                    return json_encode(['code' => 0, 'message' => 'Data Detail Racking Masih Ada!']);
                 }
             } elseif ($checkDataAuthrorityProduct) {
                 return json_encode(['code' => 0, 'message' => 'Data Racking Ada di OKKPD!']);
