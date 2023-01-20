@@ -37,7 +37,7 @@
                 <tr>
                     <th align="left">NAMA PRODUK</th>
                     <td align="left">: {{ $dataProduct->produk_bahan_baku }}</td>
-                    <td align="left">HMD 133</td>
+                    <td align="left">{{ $dataLabel->kode_supplier }} {{ $dataLabel->no_po }}</td>
                     <td></td>
                     <th align="left">TANGGAL PRODUKSI</th>
                     <td align="left">: {{ date('l, d M Y', strtotime($dataMetalDetector->date_metal_detector)) }}</td>

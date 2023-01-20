@@ -152,10 +152,16 @@ class MetalDetectorReports implements FromView, WithStyles
             ->where('ultraviolets.id', $getFirstDataDetailMetalDetector->id_ultraviolet)
             ->select('ultraviolets.*')
             ->first();
+        $dataLabel = DB::table('labels')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->where('labels.id', $dataProduct->id_label)
+            ->select('labels.no_po', 'suppliers.kode_supplier')
+            ->first();
         return view('report.md-report', [
             'dataMetalDetector' => $dataMetalDetector,
             'dataDetailMetalDetector' => $dataDetailMetalDetector,
             'dataProduct' => $dataProduct,
+            'dataLabel' => $dataLabel,
         ]);
     }
 }
