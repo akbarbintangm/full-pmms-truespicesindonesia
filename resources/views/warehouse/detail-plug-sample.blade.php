@@ -122,7 +122,7 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-sample btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Sample</button>
+                                                    <button class="button-destroy-sample btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Sample</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -452,53 +452,66 @@
                 var sid = $(this).data('id');
                 var url_sample = '{{ route('reset-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
                 url_sample = url_sample.replace(':sid', sid);
-                $.ajax({
-                    url: url_sample,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        sid: sid,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSample(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSample(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_sample,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                sid: sid,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSample(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSample(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
             $(document).on('click', '.button-destroy-sample', function(e) {
                 e.preventDefault();
@@ -511,53 +524,66 @@
                 var new_sample = sample.join(separator);
                 url_destroy_sample = url_destroy_sample.replace(':id', id);
                 url_destroy_sample = url_destroy_sample.replace(':data', new_sample);
-                $.ajax({
-                    url: url_destroy_sample,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        data: new_sample,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSample(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSample(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_destroy_sample,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                data: new_sample,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSample(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSample(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
         });
     </script>

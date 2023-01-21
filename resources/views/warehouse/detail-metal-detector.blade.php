@@ -131,10 +131,10 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-metal-detector btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button>
+                                                    <button class="button-finish-metal-detector btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-metal-detector btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
+                                                    <button class="button-destroy-metal-detector btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -485,53 +485,66 @@
                 var sid = $(this).data('id');
                 var url_metal_detector = '{{ route('reset-detail-metal-detector', ['id' => $dataMetalDetector->id, 'sid' => ':sid']) }}';
                 url_metal_detector = url_metal_detector.replace(':sid', sid);
-                $.ajax({
-                    url: url_metal_detector,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        sid: sid,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_metal_detector,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                sid: sid,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
             $(document).on('click', '.button-destroy-metal-detector', function(e) {
                 e.preventDefault();
@@ -544,58 +557,71 @@
                 var new_metal_detector = sample.join(separator);
                 url_destroy_metal_detector = url_destroy_metal_detector.replace(':id', id);
                 url_destroy_metal_detector = url_destroy_metal_detector.replace(':data', new_metal_detector);
-                $.ajax({
-                    url: url_destroy_metal_detector,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        data: new_metal_detector,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_destroy_metal_detector,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                data: new_metal_detector,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
             $(document).on('click', '.button-finish-metal-detector', function(e) {
                 e.preventDefault();
                 var url_finish_metal_detector = '{{ route('finish-detail-metal-detector', ['id' => $dataMetalDetector->id]) }}';
-                var url_back_metal_detector ='{{ route('metal-detector') }}';
+                var url_back_metal_detector = '{{ route('metal-detector') }}';
                 Swal.fire({
                     title: 'Apakah Anda ingin mengakhiri Metal Detector ini?',
                     showDenyButton: true,
