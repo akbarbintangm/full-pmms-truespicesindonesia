@@ -1097,19 +1097,19 @@ class ShareLineController extends Controller
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
                 $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
                 //if ($totalWeight >= $getDataSHFinish->ketentuan_karung) {
-                    array_push($dataSHFinish, [
-                        'number' => "$number",
-                        'product' => "$product",
-                        'label' => "$label",
-                        'remaining_result' => "$remainingResult",
-                        'sack' => "$sack",
-                        'result' => "$result",
-                        'printed' => "$printed",
-                        'save' => "$save",
-                        'reset' => "$reset",
-                        'copy' => "$copy",
-                        'code' => 1,
-                    ]);
+                array_push($dataSHFinish, [
+                    'number' => "$number",
+                    'product' => "$product",
+                    'label' => "$label",
+                    'remaining_result' => "$remainingResult",
+                    'sack' => "$sack",
+                    'result' => "$result",
+                    'printed' => "$printed",
+                    'save' => "$save",
+                    'reset' => "$reset",
+                    'copy' => "$copy",
+                    'code' => 1,
+                ]);
                 //}
             }
             return json_encode($dataSHFinish);
@@ -2225,6 +2225,23 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+                        /* $updateAndDisabledOldDataSHReject = DB::table('ultraviolets')
+                            //->where('ultraviolets.status', 0)
+                            //->where('ultraviolets.status_sample', 0)
+                            ->where('ultraviolets.produk_bahan_baku', $product)
+                            ->where('ultraviolets.status_sorting', 0)
+                            ->where('ultraviolets.status_final', 0)
+                            //->where('ultraviolets.id_production',$idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->whereIn('ultraviolets.status_ultraviolet', [93])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                            ->whereNot('ultraviolets.id', $addNewDataSHReject)
+                            ->update(array(
+                                'sisa_hasil_berat_sh' => null,
+                                'status_ultraviolet' => 94,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            )); */
                         $historySHUV = DB::table('histories')->insert([
                             'name_history' => 'Add Remaining of UV',
                             'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
@@ -2437,6 +2454,23 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+                        /* $updateAndDisabledOldDataSHReject = DB::table('ultraviolets')
+                            //->where('ultraviolets.status', 0)
+                            //->where('ultraviolets.status_sample', 0)
+                            ->where('ultraviolets.produk_bahan_baku', $product)
+                            ->where('ultraviolets.status_sorting', 0)
+                            ->where('ultraviolets.status_final', 1)
+                            //->where('ultraviolets.id_production',$idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->whereIn('ultraviolets.status_ultraviolet', [93])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                            ->whereNot('ultraviolets.id', $addNewDataSHReject)
+                            ->update(array(
+                                'sisa_hasil_berat_sh' => null,
+                                'status_ultraviolet' => 94,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            )); */
                         $historySHUV = DB::table('histories')->insert([
                             'name_history' => 'Add Remaining of UV',
                             'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
