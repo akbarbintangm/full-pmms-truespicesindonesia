@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class MetalDetectorReports implements FromView, WithStyles
+class MetalDetectorReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
 
@@ -36,70 +36,64 @@ class MetalDetectorReports implements FromView, WithStyles
     public function styles(Worksheet $sheet)
     {
         $sheet
-            ->getStyle('A1')
+            ->getStyle('1')
             ->getFont()
-            ->setBold(true)
-            ->setSize('18');
-        $sheet
-            ->getStyle('A2')
-            ->getFont()
-            ->setBold(false)
-            ->setSize('14');
-        $sheet
-            ->getStyle('A4')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('14');
-        $sheet
-            ->getStyle('A6')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A7')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A8')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A9')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('B12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('C12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('D12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        // Column Table
-        $sheet
-            ->getStyle('E12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        // Table TTD
-        foreach (range('A', 'J') as $column) {
+            ->setSize(14)
+            ->setBold(true);
+
+        $sheet->getRowDimension('1')->setRowHeight(23);
+        foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
+        foreach (range('E', 'G') as $column) {
+            $sheet->getColumnDimension($column)->setWidth(26);
+        }
+        foreach (range('H', 'J') as $column) {
+            $sheet->getColumnDimension($column)->setWidth(18);
+        }
+        $sheet->getColumnDimension('D')->setWidth(12);
+
+        $sheet
+            ->fromArray([], null, 'D10', false, false)
+            ->getStyle('D10')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'D11', false, false)
+            ->getStyle('D11')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'E11', false, false)
+            ->getStyle('E11')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'F11', false, false)
+            ->getStyle('F11')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'G12', false, false)
+            ->getStyle('G12')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'H12', false, false)
+            ->getStyle('H12')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'I12', false, false)
+            ->getStyle('I12')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'J12', false, false)
+            ->getStyle('J12')
+            ->getAlignment()
+            ->setWrapText(true);
+
         $dataMetalDetector = DB::table('metal_detectors')
             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
@@ -107,28 +101,48 @@ class MetalDetectorReports implements FromView, WithStyles
             ->where('metal_detectors.id', $this->id)
             ->first();
         $sheet->setTitle(date('dmy', strtotime($dataMetalDetector->date_metal_detector)) . '_' . $dataMetalDetector->shifts . '_' . $dataMetalDetector->pallet_code_barcode);
-        $sheet->getStyle('A12:E12')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ],
-        ]);
         return $sheet;
     }
 
-    // public function drawings()
-    // {
-    //     $drawing = new Drawing();
-    //     $drawing->setName('Logo');
-    //     $drawing->setDescription('TrueSpices Indonesia');
-    //     $drawing->setPath(public_path('lib/images/favicon.png'));
-    //     $drawing->setHeight(90);
-    //     $drawing->setCoordinates('A1');
+    public function drawings()
+    {
+        $drawing = new Drawing();
+        $drawing->setName('Logo');
+        $drawing->setDescription('TrueSpices Indonesia');
+        $drawing->setPath(public_path('lib/images/tsi_logo.png'));
+        $drawing->setHeight(70);
+        $drawing->setCoordinates('A1');
+        $drawing->setOffsetX(0.7);
+        $drawing->setOffsetY(0.6);
 
-    //     return $drawing;
-    // }
+        $drawing2 = new Drawing();
+        $drawing2->setName('Stamps');
+        $drawing2->setDescription('TrueSpices Indonesia');
+        $drawing2->setPath(public_path('lib/images/stamp_tsi.jpeg'));
+        $drawing2->setHeight(70);
+        $drawing2->setWidth(170);
+        $drawing2->setCoordinates('G5');
+        $drawing2->setOffsetX(1.5);
+        $drawing2->setOffsetY(2.0);
+
+        return [$drawing, $drawing2];
+    }
+
+    public function drawings1()
+    {
+        $drawing = new Drawing();
+        $drawing->setName('Logo');
+        $drawing->setDescription('TrueSpices Indonesia');
+        $drawing->setPath(public_path('lib/images/tsi_logo.png'));
+        $drawing->setHeight(70);
+        $drawing->setCoordinates('A1');
+        $drawing->setOffsetX(0.7);
+        $drawing->setOffsetY(0.6);
+
+        $drawing1 = new Drawing();
+
+        return $drawing;
+    }
 
     public function view(): View
     {
