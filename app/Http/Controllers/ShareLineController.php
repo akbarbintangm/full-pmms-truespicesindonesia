@@ -1096,7 +1096,7 @@ class ShareLineController extends Controller
                 $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
                 $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
-                if ($totalWeight >= $getDataSHFinish->ketentuan_karung) {
+                //if ($totalWeight >= $getDataSHFinish->ketentuan_karung) {
                     array_push($dataSHFinish, [
                         'number' => "$number",
                         'product' => "$product",
@@ -1110,7 +1110,7 @@ class ShareLineController extends Controller
                         'copy' => "$copy",
                         'code' => 1,
                     ]);
-                }
+                //}
             }
             return json_encode($dataSHFinish);
         } else {
@@ -1995,23 +1995,6 @@ class ShareLineController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            /* $updateAndDisabledOldDataSHFinish = DB::table('ultraviolets')
-                                //->where('ultraviolets.status', 0)
-                                //->where('ultraviolets.status_sample', 0)
-                                ->where('ultraviolets.produk_bahan_baku', $product)
-                                ->where('ultraviolets.status_sorting', 1)
-                                ->where('ultraviolets.status_final', 1)
-                                //->where('ultraviolets.id_production',$idp)
-                                ->where('ultraviolets.id_label', $idl)
-                                ->whereIn('ultraviolets.status_ultraviolet', [$statusUV])
-                                ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                                ->whereNot('ultraviolets.id', $addNewDataSHFinish)
-                                ->update(array(
-                                    'sisa_hasil_berat_sh' => null,
-                                    'status_ultraviolet' => 94,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                )); */
                         } else {
                             $updateRemainingSHForUV = DB::table('ultraviolets')
                                 //->where('ultraviolets.status', 0)
