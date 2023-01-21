@@ -1096,19 +1096,21 @@ class ShareLineController extends Controller
                 $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
                 $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
-                array_push($dataSHFinish, [
-                    'number' => "$number",
-                    'product' => "$product",
-                    'label' => "$label",
-                    'remaining_result' => "$remainingResult",
-                    'sack' => "$sack",
-                    'result' => "$result",
-                    'printed' => "$printed",
-                    'save' => "$save",
-                    'reset' => "$reset",
-                    'copy' => "$copy",
-                    'code' => 1,
-                ]);
+                if ($totalWeight >= $getDataSHFinish->ketentuan_karung) {
+                    array_push($dataSHFinish, [
+                        'number' => "$number",
+                        'product' => "$product",
+                        'label' => "$label",
+                        'remaining_result' => "$remainingResult",
+                        'sack' => "$sack",
+                        'result' => "$result",
+                        'printed' => "$printed",
+                        'save' => "$save",
+                        'reset' => "$reset",
+                        'copy' => "$copy",
+                        'code' => 1,
+                    ]);
+                }
             }
             return json_encode($dataSHFinish);
         } else {
@@ -1237,6 +1239,27 @@ class ShareLineController extends Controller
                     ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                     ->pluck('ultraviolets.sisa_hasil_berat_sh')
                     ->sum();
+                $getDataUVFinishForSum = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_sample', 0)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromSHFinish->produk_bahan_baku)
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                    ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.susut_ultraviolet', null)
+                    ->whereNot('ultraviolets.total_berat', null)
+                    //->whereNot('ultraviolets.ketentuan_karung',null)
+                    //->whereNot('ultraviolets.hasil_bagi_karung',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                    ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                    ->sum();
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
                     //->where('ultraviolets.status_sample', 0)
@@ -1256,13 +1279,13 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['user'] = $tableSHFinishFromSHFinish->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromSHFinish->created_at;
                 if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld  + $getDataSHFinish->sisa_hasil_berat_sh;
+                    $totalWeight = $totalWeightOld + $getDataUVFinishForSum + $getDataSHFinish->sisa_hasil_berat_sh;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
                     $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                     $reset = '';
                 } else {
-                    $totalWeight = $totalWeightOld;
+                    $totalWeight = $totalWeightOld + $getDataUVFinishForSum;
                     $sackWeight = null;
                     $totalFinal = 0;
                     $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
@@ -1752,7 +1775,7 @@ class ShareLineController extends Controller
                     $pluckShift = '1';
                     $replaceLabel = str_replace(['/'], '.', $getDataUVFinish->label_ultraviolet);
                     $explodedLabel = explode('.', $replaceLabel);
-                    $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine ;
+                    $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
                     $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
                     $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 }
@@ -1896,6 +1919,35 @@ class ShareLineController extends Controller
                 $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
                 $finalSumDeviationSackForNew = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                 if ($getDataSHFinish) {
+                    // if ($sumDataSHForNew <= $getDataSHFinish->ketentuan_karung) {
+                    //     $addNewDataSHFinish = DB::table('ultraviolets')->insertGetId([
+                    //         'id_production' => $idp,
+                    //         'id_label' => $idl,
+                    //         'no_bagian' => $getNumberSH + 1,
+                    //         'produk_bahan_baku' => $product,
+                    //         'berat_bruto_ultraviolet' => 0,
+                    //         'berat_keranjang_ultraviolet' => 0,
+                    //         'berat_netto_ultraviolet' => 0,
+                    //         'susut_ultraviolet' => 0,
+                    //         'status_sorting' => 1,
+                    //         'status_final' => 1,
+                    //         'total_berat' => $sumDataSHForNew,
+                    //         'ketentuan_karung' => $getDataSHFinish->ketentuan_karung,
+                    //         'hasil_bagi_karung' => 1,
+                    //         'sisa_hasil_berat' => $sumDataSHForNew,
+                    //         'sisa_hasil_berat_sh' => $sumDataSHForNew,
+                    //         'status_ultraviolet' => $statusUV,
+                    //         'label_ultraviolet' => null,
+                    //         'label_ultraviolet_barcode' => null,
+                    //         'label_sample' => null,
+                    //         'status' => 0,
+                    //         'status_sample' => 0,
+                    //         'created_by' => Auth::user()->id,
+                    //         'created_at' => Carbon::now(),
+                    //         'updated_by' => Auth::user()->id,
+                    //         'updated_at' => Carbon::now(),
+                    //     ]);
+                    // } else {
                     $addNewDataSHFinish = DB::table('ultraviolets')->insertGetId([
                         'id_production' => $idp,
                         'id_label' => $idl,
@@ -1923,6 +1975,7 @@ class ShareLineController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
+                    //}
                     if ($addNewDataSHFinish) {
                         if ($statusUV == 93) {
                             $updateRemainingSHForUV = DB::table('ultraviolets')
@@ -2039,8 +2092,8 @@ class ShareLineController extends Controller
             $newDate = date('dmy', strtotime(Carbon::now()));
             $replaceLabel = str_replace(['/'], '.', $getDataUVReject->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine ;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine ;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
             $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
