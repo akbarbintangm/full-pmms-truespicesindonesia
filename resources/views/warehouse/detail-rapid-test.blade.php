@@ -71,9 +71,9 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">{{ $dataRapidTest->pallet_code }}
-                                                                </h5>
-                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataRapidTest->date_rapid_test }}
+                                                                {{-- <h5 class="card-title">{{ $dataRapidTest->pallet_code }}
+                                                                </h5> --}}
+                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ date('l, d F Y', strtotime($dataRapidTest->date_rapid_test)) }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
