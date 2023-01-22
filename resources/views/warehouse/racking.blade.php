@@ -56,17 +56,7 @@
                                                     <li class="nk-block-tools-opt">
                                                         <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat Form</span></button>
                                                     </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2"> </em>Export</a>
-                                                            <div class="dropdown-menu">
-                                                                <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a></li>
-                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a></li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -1392,6 +1382,25 @@
                     '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
                     '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
                 ],
+            });
+
+            $(document).on('click', '.print-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('racking-report') }}?id=:id';
+                url = url.replace(':id', id);
+                location.href = url;
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountMetalDetector(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
             });
         });
     </script>

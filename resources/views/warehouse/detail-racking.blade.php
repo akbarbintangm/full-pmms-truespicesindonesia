@@ -52,6 +52,12 @@
                                                             <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="btn btn-secondary text-white" data-target="#print-perpallet" data-toggle="modal"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -65,12 +71,12 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataRacking->pallet_code }}
+                                                        <em class="icon ni ni-layer mr-2"></em>{{ $dataRacking->pallet_code }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <p class="card-text"><em class="icon ni ni-calendar mr-2"></em> {{ $dataRacking->rack_code }}</p>
+                                                                <p class="card-text"><em class="icon ni ni-view-group-wd mr-2"></em> {{ $dataRacking->rack_code }}</p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
@@ -156,6 +162,43 @@
             </div>
         </div>
         @include('layouts.footer')
+    </div>
+    <div class="modal fade" id="print-perpallet">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Racking</h5>
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Cetak Laporan Racking <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>[ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]</span>
+                                ini?</label>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                            <div class="col">
+                                <div class="form-group mt-3 text-right">
+                                    <button class="button-print-racking btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -644,6 +687,23 @@
                             toast: true
                         });
                     }
+                });
+            });
+            $(document).on('click', '.button-print-racking', function(e) {
+                e.preventDefault();
+                var url = '{{ route('racking-report') }}?id=:id';
+                url = url.replace(':id', id);
+                location.href = url;
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountMetalDetector(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

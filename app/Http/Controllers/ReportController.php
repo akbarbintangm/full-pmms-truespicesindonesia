@@ -20,6 +20,7 @@ use App\Exports\LabelZ;
 use App\Exports\MetalDetectorReports;
 use App\Exports\ProductionReportsSummary;
 use App\Exports\ProductionReportsSummaryPO;
+use App\Exports\RackingReports;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -211,6 +212,20 @@ class ReportController extends Controller
             ->where('metal_detectors.id', $request['id'])
             ->first();
         $printExcel = (new MetalDetectorReports)->id($request['id'])->download('Laporan MD_'.date('dmy', strtotime($dataMetalDetector->date_metal_detector)).'_'.$dataMetalDetector->shifts.'_'.$dataMetalDetector->pallet_code_barcode.'.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function racking_report(Request $request)
+    {
+        // $dataMetalDetector = DB::table('metal_detectors')
+        // ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+        // ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+        // ->select('metal_detectors.*', 'pallet_productions.pallet_code_barcode', 'shifts.shift as shifts')
+        // ->where('metal_detectors.id', $request['id'])
+        //     ->first();
+        $printExcel = (new RackingReports)->download('Laporan Racking I-A1 - P1.xlsx');
         if ($printExcel) {
             return $printExcel;
         }

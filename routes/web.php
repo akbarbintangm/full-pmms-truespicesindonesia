@@ -633,7 +633,7 @@ Route::middleware(['auth'])->group(function () {
         /* Rapid Test */
         // Route::get('/reports/rapid-test/global', 'rapid_test_report')->name('rapid-test-report');
         /* Racking */
-        // Route::get('/reports/racking/global', 'racking_report')->name('racking-report');
+        Route::get('/reports/racking/global', 'racking_report')->name('racking-report');
         /* Authority Product */
         // Route::get('/reports/okkpd/global', 'okkpd_report')->name('okkpd-report');
     });
