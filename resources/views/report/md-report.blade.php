@@ -112,8 +112,9 @@
                         <td align="center" style="border: 1px solid #000000">
                             @if ($dataDetailMetalDetector->status_sack == 1)
                                 &#10004;
-                            @else
+                            @elseif ($dataDetailMetalDetector->status_sack == 0)
                                 &#10008;
+                            @else
                             @endif
                         </td>
                         <td align="center" style="border: 1px solid #000000"></td>
