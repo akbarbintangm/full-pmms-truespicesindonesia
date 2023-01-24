@@ -195,6 +195,8 @@ class MetalDetectorController extends Controller
                     $dataMetalDetector['id'] = $row->id;
                     $dataMetalDetector['pallet_code'] = $row->pallet_code;
                     $dataMetalDetector['shift'] = $row->shift;
+                    $dataMetalDetector['date'] = $row->date_metal_detector;
+                    $dataMetalDetector['supervisor'] = $row->supervisor;
                     return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                 })
                 ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -322,6 +324,8 @@ class MetalDetectorController extends Controller
                     $dataMetalDetector['id'] = $row->id;
                     $dataMetalDetector['pallet_code'] = $row->pallet_code;
                     $dataMetalDetector['shift'] = $row->shift;
+                    $dataMetalDetector['date'] = $row->date_metal_detector;
+                    $dataMetalDetector['supervisor'] = $row->supervisor;
                     return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                 })
                 ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -385,6 +389,8 @@ class MetalDetectorController extends Controller
                     $dataMetalDetector['id'] = $row->id;
                     $dataMetalDetector['pallet_code'] = $row->pallet_code;
                     $dataMetalDetector['shift'] = $row->shift;
+                    $dataMetalDetector['date'] = $row->date_metal_detector;
+                    $dataMetalDetector['supervisor'] = $row->supervisor;
                     return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                 })
                 ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -448,6 +454,8 @@ class MetalDetectorController extends Controller
                     $dataMetalDetector['id'] = $row->id;
                     $dataMetalDetector['pallet_code'] = $row->pallet_code;
                     $dataMetalDetector['shift'] = $row->shift;
+                    $dataMetalDetector['date'] = $row->date_metal_detector;
+                    $dataMetalDetector['supervisor'] = $row->supervisor;
                     return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                 })
                 ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -511,6 +519,8 @@ class MetalDetectorController extends Controller
                     $dataMetalDetector['id'] = $row->id;
                     $dataMetalDetector['pallet_code'] = $row->pallet_code;
                     $dataMetalDetector['shift'] = $row->shift;
+                    $dataMetalDetector['date'] = $row->date_metal_detector;
+                    $dataMetalDetector['supervisor'] = $row->supervisor;
                     return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                 })
                 ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
