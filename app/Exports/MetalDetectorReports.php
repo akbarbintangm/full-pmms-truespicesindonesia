@@ -48,7 +48,7 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         foreach (range('E', 'G') as $column) {
             $sheet->getColumnDimension($column)->setWidth(26);
         }
-        foreach (range('H', 'J') as $column) {
+        foreach (range('H', 'K') as $column) {
             $sheet->getColumnDimension($column)->setWidth(18);
         }
         $sheet->getColumnDimension('D')->setWidth(12);
@@ -91,6 +91,11 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $sheet
             ->fromArray([], null, 'J12', false, false)
             ->getStyle('J12')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'K12', false, false)
+            ->getStyle('K12')
             ->getAlignment()
             ->setWrapText(true);
 
@@ -167,9 +172,10 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->select('ultraviolets.*')
             ->first();
         $dataLabel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
             ->where('labels.id', $dataProduct->id_label)
-            ->select('labels.no_po', 'suppliers.kode_supplier')
+            ->select('labels.no_po', 'raw_materials.nama_bahan_baku', 'suppliers.kode_supplier')
             ->first();
         return view('report.md-report', [
             'dataMetalDetector' => $dataMetalDetector,

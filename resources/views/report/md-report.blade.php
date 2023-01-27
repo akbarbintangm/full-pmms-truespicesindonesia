@@ -36,12 +36,12 @@
                 </tr>
                 <tr>
                     <th align="left" style="font-weight: bold">NAMA PRODUK</th>
-                    <td align="left">: {{ $dataProduct->produk_bahan_baku }}</td>
+                    <td align="left">: {{ $dataLabel->nama_bahan_baku }}</td>
                     <td align="left">{{ $dataLabel->kode_supplier }} {{ $dataLabel->no_po }}</td>
                     <td></td>
                     <th align="left" style="font-weight: bold">TANGGAL PRODUKSI</th>
                     <td align="left">: {{ date('l, d M Y', strtotime($dataMetalDetector->date_metal_detector)) }}</td>
-                    <td align="left">Doc.No.: FRM.PRO.01.02, Rev.03</td>
+                    <td align="left">Doc.No.: FRM.PRO.01.02, Rev.0</td>
                 </tr>
                 <tr>
                     <th align="left" style="font-weight: bold">JENIS PRODUK</th>
@@ -78,12 +78,12 @@
                     <th align="center" rowspan="4" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">NO</th>
                     <th align="center" colspan="2" rowspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">NOMER BAG HASIL PRODUKSI (INPUT BY PRODUCTION DEPT.)</th>
                     <th align="center" colspan="3" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">WAREHOUSE STEP - 1</th>
-                    <th align="center" colspan="4" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">WAREHOUSE STEP - 2</th>
+                    <th align="center" colspan="5" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">WAREHOUSE STEP - 2</th>
                 </tr>
                 <tr>
                     <th align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">VERIFIKASI TIMBANGAN</th>
                     <th align="center" colspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">METAL DETECTOR CHECKING</th>
-                    <th align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">JIKA PASS METAL DETECTOR</th>
+                    <th align="center" colspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">JIKA PASS METAL DETECTOR</th>
                     <th align="center" colspan="3" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">JIKA NOT PASS METAL DETECTOR</th>
                 </tr>
                 <tr>
@@ -92,10 +92,11 @@
                     <td align="center" rowspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">BERAT SAAT TERIMA (KG)</td>
                     <td align="center" rowspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">PASS/ NO PASS (CENTANG/SILANG)</td>
                     <td align="center" rowspan="2" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">DILAKUKAN OLEH</td>
-                    <td></td>
+                    <td colspan="2"></td>
                     <td align="center" colspan="3" style="vertical-align: center; border: 1px solid #000000;">RETUR KE PRODUKSI</td>
                 </tr>
                 <tr>
+                    <td align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">NOMOR PALLET</td>
                     <td align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">NOMOR RACKING</td>
                     <td align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">DISERAHKAN OLEH PIC WAREHOUSE</td>
                     <td align="center" style="vertical-align: center; border: 1px solid #000000; font-weight: bold">JAM DIKEMBALIKAN KEPADA PRODUCTION</td>
@@ -122,6 +123,7 @@
                         <td align="center" style="border: 1px solid #000000"></td>
                         <td align="center" style="border: 1px solid #000000"></td>
                         <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000"></td>
                     </tr>
                 @endforeach
             </tbody>
@@ -132,7 +134,8 @@
             <thead>
                 <tr>
                     <td align="center" colspan="2" style="font-weight: bold">DISERAHKAN OLEH,</td>
-                    <td align="center" colspan="3" style="font-weight: bold">DITERIMA OLEH,</td>
+                    <td align="center" colspan="3" style="font-weight: bold">DISERAHKAN OLEH,</td>
+                    <td align="center" colspan="2" style="font-weight: bold">DITERIMA OLEH,</td>
                     <td align="center" colspan="2" style="font-weight: bold">DIKETAHUI OLEH,</td>
                     <td align="center" colspan="3" style="font-weight: bold; border: 1px solid #000000">NOTES :</td>
                 </tr>
@@ -141,6 +144,7 @@
                 <tr>
                     <td rowspan="3" colspan="2"><br></td>
                     <td rowspan="3" colspan="3"><br></td>
+                    <td rowspan="3" colspan="2"><br></td>
                     <td rowspan="3" colspan="2"><br></td>
                     <td rowspan="4" colspan="3" style="border: 1px solid #000000"><br></td>
                 </tr>
@@ -151,8 +155,9 @@
                     <td></td>
                 </tr>
                 <tr>
-                    <td align="center" colspan="2">(PIC Produksi)</td>
-                    <td align="center" colspan="3">(PIC Warehouse)</td>
+                    <td align="center" colspan="2"></td>
+                    <td align="center" colspan="3">(PIC Produksi)</td>
+                    <td align="center" colspan="2">(PIC Warehouse)</td>
                     <td align="center" colspan="2">(Supervisor)</td>
                     <td></td>
                 </tr>
