@@ -173,6 +173,14 @@
                                             </ul>
                                             <div class="tab-content">
                                                 <div class="tab-pane table-responsive-xl active" id="main">
+                                                    <div class="row">
+                                                        <div class="col-lg">
+
+                                                        </div>
+                                                        <div class="col-lg my-2 text-right">
+                                                            <button class="btn btn-secondary"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                        </div>
+                                                    </div>
                                                     <table class="w-100 table-main table">
                                                         <thead>
                                                             <tr>
@@ -194,6 +202,14 @@
                                                     </table>
                                                 </div>
                                                 <div class="tab-pane table-responsive-xl" id="reprocess">
+                                                    <div class="row">
+                                                        <div class="col-lg">
+
+                                                        </div>
+                                                        <div class="col-lg my-2 text-right">
+                                                            <button class="btn btn-secondary"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                        </div>
+                                                    </div>
                                                     <table class="w-100 table-reprocess table">
                                                         <thead>
                                                             <tr>

@@ -111,10 +111,12 @@
                         <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
                         <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
                         <td align="center" style="border: 1px solid #000000">
-                            @if ($dataDetailMetalDetector->status_sack == 1)
-                                &#10004;
-                            @elseif ($dataDetailMetalDetector->status_sack == 0)
-                                &#10008;
+                            @if ($dataDetailMetalDetector->status_sack != null)
+                                @if ($dataDetailMetalDetector->status_sack == 1)
+                                    &#10004;
+                                @elseif ($dataDetailMetalDetector->status_sack == 0)
+                                    &#10008;
+                                @endif
                             @else
                             @endif
                         </td>
