@@ -631,7 +631,8 @@ Route::middleware(['auth'])->group(function () {
         /* Metal Detector */
         Route::get('/reports/metal-detector/global', 'metal_detector_report')->name('metal-detector-report');
         /* Rapid Test */
-        // Route::get('/reports/rapid-test/global', 'rapid_test_report')->name('rapid-test-report');
+        Route::get('/reports/rapid-test/main', 'rapid_report_main')->name('rapid-report-main');
+        Route::get('/reports/rapid-test/reproses', 'rapid_report_reproses')->name('rapid-report-reproses');
         /* Racking */
         Route::get('/reports/racking/global', 'racking_report')->name('racking-report');
         /* Authority Product */

@@ -178,7 +178,7 @@
 
                                                         </div>
                                                         <div class="col-lg my-2 text-right">
-                                                            <button class="btn btn-secondary"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                            <button class="btn btn-secondary" data-target="#print-main" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
                                                         </div>
                                                     </div>
                                                     <table class="w-100 table-main table">
@@ -207,7 +207,7 @@
 
                                                         </div>
                                                         <div class="col-lg my-2 text-right">
-                                                            <button class="btn btn-secondary"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                            <button class="btn btn-secondary" data-target="#print-reproses" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
                                                         </div>
                                                     </div>
                                                     <table class="w-100 table-reprocess table">
@@ -240,6 +240,81 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="print-main">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Laporan Rapid Test (Utama)</h5>
+                        <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                            <em class="icon ni ni-cross"></em>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="form-validate is-alter">
+                            <div class="form-group">
+                                <label class="form-label">Cetak Laporan Rapid Test <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>{{ $dataRapidTest->pallet_code }}</span>
+                                    ini?</label>
+                            </div>
+                            <div class="row text-right">
+                                <div class="col"></div>
+                                <div class="col"></div>
+                                {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                                <div class="col">
+                                    <div class="form-group mt-3 text-right">
+                                        <button class="print-data-main btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="print-reproses">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Laporan Rapid Test (Reproses)</h5>
+                        <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                            <em class="icon ni ni-cross"></em>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="form-validate is-alter">
+                            <div class="form-group">
+                                <label class="form-label">Cetak Laporan Rapid Test <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>{{ $dataRapidTest->pallet_code }}</span>
+                                    ini?</label>
+                            </div>
+                            <div class="row text-right">
+                                <div class="col"></div>
+                                <div class="col"></div>
+                                {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                                <div class="col">
+                                    <div class="form-group mt-3 text-right">
+                                        <button class="print-data-reproses btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                     </div>
                 </div>
             </div>
@@ -1016,6 +1091,46 @@
                             toast: true
                         });
                     }
+                });
+            });
+
+            $(document).on('click', '.print-data-main', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('rapid-report-main') }}?id=:id';
+                url = url.replace(':id', id);
+                location.href = url;
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+            });
+
+            $(document).on('click', '.print-data-reproses', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('rapid-report-reproses') }}?id=:id';
+                url = url.replace(':id', id);
+                location.href = url;
+                $('.table-main').DataTable().ajax.reload(null, false);
+                $('.table-reproses').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

@@ -426,13 +426,29 @@ class ReportController extends Controller
 
     public function racking_report(Request $request)
     {
-        // $dataMetalDetector = DB::table('metal_detectors')
-        // ->join('shifts', 'shifts.id', 'metal_detectors.shift')
-        // ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
-        // ->select('metal_detectors.*', 'pallet_productions.pallet_code_barcode', 'shifts.shift as shifts')
-        // ->where('metal_detectors.id', $request['id'])
-        //     ->first();
-        $printExcel = (new RackingReports())->download('Laporan Racking I-A1 - P1.xlsx');
+        $dataRacking = DB::table('rackings')
+            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+            ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+            ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
+            ->where('rackings.id', $request['id'])
+            ->first();
+        $printExcel = (new RackingReports())->id($request['id'])->download('Laporan Racking ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code . ' (' . date('d-m-Y', strtotime($dataRacking->date_movement)) . ').xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function rapid_report_main(Request $request)
+    {
+        $printExcel = (new RapidTestMainReports())->download('Laporan Rapid Test (Main).xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function rapid_report_reproses(Request $request)
+    {
+        $printExcel = (new RapidTestReprosesReports())->download('Laporan Rapid Test (Reproses).xlsx');
         if ($printExcel) {
             return $printExcel;
         }

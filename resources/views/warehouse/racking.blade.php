@@ -1390,8 +1390,15 @@
                 var url = '{{ route('racking-report') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountMetalDetector(id);
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                reloadCountRacking();
+                reloadCountSackRacking();
+                reloadCountWeightRacking();
+                resetInputForm();
                 reloadDotsNotifications();
                 Swal.fire({
                     position: 'top-end',

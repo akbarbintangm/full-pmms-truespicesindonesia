@@ -1132,6 +1132,7 @@
                     }
                 });
             });
+            
         });
     </script>
 @endsection

@@ -48,15 +48,15 @@
                 </tr>
                 <tr>
                     <th align="left">Pallet Number</th>
-                    <td align="left">: P/1</td>
+                    <td align="left">: {{ $dataRacking->pallet_code }}</td>
                 </tr>
                 <tr>
                     <th align="left">Rack Number</th>
-                    <td align="left">: I-A1</td>
+                    <td align="left">: {{ $dataRacking->rack_code }}</td>
                 </tr>
                 <tr>
                     <th align="left">Goods On Pallet Dated</th>
-                    <td align="left">: {{ date('d-m-Y') }}</td>
+                    <td align="left">: {{ date('l, d M Y', strtotime($dataRacking->date_movement)) }}</td>
                 </tr>
                 <tr>
                     <th align="left">Goods Name</th>
@@ -81,15 +81,15 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- @foreach ($dataDetailWIP as $dataDetailWIP) --}}
+                @foreach ($dataDetailRacking as $key => $dataDetailRacking)
                     <tr>
-                        <td style="border: 1px solid #000000" align="center">1</td>
-                        <td style="border: 1px solid #000000" align="center">Y.NMAB.STV.0070/00/091021/Ai.1/017</td>
-                        <td style="border: 1px solid #000000" align="center">25,2</td>
-                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y') }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $key + 1 }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->label_sample }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->hasil_sampel }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y', strtotime($dataRacking->date_movement)) }}</td>
                         <td style="border: 1px solid #000000" align="center"></td>
                     </tr>
-                {{-- @endforeach --}}
+                @endforeach
 
             </tbody>
         </table>

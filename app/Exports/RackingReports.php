@@ -115,6 +115,36 @@ class RackingReports implements FromView, WithStyles
 
     public function view(): View
     {
-        return view('report.racking-report');
+        $dataRacking = DB::table('rackings')
+            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+            ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+            ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
+            ->where('rackings.id', $this->id)
+            ->first();
+        $dataDetailRacking = DB::table('racking_details')
+            ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+            ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel')
+            ->where('racking_details.id_racking', $this->id)
+            ->get();
+        $getFirstDataDetailRacking = DB::table('racking_details')
+            ->select('racking_details.*')
+            ->where('racking_details.id_racking', $this->id)
+            ->first();
+        $dataProduct = DB::table('ultraviolets')
+            ->where('ultraviolets.id', $getFirstDataDetailRacking->id_ultraviolet)
+            ->select('ultraviolets.*')
+            ->first();
+        $dataLabel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->where('labels.id', $dataProduct->id_label)
+            ->select('labels.no_po', 'raw_materials.nama_bahan_baku')
+            ->first();
+        return view('report.racking-report', [
+            'dataRacking' => $dataRacking,
+            'dataDetailRacking' => $dataDetailRacking,
+            'dataProduct' => $dataProduct,
+            'dataLabel' => $dataLabel,
+        ]);
     }
 }
