@@ -84,7 +84,7 @@ class ProductionReportsSummary implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('PROD. NMSA - 1 | '. date('d-m-Y'));
+        // $sheet->setTitle('PROD. NMSA - 1 | '. date('d-m-Y'));
         $sheet->getStyle('A8:E13')->applyFromArray([
             'borders' => [
                 'allBorders' => [
