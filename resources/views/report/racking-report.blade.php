@@ -86,7 +86,7 @@
                         <td style="border: 1px solid #000000" align="center">{{ $key + 1 }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->label_sample }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->hasil_sampel }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y', strtotime($dataRacking->date_movement)) }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y', strtotime($dataDetailRacking->created_at)) }}</td>
                         <td style="border: 1px solid #000000" align="center"></td>
                     </tr>
                 @endforeach
