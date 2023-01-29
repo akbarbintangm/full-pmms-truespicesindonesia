@@ -101,7 +101,13 @@ class RackingReports implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         // set judul sheet
-        $sheet->setTitle('Laporan Racking I-A1 - P1');
+        $dataRacking = DB::table('rackings')
+            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+            ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+            ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
+            ->where('rackings.id', $this->id)
+            ->first();
+        $sheet->setTitle('Racking ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code . ' (' . date('d-m-Y', strtotime($dataRacking->date_movement)) . ')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
