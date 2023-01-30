@@ -619,7 +619,7 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Authority Product Detail */
     Route::controller(AuthorityProductDetailController::class)->group(function () {
-        Route::get('/authority-product/{id}/detail', 'index')->name('detail-authority-product');
+        Route::get('/authority-product/detail', 'index')->name('detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/count', 'get_count_detail_authority_product')->name('count-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/finish', 'finish_detail_authority_product')->name('finish-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/add', 'add_detail_authority_product')->name('add-detail-authority-product');

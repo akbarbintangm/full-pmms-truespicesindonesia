@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AuthorityProduct;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthorityProductController extends Controller
 {
@@ -14,7 +15,11 @@ class AuthorityProductController extends Controller
      */
     public function index()
     {
-        //
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('warehouse/authority-product', compact('firstName', 'lastName'));
     }
 
     /**

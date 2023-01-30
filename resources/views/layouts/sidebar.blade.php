@@ -282,6 +282,12 @@
                             <span class="nk-menu-text">Racking</span>
                         </a>
                     </li>
+                    <li class="nk-menu-item @yield('ap-menu-item')">
+                        <a href="{{ route('authority-product') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-link-group"></em></span>
+                            <span class="nk-menu-text">OKKPD</span>
+                        </a>
+                    </li>
                     <li class="nk-menu-item @yield('sp-menu-item')">
                         <a href="{{ route('shipment') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-truck"></em></span>

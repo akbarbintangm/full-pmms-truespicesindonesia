@@ -1,0 +1,1 @@
+<strong>{{ $weight }} Kg</strong>
