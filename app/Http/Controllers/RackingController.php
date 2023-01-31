@@ -183,7 +183,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.status', 0);
             return Datatables::of($dataRacking)
@@ -240,7 +240,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.status', 1);
             return Datatables::of($dataRacking)
@@ -297,7 +297,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->today())
                 ->where('rackings.status', 0);
@@ -355,7 +355,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', '>=', Carbon::now()->yesterday())
                 ->where('rackings.status', 0);
@@ -413,7 +413,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                 ->where('rackings.status', 0);
@@ -471,7 +471,7 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                 ->where('rackings.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                 ->where('rackings.status', 0);
@@ -626,7 +626,7 @@ class RackingController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 $updateRackFromRacking = DB::table('pallet_warehouses')
-                    ->where('id', $getDataRacking->id_pallet_warehouses)
+                    ->where('id', $getDataRacking->id_pallet_warehouse)
                     ->update([
                         'status_racking' => 1,
                         'updated_by' => Auth::user()->id,

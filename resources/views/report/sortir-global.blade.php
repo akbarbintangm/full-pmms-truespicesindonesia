@@ -126,6 +126,7 @@
             </thead>
             <tbody class="text-center">
                 @foreach (json_decode($dataSortingArray) as $key => $dataSortingArray)
+                    @if ($key == 0)
                     <tr>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->number }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->label }}</td>
@@ -150,6 +151,32 @@
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->shrink }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->deviation }} </td>
                     </tr>
+                    @else
+                    <tr>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                        {{-- @if ($dataSortingArray->reprocess_finish == 0)
+                            <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_finish }}</td>
+                        @elseif ($dataSortingArray->reprocess_finish >= 1)
+                            <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_finish }} (R{{ $dataSortingArray->reprocess_finish }})</td>
+                        @endif --}}
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_finish }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_finish }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_finish }} </td>
+                        {{-- @if ($dataSortingArray->reprocess_reject == 0)
+                            <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
+                        @elseif ($dataSortingArray->reprocess_reject >= 1)
+                            <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }} (R{{ $dataSortingArray->reprocess_reject }})</td>
+                        @endif --}}
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                        <td style="border: 1px solid #000000" align="center"></td>
+                    </tr>
+                    @endif
                 @endforeach
             </tbody>
         </table>

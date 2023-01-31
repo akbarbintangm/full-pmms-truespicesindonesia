@@ -606,7 +606,7 @@ class MetalDetectorController extends Controller
             $shift = $request['shift'];
             $pallet = $request['pallet'];
             $supervisor = $request['supervisor'];
-            $dateSample = date('Y-m-d', strtotime($request['date']));
+            $date = date('Y-m-d', strtotime($request['date']));
             $getShiftCode = DB::table('shifts')
                 ->select('shifts.*')
                 ->where('shifts.id', $shift)
@@ -646,6 +646,8 @@ class MetalDetectorController extends Controller
                     ->update([
                         'id_pallet_production' => $pallet,
                         'shift' => $shift,
+                        'date_metal_detector' => $date,
+                        'id_supervisor' => $supervisor,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);

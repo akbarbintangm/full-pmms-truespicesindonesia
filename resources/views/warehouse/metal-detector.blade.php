@@ -349,7 +349,7 @@
                                     <div class="form-group">
                                         <label class="form-label">Supervisor</label>
                                         <div class="form-control-wrap">
-                                            <select class="edit-supervisor-select supervisor-select supervisor-metal-detector form-control" data-search="on"></select>
+                                            <select class="edit-supervisor-select supervisor-select edit-supervisor-metal-detector form-control" data-search="on"></select>
                                         </div>
                                     </div>
                                 </div>
