@@ -58,20 +58,7 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
-                                                                </em>Export</a>
-                                                            <div class="dropdown-menu">
-                                                                <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
-                                                                    </li>
-                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -1132,7 +1119,7 @@
                     }
                 });
             });
-            
+
         });
     </script>
 @endsection

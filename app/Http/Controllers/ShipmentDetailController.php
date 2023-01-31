@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ShipmentDetail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ShipmentDetailController extends Controller
 {
@@ -14,7 +15,11 @@ class ShipmentDetailController extends Controller
      */
     public function index()
     {
-        //
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('warehouse/detail-shipment', compact('firstName', 'lastName'));
     }
 
     /**

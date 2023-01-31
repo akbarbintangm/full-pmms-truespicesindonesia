@@ -71,7 +71,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Total Pallet Racking</h6>
+                                                            <h6 class="title">Total OKKPD</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">

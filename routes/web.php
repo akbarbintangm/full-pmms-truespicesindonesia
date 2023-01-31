@@ -595,7 +595,7 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Shipment Product Detail */
     Route::controller(ShipmentDetailController::class)->group(function () {
-        Route::get('/shipment/{id}/detail', 'index')->name('detail-shipment');
+        Route::get('/shipment/detail', 'index')->name('detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/count', 'get_count_detail_shipment')->name('count-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/finish', 'finish_detail_shipment')->name('finish-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');

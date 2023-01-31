@@ -187,8 +187,7 @@
                                                             <th>Status Karung</th>
                                                             <th>Status</th>
                                                             <th>Status Kembali</th>
-                                                            <th>Save</th>
-                                                            <th>Reset</th>
+
                                                         </tr>
                                                     </thead>
                                                     <tbody class="table-body">
@@ -207,8 +206,7 @@
                                                             </td>
                                                             <td><span class="badge badge-secondary">Shipment</span></td>
                                                             <td><span class="badge badge-danger">Tidak</span></td>
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
+
                                                         </tr>
                                                         <tr>
                                                             <td>
@@ -225,8 +223,7 @@
                                                             </td>
                                                             <td><span class="badge badge-secondary">Shipment</span></td>
                                                             <td><span class="badge badge-danger">Tidak</span></td>
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
+
                                                         </tr>
                                                         <tr>
                                                             <td>
@@ -244,8 +241,6 @@
                                                             <td><span class="badge badge-success">OKKPD</span></td>
                                                             <td><span class="badge badge-danger">Tidak</span></td>
 
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
 
                                                         <tr>
@@ -264,8 +259,6 @@
                                                             <td><span class="badge badge-success">OKKPD</span></td>
                                                             <td><span class="badge badge-info">Racking</span></td>
 
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
