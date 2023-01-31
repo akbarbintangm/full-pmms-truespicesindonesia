@@ -307,7 +307,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label class="form-label">Tgl. Penempatan</label>
+                        <label class="form-label">Tgl. OKKPD</label>
                         <div class="form-control-wrap">
                             <input class="date-racking date form-control date-picker" type="text">
                         </div>
@@ -344,7 +344,7 @@
                         <div class="card-header border-bottom">Data Lama</div>
                         <div class="card-inner">
                             <div class="form-group">
-                                <label class="form-label">Tgl. Penempatan</label>
+                                <label class="form-label">Tgl. OKKPD</label>
                                 <div class="form-control-wrap">
                                     <input class="date-racking date form-control date-picker" type="text" readonly>
                                 </div>
@@ -361,7 +361,7 @@
                         <div class="card-header border-bottom">Data Baru</div>
                         <div class="card-inner">
                             <div class="form-group">
-                                <label class="form-label">Tgl. Penempatan</label>
+                                <label class="form-label">Tgl. OKKPD</label>
                                 <div class="form-control-wrap">
                                     <input class="date-racking date form-control date-picker" type="text">
                                 </div>

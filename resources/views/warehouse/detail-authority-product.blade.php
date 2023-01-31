@@ -71,17 +71,32 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-layer mr-2"></em>P/1
+                                                        <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y') }}
                                                     </div>
                                                     <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <p class="card-text"><em class="icon ni ni-view-group-wd mr-2"></em> IA-1</p>
-                                                            </div>
-                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
-                                                                <h5 class="card-title">Total :
-                                                                    <b class="total-sack">10</b> Karung
-                                                                </h5>
+
+                                                        <div class="my-3">
+                                                            <div class="row g-4">
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-estimation">10</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-layer-fill"></em>
+                                                                            Total Pallet</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-actual text-danger">10</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-stack-overflow"></em>
+                                                                            Total Karung</div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -120,13 +135,40 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-lg-4 mt-2 mb-2 text-left">
+                                                <div class="col-lg-3 mt-2 mb-2 text-left">
+                                                    <div class="input-group form-control-select">
+                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
+                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Rack - Pallet -</option>
+                                                            <option value="0">IA-1 - P/1</option>
+                                                            <option value="0">IA-2 - P/2</option>
+                                                            <option value="0">IA-3 - P/3</option>
+                                                        </select>
+                                                        <div class="input-group-append">
+                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
+                                                        </div>
+
+                                                    </div>
                                                 </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-center">
+                                                <div class="col-lg-3 mt-2 mb-2 text-left">
+                                                    <div class="input-group form-control-select">
+                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
+                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                            <option value="0">Tidak Lolos</option>
+                                                            <option value="1">Lolos</option>
+                                                        </select>
+                                                        <div class="input-group-append">
+                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 mt-2 mb-2 text-center">
                                                     <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
                                                 </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
+                                                <div class="col-lg-3 mt-2 mb-2 text-right">
+                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -142,8 +184,9 @@
                                                             <th>Pallet</th>
                                                             <th>Label</th>
                                                             <th>Berat (Kg)</th>
-                                                            <th>Status Pemindahan</th>
+                                                            <th>Status Karung</th>
                                                             <th>Status</th>
+                                                            <th>Status Kembali</th>
                                                             <th>Save</th>
                                                             <th>Reset</th>
                                                         </tr>
@@ -160,14 +203,10 @@
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/001</td>
                                                             <td>15 Kg</td>
                                                             <td>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-control lolos-select" data-search="on">
-                                                                        <option value="1">Lolos</option>
-                                                                        <option value="0">Tidak Lolos</option>
-                                                                    </select>
-                                                                </div>
+                                                                <span class="badge badge-success">Lolos</span>
                                                             </td>
-                                                            <td><span class="badge badge-success">OKKPD</span></td>
+                                                            <td><span class="badge badge-secondary">Shipment</span></td>
+                                                            <td><span class="badge badge-danger">Tidak</span></td>
                                                             <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
@@ -182,14 +221,10 @@
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/002</td>
                                                             <td>10 Kg</td>
                                                             <td>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-control lolos-select" data-search="on">
-                                                                        <option value="1">Lolos</option>
-                                                                        <option value="0">Tidak Lolos</option>
-                                                                    </select>
-                                                                </div>
+                                                                <span class="badge badge-success">Lolos</span>
                                                             </td>
-                                                            <td><span class="badge badge-success">OKKPD</span></td>
+                                                            <td><span class="badge badge-secondary">Shipment</span></td>
+                                                            <td><span class="badge badge-danger">Tidak</span></td>
                                                             <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
@@ -204,14 +239,11 @@
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/003</td>
                                                             <td>11 Kg</td>
                                                             <td>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-control lolos-select" data-search="on">
-                                                                        <option value="1">Lolos</option>
-                                                                        <option value="0">Tidak Lolos</option>
-                                                                    </select>
-                                                                </div>
+                                                                <span class="badge badge-success">Lolos</span>
                                                             </td>
                                                             <td><span class="badge badge-success">OKKPD</span></td>
+                                                            <td><span class="badge badge-danger">Tidak</span></td>
+
                                                             <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
@@ -227,14 +259,11 @@
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/004</td>
                                                             <td>12 Kg</td>
                                                             <td>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-control lolos-select" data-search="on">
-                                                                        <option value="1">Lolos</option>
-                                                                        <option value="0">Tidak Lolos</option>
-                                                                    </select>
-                                                                </div>
+                                                                <span class="badge badge-danger">Tidak Lolos</span>
                                                             </td>
                                                             <td><span class="badge badge-success">OKKPD</span></td>
+                                                            <td><span class="badge badge-info">Racking</span></td>
+
                                                             <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
