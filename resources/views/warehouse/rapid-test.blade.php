@@ -58,7 +58,6 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
@@ -93,22 +92,22 @@
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all" data-toggle="tab" href="#all">All</a>
+                                                        <a class="nav-link active all tab-all" data-toggle="tab" href="#all">All</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
+                                                        <a class="nav-link today tab-today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
+                                                        <a clas data-toggle="tab" href="#yesterday" s="nav-link yesterday tab-yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly" data-toggle="tab" href="#weekly">Weekly</a>
+                                                        <a class="nav-link weekly tab-weekly" data-toggle="tab" href="#weekly">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
+                                                        <a class="nav-link monthly tab-monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link history" data-toggle="tab" href="#history">History</a>
+                                                        <a class="nav-link history tab-history" data-toggle="tab" href="#history">History</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -883,6 +882,66 @@
                         searchable: false
                     }
                 ]
+            });
+            $(document).on('click', '.tab-all', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
+            });
+            $(document).on('click', '.tab-today', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
+            });
+            $(document).on('click', '.tab-yesterday', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
+            });
+            $(document).on('click', '.tab-weekly', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
+            });
+            $(document).on('click', '.tab-monthly', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
+            });
+            $(document).on('click', '.tab-history', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest();
             });
             $(document).on('click', '.button-reset-rapid-test', function(e) {
                 e.preventDefault();

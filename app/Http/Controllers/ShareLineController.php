@@ -757,39 +757,43 @@ class ShareLineController extends Controller
             $idData = explode(',', $newData);
             $list_user = $request['id_user_line'];
             $list_user = implode(',', $list_user);
-            $pluck_label = DB::table('labels')
-                ->where('labels.id', $idData[1])
-                ->pluck('labels.label')
-                ->first();
-            $add_share_line = DB::table('share_lines')->insert([
-                'id_production' => $idData[0],
-                'id_label' => $idData[1],
-                'line' => $request['line'],
-                'id_leader' => $request['id_leader'],
-                'id_user_line' => $list_user,
-                'id_supervisor' => $request['id_supervisor'],
-                'shift' => $request['shift'],
-                'status' => 1,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now(),
-            ]);
-            DB::table('histories')->insert([
-                'name_history' => 'Add Share Line',
-                'content_history' => 'Tambah Share Line - ' . $pluck_label,
-                'alert_history' => 'success',
-                'action_history' => 'plus',
-                'status' => 1,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now(),
-            ]);
-            if ($add_share_line) {
-                return json_encode(['code' => 1, 'message' => 'Simpan Share Line Berhasil. ' . $pluck_label]);
+            if ($request['id_label'] != null || $request['id_user_line'] != null) {
+                $pluck_label = DB::table('labels')
+                    ->where('labels.id', $idData[1])
+                    ->pluck('labels.label')
+                    ->first();
+                $add_share_line = DB::table('share_lines')->insert([
+                    'id_production' => $idData[0],
+                    'id_label' => $idData[1],
+                    'line' => $request['line'],
+                    'id_leader' => $request['id_leader'],
+                    'id_user_line' => $list_user,
+                    'id_supervisor' => $request['id_supervisor'],
+                    'shift' => $request['shift'],
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                DB::table('histories')->insert([
+                    'name_history' => 'Add Share Line',
+                    'content_history' => 'Tambah Share Line - ' . $pluck_label,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                if ($add_share_line) {
+                    return json_encode(['code' => 1, 'message' => 'Simpan Share Line Berhasil. ' . $pluck_label]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Simpan Share Line ' . $pluck_label . ' gagal']);
+                }
             } else {
-                return json_encode(['code' => 0, 'message' => 'Simpan Share Line ' . $pluck_label . ' gagal']);
+                return json_encode(['code' => 0, 'message' => 'Data Share Line tidak boleh kosong!']);
             }
         } else {
             return redirect()
@@ -805,38 +809,42 @@ class ShareLineController extends Controller
             $idData = explode(',', $newData);
             $list_user = $request['id_user_line'];
             $list_user = implode(',', $list_user);
-            $pluck_label = DB::table('labels')
-                ->where('labels.id', $idData[1])
-                ->pluck('labels.label')
-                ->first();
-            $update_share_line = DB::table('share_lines')
-                ->where('share_lines.id', $id)
-                ->update([
-                    'id_production' => $idData[0],
-                    'id_label' => $idData[1],
-                    'line' => $request['line'],
-                    'id_leader' => $request['id_leader'],
-                    'id_user_line' => $list_user,
-                    'id_supervisor' => $request['id_supervisor'],
-                    'shift' => $request['shift'],
+            if ($request['id_label'] != null || $request['id_user_line'] != null) {
+                $pluck_label = DB::table('labels')
+                    ->where('labels.id', $idData[1])
+                    ->pluck('labels.label')
+                    ->first();
+                $update_share_line = DB::table('share_lines')
+                    ->where('share_lines.id', $id)
+                    ->update([
+                        'id_production' => $idData[0],
+                        'id_label' => $idData[1],
+                        'line' => $request['line'],
+                        'id_leader' => $request['id_leader'],
+                        'id_user_line' => $list_user,
+                        'id_supervisor' => $request['id_supervisor'],
+                        'shift' => $request['shift'],
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                DB::table('histories')->insert([
+                    'name_history' => 'Update Share Line',
+                    'content_history' => 'Update Share Line - ' . $pluck_label,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now(),
                 ]);
-            DB::table('histories')->insert([
-                'name_history' => 'Update Share Line',
-                'content_history' => 'Update Share Line - ' . $pluck_label,
-                'alert_history' => 'warning',
-                'action_history' => 'edit',
-                'status' => 1,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now(),
-            ]);
-            if ($update_share_line) {
-                return json_encode(['code' => 1, 'message' => 'Update Share Line ' . $pluck_label . ' berhasil.']);
+                if ($update_share_line) {
+                    return json_encode(['code' => 1, 'message' => 'Update Share Line ' . $pluck_label . ' berhasil.']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Update Share Line ' . $pluck_label . ' gagal.']);
+                }
             } else {
-                return json_encode(['code' => 0, 'message' => 'Update Share Line ' . $pluck_label . ' gagal.']);
+                return json_encode(['code' => 0, 'message' => 'Data Share Line tidak boleh kosong!']);
             }
         } else {
             return redirect()
