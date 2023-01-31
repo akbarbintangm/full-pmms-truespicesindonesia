@@ -299,7 +299,7 @@
         </div>
     </div>
     <div class="modal fade" id="modal-add">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat Form</h5>
@@ -308,18 +308,89 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Tgl. OKKPD</label>
-                        <div class="form-control-wrap">
-                            <input class="date-racking date form-control date-picker" type="text">
+                    <div class="row my-2">
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Shipment</label>
+                                <div class="form-control-wrap">
+                                    <input class="date-racking date form-control date-picker" placeholder="{{ date('d/m/Y') }}" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">Ketentuan Rows Excel</label>
+                                <div class="form-control-wrap">
+                                    <input class="form-control" type="number" placeholder="Cth: 20">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Ketentuan Rows Excel</label>
-                        <div class="form-control-wrap">
-                            <input class="form-control" type="number" placeholder="Cth: 20">
+
+                    <div class="row my-2">
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">No. Ref</label>
+                                <div class="form-control-wrap">
+                                    <input class="form-control" placeholder="Cth : Ref-01/02/23" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">No. Surat Jalan</label>
+                                <div class="form-control-wrap">
+                                    <input class="form-control" placeholder="Cth : SJ-01/02/23" type="text">
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    <div class="card card-bordered my-2">
+                        <div class="card-inner">
+                            <div class="row">
+                                <div class="col-lg-10">
+                                    <div class="row dynamic-field my-1" id="dynamic-field-1">
+                                        <div class="col-8">
+                                            <div class="form-group">
+                                                <label class="form-label">Goods</label>
+                                                <div class="form-control-wrap">
+                                                    <input class="form-control" placeholder="Cth : MCF" type="text">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-group">
+                                                <label class="form-label">Qty</label>
+                                                <div class="form-control-wrap">
+                                                    <input class="form-control" placeholder="10" type="number">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 mt-5 mb-1">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <div class="form-control-wrap">
+                                                    <button type="button" class="btn btn-md btn-primary add-button"><em class="ni ni-plus"></em></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <div class="form-control-wrap">
+                                                    <button type="button" class="btn btn-md btn-danger remove-button" disabled="disabled"><em class="ni ni-minus"></em></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
                     <div class="form-group mt-3 text-right">
                         <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                         <button class="button-save-racking btn btn-lg btn-primary" type="submit">Simpan</button>
@@ -1116,6 +1187,76 @@
                     timer: 3000,
                     toast: true
                 });
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            var buttonAdd = $(".add-button");
+            var buttonRemove = $(".remove-button");
+            var className = ".dynamic-field";
+            var count = 0;
+            var field = "";
+            var maxFields = 10;
+
+            function totalFields() {
+                return $(className).length;
+            }
+
+            function addNewField() {
+                count = totalFields() + 1;
+                field = $("#dynamic-field-1").clone();
+                field.attr("id", "dynamic-field-" + count);
+                field.children("label").text("Field " + count);
+                field.find("input").val("");
+                $(className + ":last").after($(field));
+            }
+
+            function removeLastField() {
+                if (totalFields() > 1) {
+                    $(className + ":last").remove();
+                }
+            }
+
+            function enableButtonRemove() {
+                if (totalFields() === 2) {
+                    buttonRemove.removeAttr("disabled");
+                    buttonRemove.addClass("shadow-sm");
+                }
+            }
+
+            function disableButtonRemove() {
+                if (totalFields() === 1) {
+                    buttonRemove.attr("disabled", "disabled");
+                    buttonRemove.removeClass("shadow-sm");
+                }
+            }
+
+            function disableButtonAdd() {
+                if (totalFields() === maxFields) {
+                    buttonAdd.attr("disabled", "disabled");
+                    buttonAdd.removeClass("shadow-sm");
+                }
+            }
+
+            function enableButtonAdd() {
+                if (totalFields() === (maxFields - 1)) {
+                    buttonAdd.removeAttr("disabled");
+                    buttonAdd.addClass("shadow-sm");
+                }
+            }
+
+            buttonAdd.click(function() {
+                addNewField();
+                enableButtonRemove();
+                disableButtonAdd();
+            });
+
+            buttonRemove.click(function() {
+                removeLastField();
+                disableButtonRemove();
+                enableButtonAdd();
             });
         });
     </script>

@@ -184,9 +184,8 @@
                                                             <th>Pallet</th>
                                                             <th>Label</th>
                                                             <th>Berat (Kg)</th>
-                                                            <th>Status Karung</th>
                                                             <th>Status</th>
-                                                            <th>Status Kembali</th>
+                                                            <th>Delete</th>
 
                                                         </tr>
                                                     </thead>

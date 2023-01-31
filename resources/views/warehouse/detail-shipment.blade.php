@@ -39,7 +39,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('authority-product') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail Shipment
+                                            <a href="{{ route('shipment') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail Shipment
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -71,30 +71,144 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y') }}
+                                                        <div class="row">
+                                                            <div class="col-lg">
+                                                                <em class="icon ni ni-calendar mr-1"></em>{{ date('l, d F Y') }}
+
+                                                            </div>
+                                                            <div class="col-lg text-right">
+                                                                <em class="ni ni-hash mr-1"></em>Reff.01/23/12
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="card-body">
 
-                                                        <div class="my-3">
-                                                            <div class="row g-4">
-                                                                <div class="col-sm-6">
-                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
-                                                                        <div class="amount text-dark">
-                                                                            <b class="total-estimation">10</b>
-                                                                            <small class="currenct currency-usd">Kg</small>
+                                                        <div class="row">
+                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                                                <h5 class="card-title"><em class="ni ni-file-check mr-1"></em>SR01/23/12</h5>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-lg mt-2">
+                                                            <div class="owl-carousel owl-theme" id="owl-goods">
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 1</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-layer-fill"></em>
-                                                                            Total Pallet</div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-6">
-                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                        <div class="amount text-dark">
-                                                                            <b class="total-actual text-danger">10</b>
-                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 2</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-stack-overflow"></em>
-                                                                            Total Karung</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 3</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 4</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 5</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2">
+                                                                                    <div class="card-title card-title-sm">
+                                                                                        <h3>MCF 6</h3>
+                                                                                        <div class="row">
+                                                                                            <span class="ml-3">
+                                                                                                <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    30 Karung
+                                                                                                </h6>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -134,43 +248,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-lg-3 mt-2 mb-2 text-left">
-                                                    <div class="input-group form-control-select">
-                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Rack - Pallet -</option>
-                                                            <option value="0">IA-1 - P/1</option>
-                                                            <option value="0">IA-2 - P/2</option>
-                                                            <option value="0">IA-3 - P/3</option>
-                                                        </select>
-                                                        <div class="input-group-append">
-                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
-                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
-                                                        </div>
 
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-3 mt-2 mb-2 text-left">
-                                                    <div class="input-group form-control-select">
-                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
-                                                            <option value="0">Tidak Lolos</option>
-                                                            <option value="1">Lolos</option>
-                                                        </select>
-                                                        <div class="input-group-append">
-                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
-                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-3 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
-                                                </div>
-                                                <div class="col-lg-3 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
-                                                </div>
-                                            </div>
                                             <div class="table-responsive-xl">
                                                 <table class="w-100 table">
                                                     <thead>
@@ -184,10 +262,7 @@
                                                             <th>Pallet</th>
                                                             <th>Label</th>
                                                             <th>Berat (Kg)</th>
-                                                            <th>Status Karung</th>
                                                             <th>Status</th>
-                                                            <th>Status Kembali</th>
-                                                            <th>Save</th>
                                                             <th>Reset</th>
                                                         </tr>
                                                     </thead>
@@ -202,12 +277,9 @@
                                                             <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/001</td>
                                                             <td>15 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
+
                                                             <td><span class="badge badge-secondary">Shipment</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
+
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
                                                         <tr>
@@ -220,12 +292,9 @@
                                                             <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/002</td>
                                                             <td>10 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
+
                                                             <td><span class="badge badge-secondary">Shipment</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
+
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
                                                         <tr>
@@ -238,13 +307,9 @@
                                                             <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/003</td>
                                                             <td>11 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-success">Shipment</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
 
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
+                                                            <td><span class="badge badge-secondary">Shipment</span></td>
+
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
 
@@ -258,13 +323,8 @@
                                                             <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/106</span></td>
                                                             <td>Y.MCF.HDR.0110/260922/Ei.2/004</td>
                                                             <td>12 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-danger">Tidak Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-success">Shipment</span></td>
-                                                            <td><span class="badge badge-info">Racking</span></td>
+                                                            <td><span class="badge badge-secondary">Shipment</span></td>
 
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
                                                         </tr>
                                                     </tbody>
@@ -775,6 +835,25 @@
                     timer: 3000,
                     toast: true
                 });
+            });
+            var Lowl = $("#owl-goods");
+            Lowl.owlCarousel({
+                items: 3, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: Number, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
             });
         });
     </script>
