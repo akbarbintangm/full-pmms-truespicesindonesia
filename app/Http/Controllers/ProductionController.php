@@ -370,7 +370,7 @@ class ProductionController extends Controller
             if ($demand != null || $date != null || $id_label != null || $shift != null) {
                 if (!str_contains($totalDemand, ' ')) {
                     $label = DB::table('labels')
-                        ->where('labels.id', $label)
+                        ->where('labels.id', $id_label)
                         ->pluck('labels.label')
                         ->first();
                     $addTransferProduction = DB::table('productions')->insert([
@@ -424,7 +424,7 @@ class ProductionController extends Controller
             if ($demand != null || $date != null || $id_label != null || $shift != null) {
                 if (!str_contains($totalDemand, ' ')) {
                     $label = DB::table('labels')
-                        ->where('labels.id', $label)
+                        ->where('labels.id', $id_label)
                         ->pluck('labels.label')
                         ->first();
                     $editTransferProduction = DB::table('productions')
