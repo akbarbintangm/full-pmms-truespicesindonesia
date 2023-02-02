@@ -362,11 +362,12 @@ class ProductionController extends Controller
     public function create_trf_production(Request $request)
     {
         if ($request->ajax()) {
-            $totalDemand = Str::squish($request['jumlah_permintaan']);
+            $demand = $request['jumlah_permintaan'];
+            $totalDemand = Str::squish($demand);
             $date = $request['tanggal_permintaan'];
-            $label = $request['label'];
+            $id_label = $request['label'];
             $shift = $request['shift'];
-            if ($totalDemand != null || $date != null || $label != null || $shift != null) {
+            if ($demand != null || $date != null || $id_label != null || $shift != null) {
                 if (!str_contains($totalDemand, ' ')) {
                     $label = DB::table('labels')
                         ->where('labels.id', $label)
@@ -374,7 +375,7 @@ class ProductionController extends Controller
                         ->first();
                     $addTransferProduction = DB::table('productions')->insert([
                         'tanggal_permintaan' => $date,
-                        'id_label' => $label,
+                        'id_label' => $id_label,
                         'shift' => $shift,
                         'jumlah_permintaan' => $totalDemand,
                         'status' => 1,
@@ -415,11 +416,12 @@ class ProductionController extends Controller
     public function update_trf_production(Request $request, $id)
     {
         if ($request->ajax()) {
-            $totalDemand = Str::squish($request['jumlah_permintaan']);
+            $demand = $request['jumlah_permintaan'];
+            $totalDemand = Str::squish($demand);
             $date = $request['tanggal_permintaan'];
-            $label = $request['label'];
+            $id_label = $request['label'];
             $shift = $request['shift'];
-            if ($totalDemand != null || $date != null || $label != null || $shift != null) {
+            if ($demand != null || $date != null || $id_label != null || $shift != null) {
                 if (!str_contains($totalDemand, ' ')) {
                     $label = DB::table('labels')
                         ->where('labels.id', $label)
@@ -430,7 +432,7 @@ class ProductionController extends Controller
                         ->orWhere('id', $request['id'])
                         ->update([
                             'tanggal_permintaan' => $date,
-                            'id_label' => $label,
+                            'id_label' => $id_label,
                             'shift' => $shift,
                             'jumlah_permintaan' => $totalDemand,
                             'created_by' => Auth::user()->id,
