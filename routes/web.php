@@ -662,6 +662,8 @@ Route::middleware(['auth'])->group(function () {
         /* Racking */
         Route::get('/reports/racking/global', 'racking_report')->name('racking-report');
         /* Authority Product */
-        // Route::get('/reports/okkpd/global', 'okkpd_report')->name('okkpd-report');
+        Route::get('/reports/authority-product/global', 'authority_product_report')->name('authority-product-report');
+        /* Shipment */
+        Route::get('/reports/shipments/global', 'shipments_report')->name('shipments-report');
     });
 });

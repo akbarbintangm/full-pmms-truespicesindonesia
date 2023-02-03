@@ -10,7 +10,7 @@ use App\Exports\SortingReportsGlobal;
 use App\Exports\TransferReportsGlobal;
 use App\Exports\TransferReportsSummary;
 use App\Exports\UVReportsGlobal;
-use App\Exports\WIPReports;
+// use App\Exports\WIPReports;
 
 use App\Exports\LabelX;
 use App\Exports\LabelY;
@@ -20,7 +20,11 @@ use App\Exports\LabelZ;
 use App\Exports\MetalDetectorReports;
 use App\Exports\ProductionReportsSummary;
 use App\Exports\ProductionReportsSummaryPO;
+use App\Exports\RapidTestMainReports;
+use App\Exports\RapidTestReprosesReports;
 use App\Exports\RackingReports;
+use App\Exports\AuthorityProductReports;
+use App\Exports\ShipmentReports;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -389,7 +393,7 @@ class ReportController extends Controller
         }
     }
 
-    public function wip_report(Request $request)
+    /* public function wip_report(Request $request)
     {
         $fetchIDPallet = DB::table('work_in_progress')
             ->where('id', $request['wip'])
@@ -408,7 +412,7 @@ class ReportController extends Controller
         if ($printExcel) {
             return $printExcel;
         }
-    }
+    } */
 
     public function metal_detector_report(Request $request)
     {
@@ -419,6 +423,22 @@ class ReportController extends Controller
             ->where('metal_detectors.id', $request['id'])
             ->first();
         $printExcel = (new MetalDetectorReports())->id($request['id'])->download('Laporan MD_' . date('dmy', strtotime($dataMetalDetector->date_metal_detector)) . '_' . $dataMetalDetector->shifts . '_' . $dataMetalDetector->pallet_code_barcode . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function rapid_report_main(Request $request)
+    {
+        $printExcel = (new RapidTestMainReports())->download('Laporan Rapid Test (Main).xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function rapid_report_reproses(Request $request)
+    {
+        $printExcel = (new RapidTestReprosesReports())->download('Laporan Rapid Test (Reproses).xlsx');
         if ($printExcel) {
             return $printExcel;
         }
@@ -438,17 +458,17 @@ class ReportController extends Controller
         }
     }
 
-    public function rapid_report_main(Request $request)
+    public function authority_product_reports(Request $request)
     {
-        $printExcel = (new RapidTestMainReports())->download('Laporan Rapid Test (Main).xlsx');
+        $printExcel = (new AuthorityProductReports())->download('Laporan OKKPD.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
     }
 
-    public function rapid_report_reproses(Request $request)
+    public function shipments_report(Request $request)
     {
-        $printExcel = (new RapidTestReprosesReports())->download('Laporan Rapid Test (Reproses).xlsx');
+        $printExcel = (new ShipmentsReports())->download('Laporan Shipments.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
