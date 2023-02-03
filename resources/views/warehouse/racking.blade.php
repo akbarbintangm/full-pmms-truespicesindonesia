@@ -1295,7 +1295,7 @@
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
-                            reloadTableSearch(null);
+                            reloadTableSearch(data_label);
                         } else if (data.code == 1) {
                             $('.table-all').DataTable().ajax.reload(null, false);
                             $('.table-today').DataTable().ajax.reload(null, false);
