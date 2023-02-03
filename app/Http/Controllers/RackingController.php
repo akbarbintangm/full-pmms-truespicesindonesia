@@ -228,24 +228,24 @@ class RackingController extends Controller
                     }
                 } else {
                     array_push($dataArrayDetailRacking, [
-                        'label' => '',
-                        'rack' => '',
-                        'pallet' => '',
-                        'total' => '',
-                        'created' => '',
-                        'action' => '',
-                        'code' => 1,
+                        'label' => null,
+                        'rack' => null,
+                        'pallet' => null,
+                        'total' => null,
+                        'created' => null,
+                        'action' => null,
+                        'code' => 0,
                     ]);
                 }
             } else {
                 array_push($dataArrayDetailRacking, [
-                    'label' => '',
-                    'rack' => '',
-                    'pallet' => '',
-                    'total' => '',
-                    'created' => '',
-                    'action' => '',
-                    'code' => 1,
+                    'label' => null,
+                    'rack' => null,
+                    'pallet' => null,
+                    'total' => null,
+                    'created' => null,
+                    'action' => null,
+                    'code' => 0,
                 ]);
             }
             return json_encode($dataArrayDetailRacking);

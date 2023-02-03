@@ -1258,6 +1258,7 @@
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
+                reloadTableSearch(null);
             });
             $(document).on('keyup', '.input-scan-search-racking', function(e) {
                 e.preventDefault();
@@ -1272,7 +1273,6 @@
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
-                reloadTableSearch(data_label);
                 $.ajax({
                     url: url,
                     type: 'GET',
@@ -1295,6 +1295,7 @@
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
+                            reloadTableSearch(null);
                         } else if (data.code == 1) {
                             $('.table-all').DataTable().ajax.reload(null, false);
                             $('.table-today').DataTable().ajax.reload(null, false);
