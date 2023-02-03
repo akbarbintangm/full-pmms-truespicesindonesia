@@ -753,7 +753,7 @@
                     });
                 },
                 error: function(data, xhr, status, error) {
-                    errorMessageToast();
+                    //errorMessageToast();
                     //error.play();
                     //clearconsole();
                 }
@@ -859,7 +859,7 @@
             reloadCountWeightRacking();
             var table_search = $('.table-search').DataTable();
             table_search.destroy();
-            reloadTableSearch(null);
+            //reloadTableSearch(null);
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1271,6 +1271,7 @@
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
+                reloadTableSearch(data_label);
                 $.ajax({
                     url: url,
                     type: 'GET',
