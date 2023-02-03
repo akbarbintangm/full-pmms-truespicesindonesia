@@ -691,6 +691,77 @@
             //$('.button-save-racking').removeAttr('data-action');
         }
 
+        function reloadTableSearch(data_label) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('search-racking') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {
+                    data_label: data_label,
+                },
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_rack_search = $('.table-rack-search').DataTable();
+                    table_rack_search.destroy();
+                },
+                success: function(data) {
+                    table_rack_search = $('.table-rack-search').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'label',
+                                name: 'label',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'rack',
+                                name: 'rack',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'pallet',
+                                name: 'pallet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total',
+                                name: 'total',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'created',
+                                name: 'created',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            },
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+        }
+
         function reloadCountRacking(data) {
             $.ajaxSetup({
                 headers: {
@@ -788,6 +859,8 @@
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
+            var table_rack_search = $('.table-rack-search').DataTable();
+            table_rack_search.destroy();
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1102,7 +1175,6 @@
                     }
                 ]
             });
-            var table_rack_search = $('.table-rack-search').DataTable();
             $(document).on('click', '.tab-all', function(e) {
                 e.preventDefault();
                 $('.table-all').DataTable().ajax.reload(null, false);
@@ -1200,6 +1272,7 @@
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
+                reloadTableSearch(data_label);
                 $.ajax({
                     url: url,
                     type: 'GET',
@@ -1212,55 +1285,30 @@
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
-                        $('.table-all').DataTable().ajax.reload(null, false);
-                        $('.table-today').DataTable().ajax.reload(null, false);
-                        $('.table-yesterday').DataTable().ajax.reload(null, false);
-                        $('.table-weekly').DataTable().ajax.reload(null, false);
-                        $('.table-monthly').DataTable().ajax.reload(null, false);
-                        $('.table-history').DataTable().ajax.reload(null, false);
-                        reloadCountRacking();
-                        reloadCountSackRacking();
-                        reloadCountWeightRacking();
-                        table_rack_search = $('.table-rack-search').DataTable({
-                            data: data,
-                            columns: [{
-                                    data: 'label',
-                                    name: 'label',
-                                    orderable: true,
-                                    searchable: true
-                                },
-                                {
-                                    data: 'rack',
-                                    name: 'rack',
-                                    orderable: true,
-                                    searchable: true
-                                },
-                                {
-                                    data: 'pallet',
-                                    name: 'pallet',
-                                    orderable: true,
-                                    searchable: true
-                                },
-                                {
-                                    data: 'total',
-                                    name: 'total',
-                                    orderable: true,
-                                    searchable: true
-                                },
-                                {
-                                    data: 'created',
-                                    name: 'created',
-                                    orderable: true,
-                                    searchable: true
-                                },
-                                {
-                                    data: 'action',
-                                    name: 'action',
-                                    orderable: false,
-                                    searchable: false
-                                },
-                            ]
-                        });
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            reloadCountSackRacking();
+                            reloadCountWeightRacking();
+                            reloadTableSearch(data_label);
+                            //success.play();
+                            //clearconsole();
+                        }
                     },
                     error: function(data, xhr, status, error) {
                         //errorMessageToast();

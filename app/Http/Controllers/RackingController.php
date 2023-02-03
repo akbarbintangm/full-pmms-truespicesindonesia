@@ -248,6 +248,7 @@ class RackingController extends Controller
                     'code' => 1,
                 ]);
             }
+            return json_encode($dataArrayDetailRacking);
         } else {
             return redirect()
                 ->back()
