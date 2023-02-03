@@ -177,6 +177,63 @@ class RackingController extends Controller
         }
     }
 
+    public function get_search_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->where('rackings.status', 0);
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('date', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.date', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    $dataRacking['date_movement'] = $row->date_movement;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_racking(Request $request)
     {
         if ($request->ajax()) {

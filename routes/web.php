@@ -561,6 +561,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/yesterday', 'get_yesterday_racking')->name('yesterday-racking');
         Route::get('/racking/weekly', 'get_weekly_racking')->name('weekly-racking');
         Route::get('/racking/monthly', 'get_monthly_racking')->name('monthly-racking');
+        Route::get('/racking/search', 'get_search_racking')->name('search-racking');
         Route::get('/racking/pallet', 'get_pallet_racking')->name('pallet-racking');
         Route::get('/racking/pallet-warehouse', 'get_pallet_warehouse_racking')->name('pallet-warehouse-racking');
         Route::get('/racking/add', 'add_racking')->name('add-racking');

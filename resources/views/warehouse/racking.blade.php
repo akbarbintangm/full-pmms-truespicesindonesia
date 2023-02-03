@@ -395,24 +395,7 @@
                                                                     <th>Aksi</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td>Y.NMAB.ELM.9999</td>
-                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-wd mr-1"></em>I-A1</span></td>
-                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
-                                                                    <td>14 Karung</td>
-                                                                    <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
-                                                                    <td><a class="btn btn-primary" href="">Detail</a></td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Y.NMAB.ELM.9999</td>
-                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-wd mr-1"></em>I-A1</span></td>
-                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
-                                                                    <td>14 Karung</td>
-                                                                    <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
-                                                                    <td><a class="btn btn-primary" href="">Detail</a></td>
-                                                                </tr>
-                                                            </tbody>
+                                                            <tbody></tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -841,6 +824,52 @@
                     cache: true
                 }
             });
+            var table_racking_search = $('.table-search').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('search-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
             var table_racking_history = $('.table-history').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -1117,7 +1146,6 @@
                     }
                 ]
             });
-            var table_racking_search = $('.table-search').DataTable();
             $(document).on('click', '.tab-all', function(e) {
                 e.preventDefault();
                 $('.table-all').DataTable().ajax.reload(null, false);
@@ -1125,7 +1153,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1138,7 +1166,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1151,7 +1179,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1164,7 +1192,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1177,7 +1205,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1190,7 +1218,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1203,7 +1231,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1238,7 +1266,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            // $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1258,7 +1286,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            // $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1324,7 +1352,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            // $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1344,7 +1372,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            // $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1399,7 +1427,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    // $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-search').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1419,7 +1447,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    // $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-search').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1490,7 +1518,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                // $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();

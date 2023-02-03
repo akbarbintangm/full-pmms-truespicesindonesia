@@ -1076,6 +1076,7 @@ class ShareLineController extends Controller
                     ->select('ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.ketentuan_karung')
                     ->first();
                 $dataReturnSHFinish['status'] = 'unprinted';
+                $dataReturnSHFinish['status_ultraviolet'] = $tableSHFinishFromUV->status;
                 $dataReturnSHFinish['id'] = 0;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinishFromUV->produk_bahan_baku;
                 $dataReturnSHFinish['label_ultraviolet'] = '';
