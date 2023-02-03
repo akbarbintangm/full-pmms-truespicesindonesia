@@ -114,8 +114,9 @@
                             @if ($dataDetailMetalDetector->status_sack != null)
                                 @if ($dataDetailMetalDetector->status_sack == 1)
                                     &#10004;
-                                @elseif ($dataDetailMetalDetector->status_sack == 0)
+                                @elseif ($dataDetailMetalDetector->status_sack == 2)
                                     &#10008;
+                                @else
                                 @endif
                             @else
                             @endif

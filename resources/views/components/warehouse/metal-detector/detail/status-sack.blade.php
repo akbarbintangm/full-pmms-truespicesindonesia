@@ -9,15 +9,16 @@
                     <select class="select-status select-status-sack form-control form-control-lg" data-search="on" data-ui="xl">
                         <option disabled selected>- Pilih Status -</option>
                         <option value="1">Lolos</option>
-                        <option value="0">Tidak Lolos</option>
+                        <option value="2">Tidak Lolos</option>
                     </select>
                 @else
                     <select class="select-status select-status-sack form-control form-control-lg" data-search="on" data-ui="xl" disabled>
                         <option disabled selected>
-                            @if ($status_sack == 0)
+                            @if ($status_sack == 2)
                                 Tidak Lolos
-                            @else
+                            @elseif ($status_sack == 1)
                                 Lolos
+                            @else
                             @endif
                         </option>
                     </select>

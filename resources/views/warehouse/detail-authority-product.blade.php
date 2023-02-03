@@ -81,7 +81,7 @@
                                                                     <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-estimation">10</b>
-                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                            <small class="currenct currency-usd">Pallet</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-layer-fill"></em>
                                                                             Total Pallet</div>
@@ -91,7 +91,7 @@
                                                                     <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-actual text-danger">10</b>
-                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                            <small class="currenct currency-usd">Karung</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-stack-overflow"></em>
                                                                             Total Karung</div>
@@ -184,8 +184,9 @@
                                                             <th>Pallet</th>
                                                             <th>Label</th>
                                                             <th>Berat (Kg)</th>
+                                                            <th>Status Karung</th>
                                                             <th>Status</th>
-                                                            <th>Delete</th>
+                                                            <th>Status Kembali</th>
 
                                                         </tr>
                                                     </thead>
