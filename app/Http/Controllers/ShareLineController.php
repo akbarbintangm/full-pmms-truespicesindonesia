@@ -971,6 +971,7 @@ class ShareLineController extends Controller
             $dataReturnSHFinish['tab_status'] = 'finish';
             foreach ($tableSHFinish as $key => $tableSHFinish) {
                 $dataReturnSHFinish['status'] = 'printed';
+                $dataReturnSHFinish['status_ultraviolet'] = $tableSHFinish->status;
                 $dataReturnSHFinish['id'] = $tableSHFinish->id;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;

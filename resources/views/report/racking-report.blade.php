@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="zxx" class="js">
+<html class="js" lang="zxx">
 
 <head>
     <base href="{{ url('/') }}">
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
     {{-- CSRF Token --}}
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta content="{{ csrf_token() }}" name="csrf-token">
     <title>{{ config('app.name', 'TruSpices Indonesia') }}</title>
     {{-- <title>TruSpices Indonesia</title> --}}
     {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
     {{-- Fonts --}}
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="//fonts.gstatic.com" rel="dns-prefetch">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
     {{-- StyleSheets --}}
     {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
@@ -24,12 +24,12 @@
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="5" align="center">
+                    <th align="center" colspan="5">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center">
+                    <td align="center" colspan="5">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
@@ -39,7 +39,7 @@
                     <td colspan="5"></td>
                 </tr>
                 <tr>
-                    <th colspan="5" align="center">
+                    <th align="center" colspan="5">
                         <h4>LAPORAN RACKING</h4>
                     </th>
                 </tr>
@@ -65,7 +65,6 @@
                 <tr>
                     <td colspan="5"></td>
                 </tr>
-
             </thead>
         </table>
     </div>
@@ -83,14 +82,13 @@
             <tbody>
                 @foreach ($dataDetailRacking as $key => $dataDetailRacking)
                     <tr>
-                        <td style="border: 1px solid #000000" align="center">{{ $key + 1 }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->label_sample }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailRacking->hasil_sampel }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y', strtotime($dataDetailRacking->created_at)) }}</td>
-                        <td style="border: 1px solid #000000" align="center"></td>
+                        <td align="center" style="border: 1px solid #000000">{{ $key + 1 }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailRacking->label_sample }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailRacking->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ date('d/m/Y', strtotime($dataDetailRacking->ultraviolet_created_at)) }}</td>
+                        <td align="center" style="border: 1px solid #000000"></td>
                     </tr>
                 @endforeach
-
             </tbody>
         </table>
     </div>

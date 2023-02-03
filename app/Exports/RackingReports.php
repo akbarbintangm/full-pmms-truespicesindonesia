@@ -131,7 +131,7 @@ class RackingReports implements FromView, WithStyles
             ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
             ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'share_lines.created_at')
+            ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'ultraviolets.created_at as ultraviolet_created_at')
             ->where('racking_details.id_racking', $this->id)
             ->get();
         $getFirstDataDetailRacking = DB::table('racking_details')
