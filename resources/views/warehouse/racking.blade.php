@@ -709,11 +709,14 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    var table_rack_search = $('.table-rack-search').DataTable();
-                    table_rack_search.destroy();
+                    // var table_rack_search = $('.table-rack-search').DataTable();
+                    // table_rack_search.destroy();
                 },
                 success: function(data) {
-                    table_rack_search = $('.table-rack-search').DataTable({
+                    var table_rack_search = $('.table-rack-search').DataTable({
+                        "bDestroy": true,
+                        autoWidth: true,
+                        processing: true,
                         data: data,
                         columns: [{
                                 data: 'label',
@@ -859,8 +862,7 @@
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
-            var table_rack_search = $('.table-rack-search').DataTable();
-            table_rack_search.destroy();
+            reloadTableSearch(null);
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1258,7 +1260,6 @@
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
-                reloadTableSearch(null);
             });
             $(document).on('keyup', '.input-scan-search-racking', function(e) {
                 e.preventDefault();
@@ -1273,7 +1274,8 @@
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
-                $.ajax({
+                reloadTableSearch(data_label);
+                /* $.ajax({
                     url: url,
                     type: 'GET',
                     _token: token,
@@ -1315,7 +1317,7 @@
                         //errorMessageToast();
                         //clearconsole();
                     }
-                });
+                }); */
             });
             $(document).on('click', '.button-reset-racking', function(e) {
                 e.preventDefault();

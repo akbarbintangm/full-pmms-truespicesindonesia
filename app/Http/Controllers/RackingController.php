@@ -184,7 +184,7 @@ class RackingController extends Controller
             $explodedDataLabel = str_replace(['.'], '', $dataLabel);
             $dataArrayDetailRacking = [];
             $dataArrayDetailRacking = array_fill_keys(array_keys($dataArrayDetailRacking), 0);
-            if ($dataLabel != null) {
+            if ($dataLabel != null || $dataLabel != '' || $dataLabel != ' ') {
                 $dataDetailRacking = DB::table('racking_details')
                     ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                     ->join('users as users1', 'users1.id', 'rackings.created_by')
