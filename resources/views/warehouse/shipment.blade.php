@@ -950,7 +950,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -961,7 +961,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -972,7 +972,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -983,7 +983,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -994,7 +994,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -1005,7 +1005,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -1016,7 +1016,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
             });
@@ -1062,7 +1062,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            // $('.table-search').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountShipment();
                             Swal.fire({
@@ -1081,7 +1081,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            // $('.table-search').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountShipment();
                             resetInputForm();
@@ -1146,7 +1146,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            // $('.table-search').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountShipment();
                             Swal.fire({
@@ -1165,7 +1165,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            // $('.table-search').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountShipment();
                             resetInputForm();
@@ -1219,7 +1219,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    // $('.table-search').DataTable().ajax.reload(null, false);
                                     $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountShipment();
                                     Swal.fire({
@@ -1238,7 +1238,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    // $('.table-search').DataTable().ajax.reload(null, false);
                                     $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountShipment();
                                     resetInputForm();
@@ -1286,7 +1286,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                // $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountShipment();
                 resetInputForm();
