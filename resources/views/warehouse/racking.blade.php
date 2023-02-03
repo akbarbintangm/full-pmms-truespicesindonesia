@@ -1250,7 +1250,7 @@
                 reloadCountWeightRacking();
             });
             $(document).on('keyup', '.input-scan-search-racking', function(e) {
-                e.preventDefault;
+                e.preventDefault();
                 setTimeout(() => {
                     $('.button-scan-search-racking').click();
                 }, 0);
@@ -1259,7 +1259,8 @@
                 }
             });
             $(document).on('click', '.button-scan-search-racking', function(e) {
-                var barcode = $('.input-scan-search-racking').val();
+                e.preventDefault();
+                var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
                 $.ajax({
                     url: url,
@@ -1267,7 +1268,7 @@
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        barcode: barcode,
+                        data_label: data_label,
                     },
                     async: true,
                     dataType: 'json',
