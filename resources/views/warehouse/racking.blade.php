@@ -384,19 +384,21 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <table class="w-100 table-search table">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>Label</th>
-                                                                    <th>Rak</th>
-                                                                    <th>Pallet</th>
-                                                                    <th>Total Karung</th>
-                                                                    <th>Keterangan</th>
-                                                                    <th>Aksi</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody></tbody>
-                                                        </table>
+                                                        <div class="tab-pane table-responsive-lg" id="search">
+                                                            <table class="w-100 table-search table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Label</th>
+                                                                        <th>Rak</th>
+                                                                        <th>Pallet</th>
+                                                                        <th>Total Karung</th>
+                                                                        <th>Keterangan</th>
+                                                                        <th>Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody></tbody>
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -713,31 +715,37 @@
                         data: data,
                         columns: [{
                                 data: 'label',
+                                name: 'label',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'rack',
+                                name: 'rack',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'pallet',
+                                name: 'pallet',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'total',
+                                name: 'total',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'created',
+                                name: 'created',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'action',
+                                name: 'action',
                                 orderable: true,
                                 searchable: true
                             },

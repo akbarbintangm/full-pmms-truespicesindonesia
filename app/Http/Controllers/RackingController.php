@@ -186,23 +186,15 @@ class RackingController extends Controller
             $dataArrayDetailRacking = array_fill_keys(array_keys($dataArrayDetailRacking), 0);
             if ($dataLabel != null) {
                 $dataDetailRacking = DB::table('racking_details')
-                ->join('racking', 'racking.id', 'racking_details.id_racking')
-                ->join('users as users1', 'users1.id', 'rackings.created_by')
-                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
-                ->where('racking_details.id_racking', $id)
-                ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
-                ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
-                ->select(
-                    'rackings.id',
-                    'plug_sample_details.label_sample',
-                    'pallet_warehouses.pallet_code as rack_code', 
-                    'pallet_productions.pallet_code as pallet_code', 
-                    'rackings.created_at',
-                    'users1.name as created_by'
-                )/* ->groupBy('plug_sample_details.label_sample') */
-                ->get();
+                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                    ->join('users as users1', 'users1.id', 'rackings.created_by')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                    ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                    ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                    ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
+                    ->select('rackings.id', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by') /* ->groupBy('plug_sample_details.label_sample') */
+                    ->get();
                 foreach ($dataDetailRacking as $key => $vadataDetailRackinglue) {
                     $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
                     $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
