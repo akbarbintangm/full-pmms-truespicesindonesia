@@ -689,6 +689,69 @@
             //$('.button-save-racking').removeAttr('data-action');
         }
 
+        function reloadTableSearch(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('search-racking') }}?data_label=:data';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_search = $('.table-search').DataTable();
+                    table_search.destroy();
+                },
+                success: function(data) {
+                    table_search = $('.table-search').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'label',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'rack',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'pallet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'created',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'action',
+                                orderable: true,
+                                searchable: true
+                            },
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+        }
+
         function reloadCountRacking(data) {
             $.ajaxSetup({
                 headers: {
@@ -786,6 +849,8 @@
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
+            var table_search = $('.table-search').DataTable();
+            table_search.destroy();
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -823,52 +888,6 @@
                     },
                     cache: true
                 }
-            });
-            var table_racking_search = $('.table-search').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('search-racking') }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'label',
-                        name: 'label',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'rack',
-                        name: 'rack',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'pallet',
-                        name: 'pallet',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'total',
-                        name: 'total',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'created',
-                        name: 'created',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
             });
             var table_racking_history = $('.table-history').DataTable({
                 autoWidth: true,
@@ -1153,7 +1172,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1166,7 +1184,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1179,7 +1196,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1192,7 +1208,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1205,7 +1220,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1218,7 +1232,6 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
@@ -1231,13 +1244,52 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
             });
-            var table_racking_search = $('.table-search').DataTable();
+            $(document).on('keyup', '.input-scan-search-racking', function(e) {
+                e.preventDefault;
+                setTimeout(() => {
+                    $('.button-scan-search-racking').click();
+                }, 0);
+                if (e.keyCode == "13" || e.key == "13") {
+                    $('.button-scan-search-racking').click();
+                }
+            });
+            $(document).on('click', '.button-scan-search-racking', function(e) {
+                var barcode = $('.input-scan-search-racking').val();
+                var url = '{{ route('search-racking') }}';
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        barcode: barcode,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        $('.table-all').DataTable().ajax.reload(null, false);
+                        $('.table-today').DataTable().ajax.reload(null, false);
+                        $('.table-yesterday').DataTable().ajax.reload(null, false);
+                        $('.table-weekly').DataTable().ajax.reload(null, false);
+                        $('.table-monthly').DataTable().ajax.reload(null, false);
+                        $('.table-history').DataTable().ajax.reload(null, false);
+                        reloadCountRacking();
+                        reloadCountSackRacking();
+                        reloadCountWeightRacking();
+                        reloadTableSearch(barcode);
+                    },
+                    error: function(data, xhr, status, error) {
+                        //errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
             $(document).on('click', '.button-reset-racking', function(e) {
                 e.preventDefault();
                 resetInputForm();
@@ -1266,7 +1318,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1286,7 +1338,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1352,7 +1404,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1372,7 +1424,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1427,7 +1479,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1447,7 +1499,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1518,7 +1570,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();

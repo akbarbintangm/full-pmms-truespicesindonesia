@@ -180,53 +180,69 @@ class RackingController extends Controller
     public function get_search_racking(Request $request)
     {
         if ($request->ajax()) {
-            $dataRacking = DB::table('rackings')
+            $dataLabel = Str::squish(Str::upper($request['data_label']));
+            $explodedDataLabel = str_replace(['.'], '', $dataLabel);
+            $dataArrayDetailRacking = [];
+            $dataArrayDetailRacking = array_fill_keys(array_keys($dataArrayDetailRacking), 0);
+            if ($dataLabel != null) {
+                $dataDetailRacking = DB::table('racking_details')
+                ->join('racking', 'racking.id', 'racking_details.id_racking')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
-                ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
-                ->where('rackings.status', 0);
-            return Datatables::of($dataRacking)
-                ->addIndexColumn()
-                ->addColumn('rack', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['rack_code'] = $row->rack_code;
-                    return view('components.warehouse.racking.rack', $dataRacking);
-                })
-                ->addColumn('pallet', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['pallet_code'] = $row->pallet_code;
-                    return view('components.warehouse.racking.pallet', $dataRacking);
-                })
-                ->addColumn('total', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['total'] = DB::table('racking_details')
-                        ->select('racking_details.*')
-                        ->where('racking_details.id_racking', $row->id)
+                ->where('racking_details.id_racking', $id)
+                ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
+                ->select(
+                    'rackings.id',
+                    'plug_sample_details.label_sample',
+                    'pallet_warehouses.pallet_code as rack_code', 
+                    'pallet_productions.pallet_code as pallet_code', 
+                    'rackings.created_at',
+                    'users1.name as created_by'
+                )/* ->groupBy('plug_sample_details.label_sample') */
+                ->get();
+                foreach ($dataDetailRacking as $key => $vadataDetailRackinglue) {
+                    $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
+                    $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
+                    $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
+                    $dataReturnDetailRacking['pallet_code'] = $dataDetailRacking->pallet_code;
+                    $dataReturnDetailRacking['created_at'] = $dataDetailRacking->created_at;
+                    $dataReturnDetailRacking['created_by'] = $dataDetailRacking->created_by;
+                    $dataReturnDetailRacking['total'] = DB::table('racking_details')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                        ->where('racking_details.id_racking', $dataDetailRacking->id)
+                        ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                        ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
                         ->count();
-                    return view('components.warehouse.racking.total', $dataRacking);
-                })
-                ->addColumn('date', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['date_movement'] = $row->date_movement;
-                    return view('components.warehouse.racking.date', $dataRacking);
-                })
-                ->addColumn('created', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['created_at'] = $row->created_at;
-                    $dataRacking['created_by'] = $row->created_by;
-                    return view('components.warehouse.racking.created', $dataRacking);
-                })
-                ->addColumn('action', function ($row) {
-                    $dataRacking['id'] = $row->id;
-                    $dataRacking['pallet_code'] = $row->pallet_code;
-                    $dataRacking['rack_code'] = $row->rack_code;
-                    $dataRacking['date_movement'] = $row->date_movement;
-                    return view('components.warehouse.racking.action', $dataRacking);
-                })
-                ->rawColumns(['pallet', 'total', 'created', 'action'])
-                ->escapeColumns([])
-                ->make();
+                    $label = View::make('components.warehouse.racking.label', $dataReturnDetailRacking);
+                    $rack = View::make('components.warehouse.racking.rack', $dataReturnDetailRacking);
+                    $pallet = View::make('components.warehouse.racking.pallet', $dataReturnDetailRacking);
+                    $total = View::make('components.warehouse.racking.total', $dataReturnDetailRacking);
+                    $created = View::make('components.warehouse.racking.created', $dataReturnDetailRacking);
+                    $action = View::make('components.warehouse.racking.action', $dataReturnDetailRacking);
+                    array_push($dataArrayDetailRacking, [
+                        'label' => "$label",
+                        'rack' => "$rack",
+                        'pallet' => "$pallet",
+                        'total' => "$total",
+                        'created' => "$created",
+                        'action' => "$action",
+                        'code' => 1,
+                    ]);
+                }
+            } else {
+                array_push($dataArrayDetailRacking, [
+                    'label' => null,
+                    'rack' => null,
+                    'pallet' => null,
+                    'total' => null,
+                    'created' => null,
+                    'action' => null,
+                    'code' => 1,
+                ]);
+            }
         } else {
             return redirect()
                 ->back()
