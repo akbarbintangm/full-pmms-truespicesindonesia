@@ -193,34 +193,47 @@ class RackingController extends Controller
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                     ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
                     ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
-                    ->select('rackings.id', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by') /* ->groupBy('plug_sample_details.label_sample') */
+                    ->select('rackings.id', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
+                    ->groupBy('plug_sample_details.label_sample')
                     ->get();
-                foreach ($dataDetailRacking as $key => $dataDetailRacking) {
-                    $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
-                    $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
-                    $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
-                    $dataReturnDetailRacking['pallet_code'] = $dataDetailRacking->pallet_code;
-                    $dataReturnDetailRacking['created_at'] = $dataDetailRacking->created_at;
-                    $dataReturnDetailRacking['created_by'] = $dataDetailRacking->created_by;
-                    $dataReturnDetailRacking['total'] = DB::table('racking_details')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                        ->where('racking_details.id_racking', $dataDetailRacking->id)
-                        ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
-                        ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
-                        ->count();
-                    $label = View::make('components.warehouse.racking.label', $dataReturnDetailRacking);
-                    $rack = View::make('components.warehouse.racking.rack', $dataReturnDetailRacking);
-                    $pallet = View::make('components.warehouse.racking.pallet', $dataReturnDetailRacking);
-                    $total = View::make('components.warehouse.racking.total', $dataReturnDetailRacking);
-                    $created = View::make('components.warehouse.racking.created', $dataReturnDetailRacking);
-                    $action = View::make('components.warehouse.racking.action', $dataReturnDetailRacking);
+                if ($dataDetailRacking) {
+                    foreach ($dataDetailRacking as $key => $dataDetailRacking) {
+                        $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
+                        $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
+                        $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
+                        $dataReturnDetailRacking['pallet_code'] = $dataDetailRacking->pallet_code;
+                        $dataReturnDetailRacking['created_at'] = $dataDetailRacking->created_at;
+                        $dataReturnDetailRacking['created_by'] = $dataDetailRacking->created_by;
+                        $dataReturnDetailRacking['total'] = DB::table('racking_details')
+                            ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                            ->where('racking_details.id_racking', $dataDetailRacking->id)
+                            ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                            ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
+                            ->count();
+                        $label = View::make('components.warehouse.racking.label', $dataReturnDetailRacking);
+                        $rack = View::make('components.warehouse.racking.rack', $dataReturnDetailRacking);
+                        $pallet = View::make('components.warehouse.racking.pallet', $dataReturnDetailRacking);
+                        $total = View::make('components.warehouse.racking.total', $dataReturnDetailRacking);
+                        $created = View::make('components.warehouse.racking.created', $dataReturnDetailRacking);
+                        $action = View::make('components.warehouse.racking.button-go', $dataReturnDetailRacking);
+                        array_push($dataArrayDetailRacking, [
+                            'label' => "$label",
+                            'rack' => "$rack",
+                            'pallet' => "$pallet",
+                            'total' => "$total",
+                            'created' => "$created",
+                            'action' => "$action",
+                            'code' => 1,
+                        ]);
+                    }
+                } else {
                     array_push($dataArrayDetailRacking, [
-                        'label' => "$label",
-                        'rack' => "$rack",
-                        'pallet' => "$pallet",
-                        'total' => "$total",
-                        'created' => "$created",
-                        'action' => "$action",
+                        'label' => '',
+                        'rack' => '',
+                        'pallet' => '',
+                        'total' => '',
+                        'created' => '',
+                        'action' => '',
                         'code' => 1,
                     ]);
                 }

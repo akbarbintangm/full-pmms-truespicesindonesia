@@ -368,37 +368,37 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="search">
-                                                        <div class="col">
-                                                            <div class="alert alert-pro alert-danger mb-3" role="alert">
-                                                                <div class="alert-text">
-                                                                    <h6>Attention</h6>
-                                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
-                                                                    <div class="row">
-                                                                        <div class="col-lg-10">
-                                                                            <input class="input-scan-search-racking form-control my-3" type="text">
-                                                                        </div>
-                                                                        <div class="col-lg-2 mt-2">
-                                                                            <button class="button-scan-search-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                        <div class="row">
+                                                            <div class="col-lg">
+                                                                <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                                    <div class="alert-text">
+                                                                        <h6>Attention</h6>
+                                                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
+                                                                        <div class="row">
+                                                                            <div class="col-lg-10">
+                                                                                <input class="input-scan-search-racking form-control my-3" type="text">
+                                                                            </div>
+                                                                            <div class="col-lg-2 mt-2">
+                                                                                <button class="button-scan-search-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="tab-pane table-responsive-lg" id="search">
-                                                            <table class="w-100 table-search table">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>Label</th>
-                                                                        <th>Rak</th>
-                                                                        <th>Pallet</th>
-                                                                        <th>Total Karung</th>
-                                                                        <th>Keterangan</th>
-                                                                        <th>Aksi</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody></tbody>
-                                                            </table>
-                                                        </div>
+                                                        <table class="w-100 table-rack-search table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Rak</th>
+                                                                    <th>Pallet</th>
+                                                                    <th>Total Karung</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Aksi</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div>
@@ -691,75 +691,6 @@
             //$('.button-save-racking').removeAttr('data-action');
         }
 
-        function reloadTableSearch(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            var url = '{{ route('search-racking') }}?data_label=:data';
-            url = url.replace(':data', data);
-            $.ajax({
-                url: url,
-                method: 'GET',
-                _token: token,
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    var table_search = $('.table-search').DataTable();
-                    table_search.destroy();
-                },
-                success: function(data) {
-                    table_search = $('.table-search').DataTable({
-                        data: data,
-                        columns: [{
-                                data: 'label',
-                                name: 'label',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'rack',
-                                name: 'rack',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'pallet',
-                                name: 'pallet',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'total',
-                                name: 'total',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'created',
-                                name: 'created',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'action',
-                                name: 'action',
-                                orderable: true,
-                                searchable: true
-                            },
-                        ]
-                    });
-                },
-                error: function(data, xhr, status, error) {
-                    //errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-        }
-
         function reloadCountRacking(data) {
             $.ajaxSetup({
                 headers: {
@@ -857,9 +788,6 @@
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
-            var table_search = $('.table-search').DataTable();
-            table_search.destroy();
-            //reloadTableSearch(null);
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1174,6 +1102,7 @@
                     }
                 ]
             });
+            var table_rack_search = $('.table-rack-search').DataTable();
             $(document).on('click', '.tab-all', function(e) {
                 e.preventDefault();
                 $('.table-all').DataTable().ajax.reload(null, false);
@@ -1271,7 +1200,6 @@
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
                 var url = '{{ route('search-racking') }}';
-                reloadTableSearch(data_label);
                 $.ajax({
                     url: url,
                     type: 'GET',
@@ -1293,7 +1221,46 @@
                         reloadCountRacking();
                         reloadCountSackRacking();
                         reloadCountWeightRacking();
-                        reloadTableSearch(data_label);
+                        table_rack_search = $('.table-rack-search').DataTable({
+                            data: data,
+                            columns: [{
+                                    data: 'label',
+                                    name: 'label',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'rack',
+                                    name: 'rack',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'pallet',
+                                    name: 'pallet',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'total',
+                                    name: 'total',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'created',
+                                    name: 'created',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'action',
+                                    name: 'action',
+                                    orderable: false,
+                                    searchable: false
+                                },
+                            ]
+                        });
                     },
                     error: function(data, xhr, status, error) {
                         //errorMessageToast();
