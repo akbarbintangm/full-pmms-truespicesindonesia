@@ -503,7 +503,6 @@
                                 <div class="col-lg">
                                     <label class="form-label">Tgl. Penempatan</label>
                                     <div class="form-control-wrap">
-                                        <input class="old-id-racking d-none" hidden readonly type="number">
                                         <input class="form-control old-date" readonly type="text">
                                     </div>
                                 </div>
@@ -1118,6 +1117,7 @@
                     }
                 ]
             });
+            var table_racking_search = $('.table-search').DataTable();
             $(document).on('click', '.tab-all', function(e) {
                 e.preventDefault();
                 $('.table-all').DataTable().ajax.reload(null, false);
@@ -1125,8 +1125,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1138,8 +1138,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1151,8 +1151,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1164,8 +1164,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1177,8 +1177,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1190,8 +1190,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1203,8 +1203,8 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1238,6 +1238,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1257,6 +1258,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1322,6 +1324,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1341,6 +1344,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-search').DataTable().ajax.reload(null, false);
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1395,6 +1399,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-search').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1414,6 +1419,7 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-search').DataTable().ajax.reload(null, false);
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1484,6 +1490,7 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();

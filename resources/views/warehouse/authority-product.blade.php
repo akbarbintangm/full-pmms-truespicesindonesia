@@ -56,7 +56,6 @@
                                                     <li class="nk-block-tools-opt">
                                                         <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat Form</span></button>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
@@ -76,7 +75,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-racking">0</div>
+                                                            <div class="amount count-total-authority-product">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -86,32 +85,31 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all" data-toggle="tab" href="#all">All</a>
+                                                        <a class="nav-link active all tab-all" data-toggle="tab" href="#all">All</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
+                                                        <a class="nav-link today tab-today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
+                                                        <a class="nav-link yesterday tab-yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly" data-toggle="tab" href="#weekly">Weekly</a>
+                                                        <a class="nav-link weekly tab-weekly" data-toggle="tab" href="#weekly">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
+                                                        <a class="nav-link monthly tab-monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link history" data-toggle="tab" href="#history">History</a>
+                                                        <a class="nav-link history tab-history" data-toggle="tab" href="#history">History</a>
                                                     </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link search" data-toggle="tab" href="#search"><em class="ni ni-search mr-2"></em> Pencarian Label</a>
-                                                    </li>
+                                                    {{-- <li class="nav-item">
+                                                        <a class="nav-link search tab-search" data-toggle="tab" href="#search"><em class="ni ni-search mr-2"></em> Pencarian Label</a>
+                                                    </li> --}}
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane table-responsive-lg active" id="all">
@@ -119,55 +117,13 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td><em class="ni ni-calendar mr-1"></em> {{ date('d-m-Y') }}</td>
-                                                                    <td>20 Karung</td>
-                                                                    <td><span class="badge badge-success badge-sm">Lolos</span></td>
-                                                                    <td>Administrator <br>
-                                                                        <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a class="justify" href="{{ route('detail-authority-product') }}" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-eye-fill mr-2"></em>View
-                                                                                                    Detail</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="edit-data justify" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="delete-data justify" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="print-data justify" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-printer mr-2"></em>Export</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
+                                                            <tbody></tbody>
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="today">
@@ -175,7 +131,7 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -189,7 +145,7 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -203,7 +159,7 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -217,7 +173,7 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -231,58 +187,15 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Tanggal OKKPD</th>
-                                                                    <th>Total Karung</th>
+                                                                    <th>Total</th>
                                                                     <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td>{{ date('d-m-Y') }}</td>
-                                                                    <td>20 Karung</td>
-                                                                    <td><span class="badge badge-success badge-sm">Lolos</span></td>
-                                                                    <td>Administrator <br>
-                                                                        <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a class="justify" href="#" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-eye-fill mr-2"></em>View
-                                                                                                    Detail</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="edit-data justify" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="delete-data justify" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="print-data justify" style="cursor: pointer;">
-                                                                                                <span><em class="icon ni ni-printer mr-2"></em>Export</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
+                                                            <tbody></tbody>
                                                         </table>
                                                     </div>
-
                                                 </div>
                                             </div>
                                         </div>
@@ -297,7 +210,7 @@
         </div>
     </div>
     <div class="modal fade" id="modal-add">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat Form</h5>
@@ -309,18 +222,18 @@
                     <div class="form-group">
                         <label class="form-label">Tgl. OKKPD</label>
                         <div class="form-control-wrap">
-                            <input class="date-racking date form-control date-picker" type="text">
+                            <input class="date-authority-product date form-control date-picker" placeholder="{{ date('d/m/Y') }}" type="text">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Ketentuan Rows Excel</label>
                         <div class="form-control-wrap">
-                            <input class="form-control" type="number" placeholder="Cth: 20">
+                            <input class="form-control rows-authority-product" placeholder="Cth: 20" type="number">
                         </div>
                     </div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                        <button class="button-save-racking btn btn-lg btn-primary" type="submit">Simpan</button>
+                        <button class="button-reset-authority-product btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-save-authority-product btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -343,16 +256,17 @@
                     <div class="card card-bordered">
                         <div class="card-header border-bottom">Data Lama</div>
                         <div class="card-inner">
+                            <input class="old-id-authority-product d-none" hidden readonly type="number">
                             <div class="form-group">
                                 <label class="form-label">Tgl. OKKPD</label>
                                 <div class="form-control-wrap">
-                                    <input class="date-racking date form-control date-picker" type="text" readonly>
+                                    <input class="old-date-authority-product date form-control date-picker" readonly type="text">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Ketentuan Rows Excel</label>
                                 <div class="form-control-wrap">
-                                    <input class="form-control" type="number" placeholder="Cth: 20" readonly>
+                                    <input class="form-control old-rows-authority-product" placeholder="Cth: 20" readonly type="number">
                                 </div>
                             </div>
                         </div>
@@ -363,22 +277,22 @@
                             <div class="form-group">
                                 <label class="form-label">Tgl. OKKPD</label>
                                 <div class="form-control-wrap">
-                                    <input class="date-racking date form-control date-picker" type="text">
+                                    <input class="edit-date-authority-product date form-control date-picker" type="text">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Ketentuan Rows Excel</label>
                                 <div class="form-control-wrap">
-                                    <input class="form-control" type="number" placeholder="Cth: 20">
+                                    <input class="form-control edit-rows-authority-product" placeholder="Cth: 20" type="number">
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                        <button class="button-reset-racking btn btn-lg btn-dark" type="reset">Reset</button>
-                        <button class="button-update-racking btn btn-lg btn-primary" type="submit">Simpan</button>
+                        <button class="button-reset-authority-product btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-authority-product btn btn-lg btn-dark" type="reset">Reset</button>
+                        <button class="button-update-authority-product btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -529,21 +443,13 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         function resetInputForm() {
-            $('.pallet-select').val(null).trigger("change");
-            $('.pallet-select').removeAttr('disabled', 'disabled');
-            $('.rack-select').val(null).trigger("change");
-            $('.rack-select').removeAttr('disabled', 'disabled');
-            $('.date-racking').val('');
-            $('.old-id-racking').val('');
-            $('.old-pallet').val('');
-            $('.old-rack').val('');
-            $('.old-date').val('');
-            $('.edit-pallet-racking').val(null).trigger("change");
-            $('.edit-pallet-racking').removeAttr('disabled', 'disabled');
-            $('.edit-rack-racking').val(null).trigger("change");
-            $('.edit-rack-racking').removeAttr('disabled', 'disabled');
-            $('.edit-date-racking').val('');
-            //$('.button-save-racking').removeAttr('data-action');
+            $('.rows-authority-product').val('');
+            $('.date-authority-product').val('');
+            $('.old-id-authority-product').val('');
+            $('.old-date-authority-product').val('');
+            $('.old-rows-authority-product').val('');
+            $('.edit-date-authority-product').val('');
+            $('.edit-rows-authority-product').val('');
         }
 
         function reloadCountAuthorityProduct(data) {
@@ -554,17 +460,17 @@
             });
             var token = '{{ Session::token() }}';
             $.ajax({
-                url: '{{ route('count-racking') }}',
+                url: '{{ route('count-authority-product') }}',
                 method: 'GET',
                 _token: token,
                 data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.count-total-racking').html();
+                    $('.count-total-authority-product').html();
                 },
                 success: function(data) {
-                    $('.count-total-racking').html(data.count);
+                    $('.count-total-authority-product').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -575,8 +481,6 @@
             return data;
         }
 
-
-
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -584,48 +488,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            reloadCountRacking();
-            reloadCountSackRacking();
-            reloadCountWeightRacking();
-            $('.pallet-select').select2({
-                placeholder: 'Pilih Pallet',
-                ajax: {
-                    url: '{{ route('pallet-racking') }}',
-                    method: 'GET',
-                    dataType: 'json',
-                    data: function(params) {
-                        return {
-                            q: $.trim(params.term)
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-            });
-            $('.rack-select').select2({
-                placeholder: 'Pilih Rack',
-                ajax: {
-                    url: '{{ route('pallet-warehouse-racking') }}',
-                    method: 'GET',
-                    dataType: 'json',
-                    data: function(params) {
-                        return {
-                            q: $.trim(params.term)
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-            });
-
+            reloadCountAuthorityProduct();
             var table_authority_product_all = $('.table-all').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -826,23 +689,138 @@
                     }
                 ]
             });
+            var table_authority_product_history = $('.table-history').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('history-authority-product') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
             var table_authority_product_search = $('.table-search').DataTable();
-            $(document).on('click', '.button-reset-racking', function(e) {
+            $(document).on('click', '.tab-all', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-today', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-yesterday', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-weekly', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-monthly', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-history', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.tab-search', function(e) {
+                e.preventDefault();
+                $('.table-all').DataTable().ajax.reload(null, false);
+                $('.table-today').DataTable().ajax.reload(null, false);
+                $('.table-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-weekly').DataTable().ajax.reload(null, false);
+                $('.table-monthly').DataTable().ajax.reload(null, false);
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
+            });
+            $(document).on('click', '.button-reset-authority-product', function(e) {
                 e.preventDefault();
                 resetInputForm();
             });
-            $(document).on('click', '.button-save-racking', function(e) {
+            $(document).on('click', '.button-save-authority-product', function(e) {
                 e.preventDefault();
-                var pallet = $('.pallet-racking').val();
-                var rack = $('.rack-racking').val();
-                var date = $('.date-racking').val();
+                var rows = $('.rows-authority-product').val();
+                var date = $('.date-authority-product').val();
                 $.ajax({
-                    url: '{{ route('add-racking') }}',
+                    url: '{{ route('add-authority-product') }}',
                     method: 'GET',
                     _token: token,
                     data: {
-                        pallet: pallet,
-                        rack: rack,
+                        rows: rows,
                         date: date,
                     },
                     async: true,
@@ -855,9 +833,9 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
+                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountAuthorityProduct();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -874,9 +852,9 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
+                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountAuthorityProduct();
                             resetInputForm();
                             reloadDotsNotifications();
                             $('.button-close-modal').trigger('click');
@@ -902,22 +880,19 @@
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var pallet = $(this).data('pallet');
-                var rack = $(this).data('rack');
+                var rows = $(this).data('rows');
                 var date = $(this).data('date');
                 resetInputForm();
-                $('.old-id-racking').val(id);
-                $('.old-pallet').val(pallet);
-                $('.old-rack').val(rack);
-                $('.old-date').val(date);
+                $('.old-id-authority-product').val(id);
+                $('.old-rows-authority-product').val(rows);
+                $('.old-date-authority-product').val(date);
             });
-            $(document).on('click', '.button-update-racking', function(e) {
+            $(document).on('click', '.button-update-authority-product', function(e) {
                 e.preventDefault();
-                var id = $('.old-id-racking').val();
-                var pallet = $('.edit-pallet-racking').val();
-                var rack = $('.edit-rack-racking').val();
-                var date = $('.edit-date-racking').val();
-                var url = '{{ route('update-racking', ['id' => ':id']) }}';
+                var id = $('.old-id-authority-product').val();
+                var rows = $('.edit-rows-authority-product').val();
+                var date = $('.edit-date-authority-product').val();
+                var url = '{{ route('update-authority-product', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
                 $.ajax({
                     url: url,
@@ -925,8 +900,7 @@
                     _token: token,
                     data: {
                         id: id,
-                        pallet: pallet,
-                        rack: rack,
+                        rows: rows,
                         date: date,
                     },
                     async: true,
@@ -939,9 +913,9 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
+                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountAuthorityProduct();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -958,9 +932,9 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
+                            $('.table-search').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCountAuthorityProduct();
                             resetInputForm();
                             reloadDotsNotifications();
                             $('.button-close-modal').trigger('click');
@@ -986,7 +960,7 @@
             $(document).on('click', '.delete-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var url = '{{ route('destroy-racking', ['id' => ':id']) }}';
+                var url = '{{ route('destroy-authority-product', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
                 Swal.fire({
                     title: 'Apakah Anda ingin menghapus data ini?',
@@ -1012,9 +986,9 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking();
-                                    reloadCountSackRacking();
-                                    reloadCountWeightRacking();
+                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
+                                    reloadCountAuthorityProduct();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -1031,9 +1005,9 @@
                                     $('.table-yesterday').DataTable().ajax.reload(null, false);
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking();
-                                    reloadCountSackRacking();
-                                    reloadCountWeightRacking();
+                                    $('.table-search').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
+                                    reloadCountAuthorityProduct();
                                     resetInputForm();
                                     reloadDotsNotifications();
                                     $('.button-close-modal').trigger('click');
@@ -1056,9 +1030,7 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountRacking();
-                        reloadCountSackRacking();
-                        reloadCountWeightRacking();
+                        reloadCountAuthorityProduct();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -1070,30 +1042,10 @@
                     }
                 });
             });
-            var Lowl = $("#owl-demo2");
-            Lowl.owlCarousel({
-                items: 1, //10 items above 1000px browser width
-                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-                itemsTablet: [600, 2], //2 items between 600 and 0;
-                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-                dots: true,
-                stagePadding: Number, //stagePadding: 50,
-                loop: false,
-                margin: 30,
-                pagination: true,
-                margin: 15,
-                nav: true,
-                navText: [
-                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-                ],
-            });
-
             $(document).on('click', '.print-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var url = '{{ route('racking-report') }}?id=:id';
+                var url = '{{ route('authority-product-report') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;
                 $('.table-all').DataTable().ajax.reload(null, false);
@@ -1101,9 +1053,9 @@
                 $('.table-yesterday').DataTable().ajax.reload(null, false);
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
-                reloadCountRacking();
-                reloadCountSackRacking();
-                reloadCountWeightRacking();
+                $('.table-search').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCountAuthorityProduct();
                 resetInputForm();
                 reloadDotsNotifications();
                 Swal.fire({

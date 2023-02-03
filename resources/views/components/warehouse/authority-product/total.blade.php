@@ -1,1 +1,1 @@
-10 Karung
+{{ $total }} Karung

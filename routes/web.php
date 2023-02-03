@@ -588,7 +588,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/shipment/yesterday', 'get_yesterday_shipment')->name('yesterday-shipment');
         Route::get('/shipment/weekly', 'get_weekly_shipment')->name('weekly-shipment');
         Route::get('/shipment/monthly', 'get_monthly_shipment')->name('monthly-shipment');
-        Route::get('/shipment/pallet', 'get_pallet_shipment')->name('pallet-shipment');
+        Route::get('/shipment/history', 'get_history_shipment')->name('history-shipment');
+        Route::get('/shipment/goods-name', 'get_goods_name_shipment')->name('goods-name-shipment');
         Route::get('/shipment/add', 'add_shipment')->name('add-shipment');
         Route::get('/shipment/{id}/update', 'update_shipment')->name('update-shipment');
         Route::get('/shipment/{id}/destroy', 'destroy_shipment')->name('destroy-shipment');
@@ -612,7 +613,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/authority-product/yesterday', 'get_yesterday_authority_product')->name('yesterday-authority-product');
         Route::get('/authority-product/weekly', 'get_weekly_authority_product')->name('weekly-authority-product');
         Route::get('/authority-product/monthly', 'get_monthly_authority_product')->name('monthly-authority-product');
-        Route::get('/authority-product/pallet', 'get_pallet_authority_product')->name('pallet-authority-product');
+        Route::get('/authority-product/history', 'get_history_authority_product')->name('history-authority-product');
         Route::get('/authority-product/add', 'add_authority_product')->name('add-authority-product');
         Route::get('/authority-product/{id}/update', 'update_authority_product')->name('update-authority-product');
         Route::get('/authority-product/{id}/destroy', 'destroy_authority_product')->name('destroy-authority-product');

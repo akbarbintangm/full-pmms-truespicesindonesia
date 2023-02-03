@@ -98,7 +98,7 @@
                                                         <a class="nav-link today tab-today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a clas data-toggle="tab" href="#yesterday" s="nav-link yesterday tab-yesterday">Yesterday</a>
+                                                        <a class="nav-link yesterday tab-yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link weekly tab-weekly" data-toggle="tab" href="#weekly">Weekly</a>

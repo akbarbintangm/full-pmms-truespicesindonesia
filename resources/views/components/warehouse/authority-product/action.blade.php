@@ -4,24 +4,19 @@
         <div class="dropdown-menu dropdown-menu-right">
             <ul class="link-list-opt no-bdr">
                 <li>
-                    <a class="justify" href="{{ route('detail-authority-product') }}" style="cursor: pointer;">
+                    <a class="justify" data-id="{{ $id }}" href="{{ route('detail-authority-product', ['id' => $id]) }}" style="cursor: pointer;">
                         <span><em class="icon ni ni-eye-fill mr-2"></em>View
                             Detail</span>
                     </a>
                 </li>
                 <li>
-                    <a class="edit-data justify" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
+                    <a class="edit-data justify" data-date="{{ $date_authority_product }}" data-id="{{ $id }}" data-rows="{{ $row_excel }}" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                     </a>
                 </li>
                 <li>
-                    <a class="delete-data justify" style="cursor: pointer;">
+                    <a class="delete-data justify" data-id="{{ $id }}" style="cursor: pointer;">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="print-data justify" style="cursor: pointer;">
-                        <span><em class="icon ni ni-printer mr-2"></em>Export</span>
                     </a>
                 </li>
             </ul>
