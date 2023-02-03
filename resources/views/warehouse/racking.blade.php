@@ -851,6 +851,7 @@
             reloadCountWeightRacking();
             var table_search = $('.table-search').DataTable();
             table_search.destroy();
+            reloadTableSearch(null);
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1283,7 +1284,7 @@
                         reloadCountRacking();
                         reloadCountSackRacking();
                         reloadCountWeightRacking();
-                        reloadTableSearch(barcode);
+                        reloadTableSearch(data_label);
                     },
                     error: function(data, xhr, status, error) {
                         //errorMessageToast();
