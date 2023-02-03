@@ -195,7 +195,7 @@ class RackingController extends Controller
                     ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
                     ->select('rackings.id', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by') /* ->groupBy('plug_sample_details.label_sample') */
                     ->get();
-                foreach ($dataDetailRacking as $key => $vadataDetailRackinglue) {
+                foreach ($dataDetailRacking as $key => $dataDetailRacking) {
                     $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
                     $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
                     $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
