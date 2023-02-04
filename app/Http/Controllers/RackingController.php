@@ -191,10 +191,12 @@ class RackingController extends Controller
                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
-                    ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
-                    ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
-                    ->select('rackings.id', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
-                    ->groupBy('plug_sample_details.label_sample')
+                    ->where('plug_sample_details.label_sample_short', 'LIKE', "%$dataLabel%")
+                    ->orWhere('plug_sample_details.label_sample_short_barcode', 'LIKE', "%$explodedDataLabel%")
+                    ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
+                    ->groupBy('rackings.id_pallet_production')
+                    ->groupBy('rackings.id_pallet_warehouse')
+                    ->groupBy('plug_sample_details.label_sample_short')
                     ->get();
                 if ($dataDetailRacking) {
                     foreach ($dataDetailRacking as $key => $dataDetailRacking) {
@@ -206,9 +208,12 @@ class RackingController extends Controller
                         $dataReturnDetailRacking['created_by'] = $dataDetailRacking->created_by;
                         $dataReturnDetailRacking['total'] = DB::table('racking_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                            ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                             ->where('racking_details.id_racking', $dataDetailRacking->id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
-                            ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
+                            ->where('rackings.id_pallet_production', $dataDetailRacking->id_pallet_production)
+                            ->where('rackings.id_pallet_warehouse', $dataDetailRacking->id_pallet_warehouse)
+                            ->where('plug_sample_details.label_sample_short', 'LIKE', "%$dataLabel%")
+                            ->orWhere('plug_sample_details.label_sample_short_barcode', 'LIKE', "%$explodedDataLabel%")
                             ->count();
                         $label = View::make('components.warehouse.racking.label', $dataReturnDetailRacking);
                         $rack = View::make('components.warehouse.racking.rack', $dataReturnDetailRacking);
