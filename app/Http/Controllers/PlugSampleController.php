@@ -456,12 +456,18 @@ class PlugSampleController extends Controller
                             ]);
                             if ($addSample) {
                                 foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                    $labelShortened = str_replace(['/'], '.', $UVInLabelProduction->label_ultraviolet);
+                                    $labelShortenedArray = explode('.', $labelShortened);
+                                    $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
+                                    $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
                                     for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
                                         $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                             'id_plug_sample' => $addSample,
                                             'id_ultraviolet' => $UVInLabelProduction->id,
                                             'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
                                             'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
+                                            'label_sample_short' => $labelSampleShortened,
+                                            'label_sample_short_barcode' => $labelSampleShortenedBarcode,
                                             'no_bagian' => $sackLists + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
                                             'sampel' => null,
@@ -543,6 +549,10 @@ class PlugSampleController extends Controller
                             ]);
                             if ($addSample) {
                                 foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                    $labelShortened = str_replace(['/'], '.', $UVInLabelProduction->label_ultraviolet);
+                                    $labelShortenedArray = explode('.', $labelShortened);
+                                    $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
+                                    $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
                                     $getDataSHFinish = DB::table('ultraviolets')
                                         //->where('ultraviolets.status', 0)
                                         //->where('ultraviolets.status_sample', 0)
@@ -567,6 +577,8 @@ class PlugSampleController extends Controller
                                             'id_ultraviolet' => $UVInLabelProduction->id,
                                             'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + $sackNumber + 1,
                                             'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + $sackNumber + 1,
+                                            'label_sample_short' => $labelSampleShortened,
+                                            'label_sample_short_barcode' => $labelSampleShortenedBarcode,
                                             'no_bagian' => $sackLists + $sackNumber + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
                                             'sampel' => null,
