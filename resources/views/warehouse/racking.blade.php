@@ -392,7 +392,6 @@
                                                                     <th>Label</th>
                                                                     <th>Rak</th>
                                                                     <th>Pallet</th>
-                                                                    <th>Total Karung</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -736,12 +735,12 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            {
-                                data: 'total',
-                                name: 'total',
-                                orderable: true,
-                                searchable: true
-                            },
+                            // {
+                            //     data: 'total',
+                            //     name: 'total',
+                            //     orderable: true,
+                            //     searchable: true
+                            // },
                             {
                                 data: 'created',
                                 name: 'created',
