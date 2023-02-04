@@ -54,12 +54,12 @@ class ShipmentController extends Controller
             if (empty($term)) {
                 $tags = DB::table('racking_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
-                    ->select('racking_details.*', 'ultraviolets.label_ultraviolet')
+                    ->select('racking_details.*', 'ultraviolets.id', 'ultraviolets.label_ultraviolet')
                     ->where('racking_details.status', 0)
                     ->get();
                 $tags2 = DB::table('authority_product_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'authority_product_details.id_ultraviolet')
-                    ->select('authority_product_details.*', 'ultraviolets.label_ultraviolet')
+                    ->select('authority_product_details.*', 'ultraviolets.id', 'ultraviolets.label_ultraviolet')
                     ->where('authority_product_details.status', 0)
                     ->get();
                 $formatted_tags = [];

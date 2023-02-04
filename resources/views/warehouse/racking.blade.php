@@ -1272,51 +1272,13 @@
             $(document).on('click', '.button-scan-search-racking', function(e) {
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
+                var data_label_length = $('.input-scan-search-racking').val().length();
                 var url = '{{ route('search-racking') }}';
-                reloadTableSearch(data_label);
-                /* $.ajax({
-                    url: url,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        data_label: data_label,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-all').DataTable().ajax.reload(null, false);
-                            $('.table-today').DataTable().ajax.reload(null, false);
-                            $('.table-yesterday').DataTable().ajax.reload(null, false);
-                            $('.table-weekly').DataTable().ajax.reload(null, false);
-                            $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-history').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
-                            reloadTableSearch(data_label);
-                        } else if (data.code == 1) {
-                            $('.table-all').DataTable().ajax.reload(null, false);
-                            $('.table-today').DataTable().ajax.reload(null, false);
-                            $('.table-yesterday').DataTable().ajax.reload(null, false);
-                            $('.table-weekly').DataTable().ajax.reload(null, false);
-                            $('.table-monthly').DataTable().ajax.reload(null, false);
-                            $('.table-history').DataTable().ajax.reload(null, false);
-                            reloadCountRacking();
-                            reloadCountSackRacking();
-                            reloadCountWeightRacking();
-                            reloadTableSearch(data_label);
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        //errorMessageToast();
-                        //clearconsole();
-                    }
-                }); */
+                if (data_label != '' || data_label_length != 0) {
+                    reloadTableSearch(data_label);
+                } else {
+                    reloadTableSearch(' ');
+                }
             });
             $(document).on('click', '.button-reset-racking', function(e) {
                 e.preventDefault();

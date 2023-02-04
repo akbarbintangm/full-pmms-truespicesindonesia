@@ -753,7 +753,6 @@
                         //clearconsole();
                     }
                 });
-
             });
             $(document).on('click', '.save-detail-rapid-test', function(e) {
                 e.preventDefault;
