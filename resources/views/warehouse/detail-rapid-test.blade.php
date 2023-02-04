@@ -210,7 +210,7 @@
                                                             <button class="btn btn-secondary" data-target="#print-reproses" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
                                                         </div>
                                                     </div>
-                                                    <table class="w-100 table-reprocess table">
+                                                    <table class="w-100 table-reprocess table-responsive table">
                                                         <thead>
                                                             <tr>
                                                                 {{-- <th>
@@ -221,8 +221,8 @@
                                                                 </th> --}}
                                                                 <th>Label</th>
                                                                 <th>Berat Awal (Kg)</th>
-                                                                <th>Berat dari Produksi (Kg)</th>
-                                                                <th>Berat dari Reproses UV (Kg)</th>
+                                                                <th>Berat Diserahkan Produksi (Kg)</th>
+                                                                <th>Berat Reproses UV (Kg)</th>
                                                                 <th>Aksi Status Karung</th>
                                                                 <th>Status Karung</th>
                                                                 <th>Reproses</th>
@@ -463,6 +463,7 @@
                         name: 'sack_weight',
                         orderable: false,
                         searchable: false
+
                     },
                     {
                         data: 'sack_weight_to_production',
