@@ -695,7 +695,7 @@
                 url = url.replace(':id', id);
                 location.href = url;
                 $('.table').DataTable().ajax.reload(null, false);
-                reloadCountMetalDetector(id);
+                reloadCountRacking(id);
                 reloadDotsNotifications();
                 Swal.fire({
                     position: 'top-end',

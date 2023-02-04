@@ -580,6 +580,30 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/{id}/detail-racking/{sid}/reset', 'reset_detail_racking')->name('reset-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/destroy', 'destroy_detail_racking')->name('destroy-detail-racking');
     });
+    /* Authority Product */
+    Route::controller(AuthorityProductController::class)->group(function () {
+        Route::get('/authority-product', 'index')->name('authority-product');
+        Route::get('/authority-product/count', 'get_count_authority_product')->name('count-authority-product');
+        Route::get('/authority-product/all', 'get_all_authority_product')->name('all-authority-product');
+        Route::get('/authority-product/today', 'get_today_authority_product')->name('today-authority-product');
+        Route::get('/authority-product/yesterday', 'get_yesterday_authority_product')->name('yesterday-authority-product');
+        Route::get('/authority-product/weekly', 'get_weekly_authority_product')->name('weekly-authority-product');
+        Route::get('/authority-product/monthly', 'get_monthly_authority_product')->name('monthly-authority-product');
+        Route::get('/authority-product/history', 'get_history_authority_product')->name('history-authority-product');
+        Route::get('/authority-product/add', 'add_authority_product')->name('add-authority-product');
+        Route::get('/authority-product/{id}/update', 'update_authority_product')->name('update-authority-product');
+        Route::get('/authority-product/{id}/destroy', 'destroy_authority_product')->name('destroy-authority-product');
+    });
+    /* Authority Product Detail */
+    Route::controller(AuthorityProductDetailController::class)->group(function () {
+        Route::get('/authority-product/{id}/detail', 'index')->name('detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/count', 'get_count_detail_authority_product')->name('count-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/finish', 'finish_detail_authority_product')->name('finish-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/add', 'add_detail_authority_product')->name('add-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/{sid}/update', 'update_detail_authority_product')->name('update-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/{sid}/move', 'move_detail_authority_product')->name('move-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/{sid}/destroy', 'destroy_detail_authority_product')->name('destroy-detail-authority-product');
+    });
     /* Shipment Product */
     Route::controller(ShipmentController::class)->group(function () {
         Route::get('/shipment', 'index')->name('shipment');
@@ -597,37 +621,10 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Shipment Product Detail */
     Route::controller(ShipmentDetailController::class)->group(function () {
-        Route::get('/shipment/detail', 'index')->name('detail-shipment');
-        Route::get('/shipment/{id}/detail-shipment/count', 'get_count_detail_shipment')->name('count-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment', 'index')->name('detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/finish', 'finish_detail_shipment')->name('finish-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');
-        Route::get('/shipment/{id}/detail-shipment/{sid}/update', 'update_detail_shipment')->name('update-detail-shipment');
-        Route::get('/shipment/{id}/detail-shipment/{sid}/move', 'move_detail_shipment')->name('move-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/{sid}/destroy', 'destroy_detail_shipment')->name('destroy-detail-shipment');
-    });
-    /* Authority Product */
-    Route::controller(AuthorityProductController::class)->group(function () {
-        Route::get('/authority-product', 'index')->name('authority-product');
-        Route::get('/authority-product/count', 'get_count_authority_product')->name('count-authority-product');
-        Route::get('/authority-product/all', 'get_all_authority_product')->name('all-authority-product');
-        Route::get('/authority-product/today', 'get_today_authority_product')->name('today-authority-product');
-        Route::get('/authority-product/yesterday', 'get_yesterday_authority_product')->name('yesterday-authority-product');
-        Route::get('/authority-product/weekly', 'get_weekly_authority_product')->name('weekly-authority-product');
-        Route::get('/authority-product/monthly', 'get_monthly_authority_product')->name('monthly-authority-product');
-        Route::get('/authority-product/history', 'get_history_authority_product')->name('history-authority-product');
-        Route::get('/authority-product/add', 'add_authority_product')->name('add-authority-product');
-        Route::get('/authority-product/{id}/update', 'update_authority_product')->name('update-authority-product');
-        Route::get('/authority-product/{id}/destroy', 'destroy_authority_product')->name('destroy-authority-product');
-    });
-    /* Authority Product Detail */
-    Route::controller(AuthorityProductDetailController::class)->group(function () {
-        Route::get('/authority-product/detail', 'index')->name('detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/count', 'get_count_detail_authority_product')->name('count-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/finish', 'finish_detail_authority_product')->name('finish-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/add', 'add_detail_authority_product')->name('add-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/update', 'update_detail_authority_product')->name('update-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/move', 'move_detail_authority_product')->name('move-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/destroy', 'destroy_detail_authority_product')->name('destroy-detail-authority-product');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {

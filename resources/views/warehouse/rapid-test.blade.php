@@ -72,7 +72,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Total Shipment</h6>
+                                                            <h6 class="title">Total Rapid Test</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">

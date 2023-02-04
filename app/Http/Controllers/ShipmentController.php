@@ -688,11 +688,6 @@ class ShipmentController extends Controller
     public function destroy_shipment(Request $request, $id)
     {
         if ($request->ajax()) {
-            /* $checkDataAuthrorityProduct = DB::table('authority_product_details')
-                ->where('id_shipment', $id)
-                ->select('*')
-                ->first();
-            if (!$checkDataAuthrorityProduct) { */
             $checkDataDetail = DB::table('shipment_details')
                 ->where('id_shipment', $id)
                 ->select('*')
@@ -752,9 +747,6 @@ class ShipmentController extends Controller
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data Detail Shipment Masih Ada!']);
             }
-            /* } elseif ($checkDataAuthrorityProduct) {
-                return json_encode(['code' => 0, 'message' => 'Data Shipment Ada di OKKPD!']);
-            } */
         } else {
             return redirect()
                 ->back()

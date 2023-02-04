@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class RapidTestReprosesReports implements FromView, WithStyles
+class RapidTestReprocessReports implements FromView, WithStyles
 {
     use Exportable;
 
@@ -35,12 +35,6 @@ class RapidTestReprosesReports implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        // $fetchCodePallet = DB::table('pallet_productions')
-        //     ->where('id', $this->wip)
-        //     ->pluck('pallet_code')
-        //     ->first();
-        // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
-
         $sheet
             ->getStyle('A1')
             ->getFont()
@@ -132,20 +126,6 @@ class RapidTestReprosesReports implements FromView, WithStyles
 
     public function view(): View
     {
-        // $dataWIP = DB::table('work_in_progress')
-        //     ->join('ultraviolets', 'ultraviolets.id', 'work_in_progress.id_ultraviolet')
-        //     ->join('pallet_productions', 'pallet_productions.id', 'work_in_progress.id_pallet_production')
-        //     ->select('work_in_progress.id', 'work_in_progress.id_ultraviolet', 'work_in_progress.id_pallet_production', 'ultraviolets.label_ultraviolet', 'ultraviolets.produk_bahan_baku', 'pallet_productions.pallet_code', 'work_in_progress.total_karung', 'work_in_progress.max_contains', 'work_in_progress.status_contains', 'work_in_progress.status', 'work_in_progress.created_at')
-        //     ->where('work_in_progress.id', $this->wip)
-        //     ->first();
-        // $dataDetailWIP = DB::table('work_in_progress_details')
-        //     ->join('work_in_progress', 'work_in_progress.id', 'work_in_progress_details.id_work_in_progress')
-        //     ->join('ultraviolets', 'ultraviolets.id', 'work_in_progress_details.id_ultraviolet')
-        //     ->join('pallet_productions', 'pallet_productions.id', 'work_in_progress_details.id_pallet_production')
-        //     ->select('work_in_progress_details.id', 'work_in_progress_details.id_ultraviolet', 'work_in_progress_details.id_pallet_production', 'ultraviolets.label_ultraviolet', 'ultraviolets.ketentuan_karung', 'ultraviolets.produk_bahan_baku', 'ultraviolets.created_at', 'pallet_productions.pallet_code', 'work_in_progress_details.no_bagian', 'work_in_progress_details.status', 'work_in_progress.status_contains')
-        //     ->where('work_in_progress_details.id_work_in_progress', $this->wip)
-        //     ->where('work_in_progress.id', $this->wip)
-        //     ->get();
-        return view('report.rapid-report-main');
+        return view('report.rapid-report-reprocess');
     }
 }
