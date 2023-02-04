@@ -135,7 +135,7 @@
                                             <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                 <div class="alert-text">
                                                     <h6>Attention</h6>
-                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Pallet Barcode</strong> di field input dibawah ini.</small>
+                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Karung Barcode</strong> di field input dibawah ini.</small>
                                                     <div class="row">
                                                         <div class="col-lg-10">
                                                             <input class="input-scan-shipment form-control my-3" type="text">
@@ -150,12 +150,12 @@
                                                 <table class="w-100 table">
                                                     <thead>
                                                         <tr>
-                                                            <th>
+                                                            {{-- <th>
                                                                 <div class="custom-control custom-control-sm custom-checkbox">
                                                                     <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
                                                                     <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
-                                                            </th>
+                                                            </th> --}}
                                                             <th>Pallet</th>
                                                             <th>Label</th>
                                                             <th>Berat (Kg)</th>
@@ -163,21 +163,7 @@
                                                             <th>Reset</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody class="table-body">
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
-                                                            <td>Y.MCF.HDR.0110/260922/Ei.2/001</td>
-                                                            <td>15 Kg</td>
-                                                            <td><span class="badge badge-secondary">Shipment</span></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
-                                                        </tr>
-                                                    </tbody>
+                                                    <tbody class="table-body"></tbody>
                                                 </table>
                                             </div>
                                         </div>
@@ -246,16 +232,55 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            var id = '{{ $dataShipment->id }}';
             var table_shipment = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '',
+                ajax: '{{ route('all-detail-shipment', ['id' => $dataShipment->id]) }}',
                 headers: {
                     'CSRFToken': token
                 },
+                columns: [
+                    /* {
+                                            data: 'check',
+                                            name: 'check',
+                                            orderable: false,
+                                            searchable: false
+                                        }, */
+                    {
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'weight',
+                        name: 'weight',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
             });
-            $('.table tbody').on('click', '.checker', function() {
+            /* $('.table tbody').on('click', '.checker', function() {
                 if ($(this).prop('checked') != true) {
                     $('.check-all').prop('checked', false);
                 }
@@ -272,13 +297,13 @@
                     $('.checker').prop('checked', false);
                     $('.button-destroy-shipment').attr('disabled', 'disabled');
                 }
-            });
+            }); */
             $('.button-scan-shipment').on('click', function(e) {
                 e.preventDefault;
                 var barcode = $('.input-scan-shipment').val();
                 var barcode_length = $('.input-scan-shipment').val().length;
                 if (barcode != '' || barcode_length != 0) {
-                    var url_barcode = '';
+                    var url_barcode = '{{ route('add-detail-shipment', ['id' => $dataShipment->id]) }}';
                     $.ajax({
                         url: url_barcode,
                         type: 'GET',
@@ -364,7 +389,7 @@
                     $('.button-scan-shipment').click();
                 }
             });
-            $(document).on('click', '.save-detail-shipment', function(e) {
+            /* $(document).on('click', '.save-detail-shipment', function(e) {
                 e.preventDefault;
                 var sid = $(this).data('id');
                 var pallet = parseFloat($(this).closest('tr').find('.pallet-select').val());
@@ -416,11 +441,12 @@
                         //clearconsole();
                     }
                 });
-            });
+            }); */
             $(document).on('click', '.reset-detail-shipment', function(e) {
                 e.preventDefault;
                 var sid = $(this).data('id');
-                var url_shipment = '';
+                var pid = $(this).data('id-pallet');
+                var url_shipment = '{{route('destroy-detail-shipment', ['id' => $dataShipment->id])}}';
                 url_shipment = url_shipment.replace(':sid', sid);
                 Swal.fire({
                     title: 'Delete Row',
@@ -439,6 +465,7 @@
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
+                                pid: pid,
                                 sid: sid,
                             },
                             async: true,
@@ -480,7 +507,7 @@
                     }
                 })
             });
-            $(document).on('click', '.button-destroy-shipment', function(e) {
+            /* $(document).on('click', '.button-destroy-shipment', function(e) {
                 e.preventDefault();
                 var sample = [];
                 $('.checker:checked').each(function(e) {
@@ -548,13 +575,13 @@
                         });
                     }
                 })
-            });
+            }); */
             $(document).on('click', '.button-finish-shipment', function(e) {
                 e.preventDefault();
-                var url_finish_shipment = '';
-                var url_back_shipment = '';
+                var url_finish_shipment = '{{ route('finish-detail-shipment', ['id' => $dataShipment->id]) }}';
+                var url_back_shipment = '{{ route('shipment') }}';
                 Swal.fire({
-                    title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
+                    title: 'Apakah Anda ingin mengakhiri Shipment ini?',
                     showDenyButton: true,
                     confirmButtonText: 'Akhiri',
                     denyButtonText: 'Tidak',

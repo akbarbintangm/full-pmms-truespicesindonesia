@@ -511,7 +511,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-destroy-sample', function(e) {
                 e.preventDefault();

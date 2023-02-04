@@ -388,8 +388,8 @@ class MetalDetectorDetailController extends Controller
                 DB::table('histories')->insert([
                     'name_history' => 'Finish Metal Detector',
                     'content_history' => 'Finish Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
+                    'alert_history' => 'sucess',
+                    'action_history' => 'check',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),

@@ -193,15 +193,17 @@ class RackingController extends Controller
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                     ->where('plug_sample_details.label_sample_short', 'LIKE', "%$dataLabel%")
                     ->orWhere('plug_sample_details.label_sample_short_barcode', 'LIKE', "%$explodedDataLabel%")
-                    ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
-                    ->groupBy('rackings.id_pallet_production')
-                    ->groupBy('rackings.id_pallet_warehouse')
-                    ->groupBy('plug_sample_details.label_sample_short')
+                    ->orWhere('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                    ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
+                    ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
+                    // ->groupBy('rackings.id_pallet_production')
+                    // ->groupBy('rackings.id_pallet_warehouse')
+                    // ->groupBy('plug_sample_details.label_sample_short')
                     ->get();
                 if ($dataDetailRacking) {
                     foreach ($dataDetailRacking as $key => $dataDetailRacking) {
                         $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
-                        $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample_short;
+                        $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
                         $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
                         $dataReturnDetailRacking['pallet_code'] = $dataDetailRacking->pallet_code;
                         $dataReturnDetailRacking['created_at'] = $dataDetailRacking->created_at;
@@ -214,6 +216,8 @@ class RackingController extends Controller
                             ->where('rackings.id_pallet_warehouse', $dataDetailRacking->id_pallet_warehouse)
                             ->where('plug_sample_details.label_sample_short', 'LIKE', "%$dataLabel%")
                             ->orWhere('plug_sample_details.label_sample_short_barcode', 'LIKE', "%$explodedDataLabel%")
+                            ->orWhere('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
+                            ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
                             ->count();
                         $label = View::make('components.warehouse.racking.label', $dataReturnDetailRacking);
                         $rack = View::make('components.warehouse.racking.rack', $dataReturnDetailRacking);

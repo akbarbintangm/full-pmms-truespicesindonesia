@@ -114,6 +114,7 @@ class RackingDetailController extends Controller
                 ->addColumn('check', function ($row) {
                     $dataDetailRacking['id'] = $row->id;
                     $dataDetailRacking['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+                    $dataDetailRacking['status'] = $row->status;
                     return view('components.warehouse.racking.detail.check', $dataDetailRacking);
                 })
                 ->addColumn('label', function ($row) {
@@ -391,40 +392,40 @@ class RackingDetailController extends Controller
                     ->whereNot('rackings.id', $id)
                     ->first();
                 // if ($pallet == $getFormRackingForPallet->id_pallet_production) {
-                    if ($fetchFormRackingForPallet) {
-                        $updateDetailRacking = DB::table('racking_details')
-                            ->where('id', $sid)
-                            ->where('id_racking', $id)
-                            ->update([
-                                //'id_pallet_production' => $fetchFormRackingForPallet->id_pallet_production,
-                                'id_racking' => $fetchFormRackingForPallet->id,
-                                'id_merger_from_pallet' => $pallet,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                        $getNewDetailRacking = DB::table('racking_details')
-                            ->join('pallet_productions as pallet_code_2', 'pallet_code_2.id', 'racking_details.id_pallet_production')
-                            ->join('pallet_productions as pallet_code_1', 'pallet_code_1.id', 'racking_details.id_merger_from_pallet')
-                            ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                            ->where('racking_details.id', $sid)
-                            ->select('racking_details.*', 'pallet_code_2.pallet_code as pallet_2', 'pallet_code_1.pallet_code as pallet_1', 'plug_sample_details.label_sample')
-                            ->first();
-                        if ($updateDetailRacking) {
-                            DB::table('histories')->insert([
-                                'name_history' => 'Move Racking',
-                                'content_history' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1,
-                                'alert_history' => 'warning',
-                                'action_history' => 'edit',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                            return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1]);
-                        } else {
-                            return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
-                        }
+                if ($fetchFormRackingForPallet) {
+                    $updateDetailRacking = DB::table('racking_details')
+                        ->where('id', $sid)
+                        ->where('id_racking', $id)
+                        ->update([
+                            //'id_pallet_production' => $fetchFormRackingForPallet->id_pallet_production,
+                            'id_racking' => $fetchFormRackingForPallet->id,
+                            'id_merger_from_pallet' => $pallet,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    $getNewDetailRacking = DB::table('racking_details')
+                        ->join('pallet_productions as pallet_code_2', 'pallet_code_2.id', 'racking_details.id_pallet_production')
+                        ->join('pallet_productions as pallet_code_1', 'pallet_code_1.id', 'racking_details.id_merger_from_pallet')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                        ->where('racking_details.id', $sid)
+                        ->select('racking_details.*', 'pallet_code_2.pallet_code as pallet_2', 'pallet_code_1.pallet_code as pallet_1', 'plug_sample_details.label_sample')
+                        ->first();
+                    if ($updateDetailRacking) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Move Racking',
+                            'content_history' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1]);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
+                    }
                     // } else {
                     //     return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
                     // }
@@ -579,8 +580,8 @@ class RackingDetailController extends Controller
                 DB::table('histories')->insert([
                     'name_history' => 'Finish Racking',
                     'content_history' => 'Finish Racking Berhasil - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
+                    'alert_history' => 'success',
+                    'action_history' => 'check',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),

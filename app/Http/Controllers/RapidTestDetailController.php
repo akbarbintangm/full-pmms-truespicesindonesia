@@ -804,12 +804,12 @@ class RapidTestDetailController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now(),
                 ]);
-            if ($updatePalletProductionCode) {
+            if ($updateDataRapidTest || $updatePalletProductionCode) {
                 DB::table('histories')->insert([
                     'name_history' => 'Finish Rapid Test',
                     'content_history' => 'Finish Rapid Test Berhasil - ' . $getDataRapidTest->pallet_code,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
+                    'alert_history' => 'success',
+                    'action_history' => 'check',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),

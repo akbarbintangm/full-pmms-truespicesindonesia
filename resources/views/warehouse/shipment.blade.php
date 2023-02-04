@@ -270,8 +270,7 @@
                                             <div class="form-group">
                                                 <label class="form-label">Goods</label>
                                                 <div class="form-control-wrap">
-                                                    <select class="form-control goods-name-shipment" data-search="on">
-                                                    </select>
+                                                    <select class="form-control goods-name-shipment" data-search="on"></select>
                                                 </div>
                                             </div>
                                         </div>
@@ -566,6 +565,9 @@
                     cache: true
                 }
             });
+            field.find('.goods-name-shipment').last().next().next().remove();
+            field.find('.goods-name-shipment').val(null).trigger("change");
+            field.find('.goods-name-shipment').removeAttr('disabled', 'disabled');
         }
 
         function removeLastField() {

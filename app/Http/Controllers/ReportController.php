@@ -21,7 +21,7 @@ use App\Exports\MetalDetectorReports;
 use App\Exports\ProductionReportsSummary;
 use App\Exports\ProductionReportsSummaryPO;
 use App\Exports\RapidTestMainReports;
-use App\Exports\RapidTestReprosesReports;
+use App\Exports\RapidTestReprocessReports;
 use App\Exports\RackingReports;
 use App\Exports\AuthorityProductReports;
 use App\Exports\ShipmentReports;

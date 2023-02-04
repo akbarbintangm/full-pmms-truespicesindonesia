@@ -54,22 +54,27 @@ class ShipmentController extends Controller
             if (empty($term)) {
                 $tags = DB::table('racking_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
-                    ->select('racking_details.*', 'ultraviolets.id', 'ultraviolets.label_ultraviolet')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                    ->select(/* 'racking_details.*',  */'ultraviolets.id', 'plug_sample_details.label_sample_short')
                     ->where('racking_details.status', 0)
+                    ->groupBy('plug_sample_details.label_sample_short')
                     ->get();
                 $tags2 = DB::table('authority_product_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'authority_product_details.id_ultraviolet')
-                    ->select('authority_product_details.*', 'ultraviolets.id', 'ultraviolets.label_ultraviolet')
+                    ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                    ->select(/* 'authority_product_details.*',  */'ultraviolets.id', 'plug_sample_details.label_sample_short')
                     ->where('authority_product_details.status', 0)
+                    ->groupBy('plug_sample_details.label_sample_short')
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $replaceLabel = str_replace(['/'], '.', $tag->label_ultraviolet);
+                    $replaceLabel = str_replace(['/'], '.', $tag->label_sample_short);
                     $explodedLabel = explode('.', $replaceLabel);
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $explodedLabel[1]];
                 }
                 foreach ($tags2 as $tag) {
-                    $replaceLabel = str_replace(['/'], '.', $tag->label_ultraviolet);
+                    $replaceLabel = str_replace(['/'], '.', $tag->label_sample_short);
                     $explodedLabel = explode('.', $replaceLabel);
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $explodedLabel[1]];
                 }
@@ -77,24 +82,29 @@ class ShipmentController extends Controller
             }
             $tags = DB::table('racking_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
-                ->select('racking_details.*', 'ultraviolets.label_ultraviolet')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                ->select(/* 'racking_details.*',  */'ultraviolets.id', 'plug_sample_details.label_sample_short')
                 ->where('racking_details.status', 0)
-                ->where('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
+                ->where('plug_sample_details.label_sample_short', 'LIKE', "%$term%")
+                ->groupBy('plug_sample_details.label_sample_short')
                 ->get();
             $tags2 = DB::table('authority_product_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'authority_product_details.id_ultraviolet')
-                ->select('authority_product_details.*', 'ultraviolets.label_ultraviolet')
+                ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                ->select(/* 'authority_product_details.*',  */'ultraviolets.id', 'plug_sample_details.label_sample_short')
                 ->where('authority_product_details.status', 0)
-                ->where('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
+                ->where('plug_sample_details.label_sample_short', 'LIKE', "%$term%")
+                ->groupBy('plug_sample_details.label_sample_short')
                 ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $replaceLabel = str_replace(['/'], '.', $tag->label_ultraviolet);
+                $replaceLabel = str_replace(['/'], '.', $tag->label_sample_short);
                 $explodedLabel = explode('.', $replaceLabel);
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $explodedLabel[1]];
             }
             foreach ($tags2 as $tag) {
-                $replaceLabel = str_replace(['/'], '.', $tag->label_ultraviolet);
+                $replaceLabel = str_replace(['/'], '.', $tag->label_sample_short);
                 $explodedLabel = explode('.', $replaceLabel);
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $explodedLabel[1]];
             }

@@ -616,7 +616,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-finish-racking', function(e) {
                 e.preventDefault();

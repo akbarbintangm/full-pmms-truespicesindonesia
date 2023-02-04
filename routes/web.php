@@ -226,7 +226,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print/{id}/detail', 'index')->name('detail-label-print');
         Route::get('/label-print/{id}/detail/sack/get/count', 'get_count_sack_label')->name('get-count-label-print');
         Route::get('/label-print/{id}/detail/sack/get/weights', 'get_total_sack_weight')->name('get-weights-label-print');
+        Route::get('/label-print/{id}/detail/sack/get/samples', 'get_total_sack_weight_sample')->name('get-weights-sample-label-print');
         Route::get('/label-print/{id}/detail/sack/get', 'get_sack_weight')->name('get-sak-label-print');
+        Route::get('/label-print/{id}/detail/sample', 'save_sample_weight')->name('save-sample-weight');
         Route::get('/label-print/{id}/detail/all', 'get_all_detail_label')->name('get-detail-label-print');
         Route::get('/label-print/{id}/detail/add', 'add_detail')->name('add-detail-label-print');
         Route::get('/label-print/{id}/detail/save', 'save_detail')->name('save-detail-label-print');
@@ -598,6 +600,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(AuthorityProductDetailController::class)->group(function () {
         Route::get('/authority-product/{id}/detail', 'index')->name('detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/count', 'get_count_detail_authority_product')->name('count-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/all', 'all_detail_authority_product')->name('all-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/finish', 'finish_detail_authority_product')->name('finish-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/add', 'add_detail_authority_product')->name('add-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/{sid}/update', 'update_detail_authority_product')->name('update-detail-authority-product');
@@ -622,9 +625,10 @@ Route::middleware(['auth'])->group(function () {
     /* Shipment Product Detail */
     Route::controller(ShipmentDetailController::class)->group(function () {
         Route::get('/shipment/{id}/detail-shipment', 'index')->name('detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/all', 'all_detail_shipment')->name('all-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/finish', 'finish_detail_shipment')->name('finish-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');
-        Route::get('/shipment/{id}/detail-shipment/{sid}/destroy', 'destroy_detail_shipment')->name('destroy-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/destroy', 'destroy_detail_shipment')->name('destroy-detail-shipment');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {

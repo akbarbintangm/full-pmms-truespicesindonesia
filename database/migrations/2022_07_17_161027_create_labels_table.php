@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -17,7 +16,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('label');
             $table->string('label_barcode');
-            $table->float('berat_estimasi', 10,2);
+            $table->float('berat_estimasi', 10, 2);
+            $table->float('berat_sampel', 10, 2);
             $table->string('no_po');
             $table->bigInteger('id_bahan_baku');
             $table->bigInteger('id_supplier');
