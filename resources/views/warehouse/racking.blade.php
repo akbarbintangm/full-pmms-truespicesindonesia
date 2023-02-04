@@ -861,7 +861,7 @@
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
-            reloadTableSearch(null);
+            reloadTableSearch(' ');
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -1274,7 +1274,7 @@
                 var data_label = $('.input-scan-search-racking').val();
                 var data_label_length = $('.input-scan-search-racking').val().length;
                 var url = '{{ route('search-racking') }}';
-                if (data_label != '' || data_label_length != 0) {
+                if (data_label != ' ' || data_label != '' || data_label_length != 0) {
                     reloadTableSearch(data_label);
                 } else {
                     reloadTableSearch(' ');
