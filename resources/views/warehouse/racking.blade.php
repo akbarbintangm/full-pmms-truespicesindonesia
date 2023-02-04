@@ -1272,7 +1272,7 @@
             $(document).on('click', '.button-scan-search-racking', function(e) {
                 e.preventDefault();
                 var data_label = $('.input-scan-search-racking').val();
-                var data_label_length = $('.input-scan-search-racking').val().length();
+                var data_label_length = $('.input-scan-search-racking').val().length;
                 var url = '{{ route('search-racking') }}';
                 if (data_label != '' || data_label_length != 0) {
                     reloadTableSearch(data_label);
