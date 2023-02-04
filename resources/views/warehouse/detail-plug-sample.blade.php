@@ -239,8 +239,8 @@
                     {
                         data: 'status_sample',
                         name: 'status_sample',
-                        orderable: false,
-                        searchable: false
+                        orderable: true,
+                        searchable: true
                     },
                     {
                         data: 'sample_result',

@@ -714,8 +714,8 @@
                     {
                         data: 'action',
                         name: 'action',
-                        orderable: false,
-                        searchable: false
+                        orderable: true,
+                        searchable: true
                     }
                 ]
             });
