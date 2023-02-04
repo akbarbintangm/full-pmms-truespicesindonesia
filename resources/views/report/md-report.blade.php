@@ -137,7 +137,7 @@
             <thead>
                 <tr>
                     <td align="center" colspan="2" style="font-weight: bold">DISERAHKAN OLEH,</td>
-                    <td align="center" colspan="3" style="font-weight: bold">DISERAHKAN OLEH,</td>
+                    <td align="center" colspan="3" style="font-weight: bold">DIBUAT OLEH,</td>
                     <td align="center" colspan="2" style="font-weight: bold">DITERIMA OLEH,</td>
                     <td align="center" colspan="2" style="font-weight: bold">DIKETAHUI OLEH,</td>
                     <td align="center" colspan="3" style="font-weight: bold; border: 1px solid #000000">NOTES :</td>
