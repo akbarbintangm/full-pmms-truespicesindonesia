@@ -107,7 +107,7 @@ class RackingReports implements FromView, WithStyles
             ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
             ->where('rackings.id', $this->id)
             ->first();
-        $sheet->setTitle('Racking ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code . ' (' . date('d-m-Y', strtotime($dataRacking->date_movement)) . ')');
+        $sheet->setTitle('R ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code . ' (' . date('d-m-Y', strtotime($dataRacking->date_movement)) . ')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -130,7 +130,7 @@ class RackingReports implements FromView, WithStyles
         $dataDetailRacking = DB::table('racking_details')
             ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
             ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
-            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+            // ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
             ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'ultraviolets.created_at as ultraviolet_created_at')
             ->where('racking_details.id_racking', $this->id)
             ->get();
