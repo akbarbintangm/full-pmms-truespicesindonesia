@@ -57,10 +57,10 @@ class ShipmentController extends Controller
                     ->select('racking_details.*', 'ultraviolets.label_ultraviolet')
                     ->where('racking_details.status', 0)
                     ->get();
-                $tags2 = DB::table('authority_product')
-                    ->join('ultraviolets', 'ultraviolets.id', 'authority_product.id_ultraviolet')
-                    ->select('authority_product.*', 'ultraviolets.label_ultraviolet')
-                    ->where('authority_product.status', 0)
+                $tags2 = DB::table('authority_product_details')
+                    ->join('ultraviolets', 'ultraviolets.id', 'authority_product_details.id_ultraviolet')
+                    ->select('authority_product_details.*', 'ultraviolets.label_ultraviolet')
+                    ->where('authority_product_details.status', 0)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -81,10 +81,10 @@ class ShipmentController extends Controller
                 ->where('racking_details.status', 0)
                 ->where('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
                 ->get();
-            $tags2 = DB::table('authority_product')
-                ->join('ultraviolets', 'ultraviolets.id', 'authority_product.id_ultraviolet')
-                ->select('authority_product.*', 'ultraviolets.label_ultraviolet')
-                ->where('authority_product.status', 0)
+            $tags2 = DB::table('authority_product_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'authority_product_details.id_ultraviolet')
+                ->select('authority_product_details.*', 'ultraviolets.label_ultraviolet')
+                ->where('authority_product_details.status', 0)
                 ->where('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
                 ->get();
             $formatted_tags = [];

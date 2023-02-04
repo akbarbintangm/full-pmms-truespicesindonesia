@@ -547,6 +547,25 @@
             field.children("label").text("Field " + count);
             field.find("input").val("");
             $(className + ":last").after($(field));
+            $('.goods-name-shipment').select2({
+                placeholder: 'Pilih Nama Barang',
+                ajax: {
+                    url: '{{ route('goods-name-shipment') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
         }
 
         function removeLastField() {
