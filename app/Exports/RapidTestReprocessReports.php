@@ -71,28 +71,28 @@ class RapidTestReprocessReports implements FromView, WithStyles
             ->setBold(true)
             ->setSize('12');
         $sheet
-            ->getStyle('A12')
+            ->getStyle('A11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
         $sheet
-            ->getStyle('B12')
+            ->getStyle('B11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
         $sheet
-            ->getStyle('C12')
+            ->getStyle('C11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
         $sheet
-            ->getStyle('D12')
+            ->getStyle('D11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
         // Column Table
         $sheet
-            ->getStyle('E12')
+            ->getStyle('E11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
@@ -101,7 +101,7 @@ class RapidTestReprocessReports implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('WIP ' . $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
-        $sheet->getStyle('A12:E12')->applyFromArray([
+        $sheet->getStyle('A11:E11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -126,6 +126,39 @@ class RapidTestReprocessReports implements FromView, WithStyles
 
     public function view(): View
     {
-        return view('report.rapid-report-reprocess');
+        $dataRapidTest = DB::table('rapid_tests')
+            ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
+            ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+            ->select('rapid_tests.id', 'rapid_tests.date_rapid_test as date_rapid', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code as pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
+            ->where('rapid_tests.status', 0)
+            ->where('rapid_tests.id', $this->id)
+            ->first();
+        $dataDetailRapidTest = DB::table('rapid_test_details')
+            ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+            ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+            ->where('rapid_test_details.id_rapid_test', $this->id)
+            ->whereIn('rapid_test_details.status_sack', [0])
+            ->select('ultraviolets.created_at as ultraviolet_created_at', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'rapid_test_details.*')
+            ->get();
+        $getFirstDataDetailRapidTest = DB::table('rapid_test_details')
+            ->select('rapid_test_details.*')
+            ->where('rapid_test_details.id_rapid_test', $this->id)
+            ->first();
+        $dataProduct = DB::table('ultraviolets')
+            ->where('ultraviolets.id', $getFirstDataDetailRapidTest->id_ultraviolet)
+            ->select('ultraviolets.*')
+            ->first();
+        $dataLabel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->where('labels.id', $dataProduct->id_label)
+            ->select('labels.no_po', 'raw_materials.nama_bahan_baku')
+            ->first();
+        return view('report.rapid-report-reprocess', [
+            'dataRapidTest' => $dataRapidTest,
+            'dataDetailRapidTest' => $dataDetailRapidTest,
+            'dataProduct' => $dataProduct,
+            'dataLabel' => $dataLabel,
+        ]);
     }
 }
