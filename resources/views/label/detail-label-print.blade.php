@@ -30,7 +30,7 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
@@ -38,24 +38,18 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('label-print') }}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('label-print') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Incoming Bahan Baku
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     {{-- <li>
@@ -75,11 +69,10 @@
                             <div class="nk-block">
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataLabel->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -87,8 +80,7 @@
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} -
                                                                     {{ $dataLabel->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }}
                                                                     - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
@@ -100,29 +92,34 @@
                                                         </div>
                                                         <div class="my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-sm-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                <div class="col-4">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b
-                                                                                class="total-estimation">{{ $dataLabel->berat_estimasi }}</b>
+                                                                            <b class="total-estimation">{{ $dataLabel->berat_estimasi }}</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-arrow-down-left"></em>
+                                                                        <div class="title"><em class="icon ni ni-arrow-down-left"></em>
                                                                             Total Berat Estimasi</div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                <div class="col-4">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-actual text-danger">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-arrow-up-left"></em>
+                                                                        <div class="title"><em class="icon ni ni-arrow-up-left"></em>
                                                                             Total Berat Aktual</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-4">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-actual text-danger">0</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-policy-fill"></em>
+                                                                            Total Berat Setelah Pengambilan Sample</div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -131,87 +128,62 @@
                                                 </div>
                                                 <div class="card-footer border-top text-muted">
                                                     <div class="row">
-                                                        <div class="col-xl-4">
+                                                        <div class="col-xl-6">
                                                             <div class="row">
-                                                                <div class="col-xl-12">
+                                                                <div class="col-xl-8">
                                                                     <div class="form-control-wrap">
-                                                                        <label for=""><span class="iconify mr-1"
-                                                                                data-icon="healthicons:weight-outline"></span>Berat
+                                                                        <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat
                                                                             Sak (Kg)</label>
                                                                         <div class="input-group form-control-select">
                                                                             @if (empty($countTotalSackWeight->berat_sak))
-                                                                                <select
-                                                                                    class="form-control sak-select is-invalid"
-                                                                                    style="cursor: pointer;">
-                                                                                    <option value="default_option"
-                                                                                        disabled="disabled"
-                                                                                        selected="selected">- Berat Sak(Kg)
+                                                                                <select class="form-control sak-select is-invalid" style="cursor: pointer;">
+                                                                                    <option value="default_option" disabled="disabled" selected="selected">- Berat Sak(Kg)
                                                                                         -</option>
                                                                                 </select>
                                                                                 <div class="input-group-append">
-                                                                                    <button
-                                                                                        class="btn btn-outline-secondary dropdown-toggle px-4"
-                                                                                        type="button"
-                                                                                        data-toggle="dropdown"
-                                                                                        aria-haspopup="true"
-                                                                                        aria-expanded="false">Action</button>
+                                                                                    <button class="btn btn-outline-secondary dropdown-toggle px-4" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
                                                                                     <div class="dropdown-menu">
-                                                                                        <button
-                                                                                            class="dropdown-item add-sack"
-                                                                                            data-toggle="modal"
-                                                                                            data-target="#add-berat-sak"><em
-                                                                                                class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                        <button class="dropdown-item add-sack" data-toggle="modal" data-target="#add-berat-sak"><em class="icon ni ni-plus-round-fill mr-2"></em>Tambah
                                                                                             Berat Sak</button>
-                                                                                        <button
-                                                                                            class="reset-all-row dropdown-item"><em
-                                                                                                class="icon ni ni-undo mr-2"
-                                                                                                disabled="disabled"></em>Reset</button>
+                                                                                        <button class="reset-all-row dropdown-item"><em class="icon ni ni-undo mr-2" disabled="disabled"></em>Reset</button>
                                                                                     </div>
                                                                                 </div>
                                                                             @else
-                                                                                <select
-                                                                                    class="form-control sak-select is-valid"
-                                                                                    style="cursor: pointer;"
-                                                                                    disabled="disabled">
-                                                                                    <option
-                                                                                        value="{{ $countTotalSackWeight->berat_sak }}"
-                                                                                        selected="selected">
+                                                                                <select class="form-control sak-select is-valid" style="cursor: pointer;" disabled="disabled">
+                                                                                    <option value="{{ $countTotalSackWeight->berat_sak }}" selected="selected">
                                                                                         {{ $countTotalSackWeight->berat_sak }}
                                                                                         Kg
                                                                                     </option>
                                                                                 </select>
                                                                                 <div class="input-group-append">
-                                                                                    <button
-                                                                                        class="btn btn-outline-secondary dropdown-toggle px-4"
-                                                                                        type="button"
-                                                                                        data-toggle="dropdown"
-                                                                                        aria-haspopup="true"
-                                                                                        aria-expanded="false">Action</button>
+                                                                                    <button class="btn btn-outline-secondary dropdown-toggle px-4" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
                                                                                     <div class="dropdown-menu">
-                                                                                        <button
-                                                                                            class="dropdown-item add-sack"
-                                                                                            data-toggle="modal"
-                                                                                            data-target="#add-berat-sak"
-                                                                                            disabled="disabled"><em
-                                                                                                class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                        <button class="dropdown-item add-sack" data-toggle="modal" data-target="#add-berat-sak" disabled="disabled"><em class="icon ni ni-plus-round-fill mr-2"></em>Tambah
                                                                                             Berat Sak</button>
-                                                                                        <button
-                                                                                            class="reset-all-row dropdown-item"><em
-                                                                                                class="icon ni ni-undo mr-2"></em>Reset</button>
+                                                                                        <button class="reset-all-row dropdown-item"><em class="icon ni ni-undo mr-2"></em>Reset</button>
                                                                                     </div>
                                                                                 </div>
                                                                             @endif
                                                                         </div>
                                                                     </div>
                                                                 </div>
+                                                                <div class="col-xl-4">
+                                                                    <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Pengambilan Berat Sample (Kg)</label>
+                                                                    <div class="form-control-wrap">
+                                                                        <div class="input-group">
+                                                                            <input type="text" class="form-control" placeholder="Cth : 0.1 Kg">
+                                                                            <div class="input-group-append">
+                                                                                <button class="btn btn-outline-primary btn-dim"><em class="ni ni-check"></em></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xl-8">
-                                                            <p class="card-text text-right my-3">
-                                                                <em
-                                                                    class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
-                                                                <br><em
-                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
+                                                        <div class="col-xl-6">
+                                                            <p class="card-text my-3 text-right">
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
                                                                 WIB
                                                             </p>
                                                         </div>
@@ -229,8 +201,7 @@
                                                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                         <div class="alert-text">
                                                             <h6>Attention</h6>
-                                                            <small class="text-secondary"><em
-                                                                    class="icon ni ni-bullet-fill mr-1"></em> Gunakan
+                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Gunakan
                                                                 tombol reset di <strong>Berat Sak</strong> untuk
                                                                 menghapus semua label.</small>
                                                         </div>
@@ -241,50 +212,29 @@
                                                         @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
                                                             {{-- <button class="print-all-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button> --}}
-                                                            <button
-                                                                class="print-selected-row btn btn-primary mb-3 text-right"
-                                                                disabled="disabled"><em
-                                                                    class="icon ni ni-printer"></em><span>Print
+                                                            <button class="print-selected-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
-                                                            <button class="save-all-row btn btn-secondary mb-3 text-right"
-                                                                disabled="disabled"><em
-                                                                    class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            <button type="button"
-                                                                class="add-first-row btn btn-info mb-3 text-right position-fixed z-10 mt-10"
-                                                                data-toggle="tooltip" data-placement="top"
-                                                                title="Tambah Label" disabled="disabled"><em
-                                                                    class="icon ni ni-plus"></em></button>
+                                                            <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                            <button type="button" class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-toggle="tooltip" data-placement="top" title="Tambah Label" disabled="disabled"><em class="icon ni ni-plus"></em></button>
                                                         @else
                                                             {{-- <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button> --}}
-                                                            <button
-                                                                class="print-selected-row btn btn-primary mb-3 text-right"><em
-                                                                    class="icon ni ni-printer"></em><span>Print
+                                                            <button class="print-selected-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
-                                                            <button
-                                                                class="save-all-row btn btn-secondary mb-3 text-right"><em
-                                                                    class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            <button type="button"
-                                                                class="add-first-row btn btn-info mb-3 text-right position-fixed z-10 mt-10"
-                                                                data-toggle="tooltip" data-placement="top"
-                                                                title="Tambah Label"><em
-                                                                    class="icon ni ni-plus"></em></button>
+                                                            <button class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                            <button type="button" class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-toggle="tooltip" data-placement="top" title="Tambah Label"><em class="icon ni ni-plus"></em></button>
                                                         @endif
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
-                                                <table class="table w-100">
+                                                <table class="w-100 table">
                                                     <thead>
                                                         <tr>
                                                             <th>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
+                                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off" type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                    <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
                                                             </th>
                                                             <th>No. Karung</th>
@@ -323,15 +273,14 @@
                 <div class="modal-body">
                     <div class="form-control-wrap">
                         <div class="input-group">
-                            <input autocomplete="off" type="text" name="sak_baru" id="sak_baru"
-                                class="form-control" placeholder="0.2">
+                            <input autocomplete="off" type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>
                             </div>
                         </div>
                     </div>
-                    <div class="form-group text-right mt-3">
+                    <div class="form-group mt-3 text-right">
                         <button type="submit" class="button-save-sak btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </div>
@@ -360,15 +309,13 @@
                             <div class="col"></div>
                             <div class="col"></div>
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
                             </div>
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button type="submit" class="btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
