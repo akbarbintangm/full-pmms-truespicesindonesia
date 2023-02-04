@@ -1097,7 +1097,7 @@
 
             $(document).on('click', '.print-data-main', function(e) {
                 e.preventDefault();
-                var id = $(this).data('id');
+                // var id = $(this).data('id');
                 var url = '{{ route('rapid-report-main') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;
@@ -1117,7 +1117,7 @@
 
             $(document).on('click', '.print-data-reproses', function(e) {
                 e.preventDefault();
-                var id = $(this).data('id');
+                // var id = $(this).data('id');
                 var url = '{{ route('rapid-report-reproses') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;

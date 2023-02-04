@@ -430,7 +430,14 @@ class ReportController extends Controller
 
     public function rapid_report_main(Request $request)
     {
-        $printExcel = (new RapidTestMainReports())->download('Laporan Rapid Test (Main).xlsx');
+        $dataRapidTest = DB::table('rapid_tests')
+            ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
+            ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+            ->select('rapid_tests.date_rapid_test as date_rapid', 'pallet_productions.pallet_code_barcode as pallet_code')
+            ->where('rapid_tests.status', 0)
+            ->where('rapid_tests.id', $request['id'])
+            ->first();
+        $printExcel = (new RapidTestMainReports())->id($request['id'])->download('Laporan Rapid Test (Main) - ' . $dataRapidTest->pallet_code . ' ' . date('d-m-y', strtotime($dataRapidTest->date_rapid)) . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
