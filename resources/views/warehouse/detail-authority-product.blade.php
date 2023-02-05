@@ -128,18 +128,19 @@
                                                             <input class="input-scan-authority-product form-control my-3" type="text">
                                                         </div>
                                                         <div class="col-lg-2 mt-2">
-                                                            <button class="button-scan-authority-product btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                            <button class="button-scan-authority-product btn btn-secondary btn-lg btn-block px-4"><i class="ni ni-scan"></i></button>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-lg-3 mt-2 mb-2 text-left">
-                                                    <div class="input-group form-control-select">
-                                                        <select class="form-control racking-select form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                        </select>
-                                                        <div class="input-group-append">
-                                                            <button aria-expanded="false" class="button-racking-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                <div class="col-lg-4 mt-2 mb-2 text-left">
+                                                    <div class="row">
+                                                        <div class="col-lg-9">
+                                                            <select class="form-control racking-select form-control-lg rounded" data-search="on" style="cursor: pointer;"></select>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <button aria-expanded="false" class="button-racking-authority-product btn btn-lg btn-outline-secondary btn-block" type="button"><em class="ni ni-check"></em></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -177,7 +178,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-3 mt-2 mb-2 text-center">
+                                                <div class="col-lg-2 mt-2 mb-2 text-center">
                                                     <button class="button-finish-authority-product btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-right">
@@ -521,6 +522,160 @@
                     $('.button-scan-authority-product').click();
                 }
             });
+            $(document).on('click', '.button-save-status-authority-product', function(e) {
+                e.preventDefault();
+                var status = $('.select-status-authority-product').val();
+                var url = '{{ route('update-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
+                Swal.fire({
+                    title: 'Update Status',
+                    text: "Apakah Anda yakin untuk mengubah status OKKPD ini??",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                status: status,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    $('.select-status-authority-product').attr('disabled', 'disabled');
+                                    $(this).removeClass('button-save-status-authority-product').addClass('button-undo-status-authority-product').html('<em class="ni ni-undo"></em>');
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
+                    }
+                })
+            });
+            $(document).on('click', '.button-undo-status-authority-product', function(e) {
+                e.preventDefault();
+                $('.select-status-authority-product').removeAttr('disabled', 'disabled').html('<option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option><option value="0">Tidak Lolos</option><option value="1">Lolos</option>');
+                $(this).removeClass('button-undo-status-authority-product').addClass('button-save-status-authority-product').html('<em class="ni ni-check"></em>');
+            });
+            $(document).on('click', '.button-racking-authority-product', function(e) {
+                e.preventDefault();
+                var racking = $('.racking-select').val();
+                var pallet = [];
+                var racking = [];
+                $('.checker:checked').each(function(e) {
+                    pallet.push($(this).data('id'));
+                    racking.push($(this).data('racking'));
+                });
+                var url_move_authority_product = "{{ route('save-racking-detail-authority-product', [':id', ':pid', ':rid']) }}";
+                separator = '-';
+                var new_pallet = pallet.join(separator);
+                var new_racking = racking.join(separator);
+                url_move_authority_product = url_move_authority_product.replace(':id', id);
+                url_move_authority_product = url_move_authority_product.replace(':pid', new_pallet);
+                url_move_authority_product = url_move_authority_product.replace(':rid', new_racking);
+                Swal.fire({
+                    title: 'Move Racking',
+                    text: "Apakah Anda yakin untuk memindah Pallet ini ke Racking yang sudah dipilih?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_move_authority_product,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                                data_pallet: new_pallet,
+                                data_racking: new_racking,
+                                racking: racking,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    $('.racking-select').val(null).trigger("change");
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
+                    }
+                })
+            });
             $(document).on('click', '.button-destroy-authority-product', function(e) {
                 e.preventDefault();
                 var pallet = [];
@@ -693,4 +848,5 @@
             });
         });
     </script>
+@endsection
 @endsection

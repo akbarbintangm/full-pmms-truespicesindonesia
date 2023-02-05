@@ -293,6 +293,7 @@ class AuthorityProductDetailController extends Controller
 
     public function add_detail_authority_product(Request $request, $id)
     {
+        
     }
 
     public function update_detail_authority_product(Request $request, $id)
