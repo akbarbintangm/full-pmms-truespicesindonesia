@@ -175,7 +175,6 @@
                                                 <div class="tab-pane table-responsive-xl active" id="main">
                                                     <div class="row">
                                                         <div class="col-lg">
-
                                                         </div>
                                                         <div class="col-lg my-2 text-right">
                                                             <button class="btn btn-secondary" data-target="#print-main" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
@@ -204,7 +203,6 @@
                                                 <div class="tab-pane table-responsive-xl" id="reprocess">
                                                     <div class="row">
                                                         <div class="col-lg">
-
                                                         </div>
                                                         <div class="col-lg my-2 text-right">
                                                             <button class="btn btn-secondary" data-target="#print-reproses" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
@@ -463,7 +461,6 @@
                         name: 'sack_weight',
                         orderable: false,
                         searchable: false
-
                     },
                     {
                         data: 'sack_weight_to_production',
@@ -944,7 +941,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-destroy-rapid-test', function(e) {
                 e.preventDefault();
@@ -1018,7 +1014,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-finish-rapid-test', function(e) {
                 e.preventDefault();
@@ -1093,7 +1088,6 @@
                     }
                 });
             });
-
             $(document).on('click', '.print-data-main', function(e) {
                 e.preventDefault();
                 // var id = $(this).data('id');
@@ -1113,7 +1107,6 @@
                     toast: true
                 });
             });
-
             $(document).on('click', '.print-data-reproses', function(e) {
                 e.preventDefault();
                 // var id = $(this).data('id');

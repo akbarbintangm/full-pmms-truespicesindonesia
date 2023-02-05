@@ -544,7 +544,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-destroy-metal-detector', function(e) {
                 e.preventDefault();
@@ -616,7 +615,6 @@
                         });
                     }
                 })
-
             });
             $(document).on('click', '.button-finish-metal-detector', function(e) {
                 e.preventDefault();

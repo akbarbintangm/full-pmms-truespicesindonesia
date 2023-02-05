@@ -184,7 +184,7 @@ class ShipmentDetailController extends Controller
                 ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->where('shipment_details.id_shipment', $id)
-                ->select('pallet_productions.pallet_code', 'rackings.id_pallet_production', 'shipment_details.id', 'shipment_details.status', 'shipment_details.id_plug_sample_detail', 'shipment_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
+                ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', 'shipment_details.id', 'shipment_details.status', 'shipment_details.id_plug_sample_detail', 'shipment_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
             return Datatables::of($dataDetailShipment)
                 ->addIndexColumn()
                 /* ->addColumn('check', function ($row) {
@@ -234,7 +234,7 @@ class ShipmentDetailController extends Controller
                     $dataDetailShipment['status'] = $row->status;
                     return view('components.warehouse.shipment.detail.button-delete', $dataDetailShipment);
                 })
-                ->rawColumns(['check', 'pallet', 'label', 'weight', 'status', 'reset'])
+                ->rawColumns([/* 'check', */ 'pallet', 'label', 'weight', 'status', 'reset'])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -548,7 +548,7 @@ class ShipmentDetailController extends Controller
                                 return json_encode(['code' => 0, 'message' => 'Sampel tidak ditemukan!']);
                             }
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk! Nama Produk: ' . $getNameLabelGoods1[1]]);
+                            return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk! Nama Produk: '.$getNameLabelGoods1[1]]);
                         }
                     }
                 } else {

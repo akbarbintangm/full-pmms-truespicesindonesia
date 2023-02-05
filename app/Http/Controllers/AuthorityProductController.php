@@ -63,12 +63,17 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['status'] = $row->status;
+                    $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->pluck('status_sack')
+                        ->first();
                     return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                 })
                 ->addColumn('created', function ($row) {
@@ -109,7 +114,9 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
@@ -156,7 +163,9 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
@@ -174,7 +183,7 @@ class AuthorityProductController extends Controller
                     $dataAuthorityProduct['id'] = $row->id;
                     $dataAuthorityProduct['row_excel'] = $row->row_excel;
                     $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
-                    return view('components.warehouse.authority-product.action', $dataAuthorityProduct);                
+                    return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                 })
                 ->rawColumns(['date', 'total', 'status', 'created', 'action'])
                 ->escapeColumns([])
@@ -203,7 +212,9 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
@@ -222,7 +233,8 @@ class AuthorityProductController extends Controller
                     $dataAuthorityProduct['row_excel'] = $row->row_excel;
                     $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
                     return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
-                })                ->rawColumns(['date', 'total', 'status', 'created', 'action'])
+                })
+                ->rawColumns(['date', 'total', 'status', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -249,7 +261,9 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
@@ -269,7 +283,7 @@ class AuthorityProductController extends Controller
                     $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
                     return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                 })
-                ->rawColumns(['date', 'total', 'status', 'created', 'action'])                
+                ->rawColumns(['date', 'total', 'status', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -296,7 +310,9 @@ class AuthorityProductController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataAuthorityProduct['id'] = $row->id;
-                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')->where('id_authority_product',$row->id)->count();
+                    $dataAuthorityProduct['total'] = DB::table('authority_product_details')
+                        ->where('id_authority_product', $row->id)
+                        ->count();
                     return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                 })
                 ->addColumn('status', function ($row) {
@@ -317,7 +333,7 @@ class AuthorityProductController extends Controller
                     return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                 })
                 ->rawColumns(['date', 'total', 'status', 'created', 'action'])
-                ->escapeColumns([])               
+                ->escapeColumns([])
                 ->make();
         } else {
             return redirect()

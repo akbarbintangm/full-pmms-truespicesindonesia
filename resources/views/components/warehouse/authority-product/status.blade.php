@@ -1,7 +1,7 @@
-{{-- @if ($status == 0)
-    <span class="badge badge-success badge-sm">OKKPD</span>
+@if ($status == null)
+    <span class="badge badge-dark badge-sm">Draft</span>
+@elseif ($status == 1)
+    <span class="badge badge-success badge-sm">Lolos</span>
 @else
-    <span class="badge badge-success badge-sm">OKKPD (History)</span>
-@endif --}}
-
-<span class="badge badge-success badge-sm">Lolos</span>
+    <span class="badge badge-danger badge-sm">Tidak Lolos</span>
+@endif

@@ -1,1 +1,1 @@
-<strong>{{ $label_sample }}</strong>
+{{ $label_sample }}

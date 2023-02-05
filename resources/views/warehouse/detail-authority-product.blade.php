@@ -74,13 +74,12 @@
                                                         <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y') }}
                                                     </div>
                                                     <div class="card-body">
-
                                                         <div class="my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-6">
                                                                     <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-estimation">10</b>
+                                                                            <b class="total-pallet">0</b>
                                                                             <small class="currenct currency-usd">Pallet</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-layer-fill"></em>
@@ -90,7 +89,7 @@
                                                                 <div class="col-sm-6">
                                                                     <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-actual text-danger">10</b>
+                                                                            <b class="total-sack">0</b>
                                                                             <small class="currenct currency-usd">Karung</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-stack-overflow"></em>
@@ -107,8 +106,8 @@
                                                         </div>
                                                         <div class="col-xl-8">
                                                             <p class="card-text my-1 text-right">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>Administrator
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s') }} WIB
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataAuthorityProduct->created_by }}
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataAuthorityProduct->created_at)) }} WIB
                                                             </p>
                                                         </div>
                                                     </div>
@@ -126,10 +125,10 @@
                                                     <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Pallet Barcode</strong> di field input dibawah ini.</small>
                                                     <div class="row">
                                                         <div class="col-lg-10">
-                                                            <input class="input-scan-racking form-control my-3" type="text">
+                                                            <input class="input-scan-authority-product form-control my-3" type="text">
                                                         </div>
                                                         <div class="col-lg-2 mt-2">
-                                                            <button class="button-scan-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                            <button class="button-scan-authority-product btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -137,38 +136,52 @@
                                             <div class="row">
                                                 <div class="col-lg-3 mt-2 mb-2 text-left">
                                                     <div class="input-group form-control-select">
-                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Rack - Pallet -</option>
-                                                            <option value="0">IA-1 - P/1</option>
-                                                            <option value="0">IA-2 - P/2</option>
-                                                            <option value="0">IA-3 - P/3</option>
+                                                        <select class="form-control racking-select form-control-lg rounded" data-search="on" style="cursor: pointer;">
                                                         </select>
                                                         <div class="input-group-append">
-                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
-                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
+                                                            <button aria-expanded="false" class="button-racking-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
                                                         </div>
-
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-left">
                                                     <div class="input-group form-control-select">
-                                                        <select class="form-control form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                            <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
-                                                            <option value="0">Tidak Lolos</option>
-                                                            <option value="1">Lolos</option>
-                                                        </select>
-                                                        <div class="input-group-append">
-                                                            <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
-                                                            <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
-                                                        </div>
-
+                                                        @if (empty($dataDetailAuthorityProduct))
+                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" style="cursor: pointer;">
+                                                                <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                                <option value="0">Tidak Lolos</option>
+                                                                <option value="1">Lolos</option>
+                                                            </select>
+                                                            <div class="input-group-append">
+                                                                <button aria-expanded="false" class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                            </div>
+                                                        @elseif ($dataDetailAuthorityProduct->status_sack == null || $dataDetailAuthorityProduct->status_sack == '')
+                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" style="cursor: pointer;">
+                                                                <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                                <option value="0">Tidak Lolos</option>
+                                                                <option value="1">Lolos</option>
+                                                            </select>
+                                                            <div class="input-group-append">
+                                                                <button aria-expanded="false" class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                            </div>
+                                                        @else
+                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" disabled style="cursor: pointer;">
+                                                                @if ($dataDetailAuthorityProduct->status_sack == 1)
+                                                                    <option>Lolos</option>
+                                                                @else
+                                                                    <option>Tidak Lolos</option>
+                                                                @endif
+                                                            </select>
+                                                            <div class="input-group-append">
+                                                                <button aria-expanded="false" class="button-undo-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-undo"></em></button>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
+                                                    <button class="button-finish-authority-product btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
+                                                    <button class="button-destroy-authority-product btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -187,80 +200,9 @@
                                                             <th>Status Karung</th>
                                                             <th>Status</th>
                                                             <th>Status Kembali</th>
-
                                                         </tr>
                                                     </thead>
-                                                    <tbody class="table-body">
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
-                                                            <td>Y.MCF.HDR.0110/260922/Ei.2/001</td>
-                                                            <td>15 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary">Shipment</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
-
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
-                                                            <td>Y.MCF.HDR.0110/260922/Ei.2/002</td>
-                                                            <td>10 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary">Shipment</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
-
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/105</span></td>
-                                                            <td>Y.MCF.HDR.0110/260922/Ei.2/003</td>
-                                                            <td>11 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-success">Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-success">OKKPD</span></td>
-                                                            <td><span class="badge badge-danger">Tidak</span></td>
-
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td><span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>P/106</span></td>
-                                                            <td>Y.MCF.HDR.0110/260922/Ei.2/004</td>
-                                                            <td>12 Kg</td>
-                                                            <td>
-                                                                <span class="badge badge-danger">Tidak Lolos</span>
-                                                            </td>
-                                                            <td><span class="badge badge-success">OKKPD</span></td>
-                                                            <td><span class="badge badge-info">Racking</span></td>
-
-                                                        </tr>
-                                                    </tbody>
+                                                    <tbody class="table-body"></tbody>
                                                 </table>
                                             </div>
                                         </div>
@@ -299,7 +241,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="button-print-racking btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="button-print-authority-product btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -319,17 +261,17 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         window.onload = function() {
-            $(".input-scan-racking").focus();
+            $(".input-scan-authority-product").focus();
         }
 
-        function reloadCountRacking(data) {
+        function reloadCountPallet(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
                 }
             });
             var token = '{{ Session::token() }}';
-            var url = '{{ route('count-detail-racking', ['id' => ':data']) }}';
+            var url = '{{ route('count-pallet-detail-authority-product', ['id' => ':data']) }}';
             url = url.replace(':data', data);
             $.ajax({
                 url: url,
@@ -339,10 +281,10 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.count-total-detail-racking').html();
+                    $('.total-pallet').html();
                 },
                 success: function(data) {
-                    $('.count-total-detail-racking').html(data.count);
+                    $('.total-pallet').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -352,6 +294,38 @@
             });
             return data;
         }
+
+        function reloadCountSack(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('count-sack-detail-authority-product', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success: function(data) {
+                    $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -359,22 +333,80 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var table_racking = $('.table').DataTable({
+            var id = '{{ $dataAuthorityProduct->id }}';
+            reloadCountPallet(id);
+            reloadCountSack(id);
+            $('.racking-select').select2({
+                placeholder: 'Pilih Data Racking dan Pallet',
+                ajax: {
+                    url: '{{ route('get-racking-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_authority_product = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '',
+                ajax: '{{ route('all-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}',
                 headers: {
                     'CSRFToken': token
                 },
-                // 
-                rowGroup: [
-                    0,
-                    1,
-                    4,
-                    5,
-                    6
-                ]
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'weight',
+                        name: 'weight',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status_sack',
+                        name: 'status_sack',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status_move',
+                        name: 'status_move',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowGroup: [0]
             });
             $('.table tbody').on('click', '.checker', function() {
                 if ($(this).prop('checked') != true) {
@@ -382,25 +414,24 @@
                 }
                 let all_checked = $('.table tbody .checker:checked');
                 let status_destroy = (all_checked.length > 0);
-                $('.button-destroy-racking').prop('disabled', !status_destroy);
+                $('.button-destroy-authority-product').prop('disabled', !status_destroy);
             });
             $(document).on('click', '.check-all', function() {
                 var checkAll = $('.check-all').prop('checked');
                 if (checkAll) {
                     $('.checker').prop('checked', true);
-                    $('.button-destroy-racking').removeAttr('disabled', 'disabled');
+                    $('.button-destroy-authority-product').removeAttr('disabled', 'disabled');
                 } else {
                     $('.checker').prop('checked', false);
-                    $('.button-destroy-racking').attr('disabled', 'disabled');
+                    $('.button-destroy-authority-product').attr('disabled', 'disabled');
                 }
             });
-            $('.button-scan-racking').on('click', function(e) {
+            $('.button-scan-authority-product').on('click', function(e) {
                 e.preventDefault;
-                var barcode = $('.input-scan-racking').val();
-                var barcode_length = $('.input-scan-racking').val().length;
+                var barcode = $('.input-scan-authority-product').val();
+                var barcode_length = $('.input-scan-authority-product').val().length;
                 if (barcode != '' || barcode_length != 0) {
-                    var url_barcode =
-                        '';
+                    var url_barcode = '';
                     $.ajax({
                         url: url_barcode,
                         type: 'GET',
@@ -416,8 +447,9 @@
                         success: function(data) {
                             if (data.code == 0) {
                                 $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRacking(id);
-                                $('.input-scan-racking').select().val('').focus();
+                                reloadCountPallet(id);
+                                reloadCountSack(id);
+                                $('.input-scan-authority-product').select().val('').focus();
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -430,8 +462,9 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRacking(id);
-                                $('.input-scan-racking').select().val('').focus();
+                                reloadCountPallet(id);
+                                reloadCountSack(id);
+                                $('.input-scan-authority-product').select().val('').focus();
                                 reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
@@ -452,26 +485,26 @@
                     });
                 }
             });
-            $('.input-scan-racking').on('input', function() {
-                $('.input-scan-racking').focus();
+            $('.input-scan-authority-product').on('input', function() {
+                $('.input-scan-authority-product').focus();
             }).on('click', function() {
                 $(this).val('').select();
-                $('.input-scan-racking').focus();
+                $('.input-scan-authority-product').focus();
             }).on('keyup', function() {
-                $('.input-scan-racking')[0].onpaste = e => e.preventDefault();
+                $('.input-scan-authority-product')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
-                    if ($('.input-scan-racking').val().length < 7) {
-                        $('.input-scan-racking').val('');
+                    if ($('.input-scan-authority-product').val().length < 7) {
+                        $('.input-scan-authority-product').val('');
                     } else {}
                     timeout = false;
                 }
                 let
                     timeout = false;
-                $('.input-scan-racking').keypress(function(e) {
+                $('.input-scan-authority-product').keypress(function(e) {
                     if (performance.now() - lastInput > 500) {
-                        $('.input-scan-racking').val('');
+                        $('.input-scan-authority-product').val('');
                     }
                     lastInput = performance.now();
                     if (!timeout) {
@@ -481,145 +514,28 @@
             }).on('keypress', function(e) {
                 e.preventDefault;
                 setTimeout(() => {
-                    $('.button-scan-racking').click();
-                    $('.input-scan-racking').val('');
+                    $('.button-scan-authority-product').click();
+                    $('.input-scan-authority-product').val('');
                 }, 250);
                 if (e.keyCode == "13" || e.key == "13") {
-                    $('.button-scan-racking').click();
+                    $('.button-scan-authority-product').click();
                 }
             });
-            $(document).on('click', '.save-detail-racking', function(e) {
-                e.preventDefault;
-                var sid = $(this).data('id');
-                var pallet = parseFloat($(this).closest('tr').find('.pallet-select').val());
-                var url_racking = '';
-                url_racking = url_racking.replace(':sid', sid);
-                $.ajax({
-                    url: url_racking,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        sid: sid,
-                        pallet: pallet,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountRacking(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountRacking(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
-                    }
-                });
-            });
-            $(document).on('click', '.reset-detail-racking', function(e) {
-                e.preventDefault;
-                var sid = $(this).data('id');
-                var url_racking = '';
-                url_racking = url_racking.replace(':sid', sid);
-                Swal.fire({
-                    title: 'Delete Row',
-                    text: "You won't be able to delete this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: url_racking,
-                            type: 'GET',
-                            _token: token,
-                            enctype: 'multipart/form-data',
-                            data: {
-                                id: id,
-                                sid: sid,
-                            },
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {},
-                            success: function(data) {
-                                if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'error',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    reloadDotsNotifications();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'success',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //success.play();
-                                    //clearconsole();
-                                }
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //clearconsole();
-                            }
-                        });
-                    }
-                })
-
-            });
-            $(document).on('click', '.button-destroy-racking', function(e) {
+            $(document).on('click', '.button-destroy-authority-product', function(e) {
                 e.preventDefault();
-                var sample = [];
+                var pallet = [];
+                var racking = [];
                 $('.checker:checked').each(function(e) {
-                    sample.push($(this).data('id'));
+                    pallet.push($(this).data('id'));
+                    racking.push($(this).data('racking'));
                 });
-                var url_destroy_racking = "";
+                var url_destroy_authority_product = "{{ route('destroy-detail-authority-product', [':id', ':pid', ':rid']) }}";
                 separator = '-';
-                var new_racking = sample.join(separator);
-                url_destroy_racking = url_destroy_racking.replace(':id', id);
-                url_destroy_racking = url_destroy_racking.replace(':data', new_racking);
+                var new_pallet = pallet.join(separator);
+                var new_racking = racking.join(separator);
+                url_destroy_authority_product = url_destroy_authority_product.replace(':id', id);
+                url_destroy_authority_product = url_destroy_authority_product.replace(':pid', new_pallet);
+                url_destroy_authority_product = url_destroy_authority_product.replace(':rid', new_racking);
                 Swal.fire({
                     title: 'Delete Row',
                     text: "You won't be able to delete this!",
@@ -631,13 +547,14 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: url_destroy_racking,
+                            url: url_destroy_authority_product,
                             type: 'GET',
                             _token: token,
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
-                                data: new_racking,
+                                data_pallet: new_pallet,
+                                data_racking: new_racking,
                             },
                             async: true,
                             dataType: 'json',
@@ -645,7 +562,8 @@
                             success: function(data) {
                                 if (data.code == 0) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -658,7 +576,8 @@
                                     //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
                                     reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
@@ -679,21 +598,20 @@
                         });
                     }
                 })
-
             });
-            $(document).on('click', '.button-finish-racking', function(e) {
+            $(document).on('click', '.button-finish-authority-product', function(e) {
                 e.preventDefault();
-                var url_finish_racking = '';
-                var url_back_racking = '';
+                var url_finish_authority_product = '{{ route('finish-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
+                var url_back_authority_product = '{{ route('authority-product') }}';
                 Swal.fire({
-                    title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
+                    title: 'Apakah Anda ingin mengakhiri OKKPD ini?',
                     showDenyButton: true,
                     confirmButtonText: 'Akhiri',
                     denyButtonText: 'Tidak',
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: url_finish_racking,
+                            url: url_finish_authority_product,
                             type: 'GET',
                             _token: token,
                             enctype: 'multipart/form-data',
@@ -706,7 +624,8 @@
                             success: function(data) {
                                 if (data.code == 0) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -719,9 +638,10 @@
                                     //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
+                                    reloadCountPallet(id);
+                                    reloadCountSack(id);
                                     reloadDotsNotifications();
-                                    location.href = url_back_rapid_test;
+                                    location.href = url_back_authority_product;
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -740,7 +660,8 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountRapidTest(id);
+                        reloadCountPallet(id);
+                        reloadCountSack(id);
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -752,13 +673,14 @@
                     }
                 });
             });
-            $(document).on('click', '.button-print-racking', function(e) {
+            $(document).on('click', '.button-print-authority-product', function(e) {
                 e.preventDefault();
-                var url = '{{ route('racking-report') }}?id=:id';
+                var url = '{{ route('authority-product-report') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;
                 $('.table').DataTable().ajax.reload(null, false);
-                reloadCountMetalDetector(id);
+                reloadCountPallet(id);
+                reloadCountSack(id);
                 reloadDotsNotifications();
                 Swal.fire({
                     position: 'top-end',

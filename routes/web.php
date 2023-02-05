@@ -599,13 +599,15 @@ Route::middleware(['auth'])->group(function () {
     /* Authority Product Detail */
     Route::controller(AuthorityProductDetailController::class)->group(function () {
         Route::get('/authority-product/{id}/detail', 'index')->name('detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/count', 'get_count_detail_authority_product')->name('count-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/count-sack', 'get_count_sack_detail_authority_product')->name('count-sack-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/count-pallet', 'get_count_pallet_detail_authority_product')->name('count-pallet-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/racking', 'get_racking_detail_authority_product')->name('get-racking-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/{pid}/{rid}/move', 'save_racking_detail_authority_product')->name('save-racking-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/all', 'all_detail_authority_product')->name('all-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/finish', 'finish_detail_authority_product')->name('finish-detail-authority-product');
         Route::get('/authority-product/{id}/detail-authority-product/add', 'add_detail_authority_product')->name('add-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/update', 'update_detail_authority_product')->name('update-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/move', 'move_detail_authority_product')->name('move-detail-authority-product');
-        Route::get('/authority-product/{id}/detail-authority-product/{sid}/destroy', 'destroy_detail_authority_product')->name('destroy-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/update', 'update_detail_authority_product')->name('update-detail-authority-product');
+        Route::get('/authority-product/{id}/detail-authority-product/{pid}/{rid}/destroy', 'destroy_detail_authority_product')->name('destroy-detail-authority-product');
     });
     /* Shipment Product */
     Route::controller(ShipmentController::class)->group(function () {
@@ -624,7 +626,7 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Shipment Product Detail */
     Route::controller(ShipmentDetailController::class)->group(function () {
-        Route::get('/shipment/{id}/detail-shipment', 'index')->name('detail-shipment');
+        Route::get('/shipment/{id}/detail', 'index')->name('detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/all', 'all_detail_shipment')->name('all-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/finish', 'finish_detail_shipment')->name('finish-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');

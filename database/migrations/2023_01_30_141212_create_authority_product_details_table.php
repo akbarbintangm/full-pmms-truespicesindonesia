@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -25,7 +24,7 @@ return new class extends Migration
             $table->bigInteger('id_plug_sample');
             $table->bigInteger('id_plug_sample_detail');
             $table->bigInteger('id_ultraviolet');
-            $table->integer('status_sack');
+            $table->integer('status_sack')->nullable();
             $table->integer('status_move');
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
