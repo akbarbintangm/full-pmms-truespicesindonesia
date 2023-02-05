@@ -1164,6 +1164,7 @@ class ShareLineController extends Controller
             $dataReturnSHFinish['tab_status'] = 'packing';
             foreach ($tableSHFinish as $key => $tableSHFinish) {
                 $dataReturnSHFinish['status'] = 'printed';
+                $dataReturnSHFinish['status_ultraviolet'] = $tableSHFinish->status;
                 $dataReturnSHFinish['id'] = $tableSHFinish->id;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
@@ -1283,6 +1284,7 @@ class ShareLineController extends Controller
                     ->select('ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.ketentuan_karung')
                     ->first();
                 $dataReturnSHFinish['status'] = 'unprinted';
+                $dataReturnSHFinish['status_ultraviolet'] = $tableSHFinishFromSHFinish->status;
                 $dataReturnSHFinish['id'] = 0;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinishFromSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['label_ultraviolet'] = '';
