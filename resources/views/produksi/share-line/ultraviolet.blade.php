@@ -2956,6 +2956,7 @@
                             $.each(data.elements, function(index, value) {
                                 $('.print-finish').append(value.elements);
                                 $('.sack-select').select2();
+                                $('.att-alert').hide();
                             });
                             reloadTableFinish();
                             reloadTableRejectProduct();
@@ -3039,12 +3040,19 @@
                     '.residual-quotient').html()) || 0;
                 var new_total_sack = ~~(total_weights / sack_select);
                 var total_residual = total_weights % sack_select;
-                $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack);
-                $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
-                $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights);
-                $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
-                $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack);
-                $(this).closest('.loop-print-finish').attr('data-residual-quotient', total_residual);
+                if (sack_select >= total_weights) {
+                    $(this).closest('.loop-print-finish').find('.att-alert').show();
+                } else {
+
+                    $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack);
+                    $(this).closest('.loop-print-finish').find('.att-alert').hide();
+                    $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
+                    $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights);
+                    $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
+                    $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack);
+                    $(this).closest('.loop-print-finish').attr('data-residual-quotient', total_residual);
+                }
+
             });
             $(document).on('keyup', '.code-product', function() {
                 /* var sid = $(this).closest('.loop-print-finish').data('id');
@@ -3065,23 +3073,26 @@
                 var total_weights = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
                         '.total-weights-not-ultraviolet')
                     .html()) || 0;
-                var sack_select = $(this).closest('.loop-print-not-ultraviolet').find(
-                    '.sack-select-not-ultraviolet').val();
+                var sack_select = $('.sack-select-not-ultraviolet').select2();
+
                 var total_sack = parseInt($(this).closest('.loop-print-not-ultraviolet').find(
                     '.total-sack-not-ultraviolet').val());
                 var residual_quotient = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
                     '.residual-quotient-not-ultraviolet').html()) || 0;
+
                 var new_total_sack = ~~(total_weights / sack_select);
                 var total_residual = total_weights % sack_select;
-                $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(
-                    new_total_sack);
-                $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet')
-                    .html(total_residual);
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights);
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select);
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack);
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient',
-                    total_residual);
+                if (sack_select >= total_weights) {
+                    $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').show();
+                } else {
+                    $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack);
+                    $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').hide()
+                    $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual);
+                }
             });
             $(document).on('keyup', '.code-product-not-ultraviolet', function() {
                 /* var sid = $(this).closest('.loop-print-not-ultraviolet').data('id');
@@ -3179,6 +3190,8 @@
                             $.each(data.elements, function(index, value) {
                                 $('.print-not-ultraviolet').append(value.elements);
                                 $('.sack-select-not-ultraviolet').select2();
+                                $('.att-alert-not-uv').hide();
+
                             });
                             reloadTableFinish();
                             reloadTableRejectProduct();
@@ -3633,6 +3646,7 @@
                     total_sack.push(parseInt($(this).find('.total-sack').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
                 });
+
                 var url_update_all =
                     "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
@@ -4661,6 +4675,7 @@
                 var url_save_all = '{{ route('plug-sample') }}';
                 window.location.href = url_save_all;
             });
+
         });
     </script>
 @endsection

@@ -4045,11 +4045,17 @@ class UltravioletController extends Controller
                                                 <h3>
                                                     <em class="icon ni ni-scan mr-2"></em><b class="total-weights">' . $totalWeights . '</b> Kg
                                                 </h3>
+                                                
                                             </div>
                                         </div>
                                         <div class="row mb-2">
                                             <div class="col">
                                                 Produk Bahan Baku UV : <b>'.$viewPrintAllFinishLabel->produk_bahan_baku.'</b>
+                                            </div>
+                                            <div class="col text-right">
+                                                <small class="text-danger att-alert">
+                                                    <em class="ni ni-alert mr-1"></em>Berat Karung Kurang dari Ketentuan Karung!
+                                                </small>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -4327,6 +4333,11 @@ class UltravioletController extends Controller
                                         <div class="row mb-2">
                                             <div class="col">
                                                 Produk Bahan Baku UV : <b>'.$viewPrintAllNotUltravioletLabel->produk_bahan_baku.'</b>
+                                            </div>
+                                            <div class="col text-right">
+                                                <small class="text-danger att-alert-not-uv">
+                                                    <em class="ni ni-alert mr-1"></em>Berat Karung Kurang dari Ketentuan Karung!
+                                                </small>
                                             </div>
                                         </div>
                                         <div class="row">
