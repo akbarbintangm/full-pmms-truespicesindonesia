@@ -184,7 +184,7 @@ class ShipmentDetailController extends Controller
                 ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                 ->where('shipment_details.id_shipment', $id)
-                ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', 'shipment_details.id', 'shipment_details.status', 'shipment_details.id_plug_sample_detail', 'shipment_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
+                ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', 'shipment_details.id', 'shipment_details.id_shipment', 'shipment_details.status', 'shipment_details.id_plug_sample_detail', 'shipment_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
             return Datatables::of($dataDetailShipment)
                 ->addIndexColumn()
                 /* ->addColumn('check', function ($row) {
@@ -194,6 +194,7 @@ class ShipmentDetailController extends Controller
                 }) */
                 ->addColumn('pallet', function ($row) {
                     $dataDetailShipment['id'] = $row->id;
+                    $dataDetailShipment['id_pallet_production'] = $row->id_pallet_production;
                     $dataDetailShipment['pallet_code'] = $row->pallet_code;
                     return view('components.warehouse.shipment.detail.pallet', $dataDetailShipment);
                 })
@@ -268,6 +269,7 @@ class ShipmentDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
                     ->where('plug_sample_details.label_sample_barcode', $barcode)
+                    ->where('authority_product_details.status_sack',1)
                     ->where('authority_product_details.status', 1)
                     ->select('authority_product_details.*')
                     ->first();
@@ -490,6 +492,7 @@ class ShipmentDetailController extends Controller
                                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                                     ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                    ->whereNot('racking_details.status', 1)
                                     ->update([
                                         'racking_details.status' => 2,
                                         'racking_details.updated_by' => Auth::user()->id,
@@ -515,7 +518,7 @@ class ShipmentDetailController extends Controller
                                 return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                             }
                         } elseif ($getDataAuthorityProductDetail) {
-                            if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id_authority_product_detail == null) {
+                            if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
                                 $addDetailShipment = DB::table('shipment_details')->insertGetId([
                                     'id_shipment' => $getDataShipment->id,
                                     'id_authority_product' => null,
@@ -540,15 +543,15 @@ class ShipmentDetailController extends Controller
                                     'id_shipment' => $getDataShipment->id,
                                     'id_authority_product' => $getDataAuthorityProductDetail->id_authority_product,
                                     'id_authority_product_detail' => $getDataAuthorityProductDetail->id,
-                                    'id_racking' => $getDataRackingDetail->id_racking,
-                                    'id_racking_detail' => $getDataRackingDetail->id_racking_detail,
+                                    'id_racking' => $getDataAuthorityProductDetail->id_racking,
+                                    'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
                                     'id_rapid_test' => null,
                                     'id_rapid_test_detail' => null,
-                                    'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
-                                    'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
+                                    'id_plug_sample' => $getDataAuthorityProductDetail->id_plug_sample,
+                                    'id_plug_sample_detail' => $getDataAuthorityProductDetail->id_plug_sample_detail,
+                                    'id_metal_detector' => $getDataAuthorityProductDetail->id_metal_detector,
+                                    'id_metal_detector_detail' => $getDataAuthorityProductDetail->id_metal_detector_detail,
+                                    'id_ultraviolet' => $getDataAuthorityProductDetail->id_ultraviolet,
                                     'status' => 0,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -589,9 +592,9 @@ class ShipmentDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Sampel tidak ditemukan!']);
                         }
-                    } else if ($countDataGoods1 == $dataGoods1->total_product_1 || $countDataGoods2 == $dataGoods2->total_product_2 || $countDataGoods3 == $dataGoods3->total_product_3 || $countDataGoods4 == $dataGoods4->total_product_4 || $countDataGoods5 == $dataGoods5->total_product_5 || $countDataGoods6 == $dataGoods6->total_product_6 || $countDataGoods7 == $dataGoods7->total_product_7 || $countDataGoods8 == $dataGoods8->total_product_8 || $countDataGoods9 == $dataGoods9->total_product_9 || $countDataGoods10 == $dataGoods10->total_product_10) {
+                    } elseif ($countDataGoods1 == $dataGoods1->total_product_1 || $countDataGoods2 == $dataGoods2->total_product_2 || $countDataGoods3 == $dataGoods3->total_product_3 || $countDataGoods4 == $dataGoods4->total_product_4 || $countDataGoods5 == $dataGoods5->total_product_5 || $countDataGoods6 == $dataGoods6->total_product_6 || $countDataGoods7 == $dataGoods7->total_product_7 || $countDataGoods8 == $dataGoods8->total_product_8 || $countDataGoods9 == $dataGoods9->total_product_9 || $countDataGoods10 == $dataGoods10->total_product_10) {
                         return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
-                    } else if ($countDataGoods1 >= $dataGoods1->total_product_1 || $countDataGoods2 >= $dataGoods2->total_product_2 || $countDataGoods3 >= $dataGoods3->total_product_3 || $countDataGoods4 >= $dataGoods4->total_product_4 || $countDataGoods5 >= $dataGoods5->total_product_5 || $countDataGoods6 >= $dataGoods6->total_product_6 || $countDataGoods7 >= $dataGoods7->total_product_7 || $countDataGoods8 >= $dataGoods8->total_product_8 || $countDataGoods9 >= $dataGoods9->total_product_9 || $countDataGoods10 >= $dataGoods10->total_product_10) {
+                    } elseif ($countDataGoods1 >= $dataGoods1->total_product_1 || $countDataGoods2 >= $dataGoods2->total_product_2 || $countDataGoods3 >= $dataGoods3->total_product_3 || $countDataGoods4 >= $dataGoods4->total_product_4 || $countDataGoods5 >= $dataGoods5->total_product_5 || $countDataGoods6 >= $dataGoods6->total_product_6 || $countDataGoods7 >= $dataGoods7->total_product_7 || $countDataGoods8 >= $dataGoods8->total_product_8 || $countDataGoods9 >= $dataGoods9->total_product_9 || $countDataGoods10 >= $dataGoods10->total_product_10) {
                         return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
@@ -614,9 +617,12 @@ class ShipmentDetailController extends Controller
             if ($pid != null) {
                 $updateAuthorityProductInShipment = DB::table('authority_product_details')
                     ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                    ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->where('pallet_productions.id', $pid)
                     ->where('rackings.id_pallet_production', $pid)
+                    ->where('racking_details.id_pallet_production', $pid)
+                    ->where('authority_product_details.status_sack',1)
                     ->where('authority_product_details.status', 1)
                     ->update([
                         'authority_product_details.status' => 0,
@@ -628,6 +634,7 @@ class ShipmentDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->where('pallet_productions.id', $pid)
                     ->where('rackings.id_pallet_production', $pid)
+                    ->where('racking_details.id_pallet_production', $pid)
                     ->where('racking_details.status', 2)
                     ->update([
                         'racking_details.status' => 0,

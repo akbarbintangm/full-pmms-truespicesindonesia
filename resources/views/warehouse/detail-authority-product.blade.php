@@ -432,7 +432,7 @@
                 var barcode = $('.input-scan-authority-product').val();
                 var barcode_length = $('.input-scan-authority-product').val().length;
                 if (barcode != '' || barcode_length != 0) {
-                    var url_barcode = '';
+                    var url_barcode = '{{ route('add-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
                     $.ajax({
                         url: url_barcode,
                         type: 'GET',
@@ -524,7 +524,7 @@
             });
             $(document).on('click', '.button-save-status-authority-product', function(e) {
                 e.preventDefault();
-                var status = $('.select-status-authority-product').val();
+                var status_sack = $('.select-status-authority-product').val();
                 var url = '{{ route('update-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
                 Swal.fire({
                     title: 'Update Status',
@@ -543,7 +543,7 @@
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
-                                status: status,
+                                status_sack: status_sack,
                             },
                             async: true,
                             dataType: 'json',
@@ -577,7 +577,7 @@
                                         toast: true
                                     });
                                     $('.select-status-authority-product').attr('disabled', 'disabled');
-                                    $(this).removeClass('button-save-status-authority-product').addClass('button-undo-status-authority-product').html('<em class="ni ni-undo"></em>');
+                                    $('.button-save-status-authority-product').removeClass('button-save-status-authority-product').addClass('button-undo-status-authority-product').html('<em class="ni ni-undo"></em>');
                                     //success.play();
                                     //clearconsole();
                                 }
@@ -593,7 +593,7 @@
             $(document).on('click', '.button-undo-status-authority-product', function(e) {
                 e.preventDefault();
                 $('.select-status-authority-product').removeAttr('disabled', 'disabled').html('<option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option><option value="0">Tidak Lolos</option><option value="1">Lolos</option>');
-                $(this).removeClass('button-undo-status-authority-product').addClass('button-save-status-authority-product').html('<em class="ni ni-check"></em>');
+                $('.button-undo-status-authority-product').removeClass('button-undo-status-authority-product').addClass('button-save-status-authority-product').html('<em class="ni ni-check"></em>');
             });
             $(document).on('click', '.button-racking-authority-product', function(e) {
                 e.preventDefault();
@@ -602,7 +602,7 @@
                 var racking = [];
                 $('.checker:checked').each(function(e) {
                     pallet.push($(this).data('id'));
-                    racking.push($(this).data('racking'));
+                    racking.push($(this).data('rack'));
                 });
                 var url_move_authority_product = "{{ route('save-racking-detail-authority-product', [':id', ':pid', ':rid']) }}";
                 separator = '-';
@@ -848,5 +848,4 @@
             });
         });
     </script>
-@endsection
 @endsection

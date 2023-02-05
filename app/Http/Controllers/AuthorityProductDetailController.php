@@ -211,28 +211,6 @@ class AuthorityProductDetailController extends Controller
                     $dataDetailAuthorityProduct['id_pallet_production'] = $row->id_pallet_production;
                     $dataDetailAuthorityProduct['id_racking'] = $row->id_racking;
                     // $dataDetailAuthorityProduct['id_plug_sample_detail'] = $row->id_plug_sample_detail;
-                    /* $checkFirstIDPallet = DB::table('authority_product_details')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
-                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                        ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                        ->where('authority_product_details.id_authority_product', $row->id_authority_product)
-                        ->where('racking_details.id_pallet_production', $row->id_pallet_production)
-                        ->where('authority_product_details.id', $row->id)
-                        ->select('racking_details.id_pallet_production')
-                        ->count();
-                    $checkCountIDPallet = DB::table('authority_product_details')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
-                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                        ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                        ->where('authority_product_details.id_authority_product', $row->id_authority_product)
-                        ->where('racking_details.id_pallet_production', $row->id_pallet_production)
-                        ->select('racking_details.id_pallet_production')
-                        ->count();
-                    if ($checkFirstIDPallet == 1) {
-                        return view('components.warehouse.authority-product.detail.check', $dataDetailAuthorityProduct);
-                    } elseif ($checkCountIDPallet >= 2) {
-                        return null;
-                    } */
                     return view('components.warehouse.authority-product.detail.check', $dataDetailAuthorityProduct);
                 })
                 ->addColumn('pallet', function ($row) {
@@ -293,7 +271,125 @@ class AuthorityProductDetailController extends Controller
 
     public function add_detail_authority_product(Request $request, $id)
     {
-        
+        if ($request->ajax()) {
+            $barcode = Str::upper(Str::squish($request['barcode']));
+            if ($barcode != null || !$barcode || $barcode != '') {
+                $getDataAuthorityProduct = DB::table('authority_products')
+                    ->where('id', $id)
+                    ->select('*')
+                    ->first();
+                $getActiveRackingDetail = DB::table('racking_details')
+                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                    //->where('plug_sample_details.label_sample_barcode', $barcode)
+                    ->where('pallet_productions.pallet_code_barcode', $barcode)
+                    ->where('racking_details.status', 1)
+                    ->select('racking_details.*')
+                    ->first();
+                $getLabelDataSampleDetail = DB::table('pallet_productions')
+                    ->where('pallet_code_barcode', $barcode)
+                    ->select('*')
+                    ->first();
+                if (!$getLabelDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada Pallet tidak ditemukan!']);
+                } elseif ($getActiveRackingDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada OKKPD Sudah ada!']);
+                } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail) {
+                    $getDataRackingDetail = DB::table('racking_details')
+                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                        ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                        // ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('pallet_productions.pallet_code_barcode', $barcode)
+                        ->where('racking_details.status', 0)
+                        ->whereNotIn('racking_details.status', [1, 2])
+                        ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
+                        ->get();
+                    if ($getDataRackingDetail) {
+                        foreach ($getDataRackingDetail as $key => $getDataRackingDetail) {
+                            if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                $addDetailAuthorityProduct = DB::table('authority_product_details')->insertGetId([
+                                    'id_authority_product' => $getDataAuthorityProduct->id,
+                                    'id_racking' => $getDataRackingDetail->id_racking,
+                                    'id_racking_detail' => $getDataRackingDetail->id,
+                                    'id_rapid_test' => null,
+                                    'id_rapid_test_detail' => null,
+                                    'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
+                                    'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
+                                    'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
+                                    'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
+                                    'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
+                                    'status' => 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                            } else {
+                                $addDetailAuthorityProduct = DB::table('authority_product_details')->insertGetId([
+                                    'id_authority_product' => $getDataAuthorityProduct->id,
+                                    'id_racking' => $getDataRackingDetail->id_racking,
+                                    'id_racking_detail' => $getDataRackingDetail->id,
+                                    'id_rapid_test' => $getDataRackingDetail->id_rapid_test,
+                                    'id_rapid_test_detail' => $getDataRackingDetail->id_rapid_test_detail,
+                                    'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
+                                    'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
+                                    'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
+                                    'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
+                                    'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
+                                    'status' => 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                            }
+                        }
+                        if ($addDetailAuthorityProduct) {
+                            $updateDetailSample = DB::table('racking_details')
+                                ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+                                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                // ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                ->where('pallet_productions.pallet_code_barcode', $barcode)
+                                ->whereNot('racking_details.status', 2)
+                                ->update([
+                                    'racking_details.status' => 1,
+                                    'racking_details.updated_by' => Auth::user()->id,
+                                    'racking_details.updated_at' => Carbon::now(),
+                                ]);
+                            if ($updateDetailSample) {
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Add Detail Authority Product from Racking',
+                                    'content_history' => 'Tambah Detail OKKPD dari Racking Berhasil - ' . $getDataRackingDetail->pallet_code,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                                return json_encode(['code' => 1, 'message' => 'Input Scan OKKPD dari Racking ' . $getDataRackingDetail->pallet_code . ' berhasil!']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                            }
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Pallet tidak ditemukan!']);
+                    }
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD tidak boleh kosong!']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 
     public function update_detail_authority_product(Request $request, $id)
@@ -329,10 +425,10 @@ class AuthorityProductDetailController extends Controller
                     ]);
                     return json_encode(['code' => 1, 'message' => 'Update Status Semua Sak Detail OKKPD - Status: ' . $sackStatus . ' berhasil!']);
                 } else {
-                    return json_encode(['code' => 1, 'message' => 'Update Status Semua Sak Detail OKKPD gagal!']);
+                    return json_encode(['code' => 0, 'message' => 'Update Status Semua Sak Detail OKKPD gagal! Atau check lagi jika data di Shipment!']);
                 }
             } else {
-                return json_encode(['code' => 1, 'message' => 'Input Status Semua Sak Detail OKKPD Tidak Boleh Kosong!']);
+                return json_encode(['code' => 0, 'message' => 'Input Status Semua Sak Detail OKKPD Tidak Boleh Kosong!']);
             }
         } else {
             return redirect()

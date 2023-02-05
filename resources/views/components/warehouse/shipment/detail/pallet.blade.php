@@ -1,1 +1,1 @@
-<span class="badge badge-secondary text-secondary badge-md bg-transparent"><em class="ni ni-layer-fill mr-1"></em>{{ $pallet_code }}</span>
+<span class="badge-pallet-{{ $id_pallet_production }} badge badge-secondary text-secondary badge-md bg-transparent" id="badge-pallet-{{ $id_pallet_production }}"><em class="ni ni-layer-fill mr-1"></em>{{ $pallet_code }}</span>
