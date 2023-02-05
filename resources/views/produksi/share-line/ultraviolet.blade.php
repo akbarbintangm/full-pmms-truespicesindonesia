@@ -2957,6 +2957,7 @@
                                 $('.print-finish').append(value.elements);
                                 $('.sack-select').select2();
                                 $('.att-alert').hide();
+                                $('.button-save').addClass('disabled');
                             });
                             reloadTableFinish();
                             reloadTableRejectProduct();
@@ -3042,10 +3043,12 @@
                 var total_residual = total_weights % sack_select;
                 if (sack_select >= total_weights) {
                     $(this).closest('.loop-print-finish').find('.att-alert').show();
+                    $('.button-save').addClass('disabled');
                 } else {
 
                     $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack);
                     $(this).closest('.loop-print-finish').find('.att-alert').hide();
+                    $('.button-save').removeClass('disabled');
                     $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
                     $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights);
                     $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
@@ -3070,28 +3073,30 @@
                 e.preventDefault();
                 /* var sid = $(this).closest('.loop-print-not-ultraviolet').data('id');
                 var data_label = $(this).closest('.loop-print-not-ultraviolet').data('label'); */
-                var total_weights = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
+                var total_weights_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
                         '.total-weights-not-ultraviolet')
                     .html()) || 0;
-                var sack_select = $('.sack-select-not-ultraviolet').select2();
+                var sack_select_not_uv = $('.sack-select-not-ultraviolet').select2();
 
-                var total_sack = parseInt($(this).closest('.loop-print-not-ultraviolet').find(
+                var total_sack_not_uv = parseInt($(this).closest('.loop-print-not-ultraviolet').find(
                     '.total-sack-not-ultraviolet').val());
                 var residual_quotient = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
                     '.residual-quotient-not-ultraviolet').html()) || 0;
 
-                var new_total_sack = ~~(total_weights / sack_select);
-                var total_residual = total_weights % sack_select;
-                if (sack_select >= total_weights) {
+                var new_total_sack_not_uv = ~~(total_weights_not_uv / sack_select_not_uv);
+                var total_residual_not_uv = total_weights_not_uv % sack_select_not_uv;
+                if (sack_select_not_uv >= total_weights_not_uv) {
                     $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').show();
+                    $('.button-save-not-ultraviolet').addClass('disabled');
                 } else {
-                    $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack);
+                    $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv);
                     $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').hide()
-                    $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual);
-                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights);
-                    $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select);
-                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack);
-                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual);
+                    $('.button-save-not-ultraviolet').removeClass('disabled');
+                    $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual_not_uv);
                 }
             });
             $(document).on('keyup', '.code-product-not-ultraviolet', function() {
@@ -3190,6 +3195,7 @@
                             $.each(data.elements, function(index, value) {
                                 $('.print-not-ultraviolet').append(value.elements);
                                 $('.sack-select-not-ultraviolet').select2();
+                                $('.button-save-not-ultraviolet').addClass('disabled');
                                 $('.att-alert-not-uv').hide();
 
                             });

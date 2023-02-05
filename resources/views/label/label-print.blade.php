@@ -1188,6 +1188,32 @@
                     toast: true
                 });
             });
+            $(document).ready(function() {
+                $('.button-save-label').prop('disabled', true);
+                $('.button-update-label').prop('disabled', true);
+
+                function btnAddEnabled() {
+                    var buttonDisabled = $('#bbSelect').val().trim() === '' || $('#supSelect').val().trim() === '' || $('#inPO').val().trim() === '' || $('#berat_estimasi').val().trim() === '';
+                    $('.button-save-label').prop('disabled', buttonDisabled);
+                }
+
+                function btnUpdateEnabled() {
+                    var buttonDisabled = $('#bbSelectUpdate').val().trim() === '' || $('#supSelectUpdate').val().trim() === '' || $('#inPOUpdate').val().trim() === '' || $('#berat_estimasi_update').val().trim() === '';
+                    $('.button-update-label').prop('disabled', buttonDisabled);
+                }
+
+                // keyup form add
+                $('#bbSelect').on('change', btnAddEnabled);
+                $('#supSelect').on('change', btnAddEnabled);
+                $('#inPO').on('keyup', btnAddEnabled);
+                $('#berat_estimasi').on('keyup', btnAddEnabled);
+
+                // keyup form update
+                $('#bbSelectUpdate').on('change', btnUpdateEnabled);
+                $('#supSelectUpdate').on('change', btnUpdateEnabled);
+                $('#inPOUpdate').on('keyup', btnUpdateEnabled);
+                $('#berat_estimasi_update').on('keyup', btnUpdateEnabled);
+            });
         });
     </script>
 @endsection

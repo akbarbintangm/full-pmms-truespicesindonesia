@@ -1101,6 +1101,30 @@
                     toast: true
                 });
             });
+            $(document).ready(function() {
+                $('.button-save-transfer').prop('disabled', true);
+                $('.button-update-transfer').prop('disabled', true);
+
+                function btnAddEnabled() {
+                    var buttonDisabled = $('#label').val().trim() === '' || $('#shift').val().trim() === '' || $('#jumlah_permintaan').val().trim() === '';
+                    $('.button-save-transfer').prop('disabled', buttonDisabled);
+                }
+
+                function btnUpdateEnabled() {
+                    var buttonDisabled = $('#label_update').val().trim() === '' || $('#shift_update').val().trim() === '' || $('#jumlah_permintaan_update').val().trim() === '';
+                    $('.button-update-transfer').prop('disabled', buttonDisabled);
+                }
+
+                // keyup form add
+                $('#label').on('change', btnAddEnabled);
+                $('#shift').on('change', btnAddEnabled);
+                $('#jumlah_permintaan').on('keyup', btnAddEnabled);
+
+                // keyup form update
+                $('#label_update').on('change', btnUpdateEnabled);
+                $('#shift_update').on('change', btnUpdateEnabled);
+                $('#jumlah_permintaan_update').on('keyup', btnUpdateEnabled);
+            });
         });
     </script>
 @endsection
