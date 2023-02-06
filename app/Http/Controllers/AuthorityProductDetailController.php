@@ -128,7 +128,7 @@ class AuthorityProductDetailController extends Controller
         }
     }
 
-    public function save_racking_detail_authority_product(Request $request, $id)
+    public function save_racking_detail_authority_product(Request $request, $id, $pid, $rid)
     {
         if ($request->ajax()) {
             $palletData = str_replace('-', ',', $pid);
@@ -139,7 +139,7 @@ class AuthorityProductDetailController extends Controller
             $checkRequestDataRack = $request['data_rack'];
             $rackingForm = $request['racking'];
             if ($checkRequestDataPallet != null || $checkRequestDataRack != null || $rackingForm != null) {
-                foreach ($arrayPalletData as $key => $arrayPalletData) {
+                //foreach ($arrayPalletData as $key => $arrayPalletData) {
                     $getPalletAuthorityProduct = DB::table('pallet_productions')
                         ->where('id', $palletData)
                         ->select('*')
@@ -154,8 +154,8 @@ class AuthorityProductDetailController extends Controller
                         ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                         ->where('authority_product_details.id_authority_product', $id)
-                        ->where('racking_details.id_pallet_production', $arrayPalletData)
-                        //->where('racking_details.id_racking', $arrayRackData[$key])
+                        ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
+                        ->whereIn('racking_details.id_racking', $arrayRackData)
                         ->select('authority_product_details.*')
                         ->get();
                     if ($getDataDetailAuthorityProduct) {
@@ -218,8 +218,8 @@ class AuthorityProductDetailController extends Controller
                             ]);
                             $deleteDataDetailAuthorityProduct = DB::table('authority_product_details')
                                 ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                                ->where('racking_details.id_pallet_production', $arrayPalletData)
-                                //->where('racking_details.id_racking', $arrayRackData[$key])
+                                ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
+                                ->where('racking_details.id_racking', $arrayRackData[$key])
                                 ->update([
                                     'authority_product_details.status_move' => 1,
                                     'authority_product_details.updated_by' => Auth::user()->id,
@@ -227,10 +227,10 @@ class AuthorityProductDetailController extends Controller
                                 ]);
                         }
                     }
-                }
-                return json_encode(['code' => 1, 'message' => 'Hapus OKKPD berhasil!']);
+                //}
+                return json_encode(['code' => 1, 'message' => 'Pindah OKKPD berhasil!']);
             } else {
-                return json_encode(['code' => 0, 'message' => 'Hapus OKKPD gagal!']);
+                return json_encode(['code' => 0, 'message' => 'Pindah OKKPD gagal!']);
             }
         } else {
             return redirect()
@@ -497,7 +497,7 @@ class AuthorityProductDetailController extends Controller
                 foreach ($arrayPalletData as $key => $arrayPalletData) {
                     $updateRackinginAuthorityProduct = DB::table('racking_details')
                         ->where('id_pallet_production', $arrayPalletData)
-                        //->where('id_racking', $arrayRackData[$key])
+                        ->where('id_racking', $arrayRackData)
                         ->where('status', 1)
                         ->update([
                             'status' => 0,
@@ -511,13 +511,13 @@ class AuthorityProductDetailController extends Controller
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                         ->where('authority_product_details.id_authority_product', $id)
                         ->where('racking_details.id_pallet_production', $arrayPalletData)
-                        //->where('racking_details.id_racking', $arrayRackData[$key])
-                        ->select('pallet_productions.pallet_code', 'rackings_details.id_racking', 'racking_details.id_pallet_production', 'authority_product_details.id_authority_product', 'authority_product_details.id', 'authority_product_details.status', 'authority_product_details.status_sack', 'authority_product_details.status_move', 'authority_product_details.id_plug_sample_detail', 'authority_product_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel')
+                        ->where('racking_details.id_racking', $arrayRackData)
+                        ->select('pallet_productions.pallet_code')
                         ->first();
                     if ($updateRackinginAuthorityProduct) {
                         DB::table('histories')->insert([
                             'name_history' => 'Delete Detail Authority Product',
-                            'content_history' => 'Hapus Detail OKKPD Berhasil - ' . $getDataDetailAuthorityProduct->label_sample,
+                            'content_history' => 'Hapus Detail OKKPD Berhasil - ' . $getDataDetailAuthorityProduct->pallet_code,
                             'alert_history' => 'danger',
                             'action_history' => 'trash',
                             'status' => 1,
@@ -529,7 +529,7 @@ class AuthorityProductDetailController extends Controller
                         $deleteDataDetailAuthorityProduct = DB::table('authority_product_details')
                             ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                             ->where('racking_details.id_pallet_production', $arrayPalletData)
-                            //->where('racking_details.id_racking', $arrayRackData[$key])
+                            ->where('racking_details.id_racking', $arrayRackData)
                             ->delete();
                     }
                 }
@@ -561,7 +561,7 @@ class AuthorityProductDetailController extends Controller
             if ($updateDataAuthorityProduct) {
                 DB::table('histories')->insert([
                     'name_history' => 'Finish Authority Product',
-                    'content_history' => 'Finish OKKPD Berhasil - ' . $getDataAuthorityProduct->date_shipment . ' - ' . $getDataAuthorityProduct->reference_number . ' - ' . $getDataAuthorityProduct->passport_number,
+                    'content_history' => 'Finish OKKPD Berhasil - ' . $getDataAuthorityProduct->date_authority_product,
                     'alert_history' => 'success',
                     'action_history' => 'check',
                     'status' => 1,
