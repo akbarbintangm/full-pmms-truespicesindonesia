@@ -597,7 +597,7 @@
             });
             $(document).on('click', '.button-racking-authority-product', function(e) {
                 e.preventDefault();
-                var racking = $('.racking-select').val();
+                var racking_from = $('.racking-select').val();
                 var pallet = [];
                 var racking = [];
                 $('.checker:checked').each(function(e) {
@@ -630,7 +630,7 @@
                                 id: id,
                                 data_pallet: new_pallet,
                                 data_racking: new_racking,
-                                racking: racking,
+                                racking: racking_from,
                             },
                             async: true,
                             dataType: 'json',
@@ -682,7 +682,7 @@
                 var racking = [];
                 $('.checker:checked').each(function(e) {
                     pallet.push($(this).data('id'));
-                    racking.push($(this).data('racking'));
+                    racking.push($(this).data('rack'));
                 });
                 var url_destroy_authority_product = "{{ route('destroy-detail-authority-product', [':id', ':pid', ':rid']) }}";
                 separator = '-';

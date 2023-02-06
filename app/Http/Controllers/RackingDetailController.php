@@ -565,14 +565,14 @@ class RackingDetailController extends Controller
             $updatePalletProductionCode = DB::table('pallet_productions')
                 ->where('id', $getDataRacking->id_pallet_production)
                 ->update([
-                    'status_rapid_test' => 1,
+                    'status_racking' => 1,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now(),
                 ]);
             $updatePalletWarehouseCode = DB::table('pallet_warehouses')
                 ->where('id', $getDataRacking->id_pallet_warehouse)
                 ->update([
-                    'status_rapid_test' => 1,
+                    'status_racking' => 1,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now(),
                 ]);

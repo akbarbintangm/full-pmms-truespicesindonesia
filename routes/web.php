@@ -576,7 +576,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/{id}/detail-racking/pallet', 'get_new_pallet_racking')->name('new-pallet-racking');
         Route::get('/racking/{id}/detail-racking/count', 'get_count_detail_racking')->name('count-detail-racking');
         Route::get('/racking/{id}/detail-racking/all', 'all_detail_racking')->name('all-detail-racking');
-        Route::get('/racking/{id}/detail-racking/finish', 'get_finish_detail_racking')->name('finish-detail-racking');
+        Route::get('/racking/{id}/detail-racking/finish', 'finish_detail_racking')->name('finish-detail-racking');
         Route::get('/racking/{id}/detail-racking/add', 'add_detail_racking')->name('add-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/update', 'update_detail_racking')->name('update-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/reset', 'reset_detail_racking')->name('reset-detail-racking');
