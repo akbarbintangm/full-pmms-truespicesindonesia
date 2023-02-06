@@ -574,6 +574,15 @@
                     <div class="col-xxl-12">
                         <div class="card card-preview">
                             <div class="card-inner">
+                                <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                    <div class="alert-text">
+                                        <h6>Attention</h6>
+                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Pastikan data yang disimpan adalah <strong style="font-style: italic">data final</strong>.</small> <br>
+                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Data yang telah disimpan
+                                            <strong style="font-style: italic">tidak dapat dihapus</strong></small>
+
+                                    </div>
+                                </div>
                                 <ul class="nav nav-tabs">
                                     <li class="nav-item">
                                         <a class="nav-link active tab-sh-finish-toggler" data-toggle="tab" href="#tab-sh-finish">Finish Goods</a>

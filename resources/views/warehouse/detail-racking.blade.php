@@ -622,7 +622,7 @@
                 var url_finish_racking = '{{ route('finish-detail-racking', ['id' => $dataRacking->id]) }}';
                 var url_back_racking = '{{ route('racking') }}';
                 Swal.fire({
-                    title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
+                    title: 'Apakah Anda ingin mengakhiri Racking ini?',
                     showDenyButton: true,
                     confirmButtonText: 'Akhiri',
                     denyButtonText: 'Tidak',
