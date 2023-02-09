@@ -474,7 +474,11 @@ class ReportController extends Controller
 
     public function authority_product_reports(Request $request)
     {
-        $printExcel = (new AuthorityProductReports())->download('Laporan OKKPD.xlsx');
+        $dataAuthorityProduct = DB::table('authority_products')
+            ->select('authority_products.*')
+            ->where('authority_products.id', $request['id'])
+            ->first();
+        $printExcel = (new AuthorityProductReports())->id($request['id'])->download('Laporan OKKPD - ' . date('d-m-Y', strtotime($dataAuthorityProduct->date_authority_product)) . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }

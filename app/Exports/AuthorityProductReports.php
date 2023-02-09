@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class AuthorityProductReports implements FromView, WithStyles
+class AuthorityProductReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
 
@@ -35,79 +35,29 @@ class AuthorityProductReports implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        $sheet
-            ->getStyle('A1')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('18');
-        $sheet
-            ->getStyle('A2')
-            ->getFont()
-            ->setBold(false)
-            ->setSize('14');
-        $sheet
-            ->getStyle('A4')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('14');
-        $sheet
-            ->getStyle('A6')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A7')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A8')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A9')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('A12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('B12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('C12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        $sheet
-            ->getStyle('D12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
-        // Column Table
-        $sheet
-            ->getStyle('E12')
-            ->getFont()
-            ->setBold(true)
-            ->setSize('12');
+        $sheet->getColumnDimension('A')->setWidth(13);
+        $sheet->getColumnDimension('E')->setWidth(13);
+        $sheet->getColumnDimension('I')->setWidth(13);
+
+        $sheet->getColumnDimension('D')->setWidth(1);
+        $sheet->getColumnDimension('H')->setWidth(1);
+
         // Table TTD
-        foreach (range('A', 'E') as $column) {
+        foreach (range('B', 'C') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        foreach (range('F', 'G') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        foreach (range('J', 'K') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         // set judul sheet
-        $dataRacking = DB::table('rackings')
-            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-            ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
-            ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
-            ->where('rackings.id', $this->id)
+        $dataAuthorityProduct = DB::table('authority_products')
+            ->select('authority_products.*')
+            ->where('authority_products.id', $this->id)
             ->first();
-        $sheet->setTitle('Racking ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code . ' (' . date('d-m-Y', strtotime($dataRacking->date_movement)) . ')');
+        $sheet->setTitle('OKKPD (' . date('d-m-Y', strtotime($dataAuthorityProduct->date_authority_product)) . ')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -119,8 +69,22 @@ class AuthorityProductReports implements FromView, WithStyles
         return $sheet;
     }
 
+    public function drawings()
+    {
+        $drawing = new Drawing();
+        $drawing->setName('Logo');
+        $drawing->setDescription('TrueSpices Indonesia');
+        $drawing->setPath(public_path('lib/images/logo-a.png'));
+        $drawing->setHeight(70);
+        $drawing->setCoordinates('A1');
+        $drawing->setOffsetX(0.7);
+        $drawing->setOffsetY(0.6);
+
+        return $drawing;
+    }
+
     public function view(): View
     {
-        return view('report.authority-product');
+        return view('report.authority-product-report');
     }
 }

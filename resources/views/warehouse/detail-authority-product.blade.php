@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    OKKPD
+    OKKPD [{{ date('d-m-Y', strtotime($dataAuthorityProduct->date_authority_product)) }}]
 @endsection
 
 @section('body')
@@ -54,7 +54,7 @@
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="btn btn-secondary text-white" data-target="#print-perpallet" data-toggle="modal"><em class="icon ni ni-printer mr-2">
+                                                            <a class="btn btn-secondary text-white" data-target="#print-okkpd" data-toggle="modal"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -71,7 +71,7 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y') }}
+                                                        <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="my-3">
@@ -217,11 +217,11 @@
         </div>
         @include('layouts.footer')
     </div>
-    <div class="modal fade" id="print-perpallet">
+    <div class="modal fade" id="print-okkpd">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Laporan Racking</h5>
+                    <h5 class="modal-title">Laporan OKKPD</h5>
                     <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -229,7 +229,7 @@
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label">Cetak Laporan Racking <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>[ IA-1 - P/105 ]</span>
+                            <label class="form-label">Cetak Laporan OKKPD <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-calendar mr-1"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}</span>
                                 ini?</label>
                         </div>
                         <div class="row text-right">
