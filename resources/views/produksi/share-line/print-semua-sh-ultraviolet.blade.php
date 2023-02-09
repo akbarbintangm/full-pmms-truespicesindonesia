@@ -67,7 +67,7 @@
                 <div class="card-label">
                     <small class="good-name">{{ $dataReturnLabel->produk_bahan_baku }}</small><br>
                     @if ($dataReturnLabel->ketentuan_karung != null)
-                        <small class="lot-number">{{ $dataReturnLabel->ketentuan_karung }} Kg</small>
+                        <small class="lot-number">{{ number_format($dataReturnLabel->ketentuan_karung,0) }} Kg</small>
                     @else
                         <small class="lot-number">.</small>
                     @endif
