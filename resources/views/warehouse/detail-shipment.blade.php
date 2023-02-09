@@ -189,7 +189,7 @@
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label">Cetak Laporan Shipment <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>[ IA-1 - P/105 ]</span>
+                            <label class="form-label">Cetak Laporan Shipment <span class="badge badge-dim bg-transparent p-1"><em class="ni ni-file-check mr-1"></em>{{ $dataShipment->passport_number }}</span>
                                 ini?</label>
                         </div>
                         <div class="row text-right">
@@ -446,7 +446,7 @@
                 e.preventDefault;
                 var sid = $(this).data('id');
                 var pid = $(this).data('id-pallet');
-                var url_shipment = '{{route('destroy-detail-shipment', ['id' => $dataShipment->id])}}';
+                var url_shipment = '{{ route('destroy-detail-shipment', ['id' => $dataShipment->id]) }}';
                 url_shipment = url_shipment.replace(':sid', sid);
                 Swal.fire({
                     title: 'Delete Row',

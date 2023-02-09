@@ -486,7 +486,11 @@ class ReportController extends Controller
 
     public function shipments_report(Request $request)
     {
-        $printExcel = (new ShipmentsReports())->download('Laporan Shipments.xlsx');
+        $dataShipment = DB::table('shipments')
+            ->select('shipments.*')
+            ->where('shipments.id', $request['id'])
+            ->first();
+        $printExcel = (new ShipmentsReports())->id($request['id'])->download('Laporan Shipment ' . $dataShipment->passport_number . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
