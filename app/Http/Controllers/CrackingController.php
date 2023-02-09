@@ -318,7 +318,7 @@ class CrackingController extends Controller
                     'berat_sak_tf_cracking' => $getDetailTransfer->berat_sak_tf,
                     'berat_bruto_cracking' => $getDetailTransfer->berat_bruto_tf,
                     'berat_netto_cracking' => $getDetailTransfer->berat_bersih,
-                    'susut_cracking' => $getDetailTransfer->susut,
+                    'susut_cracking' => 0,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
