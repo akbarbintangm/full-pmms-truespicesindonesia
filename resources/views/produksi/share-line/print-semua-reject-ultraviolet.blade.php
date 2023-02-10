@@ -39,6 +39,7 @@
             font-size: 4mm;
             font-weight: 500;
             line-height: 10mm;
+            padding: 3mm 0;
 
         }
 
@@ -66,7 +67,7 @@
                     <small class="good-name">{{ $printAllRejectLabel->produk_bahan_baku }}</small>
                     <hr>
                     <small class="lot-number"><b>Lot Number :</b> {{ $printAllRejectLabel->label_ultraviolet }}</small>
-                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.3, 70) !!}</div>
+                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.0, 70) !!}</div>
                 </div>
             </section>
         @endforeach

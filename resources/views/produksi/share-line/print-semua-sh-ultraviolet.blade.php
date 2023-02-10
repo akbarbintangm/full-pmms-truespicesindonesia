@@ -40,6 +40,7 @@
             font-size: 4mm;
             font-weight: 500;
             line-height: 6.5mm;
+            padding: 3mm 0;
 
         }
 
@@ -73,7 +74,7 @@
                     @endif
                     <hr>
                     <small class="lot-number"><b>Lot Number :</b> {{ $dataReturnLabel->label_ultraviolet }}</small>
-                    <div class="code">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.3, 70) !!}</div>
+                    <div class="code">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.0, 70) !!}</div>
                 </div>
             </section>
         @endforeach
