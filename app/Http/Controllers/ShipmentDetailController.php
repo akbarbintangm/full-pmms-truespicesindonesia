@@ -269,7 +269,7 @@ class ShipmentDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
                     ->where('plug_sample_details.label_sample_barcode', $barcode)
-                    ->where('authority_product_details.status_sack',1)
+                    ->where('authority_product_details.status_sack', 1)
                     ->where('authority_product_details.status', 1)
                     ->select('authority_product_details.*')
                     ->first();
@@ -282,6 +282,24 @@ class ShipmentDetailController extends Controller
                 } elseif ($getActiveRackingDetail || $getActiveAuthorityProductDetail) {
                     return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada Shipment Sudah ada!']);
                 } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail || !$getActiveAuthorityProductDetail) {
+                    $getDataRackingDetail = DB::table('racking_details')
+                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('racking_details.status', 0)
+                        ->whereNotIn('racking_details.status', [1, 2])
+                        ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
+                        ->first();
+                    $getDataAuthorityProductDetail = DB::table('authority_product_details')
+                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('authority_product_details.status_sack', 1)
+                        ->where('authority_product_details.status', 0)
+                        ->select('authority_product_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
+                        ->first();
                     $dataGoods1 = DB::table('shipments')
                         ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_1')
                         ->select('shipments.*', 'ultraviolets.label_ultraviolet')
@@ -339,7 +357,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "%$getNameLabelGoods1[0].$getNameLabelGoods1[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "$getNameLabelGoods1[1]%")
                             ->count();
                     } elseif ($dataGoods2) {
                         $replaceLabel2 = str_replace(['/'], '.', $dataGoods2->label_ultraviolet);
@@ -426,24 +444,6 @@ class ShipmentDetailController extends Controller
                         return json_encode(['code' => 0, 'message' => 'Input Scan Tidak Sesuai Daftar Produk!']);
                     }
                     if ($countDataGoods1 <= $dataGoods1->total_product_1 || $countDataGoods2 <= $dataGoods2->total_product_2 || $countDataGoods3 <= $dataGoods3->total_product_3 || $countDataGoods4 <= $dataGoods4->total_product_4 || $countDataGoods5 <= $dataGoods5->total_product_5 || $countDataGoods6 <= $dataGoods6->total_product_6 || $countDataGoods7 <= $dataGoods7->total_product_7 || $countDataGoods8 <= $dataGoods8->total_product_8 || $countDataGoods9 <= $dataGoods9->total_product_9 || $countDataGoods10 <= $dataGoods10->total_product_10) {
-                        $getDataRackingDetail = DB::table('racking_details')
-                            ->join('rackings', 'rackings.id', 'racking_details.id_racking')
-                            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                            ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                            ->where('plug_sample_details.label_sample_barcode', $barcode)
-                            ->where('racking_details.status', 0)
-                            ->whereNotIn('racking_details.status', [1, 2])
-                            ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
-                            ->first();
-                        $getDataAuthorityProductDetail = DB::table('authority_product_details')
-                            ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                            ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
-                            ->where('plug_sample_details.label_sample_barcode', $barcode)
-                            ->where('authority_product_details.status', 0)
-                            ->whereNot('authority_product_details.status', 1)
-                            ->select('authority_product_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
-                            ->first();
                         if ($getDataRackingDetail) {
                             if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
                                 $addDetailShipment = DB::table('shipment_details')->insertGetId([
@@ -622,7 +622,7 @@ class ShipmentDetailController extends Controller
                     ->where('pallet_productions.id', $pid)
                     ->where('rackings.id_pallet_production', $pid)
                     ->where('racking_details.id_pallet_production', $pid)
-                    ->where('authority_product_details.status_sack',1)
+                    ->where('authority_product_details.status_sack', 1)
                     ->where('authority_product_details.status', 1)
                     ->update([
                         'authority_product_details.status' => 0,

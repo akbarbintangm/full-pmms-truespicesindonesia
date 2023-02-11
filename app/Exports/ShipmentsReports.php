@@ -38,7 +38,6 @@ class ShipmentsReports implements FromView, WithStyles
         $sheet->getColumnDimension('A')->setWidth(13);
         $sheet->getColumnDimension('E')->setWidth(13);
         $sheet->getColumnDimension('I')->setWidth(13);
-
         $sheet->getColumnDimension('D')->setWidth(1);
         $sheet->getColumnDimension('H')->setWidth(1);
 
@@ -79,7 +78,6 @@ class ShipmentsReports implements FromView, WithStyles
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
-
         return $drawing;
     }
 

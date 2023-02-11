@@ -108,7 +108,6 @@
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
-
                 </tr>
                 <tr>
                     <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>

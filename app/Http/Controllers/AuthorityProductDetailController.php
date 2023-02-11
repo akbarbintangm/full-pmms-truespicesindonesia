@@ -60,10 +60,11 @@ class AuthorityProductDetailController extends Controller
     {
         if ($request->ajax()) {
             $countTotalPalletAuthorityProduct = DB::table('authority_product_details')
-                ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                ->select('racking_details.id_pallet_production')
-                ->where('authority_product_details.id_authority_product', $id)
-                ->groupBy('racking_details.id_pallet_production')
+                ->select('id_racking')
+                ->where('id_authority_product', $id)
+                ->groupBy('id_racking')
+                ->groupBy('id_metal_detector')
+                ->groupBy('id_plug_sample')
                 ->count();
             if ($countTotalPalletAuthorityProduct) {
                 return json_encode(['code' => 1, 'count' => $countTotalPalletAuthorityProduct]);
@@ -140,93 +141,93 @@ class AuthorityProductDetailController extends Controller
             $rackingForm = $request['racking'];
             if ($checkRequestDataPallet != null || $checkRequestDataRack != null || $rackingForm != null) {
                 //foreach ($arrayPalletData as $key => $arrayPalletData) {
-                    $getPalletAuthorityProduct = DB::table('pallet_productions')
-                        ->where('id', $palletData)
-                        ->select('*')
-                        ->first();
-                    $getDataRackingFromRequest = DB::table('rackings')
-                        ->where('id', $rackingForm)
-                        ->select('*')
-                        ->first();
-                    $getDataDetailAuthorityProduct = DB::table('authority_product_details')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
-                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                        ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                        ->where('authority_product_details.id_authority_product', $id)
-                        ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
-                        ->whereIn('racking_details.id_racking', $arrayRackData)
-                        ->select('authority_product_details.*')
-                        ->get();
-                    if ($getDataDetailAuthorityProduct) {
-                        foreach ($getDataDetailAuthorityProduct as $key => $getDataDetailAuthorityProduct) {
-                            if ($getDataDetailAuthorityProduct->id_rapid_test != null || $getDataDetailAuthorityProduct->id_rapid_test_detail != null) {
-                                $createAuthorityProductInRacking = DB::table('racking_details')->insert([
-                                    'id_pallet_production' => $getDataRackingFromRequest->id_pallet_production,
-                                    'id_pallet_warehouse' => $getDataRackingFromRequest->id_pallet_warehouse,
-                                    'id_racking' => $rackingForm,
-                                    'id_rapid_test' => null,
-                                    'id_rapid_test_detail' => null,
-                                    'id_plug_sample' => $getDataDetailAuthorityProduct->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataDetailAuthorityProduct->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataDetailAuthorityProduct->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataDetailAuthorityProduct->id,
-                                    'id_ultraviolet' => $getDataDetailAuthorityProduct->id_ultraviolet,
-                                    'status_sack' => null,
-                                    'status_merge' => null,
-                                    'id_merger_from_pallet' => null,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            } else {
-                                $createAuthorityProductInRacking = DB::table('racking_details')->insert([
-                                    'id_pallet_production' => $getDataRackingFromRequest->id_pallet_production,
-                                    'id_pallet_warehouse' => $getDataRackingFromRequest->id_pallet_warehouse,
-                                    'id_racking' => $rackingForm,
-                                    'id_rapid_test' => $getDataDetailAuthorityProduct->rapid_test,
-                                    'id_rapid_test_detail' => $getDataDetailAuthorityProduct->rapid_test_detail,
-                                    'id_plug_sample' => $getDataDetailAuthorityProduct->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataDetailAuthorityProduct->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataDetailAuthorityProduct->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataDetailAuthorityProduct->id,
-                                    'id_ultraviolet' => $getDataDetailAuthorityProduct->id_ultraviolet,
-                                    'status_sack' => null,
-                                    'status_merge' => null,
-                                    'id_merger_from_pallet' => null,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            }
-                        }
-                        if ($createAuthorityProductInRacking) {
-                            DB::table('histories')->insert([
-                                'name_history' => 'Move Detail Authority Product',
-                                'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - ' . $getPalletAuthorityProduct->pallet_code,
-                                'alert_history' => 'warning',
-                                'action_history' => 'arrow-right',
-                                'status' => 1,
+                $getPalletAuthorityProduct = DB::table('pallet_productions')
+                    ->where('id', $palletData)
+                    ->select('*')
+                    ->first();
+                $getDataRackingFromRequest = DB::table('rackings')
+                    ->where('id', $rackingForm)
+                    ->select('*')
+                    ->first();
+                $getDataDetailAuthorityProduct = DB::table('authority_product_details')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                    ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                    ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                    ->where('authority_product_details.id_authority_product', $id)
+                    ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
+                    ->whereIn('racking_details.id_racking', $arrayRackData)
+                    ->select('authority_product_details.*')
+                    ->get();
+                if ($getDataDetailAuthorityProduct) {
+                    foreach ($getDataDetailAuthorityProduct as $key => $getDataDetailAuthorityProduct) {
+                        if ($getDataDetailAuthorityProduct->id_rapid_test != null || $getDataDetailAuthorityProduct->id_rapid_test_detail != null) {
+                            $createAuthorityProductInRacking = DB::table('racking_details')->insert([
+                                'id_pallet_production' => $getDataRackingFromRequest->id_pallet_production,
+                                'id_pallet_warehouse' => $getDataRackingFromRequest->id_pallet_warehouse,
+                                'id_racking' => $rackingForm,
+                                'id_rapid_test' => null,
+                                'id_rapid_test_detail' => null,
+                                'id_plug_sample' => $getDataDetailAuthorityProduct->id_plug_sample,
+                                'id_plug_sample_detail' => $getDataDetailAuthorityProduct->id_plug_sample_detail,
+                                'id_metal_detector' => $getDataDetailAuthorityProduct->id_metal_detector,
+                                'id_metal_detector_detail' => $getDataDetailAuthorityProduct->id,
+                                'id_ultraviolet' => $getDataDetailAuthorityProduct->id_ultraviolet,
+                                'status_sack' => null,
+                                'status_merge' => null,
+                                'id_merger_from_pallet' => null,
+                                'status' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            $deleteDataDetailAuthorityProduct = DB::table('authority_product_details')
-                                ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                                ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
-                                ->where('racking_details.id_racking', $arrayRackData[$key])
-                                ->update([
-                                    'authority_product_details.status_move' => 1,
-                                    'authority_product_details.updated_by' => Auth::user()->id,
-                                    'authority_product_details.updated_at' => Carbon::now(),
-                                ]);
+                        } else {
+                            $createAuthorityProductInRacking = DB::table('racking_details')->insert([
+                                'id_pallet_production' => $getDataRackingFromRequest->id_pallet_production,
+                                'id_pallet_warehouse' => $getDataRackingFromRequest->id_pallet_warehouse,
+                                'id_racking' => $rackingForm,
+                                'id_rapid_test' => $getDataDetailAuthorityProduct->rapid_test,
+                                'id_rapid_test_detail' => $getDataDetailAuthorityProduct->rapid_test_detail,
+                                'id_plug_sample' => $getDataDetailAuthorityProduct->id_plug_sample,
+                                'id_plug_sample_detail' => $getDataDetailAuthorityProduct->id_plug_sample_detail,
+                                'id_metal_detector' => $getDataDetailAuthorityProduct->id_metal_detector,
+                                'id_metal_detector_detail' => $getDataDetailAuthorityProduct->id,
+                                'id_ultraviolet' => $getDataDetailAuthorityProduct->id_ultraviolet,
+                                'status_sack' => null,
+                                'status_merge' => null,
+                                'id_merger_from_pallet' => null,
+                                'status' => 0,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
                         }
                     }
+                    if ($createAuthorityProductInRacking) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Move Detail Authority Product',
+                            'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - ' . $getPalletAuthorityProduct->pallet_code,
+                            'alert_history' => 'warning',
+                            'action_history' => 'arrow-right',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        $deleteDataDetailAuthorityProduct = DB::table('authority_product_details')
+                            ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                            ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
+                            ->where('racking_details.id_racking', $arrayRackData[$key])
+                            ->update([
+                                'authority_product_details.status_move' => 1,
+                                'authority_product_details.updated_by' => Auth::user()->id,
+                                'authority_product_details.updated_at' => Carbon::now(),
+                            ]);
+                    }
+                }
                 //}
                 return json_encode(['code' => 1, 'message' => 'Pindah OKKPD berhasil!']);
             } else {

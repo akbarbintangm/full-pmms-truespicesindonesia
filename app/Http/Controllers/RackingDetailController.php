@@ -551,7 +551,7 @@ class RackingDetailController extends Controller
         if ($request->ajax()) {
             $getDataRacking = DB::table('rackings')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                 ->select('rackings.*', 'pallet_productions.pallet_code as pallet_code', 'pallet_warehouses.pallet_code as rack_code')
                 ->where('rackings.id', $id)
                 ->first();

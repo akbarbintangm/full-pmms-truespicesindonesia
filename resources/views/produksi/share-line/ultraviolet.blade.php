@@ -3073,16 +3073,10 @@
                 e.preventDefault();
                 /* var sid = $(this).closest('.loop-print-not-ultraviolet').data('id');
                 var data_label = $(this).closest('.loop-print-not-ultraviolet').data('label'); */
-                var total_weights_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
-                        '.total-weights-not-ultraviolet')
-                    .html()) || 0;
-                var sack_select_not_uv = $('.sack-select-not-ultraviolet').select2();
-
-                var total_sack_not_uv = parseInt($(this).closest('.loop-print-not-ultraviolet').find(
-                    '.total-sack-not-ultraviolet').val());
-                var residual_quotient = parseFloat($(this).closest('.loop-print-not-ultraviolet').find(
-                    '.residual-quotient-not-ultraviolet').html()) || 0;
-
+                var total_weights_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find('.total-weights-not-ultraviolet').html()) || 0;
+                var sack_select_not_uv = $('.sack-select-not-ultraviolet').val();
+                var total_sack_not_uv = parseInt($(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val());
+                var residual_quotient_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html()) || 0;
                 var new_total_sack_not_uv = ~~(total_weights_not_uv / sack_select_not_uv);
                 var total_residual_not_uv = total_weights_not_uv % sack_select_not_uv;
                 if (sack_select_not_uv >= total_weights_not_uv) {
@@ -3102,11 +3096,9 @@
             $(document).on('keyup', '.code-product-not-ultraviolet', function() {
                 /* var sid = $(this).closest('.loop-print-not-ultraviolet').data('id');
                 var data_label = $(this).closest('.loop-print-not-ultraviolet').data('label'); */
-                var first_label_barcode = $(this).closest('.loop-print-not-ultraviolet').find(
-                    '.data-label-finish').html();
+                var first_label_barcode = $(this).closest('.loop-print-not-ultraviolet').find('.data-label-finish').html();
                 var label_product = $(this).val().toUpperCase();
-                var last_label_barcode = $(this).closest('.loop-print-not-ultraviolet').find(
-                    '.last-code-label').html();
+                var last_label_barcode = $(this).closest('.loop-print-not-ultraviolet').find('.last-code-label').html();
                 var all_barcode = first_label_barcode + label_product + last_label_barcode;
                 $(this).closest('.loop-print-not-ultraviolet').find('.code-label').html(label_product);
                 $(this).closest('.loop-print-not-ultraviolet').attr('data-label', all_barcode);
@@ -3197,7 +3189,6 @@
                                 $('.sack-select-not-ultraviolet').select2();
                                 $('.button-save-not-ultraviolet').addClass('disabled');
                                 $('.att-alert-not-uv').hide();
-
                             });
                             reloadTableFinish();
                             reloadTableRejectProduct();
@@ -3205,8 +3196,7 @@
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             $('.table-transfer').DataTable().ajax.reload(null, false);
-                            $('.table-not-ultraviolet-complete').DataTable().ajax.reload(null,
-                                false);
+                            $('.table-not-ultraviolet-complete').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();

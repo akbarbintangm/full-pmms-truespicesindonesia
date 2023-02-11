@@ -75,21 +75,7 @@ class RackingController extends Controller
                 ->get();
             $countTotalRacking = null;
             foreach ($dataRackingDetails as $key => $dataRackingDetails) {
-                if ($dataRackingDetails->id_rapid_test_detail != null) {
-                    $dataRapidDetails = DB::table('rapid_test_details')
-                        ->join('racking_details', 'racking_details.id_rapid_test_detail', 'rapid_test_details.id')
-                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
-                        ->where('rapid_test_details.id', $dataRackingDetails->id_rapid_test_detail)
-                        ->where('rackings.status', 0)
-                        ->select('rapid_test_details.*')
-                        ->first();
-                    if ($dataRapidDetails->sack_weight_after_reprocess != null) {
-                        $countTotalRacking += $dataRapidDetails->sack_weight_after_reprocess;
-                    } else {
-                        $countTotalRacking += $dataRapidDetails->sack_weight;
-                    }
-                } else {
+                if ($dataRackingDetails->id_rapid_test_detail == null || $dataRackingDetails->id_rapid_test == null) {
                     $countTotalRacking += DB::table('plug_sample_details')
                         ->join('racking_details', 'racking_details.id_plug_sample_detail', 'plug_sample_details.id')
                         ->join('rackings', 'rackings.id', 'racking_details.id_racking')
@@ -97,6 +83,25 @@ class RackingController extends Controller
                         ->where('rackings.status', 0)
                         ->pluck('plug_sample_details.hasil_sampel')
                         ->first();
+                } else {
+                    $dataRapidDetails = DB::table('rapid_test_details')
+                        ->join('racking_details', 'racking_details.id_rapid_test_detail', 'rapid_test_details.id')
+                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                        ->where('rapid_test_details.id', $dataRackingDetails->id_rapid_test_detail)
+                        ->where('rapid_test_details.id_rapid_test', $dataRackingDetails->id_rapid_test)
+                        ->where('rackings.status', 0)
+                        ->select('rapid_test_details.*')
+                        ->first();
+                    if ($dataRapidDetails) {
+                        if ($dataRapidDetails->sack_weight_after_reprocess == null || $dataRapidDetails->sack_weight_after_reprocess == '') {
+                            $countTotalRacking += $dataRapidDetails->sack_weight;
+                        } else {
+                            $countTotalRacking += $dataRapidDetails->sack_weight_after_reprocess;
+                        }
+                    } else {
+                        $countTotalRacking += 0;
+                    }
                 }
             }
             if ($countTotalRacking) {
@@ -180,11 +185,12 @@ class RackingController extends Controller
     public function get_search_racking(Request $request)
     {
         if ($request->ajax()) {
-            $dataLabel = Str::squish(Str::upper($request['data_label']));
+            $dataLabelRequest = $request['data_label'];
+            $dataLabel = Str::squish(Str::upper($dataLabelRequest));
             $explodedDataLabel = str_replace(['.'], '', $dataLabel);
             $dataArrayDetailRacking = [];
             $dataArrayDetailRacking = array_fill_keys(array_keys($dataArrayDetailRacking), 0);
-            if ($dataLabel != null || $dataLabel != '' || $dataLabel != ' ') {
+            if ($dataLabelRequest != null || $dataLabelRequest != '' || $dataLabelRequest != ' ' || $dataLabelRequest != '%20') {
                 $dataDetailRacking = DB::table('racking_details')
                     ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                     ->join('users as users1', 'users1.id', 'rackings.created_by')

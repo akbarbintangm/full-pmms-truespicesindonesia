@@ -1763,19 +1763,11 @@ class UltravioletController extends Controller
                         ';
                     }
                     if ($dataNotUVUltraviolet->label_ultraviolet != null || $dataNotUVUltraviolet->label_ultraviolet_barcode != null) {
-                        if ($dataNotUVUltraviolet->status_sample == '0') {
-                            $save = '
-                                <button data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" id="not-ultraviolet-printed-button-' . $dataNotUVUltraviolet->id . '" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
-                                    <em class="icon ni ni-printer"></em>
-                                </button>
-                            ';
-                        } else {
-                            $save = '
-                                <button class="text-light not-ultraviolet-print btn btn-md btn-primary mb-3 text-right btn-block btn-disabled disabled" disabled>
-                                    <em class="icon ni ni-check"></em>
-                                </button>
-                            ';
-                        }
+                        $save = '
+                            <button data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" id="not-ultraviolet-printed-button-' . $dataNotUVUltraviolet->id . '" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
+                                <em class="icon ni ni-printer"></em>
+                            </button>
+                        ';
                     } else {
                         $save = '
                             <button data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" id="not-ultraviolet-print-button-' . $dataNotUVUltraviolet->id . '" class="text-light btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
@@ -4045,7 +4037,7 @@ class UltravioletController extends Controller
                                                 <h3>
                                                     <em class="icon ni ni-scan mr-2"></em><b class="total-weights">' . $totalWeights . '</b> Kg
                                                 </h3>
-                                                
+
                                             </div>
                                         </div>
                                         <div class="row mb-2">
@@ -4073,6 +4065,8 @@ class UltravioletController extends Controller
                                                     <div class="form-control-wrap">
                                                         <select class="form-select form-control sack-select" id="sack-select-' . $idLoop . '" data-search="on">
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
+                                                            <optgroup label="Tanpa Karung"></optgroup>
+                                                            <option value="0">0 Kg</option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
                                                             <optgroup label="Nutmeg Fruit"></optgroup>
@@ -4355,6 +4349,8 @@ class UltravioletController extends Controller
                                                     <div class="form-control-wrap">
                                                         <select class="form-select form-control sack-select-not-ultraviolet" id="sack-select-not-ultraviolet-' . $idLoop . '" data-search="on">
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
+                                                            <optgroup label="Tanpa Karung"></optgroup>
+                                                            <option value="0">0 Kg</option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
                                                             <optgroup label="Nutmeg Fruit"></optgroup>
