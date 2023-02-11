@@ -218,10 +218,17 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 'total_goods' => $dataGoods10->total_product_10,
             ]);
         }
+        $getCodePalletOfDetailShipment = DB::table('racking_details')
+            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
+            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+            ->select('pallet_productions.pallet_code')
+            ->where('shipment_details.id_shipment', $this->id)
+            ->groupBy('racking_details.id_pallet_production')
+            ->get();
         $getDataPalletOfDetailShipment = DB::table('racking_details')
             ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code', 'pallet_productions.id')
+            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
@@ -235,31 +242,56 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
-        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
-        if ($getCountDataPalletOfDetailShipment <= 3 || $getCountDataPalletOfDetailShipment == 3) {
-            foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
-                array_push($dataShipmentDetailPalletBatch, [
-                    'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
-                ]);
-                $getDataDetailShipmentByPallet = DB::table('shipment_details')
-                    ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                    ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
-                    ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-                    ->select('plug_sample_details.label_sample')
-                    ->where('shipment_details.id_shipment', $this->id)
-                    ->where('racking_details.id_pallet_production', $getDataPalletOfDetailShipment->id)
-                    ->get();
-                foreach($getDataDetailShipmentByPallet as $key => $getDataDetailShipmentByPallet) {
-                    array_push($dataShipmentDetail, [
-                        'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
-                    ]);
-                }
-            }
-        } elseif (($getCountDataPalletOfDetailShipment >= 3 && $getCountDataPalletOfDetailShipment <= 6) || $getCountDataPalletOfDetailShipment == 6) {
-        } elseif (($getCountDataPalletOfDetailShipment >= 6 && $getCountDataPalletOfDetailShipment <= 9) || $getCountDataPalletOfDetailShipment == 9) {
-        } elseif (($getCountDataPalletOfDetailShipment >= 9 && $getCountDataPalletOfDetailShipment <= 12) || $getCountDataPalletOfDetailShipment == 12) {
-        } elseif (($getCountDataPalletOfDetailShipment >= 12 && $getCountDataPalletOfDetailShipment <= 15) || $getCountDataPalletOfDetailShipment == 15) {
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), /* $getDataShipment->row_excel */ 0);
+        $maxCountPalletArray = 0;
+        foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
+            array_push($dataShipmentDetailPalletBatch, [
+                'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
+                'pallet_key' => $key,
+                'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
+            ]);
+            /* $countPalletArray = count($key);
+            if ($countPalletArray > $maxCountPalletArray) {
+                $maxCountPalletArray = $countPalletArray;
+            } */
         }
+        $numberKey = 0;
+        foreach ($dataShipmentDetailPalletBatch as $key => $dataShipmentDetailPalletBatchValue) {
+            $getDataDetailShipmentByPallet = DB::table('shipment_details')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
+                ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
+                ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
+                ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+                ->select('plug_sample_details.label_sample')
+                ->where('rackings.id_pallet_production', $dataShipmentDetailPalletBatchValue['id_batch'])
+                ->where('racking_details.id_pallet_production', $dataShipmentDetailPalletBatchValue['id_batch'])
+                ->where('pallet_productions.id', $dataShipmentDetailPalletBatchValue['id_batch'])
+                ->where('shipment_details.id_shipment', $this->id)
+                ->get();
+            foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {
+                array_push($dataShipmentDetail, [
+                    'key' => $numberKey++,
+                    'label_key' => $keys,
+                    'pallet_key' => $key,
+                    'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
+                    'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
+                ]);
+            }
+        }
+        $dataFinalShipmentDetail = [];
+        $dataFinalShipmentDetail = array_fill_keys(array_keys($dataFinalShipmentDetail), 0);
+        /* foreach ($dataShipmentDetailPalletBatch as $key => $dataShipmentDetailPalletBatchFinal) {
+            array_push($dataFinalShipmentDetail, [
+                $dataShipmentDetailPalletBatchFinal['name_pallet_batch'] => 'Pallet ke ' . $key+1,
+                //'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
+            ]);
+        } */
+        /* foreach ($dataShipmentDetail as $key => $dataShipmentDetailFinal) {
+            array_push($dataFinalShipmentDetail, [
+                $dataShipmentDetailFinal['name_pallet_batch'] => 'Pallet ke ' . $key+1,
+                'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
+            ]);
+        } */
         $getDataShipmentDetail = DB::table('shipment_details')
             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
             ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
@@ -270,11 +302,15 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         return view('report.shipment-report', [
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
+            'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
             'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
             'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
             'dataShipmentDetail' => $dataShipmentDetail,
-        ])->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
-        ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
-        ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
+            'dataFinalShipmentDetail' => $dataFinalShipmentDetail,
+        ])
+            ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
+            ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
+            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true))
+            ->with('dataFinalShipmentDetail', json_encode($dataFinalShipmentDetail, true));
     }
 }
