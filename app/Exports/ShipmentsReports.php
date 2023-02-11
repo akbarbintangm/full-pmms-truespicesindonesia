@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ShipmentsReports implements FromView, WithStyles
+class ShipmentsReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
 
@@ -235,11 +235,10 @@ class ShipmentsReports implements FromView, WithStyles
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         if ($getCountDataPalletOfDetailShipment <= 3 || $getCountDataPalletOfDetailShipment == 3) {
-            foreach($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
+            foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
                 array_push($dataShipmentDetailPalletBatch, [
                     'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
                 ]);
-
             }
         } elseif (($getCountDataPalletOfDetailShipment >= 3 && $getCountDataPalletOfDetailShipment <= 6) || $getCountDataPalletOfDetailShipment == 6) {
         } elseif (($getCountDataPalletOfDetailShipment >= 6 && $getCountDataPalletOfDetailShipment <= 9) || $getCountDataPalletOfDetailShipment == 9) {

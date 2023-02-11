@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ShipmentsTemplateReports implements FromView, WithStyles
+class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
 
