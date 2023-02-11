@@ -24,7 +24,8 @@ use App\Exports\RapidTestMainReports;
 use App\Exports\RapidTestReprocessReports;
 use App\Exports\RackingReports;
 use App\Exports\AuthorityProductReports;
-use App\Exports\ShipmentReports;
+use App\Exports\ShipmentsReports;
+use App\Exports\ShipmentsTemplateReports;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -491,6 +492,18 @@ class ReportController extends Controller
             ->where('shipments.id', $request['id'])
             ->first();
         $printExcel = (new ShipmentsReports())->id($request['id'])->download('Laporan Shipment ' . $dataShipment->passport_number . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function shipments_template_report(Request $request)
+    {
+        $dataShipment = DB::table('shipments')
+            ->select('shipments.*')
+            ->where('shipments.id', $request['id'])
+            ->first();
+        $printExcel = (new ShipmentsTemplateReports())->id($request['id'])->download('Laporan Template Shipment ' . $dataShipment->passport_number . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }

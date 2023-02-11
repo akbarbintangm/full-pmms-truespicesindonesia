@@ -357,7 +357,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "$getNameLabelGoods1[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "%$getNameLabelGoods1[0].$getNameLabelGoods1[1]%")
                             ->count();
                     } elseif ($dataGoods2) {
                         $replaceLabel2 = str_replace(['/'], '.', $dataGoods2->label_ultraviolet);

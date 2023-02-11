@@ -40,7 +40,6 @@ class ShipmentsReports implements FromView, WithStyles
         $sheet->getColumnDimension('I')->setWidth(13);
         $sheet->getColumnDimension('D')->setWidth(1);
         $sheet->getColumnDimension('H')->setWidth(1);
-
         // Table TTD
         foreach (range('B', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
@@ -56,7 +55,7 @@ class ShipmentsReports implements FromView, WithStyles
             ->select('shipments.*')
             ->where('shipments.id', $this->id)
             ->first();
-        $sheet->setTitle('Shipment (' . date('d-m-Y', strtotime($dataAuthorityProduct->passport_number)) . ')');
+        $sheet->setTitle('Shipment (' . $dataAuthorityProduct->passport_number . ')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -83,6 +82,183 @@ class ShipmentsReports implements FromView, WithStyles
 
     public function view(): View
     {
-        return view('report.shipment-report');
+        $getDataShipment = DB::table('shipments')
+            ->where('id', $this->id)
+            ->select('*')
+            ->first();
+        $dataShipmentGoods = [];
+        $dataShipmentGoods = array_fill_keys(array_keys($dataShipmentGoods), 0);
+        $dataGoods1 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_1')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods1) {
+            $replaceLabel1 = str_replace(['/'], '.', $dataGoods1->label_ultraviolet);
+            $getNameLabelGoods1 = explode('.', $replaceLabel1);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods1[1],
+                'total_goods' => $dataGoods1->total_product_1,
+            ]);
+        }
+        $dataGoods2 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_2')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods2) {
+            $replaceLabel2 = str_replace(['/'], '.', $dataGoods2->label_ultraviolet);
+            $getNameLabelGoods2 = explode('.', $replaceLabel2);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods2[1],
+                'total_goods' => $dataGoods2->total_product_2,
+            ]);
+        }
+        $dataGoods3 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_3')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods3) {
+            $replaceLabel3 = str_replace(['/'], '.', $dataGoods3->label_ultraviolet);
+            $getNameLabelGoods3 = explode('.', $replaceLabel3);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods3[1],
+                'total_goods' => $dataGoods3->total_product_3,
+            ]);
+        }
+        $dataGoods4 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_4')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods4) {
+            $replaceLabel4 = str_replace(['/'], '.', $dataGoods4->label_ultraviolet);
+            $getNameLabelGoods4 = explode('.', $replaceLabel4);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods4[1],
+                'total_goods' => $dataGoods4->total_product_4,
+            ]);
+        }
+        $dataGoods5 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_5')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods5) {
+            $replaceLabel5 = str_replace(['/'], '.', $dataGoods5->label_ultraviolet);
+            $getNameLabelGoods5 = explode('.', $replaceLabel5);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods5[1],
+                'total_goods' => $dataGoods5->total_product_5,
+            ]);
+        }
+        $dataGoods6 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_6')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods6) {
+            $replaceLabel6 = str_replace(['/'], '.', $dataGoods6->label_ultraviolet);
+            $getNameLabelGoods6 = explode('.', $replaceLabel6);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods6[1],
+                'total_goods' => $dataGoods6->total_product_6,
+            ]);
+        }
+        $dataGoods7 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_7')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods7) {
+            $replaceLabel7 = str_replace(['/'], '.', $dataGoods7->label_ultraviolet);
+            $getNameLabelGoods7 = explode('.', $replaceLabel7);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods7[1],
+                'total_goods' => $dataGoods7->total_product_7,
+            ]);
+        }
+        $dataGoods8 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_8')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods8) {
+            $replaceLabel8 = str_replace(['/'], '.', $dataGoods8->label_ultraviolet);
+            $getNameLabelGoods8 = explode('.', $replaceLabel8);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods8[1],
+                'total_goods' => $dataGoods8->total_product_8,
+            ]);
+        }
+        $dataGoods9 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_9')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods9) {
+            $replaceLabel9 = str_replace(['/'], '.', $dataGoods9->label_ultraviolet);
+            $getNameLabelGoods9 = explode('.', $replaceLabel9);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods9[1],
+                'total_goods' => $dataGoods9->total_product_9,
+            ]);
+        }
+        $dataGoods10 = DB::table('shipments')
+            ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_10')
+            ->select('shipments.*', 'ultraviolets.label_ultraviolet')
+            ->where('shipments.id', $this->id)
+            ->first();
+        if ($dataGoods10) {
+            $replaceLabel10 = str_replace(['/'], '.', $dataGoods10->label_ultraviolet);
+            $getNameLabelGoods10 = explode('.', $replaceLabel10);
+            array_push($dataShipmentGoods, [
+                'name_goods' => $getNameLabelGoods10[1],
+                'total_goods' => $dataGoods10->total_product_10,
+            ]);
+        }
+        $getDataPalletOfDetailShipment = DB::table('racking_details')
+            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
+            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+            ->select('pallet_productions.pallet_code')
+            ->where('shipment_details.id_shipment', $this->id)
+            ->groupBy('racking_details.id_pallet_production')
+            ->get();
+        $getCountDataPalletOfDetailShipment = DB::table('racking_details')
+            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
+            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+            ->select('racking_details.id_pallet_production')
+            ->where('shipment_details.id_shipment', $this->id)
+            ->groupBy('racking_details.id_pallet_production')
+            ->count();
+        $dataShipmentDetailPalletBatch = [];
+        $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
+        if ($getCountDataPalletOfDetailShipment <= 3 || $getCountDataPalletOfDetailShipment == 3) {
+            foreach($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
+                array_push($dataShipmentDetailPalletBatch, [
+                    'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
+                ]);
+
+            }
+        } elseif (($getCountDataPalletOfDetailShipment >= 3 && $getCountDataPalletOfDetailShipment <= 6) || $getCountDataPalletOfDetailShipment == 6) {
+        } elseif (($getCountDataPalletOfDetailShipment >= 6 && $getCountDataPalletOfDetailShipment <= 9) || $getCountDataPalletOfDetailShipment == 9) {
+        } elseif (($getCountDataPalletOfDetailShipment >= 9 && $getCountDataPalletOfDetailShipment <= 12) || $getCountDataPalletOfDetailShipment == 12) {
+        } elseif (($getCountDataPalletOfDetailShipment >= 12 && $getCountDataPalletOfDetailShipment <= 15) || $getCountDataPalletOfDetailShipment == 15) {
+        }
+        $getDataShipmentDetail = DB::table('shipment_details')
+            ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
+            ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
+            ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
+            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+            ->where('shipment_details.id_shipment', $this->id)
+            ->get();
+        $dataShipmentDetail = [];
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
+        return view('report.shipment-report', [
+            'dataShipmentGoods' => $dataShipmentGoods,
+            'getDataShipment' => $getDataShipment,
+            'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
+        ])->with('dataShipmentGoods', json_encode($dataShipmentGoods, true));
     }
 }
