@@ -221,7 +221,7 @@ class ShipmentsReports implements FromView, WithStyles
         $getDataPalletOfDetailShipment = DB::table('racking_details')
             ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code')
+            ->select('pallet_productions.pallet_code', 'pallet_productions.id')
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
@@ -234,12 +234,26 @@ class ShipmentsReports implements FromView, WithStyles
             ->count();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
+        $dataShipmentDetail = [];
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
         if ($getCountDataPalletOfDetailShipment <= 3 || $getCountDataPalletOfDetailShipment == 3) {
             foreach($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
                 array_push($dataShipmentDetailPalletBatch, [
                     'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
                 ]);
-
+                $getDataDetailShipmentByPallet = DB::table('shipment_details')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
+                    ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
+                    ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+                    ->select('plug_sample_details.label_sample')
+                    ->where('shipment_details.id_shipment', $this->id)
+                    ->where('racking_details.id_pallet_production', $getDataPalletOfDetailShipment->id)
+                    ->get();
+                foreach($getDataDetailShipmentByPallet as $key => $getDataDetailShipmentByPallet) {
+                    array_push($dataShipmentDetail, [
+                        'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
+                    ]);
+                }
             }
         } elseif (($getCountDataPalletOfDetailShipment >= 3 && $getCountDataPalletOfDetailShipment <= 6) || $getCountDataPalletOfDetailShipment == 6) {
         } elseif (($getCountDataPalletOfDetailShipment >= 6 && $getCountDataPalletOfDetailShipment <= 9) || $getCountDataPalletOfDetailShipment == 9) {
@@ -253,12 +267,14 @@ class ShipmentsReports implements FromView, WithStyles
             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
             ->where('shipment_details.id_shipment', $this->id)
             ->get();
-        $dataShipmentDetail = [];
-        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
         return view('report.shipment-report', [
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
             'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
-        ])->with('dataShipmentGoods', json_encode($dataShipmentGoods, true));
+            'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
+            'dataShipmentDetail' => $dataShipmentDetail,
+        ])->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
+        ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
+        ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
     }
 }

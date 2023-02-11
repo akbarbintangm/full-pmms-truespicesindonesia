@@ -95,9 +95,9 @@
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Pallet Number</th>
                     <td align="left" colspan="2" style="border: 1px solid #000000">:
-                        @foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment)
+                        {{-- @foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment)
                             {{ $getDataPalletOfDetailShipment->pallet_code }},
-                        @endforeach
+                        @endforeach --}}
                     </td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
@@ -122,36 +122,25 @@
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
                 </tr>
                 <tr>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 181</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th></th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 364</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th></th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 183</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatch)
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailPalletBatch->name_pallet_batch }}</th>
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th></th>
+                    @endforeach
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
-                    <th></th>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
-                    <th></th>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
-                </tr>
+                @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetail)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000">{{ $key + 1 }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetail->shipment_label }}</td>
+                        <td align="center" style="border: 1px solid #000000"></td>
+                        <th></th>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
-        
     </div>
     <div>
         <table>
