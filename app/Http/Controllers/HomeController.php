@@ -14,156 +14,206 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Kbs1\Abbreviations\HasAbbreviation;
 
 class HomeController extends Controller
 {
     public function index()
     {
         $initialsName = Auth::user()->name;
-        $name_array = explode(' ',trim($initialsName));
+        $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array)-1];
+        $lastName = $name_array[count($name_array) - 1];
         $checkIncomingCarousel = DB::table('labels')
-        ->where('labels.created_at', '>=', Carbon::now()->today())
-        ->first();
+            ->where('labels.created_at', '>=', Carbon::now()->today())
+            ->first();
         $checkProductivityCarousel = DB::table('share_lines')
-        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-        ->first();
+            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            ->first();
         $incomingCarousel = DB::table('labels')
-        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-        ->select(
-            'labels.*',
-            'raw_materials.nama_bahan_baku',
-            'raw_materials.kode_bahan_baku',
-            'suppliers.nama_supplier',
-            'suppliers.kode_supplier',
-            DB::raw("(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung"),
-            DB::raw("(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual"),
-            DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"),
-            DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer")
-        )
-        ->where('labels.created_at', '>=', Carbon::now()->today())
-        ->get();
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select('labels.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung'), DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"), DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer"))
+            ->where('labels.created_at', '>=', Carbon::now()->today())
+            ->get();
         $productivityCarousel = DB::table('share_lines')
-        ->join('labels', 'labels.id', 'share_lines.id_label')
-        ->join('productions', 'productions.id', 'share_lines.id_production')
-        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-        ->select(
-            'labels.label',
-            'share_lines.*',
-            'raw_materials.nama_bahan_baku',
-            'raw_materials.kode_bahan_baku',
-            'suppliers.nama_supplier',
-            'suppliers.kode_supplier',
-            DB::raw("(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung"),
-            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual"),
-            DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"),
-            DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject")
-        )
-        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-        ->get();
-        return view('home', compact(
-            'firstName',
-            'lastName',
-            'checkIncomingCarousel',
-            'checkProductivityCarousel',
-            'incomingCarousel',
-            'productivityCarousel'
-        ));
+            ->join('labels', 'labels.id', 'share_lines.id_label')
+            ->join('productions', 'productions.id', 'share_lines.id_production')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
+            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            ->get();
+        $rawCarousel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung'), DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_netto'), DB::raw('(SELECT SUM(label_details.berat_bruto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_bruto'))
+            ->get();
+        $finishCarousel = DB::table('share_lines')
+            ->join('productions', 'productions.id', 'share_lines.id_production')
+            ->join('labels', 'labels.id', 'share_lines.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('share_lines.id', 'labels.label', 'share_lines.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('(SELECT COUNT(ultraviolets.id_share_line) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_karung'), DB::raw('(SELECT SUM(ultraviolets.berat_netto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_netto'), DB::raw('(SELECT SUM(ultraviolets.berat_bruto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_bruto'))
+            ->get();
+        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'rawCarousel', 'finishCarousel'));
+    }
+
+    public function get_all_raw(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataHome = DB::table('labels')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku');
+            return Datatables::of($dataHome)
+                ->addIndexColumn()
+                ->addColumn('date', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['created_at'] = $row->created_at;
+                    return view('components.home.raw.date', $dataHome);
+                })
+                ->addColumn('raw', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataHome['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    return view('components.home.raw.bahan-baku', $dataHome);
+                })
+                ->addColumn('last_bruto', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['bruto'] = DB::table('label_details')
+                        ->where('id_label', $row->id)
+                        ->select('berat_bruto')
+                        ->sum('berat_bruto');
+                    return view('components.home.raw.last-bruto', $dataHome);
+                })
+                ->addColumn('last_netto', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['netto'] = DB::table('label_details')
+                        ->where('id_label', $row->id)
+                        ->select('berat_netto')
+                        ->sum('berat_netto');
+                    return view('components.home.raw.last-netto', $dataHome);
+                })
+                ->rawColumns(['date', 'raw', 'last_bruto', 'last_netto'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_finish(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataHome = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('labels', 'labels.id', 'share_lines.id_label')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('share_lines.id', 'share_lines.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku');
+            return Datatables::of($dataHome)
+                ->addIndexColumn()
+                ->addColumn('date', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['created_at'] = $row->created_at;
+                    return view('components.home.finish-y.date', $dataHome);
+                })
+                ->addColumn('raw', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataHome['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    return view('components.home.finish-y.bahan-baku', $dataHome);
+                })
+                ->addColumn('last_netto', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['netto'] = DB::table('ultraviolets')
+                        ->where('id_share_line', $row->id)
+                        ->select('berat_netto_ultraviolet')
+                        ->sum('berat_netto_ultraviolet');
+                    return view('components.home.finish-y.last-netto', $dataHome);
+                })
+                ->rawColumns(['date', 'raw', 'last_netto'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 
     public function get_all_production(Request $request)
     {
         if ($request->ajax()) {
             $dataHome = DB::table('share_lines')
-                ->join('shifts','shifts.id','share_lines.shift')
-                ->join('productions','productions.id','share_lines.id_production')
-                ->join('labels','labels.id','share_lines.id_label')
-                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
-                ->join('suppliers','suppliers.id','labels.id_supplier')
-                ->join('users as users1','users1.id','share_lines.created_by')
-                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
-                ->join('users as users_line','users_line.id','share_lines.id_user_line')
-                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
-                ->select(
-                    'share_lines.id',
-                    'share_lines.id_production',
-                    'share_lines.id_label',
-                    'labels.label',
-                    'raw_materials.kode_bahan_baku as kode_bahan_baku',
-                    'raw_materials.nama_bahan_baku as nama_bahan_baku',
-                    'suppliers.kode_supplier as kode_supplier',
-                    'suppliers.nama_supplier as nama_supplier',
-                    'share_lines.line',
-                    'users_leader.name as user_leader',
-                    'users_line.name as user_line',
-                    'users_supervisor.name as user_supervisor',
-                    'shifts.shift',
-                    'share_lines.status',
-                    'share_lines.created_at',
-                    'users1.name as created_by'
-                )
-                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                ;
+                ->join('shifts', 'shifts.id', 'share_lines.shift')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('labels', 'labels.id', 'share_lines.id_label')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+                ->join('users as users_leader', 'users_leader.id', 'share_lines.id_leader')
+                ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
+                ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
+                ->select('share_lines.id', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'raw_materials.kode_bahan_baku as kode_bahan_baku', 'raw_materials.nama_bahan_baku as nama_bahan_baku', 'suppliers.kode_supplier as kode_supplier', 'suppliers.nama_supplier as nama_supplier', 'share_lines.line', 'users_leader.name as user_leader', 'users_line.name as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->where('share_lines.created_at', '>=', Carbon::now()->today());
             return Datatables::of($dataHome)
-                    ->addIndexColumn()
-                    ->addColumn('label', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['label'] = $row->label;
-                        return view('components.home.label', $dataHome);
-                    })
-                    ->addColumn('bahan_baku', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['kode_bahan_baku'] = $row->kode_bahan_baku;
-                        $dataHome['nama_bahan_baku'] = $row->nama_bahan_baku;
-                        return view('components.home.bahan-baku', $dataHome);
-                    })
-                    ->addColumn('supplier', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['kode_supplier'] = $row->kode_supplier;
-                        $dataHome['nama_supplier'] = $row->nama_supplier;
-                        return view('components.home.supplier', $dataHome);
-                    })
-                    ->addColumn('line', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['line'] = $row->line;
-                        return view('components.home.line', $dataHome);
-                    })
-                    ->addColumn('leader', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['user_leader'] = $row->user_leader;
-                        return view('components.home.leader', $dataHome);
-                    })
-                    ->addColumn('shift', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['shift'] = $row->shift;
-                        return view('components.home.shift', $dataHome);
-                    })
-                    ->addColumn('supervisor', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['user_supervisor'] = $row->user_supervisor;
-                        return view('components.home.supervisor', $dataHome);
-                    })
-                    ->addColumn('keterangan', function($row){
-                        $dataHome['created_by'] = $row->created_by;
-                        $dataHome['created_at'] = $row->created_at;
-                        return view('components.home.date', $dataHome);
-                    })
-                    ->addColumn('action', function($row){
-                        $dataHome['id'] = $row->id;
-                        $dataHome['id_production'] = $row->id_production;
-                        $dataHome['id_label'] = $row->id_label;
-                        $dataHome['id_share_line'] = $row->id;
-                        return view('components.home.button-action', $dataHome);
-                    })
-                    ->rawColumns(['label','bahan_baku','supplier','line','leader','shift','supervisor','keterangan','action'])
-                    ->escapeColumns([])
-                    ->make();
+                ->addIndexColumn()
+                ->addColumn('label', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['label'] = $row->label;
+                    return view('components.home.production.label', $dataHome);
+                })
+                ->addColumn('bahan_baku', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataHome['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    return view('components.home.production.bahan-baku', $dataHome);
+                })
+                ->addColumn('supplier', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['kode_supplier'] = $row->kode_supplier;
+                    $dataHome['nama_supplier'] = $row->nama_supplier;
+                    return view('components.home.production.supplier', $dataHome);
+                })
+                ->addColumn('line', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['line'] = $row->line;
+                    return view('components.home.production.line', $dataHome);
+                })
+                ->addColumn('leader', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['user_leader'] = $row->user_leader;
+                    return view('components.home.production.leader', $dataHome);
+                })
+                ->addColumn('shift', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['shift'] = $row->shift;
+                    return view('components.home.production.shift', $dataHome);
+                })
+                ->addColumn('supervisor', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['user_supervisor'] = $row->user_supervisor;
+                    return view('components.home.production.supervisor', $dataHome);
+                })
+                ->addColumn('keterangan', function ($row) {
+                    $dataHome['created_by'] = $row->created_by;
+                    $dataHome['created_at'] = $row->created_at;
+                    return view('components.home.production.date', $dataHome);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataHome['id'] = $row->id;
+                    $dataHome['id_production'] = $row->id_production;
+                    $dataHome['id_label'] = $row->id_label;
+                    $dataHome['id_share_line'] = $row->id;
+                    return view('components.home.production.button-action', $dataHome);
+                })
+                ->rawColumns(['label', 'bahan_baku', 'supplier', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'action'])
+                ->escapeColumns([])
+                ->make();
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -172,24 +222,11 @@ class HomeController extends Controller
         if ($request->ajax()) {
             $dataFinishUltraviolet = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
                 ->join('productions', 'productions.id', 'ultraviolets.id_production')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->select(
-                    'ultraviolets.id',
-                    'ultraviolets.no_bagian',
-                    'ultraviolets.produk_bahan_baku',
-                    'ultraviolets.total_berat',
-                    'ultraviolets.ketentuan_karung',
-                    'ultraviolets.sisa_hasil_berat',
-                    'ultraviolets.hasil_bagi_karung',
-                    'ultraviolets.label_ultraviolet',
-                    'ultraviolets.label_ultraviolet_barcode',
-                    'ultraviolets.status',
-                    'ultraviolets.created_at',
-                    'users1.name as created_by'
-                )
-                ->where('ultraviolets.status_sorting',1)
+                ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.produk_bahan_baku', 'ultraviolets.total_berat', 'ultraviolets.ketentuan_karung', 'ultraviolets.sisa_hasil_berat', 'ultraviolets.hasil_bagi_karung', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.status', 'ultraviolets.created_at', 'users1.name as created_by')
+                ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
@@ -221,16 +258,13 @@ class HomeController extends Controller
                     $dataFinishUltraviolet['status'] = $row->status;
                     return view('components.home.finish.status', $dataFinishUltraviolet);
                 })
-                ->rawColumns([
-                    'check',
-                    'label_ultraviolet',
-                    'sisa_hasil_berat',
-                    'status'
-                ])
+                ->rawColumns(['check', 'label_ultraviolet', 'sisa_hasil_berat', 'status'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -239,22 +273,11 @@ class HomeController extends Controller
         if ($request->ajax()) {
             $dataRejectUltraviolet = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
                 ->join('productions', 'productions.id', 'ultraviolets.id_production')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->select(
-                    'ultraviolets.id',
-                    'ultraviolets.no_bagian',
-                    'ultraviolets.status',
-                    'ultraviolets.produk_bahan_baku',
-                    'ultraviolets.ketentuan_karung',
-                    'ultraviolets.total_berat',
-                    'ultraviolets.label_ultraviolet',
-                    'ultraviolets.label_ultraviolet_barcode',
-                    'ultraviolets.created_at',
-                    'users1.name as created_by'
-                )
-                ->where('ultraviolets.status_sorting',0)
+                ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.status', 'ultraviolets.produk_bahan_baku', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.created_at', 'users1.name as created_by')
+                ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
@@ -287,16 +310,13 @@ class HomeController extends Controller
                     $dataRejectUltraviolet['status'] = $row->status;
                     return view('components.home.reject.status', $dataRejectUltraviolet);
                 })
-                ->rawColumns([
-                    'check',
-                    'label',
-                    'total_berat',
-                    'status',
-                ])
+                ->rawColumns(['check', 'label', 'total_berat', 'status'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 }

@@ -1815,11 +1815,12 @@ class ShareLineController extends Controller
                 ->latest('ultraviolets.created_at')
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
-            if ($getSumDataSHFinishBeforeFromUV == $weight) {
+            /* if ($getSumDataSHFinishBeforeFromUV == $weight) {
                 $getSumDataSHFinishBefore = $getSumDataSHFinishBeforeFromUV;
             } else {
                 $getSumDataSHFinishBefore = $weight;
-            }
+            } */
+            $getSumDataSHFinishBefore = $weight;
             if (!$checkDataSHFinish) {
                 $deviationSack = ~~($getSumDataSHFinishBefore / $sack);
                 $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - $sack * $deviationSack, 2);

@@ -88,6 +88,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
         Route::get('/dashboard/all-production', 'get_all_production')->name('all-production-home');
+        Route::get('/dashboard/all-raw', 'get_all_raw')->name('all-raw-home');
+        Route::get('/dashboard/all-finish', 'get_all_finish')->name('all-finish-home');
         Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_uv_home')->name('all-finish-uv-home');
         Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_uv_home')->name('all-reject-uv-home');
     });

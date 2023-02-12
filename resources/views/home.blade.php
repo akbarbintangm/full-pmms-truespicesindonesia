@@ -92,7 +92,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -114,12 +114,12 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
 
@@ -131,33 +131,33 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 <div class="card card-bordered card-preview mb-3">
@@ -195,115 +195,65 @@
                                                                 <div class="col-xl-12">
                                                                     <div class="container">
                                                                         <h4 class="mb-2">Stok Bahan Baku (X)</h4>
-                                                                        <div id="owl-raw" class="owl-carousel owl-theme">
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Bruto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
+                                                                        <div class="owl-carousel owl-theme" id="owl-raw">
+                                                                            @if (empty($rawCarousel))
+                                                                                <div class="item">
+                                                                                    <div class="img-box">
+                                                                                        <div class="card card-bordered h-100">
+                                                                                            <div class="card-inner">
+                                                                                                <div class="card-title-group g-2 pb-3">
+                                                                                                    <div class="card-title card-title-sm mx-auto">
+                                                                                                        <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
+                                                                                                        <h5 class="text-center">Belum Ada Aktivitas
+                                                                                                        </h5>
                                                                                                     </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Bruto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
+                                                                            @else
+                                                                                @foreach ($rawCarousel as $rawCarousel)
+                                                                                    <div class="item">
+                                                                                        <div class="img-box">
+                                                                                            <div class="card card-bordered h-100">
+                                                                                                <div class="card-inner">
+                                                                                                    <div class="card-title-group g-2 pb-3">
+                                                                                                        <div class="card-title card-title-sm">
+                                                                                                            <h5>{{ $rawCarousel->kode_bahan_baku }} - {{ $rawCarousel->nama_bahan_baku }}</h5>
+                                                                                                        </div>
+                                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                                <li class="nav-item">
+                                                                                                                    <a class="nav-link">
+                                                                                                                        {{ date('l, d F Y', strtotime($rawCarousel->created_at)) }}
+                                                                                                                    </a>
+                                                                                                                </li>
+                                                                                                            </ul>
+                                                                                                        </div>
                                                                                                     </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
+                                                                                                    <div class="analytic-ov">
+                                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
+                                                                                                                <div class="amount">
+                                                                                                                    {{ $rawCarousel->total_bruto }}
+                                                                                                                    Kg</div>
+                                                                                                            </div>
+                                                                                                            {{-- <div class="analytic-data analytic-ov-data">
+                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
+                                                                                                                <div class="amount">
+                                                                                                                    {{ $rawCarousel->total_netto }}
+                                                                                                                    Kg</div>
+                                                                                                            </div> --}}
+                                                                                                        </div>
                                                                                                     </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Bruto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
+                                                                                @endforeach
+                                                                            @endif
                                                                         </div>
                                                                     </div>
                                                                     <div class="card card-preview">
@@ -319,15 +269,7 @@
                                                                                         <th>Stok Akhir Netto (Kg)</th>
                                                                                     </tr>
                                                                                 </thead>
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td><em class="ni ni-calendar mr-1"></em>{{ date('d M Y') }}</td>
-                                                                                        <td>Nutmeg Broken</td>
-                                                                                        <td>25.5 Kg</td>
-                                                                                        <td>24.2 Kg</td>
-                                                                                    </tr>
-                                                                                </tbody>
+                                                                                <tbody></tbody>
                                                                             </table>
                                                                         </div>
                                                                     </div>
@@ -336,122 +278,72 @@
                                                             <div class="tab-pane" id="finish-goods" role="tabpanel">
                                                                 <div class="col-xl-12">
                                                                     <div class="container">
-                                                                        <h4 class="mb-2">Stok Finish Goods (X)</h4>
-                                                                        <div id="owl-finish" class="owl-carousel owl-theme">
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Netto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
+                                                                        <h4 class="mb-2">Stok Finish Goods (Y)</h4>
+                                                                        <div class="owl-carousel owl-theme" id="owl-finish">
+                                                                            @if (empty($finishCarousel))
+                                                                                <div class="item">
+                                                                                    <div class="img-box">
+                                                                                        <div class="card card-bordered h-100">
+                                                                                            <div class="card-inner">
+                                                                                                <div class="card-title-group g-2 pb-3">
+                                                                                                    <div class="card-title card-title-sm mx-auto">
+                                                                                                        <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
+                                                                                                        <h5 class="text-center">Belum Ada Aktivitas
+                                                                                                        </h5>
                                                                                                     </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Netto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
+                                                                            @else
+                                                                                @foreach ($finishCarousel as $finishCarousel)
+                                                                                    <div class="item">
+                                                                                        <div class="img-box">
+                                                                                            <div class="card card-bordered h-100">
+                                                                                                <div class="card-inner">
+                                                                                                    <div class="card-title-group g-2 pb-3">
+                                                                                                        <div class="card-title card-title-sm">
+                                                                                                            <h5>{{ $finishCarousel->kode_bahan_baku }} - {{ $finishCarousel->nama_bahan_baku }}</h5>
+                                                                                                        </div>
+                                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                                <li class="nav-item">
+                                                                                                                    <a class="nav-link">
+                                                                                                                        {{ date('l, d F Y', strtotime($finishCarousel->created_at)) }}
+                                                                                                                    </a>
+                                                                                                                </li>
+                                                                                                            </ul>
+                                                                                                        </div>
                                                                                                     </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
+                                                                                                    <div class="analytic-ov">
+                                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                                            {{-- <div class="analytic-data analytic-ov-data">
+                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
+                                                                                                                <div class="amount">
+                                                                                                                    {{ $finishCarousel->total_bruto }}
+                                                                                                                    Kg</div>
+                                                                                                            </div> --}}
+                                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
+                                                                                                                <div class="amount">
+                                                                                                                    {{ $finishCarousel->total_netto }}
+                                                                                                                    Kg</div>
+                                                                                                            </div>
+                                                                                                        </div>
                                                                                                     </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="item w-100">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h5>NMSA - Nutmeg In Shell Auto</h5>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <p class="text-muted"><em class="icon ni ni-bag mr-1"></em>
-                                                                                                                Stok Akhir Netto (Kg)
-                                                                                                            </p>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                    <div class="row my-1">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h3>
-                                                                                                                25.5 Kg
-                                                                                                            </h3>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('l, d F Y') }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
+                                                                                @endforeach
+                                                                            @endif
                                                                         </div>
                                                                     </div>
                                                                     <div class="card card-preview">
                                                                         <div class="card-inner table-responsive-xl">
                                                                             {{-- <h5 class="mb-3">Produksi Hari Ini</h5> --}}
-                                                                            <table class="table-fg w-100 table">
+                                                                            <table class="table-finish table-fg w-100 table">
                                                                                 <thead>
                                                                                     <tr>
                                                                                         <th>No.</th>
@@ -460,14 +352,7 @@
                                                                                         <th>Stok Akhir Netto (Kg)</th>
                                                                                     </tr>
                                                                                 </thead>
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td><em class="ni ni-calendar mr-1"></em>{{ date('d M Y') }}</td>
-                                                                                        <td>Nutmeg Broken</td>
-                                                                                        <td>24.2 Kg</td>
-                                                                                    </tr>
-                                                                                </tbody>
+                                                                                <tbody></tbody>
                                                                             </table>
                                                                         </div>
                                                                     </div>
@@ -475,12 +360,11 @@
                                                             </div>
                                                         </div>
                                                     </div>
-
                                                     <div class="tab-pane" id="incoming" role="tabpanel">
                                                         <div class="col-xl-12">
                                                             <div class="container">
                                                                 <h4 class="mb-2">Incoming Bahan Baku</h4>
-                                                                <div id="owl-demo" class="owl-carousel owl-theme">
+                                                                <div class="owl-carousel owl-theme" id="owl-demo">
                                                                     @if (empty($checkIncomingCarousel))
                                                                         <div class="item">
                                                                             <div class="img-box">
@@ -488,7 +372,7 @@
                                                                                     <div class="card-inner">
                                                                                         <div class="card-title-group g-2 pb-3">
                                                                                             <div class="card-title card-title-sm mx-auto">
-                                                                                                <img src="{{ asset('lib/images/empty.svg') }}" class="img-fluid p-3" width="50" alt="">
+                                                                                                <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
                                                                                                 <h5 class="text-center">Belum Ada Aktivitas</h5>
                                                                                             </div>
                                                                                         </div>
@@ -580,7 +464,7 @@
                                                         <div class="col-xl-12">
                                                             <div class="container">
                                                                 <h4 class="mb-2">Produktivitas</h4>
-                                                                <div id="owl-demo2" class="owl-carousel owl-theme">
+                                                                <div class="owl-carousel owl-theme" id="owl-demo2">
                                                                     @if (empty($checkProductivityCarousel))
                                                                         <div class="item">
                                                                             <div class="img-box">
@@ -588,7 +472,7 @@
                                                                                     <div class="card-inner">
                                                                                         <div class="card-title-group g-2 pb-3">
                                                                                             <div class="card-title card-title-sm mx-auto">
-                                                                                                <img src="{{ asset('lib/images/empty.svg') }}" class="img-fluid p-3" width="50" alt="">
+                                                                                                <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
                                                                                                 <h5 class="text-center">Belum Ada Aktivitas
                                                                                                 </h5>
                                                                                             </div>
@@ -655,7 +539,7 @@
                                                                                                         <div class="title"><em class="icon ni ni-check-circle-cut mr-1"></em>Total
                                                                                                             Berat Finish Goods (Y)</div>
                                                                                                         <div class="amount"><span class="text-success">{{ $productivityCarousel->total_finish }}</span>
-                                                                                                            Karung<span><button class="view-productivity btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table" data-id="{{ $productivityCarousel->id }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id-label="{{ $productivityCarousel->id_label }}"><em class="icon ni ni-search"></em></button></span>
+                                                                                                            Karung<span><button class="view-productivity btn btn-primary btn-sm ml-2" data-id-label="{{ $productivityCarousel->id_label }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id="{{ $productivityCarousel->id }}" data-target="#view-table" data-toggle="modal"><em class="icon ni ni-search"></em></button></span>
                                                                                                         </div>
                                                                                                     </div>
                                                                                                     <div class="analytic-data analytic-ov-data">
@@ -663,7 +547,7 @@
                                                                                                             Berat Reject (Z)</div>
                                                                                                         <div class="amount"><span class="text-danger">{{ $productivityCarousel->total_reject }}</span>
                                                                                                             Karung
-                                                                                                            <span><button class="view-productivity btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table" data-id="{{ $productivityCarousel->id }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id-label="{{ $productivityCarousel->id_label }}"><em class="icon ni ni-search"></em></button></span>
+                                                                                                            <span><button class="view-productivity btn btn-primary btn-sm ml-2" data-id-label="{{ $productivityCarousel->id_label }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id="{{ $productivityCarousel->id }}" data-target="#view-table" data-toggle="modal"><em class="icon ni ni-search"></em></button></span>
                                                                                                         </div>
                                                                                                     </div>
                                                                                                 </div>
@@ -775,7 +659,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var table = $('.table-production').DataTable({
+            var table_production = $('.table-production').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
@@ -828,17 +712,69 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-
+                ajax: '{{ route('all-raw-home') }}',
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    }, {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'raw',
+                        name: 'raw',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'last_bruto',
+                        name: 'last_bruto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'last_netto',
+                        name: 'last_netto',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
             });
-            var table_finish = $('.table-fg').DataTable({
+            var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-
+                ajax: '{{ route('all-finish-home') }}',
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    }, {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'raw',
+                        name: 'raw',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'last_netto',
+                        name: 'last_netto',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
             });
-
         });
-
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({
             items: 1, //10 items above 1000px browser width
