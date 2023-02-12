@@ -59,12 +59,12 @@ class AuthorityProductDetailController extends Controller
     public function get_count_pallet_detail_authority_product(Request $request, $id)
     {
         if ($request->ajax()) {
-            $countTotalPalletAuthorityProduct = DB::table('authority_product_details')
-                ->select('id_racking')
-                ->where('id_authority_product', $id)
-                ->groupBy('id_racking')
-                ->groupBy('id_metal_detector')
-                ->groupBy('id_plug_sample')
+            $countTotalPalletAuthorityProduct = DB::table('racking_details')
+                ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
+                ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+                ->select('racking_details.id_pallet_production')
+                ->where('authority_product_details.id_authority_product', $id)
+                ->groupBy('racking_details.id_pallet_production')
                 ->count();
             if ($countTotalPalletAuthorityProduct) {
                 return json_encode(['code' => 1, 'count' => $countTotalPalletAuthorityProduct]);

@@ -41,8 +41,8 @@
                     <td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000"></td>
                 </tr>
                 <tr>
-                    <th align="left" colspan="3" style="font-style: bold; border: 1px solid #000000; vertical-align: center;" rowspan="2">NO : </th>
-                    <td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000; vertical-align: center;" rowspan="2">FG LOADING MAP AND CHECKLIST</td>
+                    <th align="left" colspan="3" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">NO : </th>
+                    <td align="center" colspan="4" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">FG LOADING MAP AND CHECKLIST</td>
                     <td align="left" colspan="4" style="font-style: bold; border: 1px solid #000000">Effective : </td>
                 </tr>
                 <tr>
@@ -56,13 +56,17 @@
             <thead>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Tanggal</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ date('d M Y') }}</td>
+                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataAuthorityProduct->date_authority_product)) }}</td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Pallet Number</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: 364, 181, 183</td>
+                    <td align="left" colspan="2" style="border: 1px solid #000000">:
+                        @foreach ($getCodePalletOfDetailAuthorityProduct as $key => $getCodePalletOfDetailAuthorityProduct)
+                            {{ $getCodePalletOfDetailAuthorityProduct->pallet_code }},
+                        @endforeach
+                    </td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
@@ -73,50 +77,50 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
-                    <th></th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
-                    <th></th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
-
+                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchTop)
+                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
+                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
+                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
+                        <th></th>
+                    @endforeach
                 </tr>
-                <tr>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 181</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th></th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 364</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th></th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                    <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">Pallet 183</th>
-                    <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                </tr>
+                {{-- <tr>
+                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchHead)
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataAuthorityProductDetailPalletBatchHead->name_pallet_batch }}</th>
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th></th>
+                    @endforeach
+                </tr> --}}
             </thead>
             <tbody>
                 <tr>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
-                    <th></th>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
-                    <th></th>
-                    <td align="center" style="border: 1px solid #000000">1</td>
-                    <td align="center" style="border: 1px solid #000000">Y.MCF.HDR.0110/00/260922/Di.2/008</td>
-                    <td align="center" style="border: 1px solid #000000"></td>
+                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatcHead)
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataAuthorityProductDetailPalletBatcHead->name_pallet_batch }}</th>
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+                        <th></th>
+                    @endforeach
                 </tr>
+                @foreach (json_decode($dataAuthorityProductDetail) as $keys => $dataAuthorityProductDetailRow)
+                    <tr>
+                        @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchRow)
+                            @php
+                                $keyNow = $keys + $getDataAuthorityProduct->row_excel;
+                            @endphp
+                            {{-- @if ($dataAuthorityProductDetailRow->label_key == $keys && $dataAuthorityProductDetailRow->pallet_key == $key && $dataAuthorityProductDetailPalletBatchRow->name_pallet_batch == $dataAuthorityProductDetailRow->name_pallet_batch) --}}
+                            <td align="center" style="border: 1px solid #000000">{{ $dataAuthorityProductDetailRow->label_key + 1 }}</td>
+                            <td align="center" style="border: 1px solid #000000">
+                                {{ $dataAuthorityProductDetailRow->name_pallet_batch . ' ' . $dataAuthorityProductDetailRow->authority_product_label }}
+                            </td>
+                            <td align="center" style="border: 1px solid #000000"></td>
+                            <td></td>
+                            {{-- @endif --}}
+                        @endforeach
+                    </tr>
+                @endforeach
             </tbody>
         </table>
-
     </div>
     <div>
         <table>

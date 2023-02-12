@@ -243,17 +243,12 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
         $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), /* $getDataShipment->row_excel */ 0);
-        $maxCountPalletArray = 0;
         foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
             array_push($dataShipmentDetailPalletBatch, [
                 'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
                 'pallet_key' => $key,
                 'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
             ]);
-            /* $countPalletArray = count($key);
-            if ($countPalletArray > $maxCountPalletArray) {
-                $maxCountPalletArray = $countPalletArray;
-            } */
         }
         $numberKey = 0;
         foreach ($dataShipmentDetailPalletBatch as $key => $dataShipmentDetailPalletBatchValue) {
@@ -278,20 +273,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ]);
             }
         }
-        $dataFinalShipmentDetail = [];
-        $dataFinalShipmentDetail = array_fill_keys(array_keys($dataFinalShipmentDetail), 0);
-        /* foreach ($dataShipmentDetailPalletBatch as $key => $dataShipmentDetailPalletBatchFinal) {
-            array_push($dataFinalShipmentDetail, [
-                $dataShipmentDetailPalletBatchFinal['name_pallet_batch'] => 'Pallet ke ' . $key+1,
-                //'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
-            ]);
-        } */
-        /* foreach ($dataShipmentDetail as $key => $dataShipmentDetailFinal) {
-            array_push($dataFinalShipmentDetail, [
-                $dataShipmentDetailFinal['name_pallet_batch'] => 'Pallet ke ' . $key+1,
-                'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
-            ]);
-        } */
         $getDataShipmentDetail = DB::table('shipment_details')
             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
             ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
@@ -306,11 +287,9 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
             'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
             'dataShipmentDetail' => $dataShipmentDetail,
-            'dataFinalShipmentDetail' => $dataFinalShipmentDetail,
         ])
             ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
             ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
-            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true))
-            ->with('dataFinalShipmentDetail', json_encode($dataFinalShipmentDetail, true));
+            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
     }
 }

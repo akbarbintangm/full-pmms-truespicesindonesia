@@ -470,7 +470,6 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->whereNot('sortings.total_reproses', '>=', 1)
                 ->get();
         }
-
         foreach ($fetchSortings as $key => $fetchSortings) {
             if (!property_exists($fetchSortings, 'no_urut')) {
                 $labelSorting = DB::table('sortings')
