@@ -1299,7 +1299,7 @@
             $(document).on('click', '.print-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var url = '{{ route('shipments-report') }}?id=:id';
+                var url = '{{ route('shipments-template-report') }}?id=:id';
                 url = url.replace(':id', id);
                 location.href = url;
                 $('.table-all').DataTable().ajax.reload(null, false);

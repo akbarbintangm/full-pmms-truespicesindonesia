@@ -672,5 +672,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/authority-product/global', 'authority_product_reports')->name('authority-product-report');
         /* Shipment */
         Route::get('/reports/shipments/global', 'shipments_report')->name('shipments-report');
+        Route::get('/reports/shipments/template', 'shipments_template_report')->name('shipments-template-report');
     });
 });
