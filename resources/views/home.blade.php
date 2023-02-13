@@ -175,26 +175,35 @@
                                                         <a class="nav-link" data-toggle="tab" href="#produktivitas">Produktivitas</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan">Penyusutan</a>
+                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan"><em class="ni ni-alert mr-1"></em> Penyusutan (2)</a>
                                                     </li>
                                                 </ul>
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="stock-opname" role="tabpanel">
-                                                        <ul class="nav nav-tabs">
-                                                            <li class="nav-item">
-                                                                <a class="nav-link active" data-toggle="tab" href="#raw-materials">Raw Materials (X)</a>
-                                                            </li>
-                                                            <li class="nav-item">
-                                                                <a class="nav-link today" data-toggle="tab" href="#finish-goods">Finish Goods (Y)</a>
-                                                            </li>
-                                                        </ul>
+                                                        <div class="row">
+                                                            <div class="col-lg-8 col-sm-12">
+                                                                <ul class="nav nav-tabs">
+                                                                    <li class="nav-item">
+                                                                        <a class="nav-link active" data-toggle="tab" href="#raw-materials">Raw Materials (X)</a>
+                                                                    </li>
+                                                                    <li class="nav-item">
+                                                                        <a class="nav-link today" data-toggle="tab" href="#finish-goods">Finish Goods (Y)</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                            <div class="col-lg-4 col-sm-12 text-sm-center pt-3 text-right">
+                                                                <button class="btn btn-secondary w-100 text-center" data-toggle="modal" data-target="#print-stock-opname"><em class="ni ni-printer mr-1"></em>Export Laporan Stock Opname</button>
+                                                            </div>
+                                                        </div>
                                                         <div class="tab-content">
                                                             <div class="tab-pane active" id="raw-materials" role="tabpanel">
-                                                                <div class="col-xl-12">
-                                                                    <div class="container">
-                                                                        <h4 class="mb-2">Stok Bahan Baku (X)</h4>
+                                                                <div class="">
+                                                                    <div class="">
+                                                                        <div class="text-lg-left text-center">
+                                                                            <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
+                                                                        </div>
                                                                         <div class="owl-carousel owl-theme" id="owl-raw">
                                                                             @if (empty($rawCarousel))
                                                                                 <div class="item">
@@ -237,7 +246,7 @@
                                                                                                             <div class="analytic-data analytic-ov-data">
                                                                                                                 <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
                                                                                                                 <div class="amount">
-                                                                                                                    {{ $rawCarousel->total_bruto }}
+                                                                                                                    {{ $rawCarousel->total_bruto != 0 ? $rawCarousel->total_bruto : 0 }}
                                                                                                                     Kg</div>
                                                                                                             </div>
                                                                                                             {{-- <div class="analytic-data analytic-ov-data">
@@ -257,9 +266,24 @@
                                                                         </div>
                                                                     </div>
                                                                     <div class="card card-preview">
-                                                                        <div class="card-inner table-responsive-xl">
-                                                                            {{-- <h5 class="mb-3">Produksi Hari Ini</h5> --}}
-                                                                            <table class="table-raw w-100 table">
+                                                                        <div class="card-inner">
+                                                                            <div class="row my-2">
+                                                                                <div class="col-lg">
+                                                                                    {{-- <h5 class="mb-3">Stok Opname Raw Materials</h5> --}}
+                                                                                </div>
+                                                                                <div class="col-lg text-right">
+                                                                                    <div class="form-group">
+                                                                                        <div class="form-control-wrap">
+                                                                                            <div class="input-daterange date-picker-range input-group">
+                                                                                                <input type="text" class="form-control date-range-raw" id="min-date" />
+                                                                                                <div class="input-group-addon">TO</div>
+                                                                                                <input type="text" class="form-control date-range-raw" id="max-date" />
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
                                                                                 <thead>
                                                                                     <tr>
                                                                                         <th>No.</th>
@@ -276,9 +300,11 @@
                                                                 </div>
                                                             </div>
                                                             <div class="tab-pane" id="finish-goods" role="tabpanel">
-                                                                <div class="col-xl-12">
-                                                                    <div class="container">
-                                                                        <h4 class="mb-2">Stok Finish Goods (Y)</h4>
+                                                                <div class="">
+                                                                    <div class="">
+                                                                        <div class="text-lg-left text-center">
+                                                                            <h4 class="mt-4 mb-2">Stok Finish Goods (Y)</h4>
+                                                                        </div>
                                                                         <div class="owl-carousel owl-theme" id="owl-finish">
                                                                             @if (empty($finishCarousel))
                                                                                 <div class="item">
@@ -327,7 +353,7 @@
                                                                                                             <div class="analytic-data analytic-ov-data">
                                                                                                                 <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
                                                                                                                 <div class="amount">
-                                                                                                                    {{ $finishCarousel->total_netto }}
+                                                                                                                    {{ $finishCarousel->total_netto != 0 ? $finishCarousel->total_netto : 0 }}
                                                                                                                     Kg</div>
                                                                                                             </div>
                                                                                                         </div>
@@ -342,8 +368,21 @@
                                                                     </div>
                                                                     <div class="card card-preview">
                                                                         <div class="card-inner table-responsive-xl">
-                                                                            {{-- <h5 class="mb-3">Produksi Hari Ini</h5> --}}
-                                                                            <table class="table-finish table-fg w-100 table">
+                                                                            <div class="row my-2">
+                                                                                <div class="col-lg">
+                                                                                    {{-- <h5 class="mb-3">Stok Opname Raw Materials</h5> --}}
+                                                                                </div>
+                                                                                <div class="col-lg text-right">
+                                                                                    <div class="form-group">
+                                                                                        <div class="form-control-wrap">
+                                                                                            <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
+                                                                                                <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <table class="table-finish table-fg table-responsive-lg table-responsive-sm w-100 table">
                                                                                 <thead>
                                                                                     <tr>
                                                                                         <th>No.</th>
@@ -361,8 +400,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="incoming" role="tabpanel">
-                                                        <div class="col-xl-12">
-                                                            <div class="container">
+                                                        <div class="">
+                                                            <div class="">
                                                                 <h4 class="mb-2">Incoming Bahan Baku</h4>
                                                                 <div class="owl-carousel owl-theme" id="owl-demo">
                                                                     @if (empty($checkIncomingCarousel))
@@ -461,8 +500,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="produktivitas" role="tabpanel">
-                                                        <div class="col-xl-12">
-                                                            <div class="container">
+                                                        <div class="">
+                                                            <div class="">
                                                                 <h4 class="mb-2">Produktivitas</h4>
                                                                 <div class="owl-carousel owl-theme" id="owl-demo2">
                                                                     @if (empty($checkProductivityCarousel))
@@ -586,12 +625,24 @@
                                                     <div class="tab-pane" id="penyusutan" role="tabpanel">
                                                         <div class="card-inner d-flex flex-column h-100">
                                                             <div class="card-title-group mb-3">
-                                                                <div class="card-title">
-                                                                    <h4 class="title">Susut Harian Produksi</h4>
-                                                                    <p>Daftar Susut Harian Produksi Diatas 1%.</p>
+                                                                <div class="card-title w-100">
+                                                                    <div class="row">
+                                                                        <div class="col-lg-10 col-10">
+                                                                            <h4 class="title">Susut Harian Produksi</h4>
+                                                                            <p>Daftar Susut Harian Produksi Diatas 1%.</p>
+                                                                        </div>
+                                                                        <div class="col-lg-2 col-2 text-right">
+                                                                            <button class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
+                                                                                <p><u>Mark all as read</u></p>
+                                                                            </button>
+                                                                            <button class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
+                                                                                <h5><em class="ni ni-file-check"></em></h5>
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="progress-list gy-3">
+                                                            <div class="progress-list gy-5">
                                                                 <div class="progress-wrap">
                                                                     <div class="progress-text">
                                                                         <div class="progress-label">
@@ -599,15 +650,22 @@
                                                                             <span>
                                                                                 <em class="ni ni-user mr-1"></em>
                                                                                 Enrico Reky - <span class="badge badge-outline-secondary text-secondary">Shift 1</span>
-                                                                            </span>
+                                                                            </span> <br>
+                                                                            <small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s') }} WIB</s>
                                                                         </div>
                                                                         <div class="progress-amount">
-                                                                            <span class="badge badge-outline-secondary text-secondary my-2">{{ date('l, d F Y') }}</span>
-                                                                            <h6 class="text-right">1.30%</h6>
+                                                                            <h5 class="text-right">1.30%</h5>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="progress progress-md">
-                                                                        <div class="progress-bar" data-progress="1.30"></div>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-10 col-12">
+                                                                            <div class="progress progress-md mt-lg-3 mb-3">
+                                                                                <div class="progress-bar" data-progress="1.30"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-2 col-12 text-right">
+                                                                            <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="progress-wrap">
@@ -617,15 +675,23 @@
                                                                             <span>
                                                                                 <em class="ni ni-user mr-1"></em>
                                                                                 Elmasalafi - <span class="badge badge-outline-secondary text-secondary">Shift 2</span>
-                                                                            </span>
+                                                                            </span> <br>
+                                                                            <small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s') }} WIB</s>
+
                                                                         </div>
                                                                         <div class="progress-amount">
-                                                                            <span class="badge badge-outline-secondary text-secondary my-2">{{ date('l, d F Y') }}</span>
-                                                                            <h6 class="text-right">2.50%</h6>
+                                                                            <h5 class="text-right">2.50%</h5>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="progress progress-md">
-                                                                        <div class="progress-bar" data-progress="2.50"></div>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-10 col-12">
+                                                                            <div class="progress progress-md mt-lg-3 mb-3">
+                                                                                <div class="progress-bar" data-progress="2.50"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-2 col-12 text-right">
+                                                                            <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -644,6 +710,43 @@
             @include('layouts.footer')
         </div>
     </div>
+
+    <div class="modal fade" id="print-stock-opname">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Stok Opname</h5>
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <label for="" class="form-label">Filter Tanggal</label>
+                                <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
+                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-group mt-3 text-right">
+                                    <button class="button-print-shipment btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -651,6 +754,7 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.min.js?ver=2.9.1') }}"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.2/filtering/row-based/range_dates.js"></script>
     <script>
         $(document).ready(function() {
             $.ajaxSetup({
@@ -712,13 +816,14 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('all-raw-home') }}',
+                ajax: "{{ route('all-raw-home') }}",
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         orderable: false,
                         searchable: false
-                    }, {
+                    },
+                    {
                         data: 'date',
                         name: 'date',
                         orderable: true,
@@ -774,6 +879,13 @@
                     }
                 ]
             });
+
+            $('#min').keyup(function() {
+                table_raw.draw();
+            });
+            $('#max').keyup(function() {
+                table_raw.draw();
+            });
         });
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({
@@ -800,6 +912,7 @@
             itemsDesktop: [1000, 2], //5 items between 1000px and 901px
             itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
             itemsTablet: [600, 2], //2 items between 600 and 0;
+            itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
             //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
             dots: true,
             stagePadding: Number, //stagePadding: 50,
@@ -819,7 +932,7 @@
             itemsDesktop: [1000, 2], //5 items between 1000px and 901px
             itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
             itemsTablet: [600, 2], //2 items between 600 and 0;
-            //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+            itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
             dots: true,
             stagePadding: Number, //stagePadding: 50,
             loop: false,
@@ -850,6 +963,29 @@
                 '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
                 '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
             ],
+        });
+
+        $(document).on('click', '.btn-print-stok-opname', function(e) {
+            e.preventDefault();
+            var date_start = $('.date-start').val();
+            var date_end = $('.date-end').val();
+            var url =
+                '{{ route('stock-opname-report') }}?date_start=:date_start&date_end=:date_end';
+            url = url.replace(':date_start', date_start);
+            url = url.replace(':date_end', date_end);
+            location.href = url;
+            $('.button-close-modal').trigger('click');
+            $('.table-raw').DataTable().ajax.reload(null, false);
+            $('.table-finish').DataTable().ajax.reload(null, false);
+            $('.table-production').DataTable().ajax.reload(null, false);
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: 'Print Report Berhasil',
+                showConfirmButton: false,
+                timer: 3000,
+                toast: true
+            });
         });
     </script>
 @endsection
