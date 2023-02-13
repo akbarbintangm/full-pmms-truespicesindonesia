@@ -91,11 +91,12 @@
             <thead>
                 <tr>
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
+                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Pallet</th>
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Label Barcode (Scan Input)</th>
                     <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Label Barcode (Validation)</th>
-                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Status</th>
+                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Status No. Batch</th>
+                    <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Status No. Batch Yang Dikirim</th>
                 </tr>
-
             </thead>
             <tbody>
                 @php
@@ -104,10 +105,12 @@
                 @foreach (json_decode($dataShipmentDetail) as $keys => $dataShipmentDetailRow)
                     <tr>
                         <td align="center" style="border: 1px solid #000000">{{ $no++ }}</td>
+                        <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->name_pallet_batch }}</td>
                         <td align="center" style="border: 1px solid #000000"></td>
                         <td align="center" style="border: 1px solid #000000">
                             {{ $dataShipmentDetailRow->shipment_label }}
                         </td>
+                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
                         <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
                     </tr>
                 @endforeach

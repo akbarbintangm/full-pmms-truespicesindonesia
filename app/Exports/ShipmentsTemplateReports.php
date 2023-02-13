@@ -37,7 +37,7 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
     {
         $sheet->getColumnDimension('A')->setWidth(13);
         // Table TTD
-        foreach (range('B', 'D') as $column) {
+        foreach (range('B', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
 
@@ -46,9 +46,14 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->count();
 
-        // $count_label = $getDataDetailShipmentByPallet->cell + 16;
+        // Rumus Excel Sesuai/Tidak Sesuai Packing List
+        // =IF(D4="","",IF(G4="","",IF(ISNA(MATCH(E4,$G$4:$G$1503,0)),"TIDAK SESUAI PACKING LIST","SESUAI PACKING LIST")))
+
+        // Rumus Duplikat
+        // =IF(E4="","",IF(COUNTIF($E$4:$E$1501,E4)>1,"DUPLIKAT","OK"))
         for ($c = 16; $c <= $count_label + 15; $c++) {
-            $sheet->setCellValue('D' . $c, '=IF(B' . $c . '=C' . $c . ', "SESUAI", "TIDAK SESUAI")');
+            $sheet->setCellValue('F' . $c, '=IF(C' . $c . '="","",IF(D' . $c . '="","",IF(ISNA(MATCH(C' . $c . ',$D$16:$D$' . $count_label + 15 . ',0)),"TIDAK SESUAI PACKING LIST","SESUAI PACKING LIST")))');
+            $sheet->setCellValue('E' . $c, '=IF(C' . $c . '="","",IF(COUNTIF($C$16:$C$' . $count_label + 15 . ',C' . $c . ')>1,"DUPLIKAT","OK"))');
         }
         // set judul sheet
         $dataAuthorityProduct = DB::table('shipments')
