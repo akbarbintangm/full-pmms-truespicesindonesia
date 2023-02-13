@@ -93,6 +93,7 @@
 
 @section('meta-link')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/datetime/1.3.0/css/dataTables.dateTime.min.css">
 @endsection
 
 @section('content')
@@ -754,7 +755,9 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.min.js?ver=2.9.1') }}"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script src="https://cdn.datatables.net/plug-ins/1.13.2/filtering/row-based/range_dates.js"></script>
+    <!--DateRangePicker -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.3.0/js/dataTables.dateTime.min.js"></script>
     <script>
         $(document).ready(function() {
             $.ajaxSetup({
@@ -763,6 +766,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
+
             var table_production = $('.table-production').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -880,12 +884,29 @@
                 ]
             });
 
-            $('#min').keyup(function() {
+            // Custom filtering function which will search data in column four between two values
+            $.fn.dataTable.ext.search.push(
+                function(settings, data, dataIndex) {
+                    var min = $('#min-date').val();
+                    var max = $('#max-date').val();
+                    var date = new Date(data[1]);
+
+                    if (
+                        (min === null && max === null) ||
+                        (min === null && date <= max) ||
+                        (min <= date && max === null) ||
+                        (min <= date && date <= max)
+                    ) {
+                        return true;
+                    }
+                    return false;
+                }
+            );
+            // Refilter the table
+            $('#min-date, #max-date').on('change', function() {
                 table_raw.draw();
             });
-            $('#max').keyup(function() {
-                table_raw.draw();
-            });
+
         });
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({
