@@ -259,6 +259,7 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         window.onload = function() {
@@ -407,7 +408,7 @@
                         searchable: false
                     }
                 ],
-                rowGroup: [0]
+                rowsGroup: [0]
             });
             $('.table tbody').on('click', '.checker', function() {
                 if ($(this).prop('checked') != true) {

@@ -3037,18 +3037,28 @@
                 var residual_quotient = parseFloat($(this).closest('.loop-print-finish').find('.residual-quotient').html()) || 0;
                 var new_total_sack = ~~(total_weights / sack_select);
                 var total_residual = total_weights % sack_select;
-                $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack.toFixed(0));
-                $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual.toFixed(2));
-                $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights.toFixed(2));
-                $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select.toFixed(2));
-                $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack).toFixed(0);
-                $(this).closest('.loop-print-finish').attr('data-residual-quotient', total_residual.toFixed(2));
+                if (total_residual.toFixed(2) == sack_select) {
+                    var new_total_sack_converted = total_weights / sack_select;
+                    $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack_converted.toFixed(0));
+                    $(this).closest('.loop-print-finish').find('.residual-quotient').html(0);
+                    $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights.toFixed(2));
+                    $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
+                    $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack_converted.toFixed(0));
+                    $(this).closest('.loop-print-finish').attr('data-residual-quotient', 0);
+                } else {
+                    $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack.toFixed(0));
+                    $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual.toFixed(2));
+                    $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights.toFixed(2));
+                    $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
+                    $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack.toFixed(0));
+                    $(this).closest('.loop-print-finish').attr('data-residual-quotient', total_residual.toFixed(2));
+                }
                 if (sack_select >= total_weights) {
                     $(this).closest('.loop-print-finish').find('.att-alert').show();
-                    $('.button-save').addClass('disabled');
+                    $('.button-save').addClass('disabled').addClass('btn-disabled').addAttr('disabled', 'disabled');
                 } else {
                     $(this).closest('.loop-print-finish').find('.att-alert').hide();
-                    $('.button-save').removeClass('disabled');
+                    $('.button-save').removeClass('disabled').removeClass('btn-disabled').removeAttr('disabled', 'disabled');
                 }
             });
             $(document).on('keyup', '.code-product', function() {
@@ -3071,18 +3081,28 @@
                 var residual_quotient_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html()) || 0;
                 var new_total_sack_not_uv = ~~(total_weights_not_uv / sack_select_not_uv);
                 var total_residual_not_uv = total_weights_not_uv % sack_select_not_uv;
-                $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv.toFixed(0));
-                $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv.toFixed(2));
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights_not_uv.toFixed(2));
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select_not_uv.toFixed(2));
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack_not_uv.toFixed(0));
-                $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual_not_uv.toFixed(2));
+                if (total_residual_not_uv.toFixed(2) == sack_select) {
+                    var new_total_sack_not_uv_converted = total_weights_not_uv / sack_select_not_uv;
+                    $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv_converted.toFixed(0));
+                    $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv.toFixed(2));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights_not_uv.toFixed(2));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack_not_uv_converted.toFixed(0));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual_not_uv.toFixed(2));
+                } else {
+                    $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv.toFixed(0));
+                    $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv.toFixed(2));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights_not_uv.toFixed(2));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select_not_uv);
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack_not_uv.toFixed(0));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual_not_uv.toFixed(2));
+                }
                 if (sack_select_not_uv >= total_weights_not_uv) {
                     $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').show();
-                    $('.button-save-not-ultraviolet').addClass('disabled');
+                    $('.button-save-not-ultraviolet').addClass('disabled').addClass('btn-disabled').addAttr('disabled', 'disabled');
                 } else {
                     $(this).closest('.loop-print-not-ultraviolet').find('.att-alert-not-uv').hide()
-                    $('.button-save-not-ultraviolet').removeClass('disabled');
+                    $('.button-save-not-ultraviolet').removeClass('disabled').removeClass('btn-disabled').removeAttr('disabled', 'disabled');
                 }
             });
             $(document).on('keyup', '.code-product-not-ultraviolet', function() {

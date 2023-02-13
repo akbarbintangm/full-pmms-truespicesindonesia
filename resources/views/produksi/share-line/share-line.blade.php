@@ -580,7 +580,6 @@
                                         <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Pastikan data yang disimpan adalah <strong style="font-style: italic">data final</strong>.</small> <br>
                                         <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Data yang telah disimpan
                                             <strong style="font-style: italic">tidak dapat dihapus</strong></small>
-
                                     </div>
                                 </div>
                                 <ul class="nav nav-tabs">
@@ -590,9 +589,9 @@
                                     <li class="nav-item">
                                         <a class="nav-link tab-sh-reject-toggler" data-toggle="tab" href="#tab-sh-reject">Reject</a>
                                     </li>
-                                    <li class="nav-item">
+                                    {{-- <li class="nav-item">
                                         <a class="nav-link tab-sh-history-toggler" data-toggle="tab" href="#tab-sh-history">History</a>
-                                    </li>
+                                    </li> --}}
                                     <li class="nav-item">
                                         <a class="nav-link tab-sh-packing-toggler" data-toggle="tab" href="#tab-sh-packing">Packing</a>
                                     </li>
@@ -673,7 +672,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="tab-pane" id="tab-sh-history">
+                                    {{-- <div class="tab-pane" id="tab-sh-history">
                                         <ul class="nav nav-tabs">
                                             <li class="nav-item">
                                                 <a class="nav-link active tab-sh-history-finish-toggler" data-toggle="tab" href="#tab-sh-history-finish">Finish Goods</a>
@@ -737,7 +736,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="tab-pane" id="tab-sh-packing">
                                         <div class="table-responsive">
                                             <table class="display w-100 table-sh-packing table-striped table">
@@ -2733,14 +2732,14 @@
 
                 function btnAddEnabled() {
                     var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val().trim() === '' ||
-                        // $('.user-select').val().trim() === '' || 
+                        // $('.user-select').val().trim() === '' ||
                         $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() === '';
                     $('.button-save').prop('disabled', buttonDisabled);
                 }
 
                 function btnUpdateEnabled() {
                     var buttonDisabled = $('.label-select-update').val().trim() === '' || $('.leader-select-update').val().trim() === '' ||
-                        // $('.user-select-update').val().trim() === '' || 
+                        // $('.user-select-update').val().trim() === '' ||
                         $('.shift-select-update').val().trim() === '' || $('.supervisor-select-update').val().trim() === '';
                     $('.button-update').prop('disabled', buttonDisabled);
                 }
