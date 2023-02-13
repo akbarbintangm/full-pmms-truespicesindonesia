@@ -1704,8 +1704,8 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $product = $request['product'];
-            $sack = $request['sack'];
-            $weight = $request['weight'];
+            $sack = number_format($request['sack'],2);
+            $weight = number_format($request['weight'],2);
             $status = $request['status'];
             $newDate = date('dmy', strtotime(Carbon::now()));
             if ($status == 'packing') {
@@ -1932,35 +1932,6 @@ class ShareLineController extends Controller
                 $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
                 $finalSumDeviationSackForNew = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                 if ($getDataSHFinish) {
-                    // if ($sumDataSHForNew <= $getDataSHFinish->ketentuan_karung) {
-                    //     $addNewDataSHFinish = DB::table('ultraviolets')->insertGetId([
-                    //         'id_production' => $idp,
-                    //         'id_label' => $idl,
-                    //         'no_bagian' => $getNumberSH + 1,
-                    //         'produk_bahan_baku' => $product,
-                    //         'berat_bruto_ultraviolet' => 0,
-                    //         'berat_keranjang_ultraviolet' => 0,
-                    //         'berat_netto_ultraviolet' => 0,
-                    //         'susut_ultraviolet' => 0,
-                    //         'status_sorting' => 1,
-                    //         'status_final' => 1,
-                    //         'total_berat' => $sumDataSHForNew,
-                    //         'ketentuan_karung' => $getDataSHFinish->ketentuan_karung,
-                    //         'hasil_bagi_karung' => 1,
-                    //         'sisa_hasil_berat' => $sumDataSHForNew,
-                    //         'sisa_hasil_berat_sh' => $sumDataSHForNew,
-                    //         'status_ultraviolet' => $statusUV,
-                    //         'label_ultraviolet' => null,
-                    //         'label_ultraviolet_barcode' => null,
-                    //         'label_sample' => null,
-                    //         'status' => 0,
-                    //         'status_sample' => 0,
-                    //         'created_by' => Auth::user()->id,
-                    //         'created_at' => Carbon::now(),
-                    //         'updated_by' => Auth::user()->id,
-                    //         'updated_at' => Carbon::now(),
-                    //     ]);
-                    // } else {
                     $addNewDataSHFinish = DB::table('ultraviolets')->insertGetId([
                         'id_production' => $idp,
                         'id_label' => $idl,
@@ -1988,7 +1959,6 @@ class ShareLineController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-                    //}
                     if ($addNewDataSHFinish) {
                         if ($statusUV == 93) {
                             $updateRemainingSHForUV = DB::table('ultraviolets')

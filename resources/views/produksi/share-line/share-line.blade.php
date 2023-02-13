@@ -2254,7 +2254,7 @@
                 var total_weight = $(this).closest('tr').find('.remaining-result').val();
                 var final_weight = parseFloat($(this).closest('tr').find('.result').html()) || 0;
                 var sack_value = parseFloat($(this).val()) || 0;
-                var new_total_sack = ~~(total_weight / sack_value);
+                var new_total_sack = Math.sqrt(total_weight / sack_value);
                 var total_residual = total_weight % sack_value;
                 $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
                 $(this).closest('tr').find('.save-sh-finish').removeAttr('disabled', 'disabled');
@@ -2266,7 +2266,7 @@
                 var find_final_weight = $(this).closest('tr').find('.result').html();
                 if (find_sack_value && find_final_weight) {
                     var total_weight = $(this).val();
-                    var new_total_sack = ~~(total_weight / sack_value);
+                    var new_total_sack = Math.sqrt(total_weight / sack_value);
                     var total_residual = total_weight % sack_value;
                     $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
                 }
