@@ -3796,16 +3796,16 @@ class UltravioletController extends Controller
                                                         <select class="form-select form-control sack-select" id="sack-select-' . $idLoop . '" data-search="on">
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
                                                             <optgroup label="Tanpa Karung"></optgroup>
-                                                            <option value="0">0 Kg</option>
+                                                            <option value="0.00">0 Kg</option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
                                                             <optgroup label="Nutmeg Fruit"></optgroup>
                                                             <option value="10.05">10,05 Kg</option>
                                                             <optgroup label="Shell"></optgroup>
-                                                            <option value="15">15 Kg</option>
+                                                            <option value="15.00">15 Kg</option>
                                                             <optgroup label="Pala"></optgroup>
-                                                            <option value="25.1">25,1 Kg</option>
-                                                            <option value="50.2">50,2 Kg</option>
+                                                            <option value="25.10">25,1 Kg</option>
+                                                            <option value="50.20">50,2 Kg</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -3900,10 +3900,10 @@ class UltravioletController extends Controller
     {
         if ($request->ajax()) {
             $idUV = $request['id'];
-            $totalWeights = number_format($request['total_weights'],2);
-            $sackSelect = number_format($request['sack_select'],2);
+            $totalWeights = $request['total_weights'];
+            $sackSelect = $request['sack_select'];
             $totalSack = $request['total_sack'];
-            $residualQuotient = number_format($request['residual_quotient'],2);
+            $residualQuotient = $request['residual_quotient'];
             $dataLabel = $request['data_label'];
             foreach ($idUV as $key => $idUV) {
                 $idUVExplode = explode(',', $idUV);
@@ -3921,7 +3921,7 @@ class UltravioletController extends Controller
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
-                if(/* $sackSelect[$key] == 0 || */ $totalSack[$key] == 0 || $residualQuotient[$key] == 0) {
+                if($totalSack[$key] == 0) {
                     $getNettoUnder = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -3961,10 +3961,10 @@ class UltravioletController extends Controller
                     //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
                     ->update(array(
-                        'ketentuan_karung' => $sackSelect[$key],
+                        'ketentuan_karung' => number_format($sackSelect[$key],2),
                         'hasil_bagi_karung' => $totalSack[$key],
-                        'sisa_hasil_berat' => $residualQuotient[$key],
-                        'sisa_hasil_berat_sh' => $residualQuotient[$key],
+                        'sisa_hasil_berat' => number_format($residualQuotient[$key],0),
+                        'sisa_hasil_berat_sh' => number_format($residualQuotient[$key],0),
                         'label_ultraviolet' => $dataLabel[$key],
                         'label_ultraviolet_barcode' => $dataLabelBarcode,
                         'label_sample' => $dataLabelBarcodeSample,
@@ -4080,16 +4080,16 @@ class UltravioletController extends Controller
                                                         <select class="form-select form-control sack-select-not-ultraviolet" id="sack-select-not-ultraviolet-' . $idLoop . '" data-search="on">
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
                                                             <optgroup label="Tanpa Karung"></optgroup>
-                                                            <option value="0">0 Kg</option>
+                                                            <option value="0.00">0 Kg</option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
                                                             <optgroup label="Nutmeg Fruit"></optgroup>
                                                             <option value="10.05">10,05 Kg</option>
                                                             <optgroup label="Shell"></optgroup>
-                                                            <option value="15">15 Kg</option>
+                                                            <option value="15.00">15 Kg</option>
                                                             <optgroup label="Pala"></optgroup>
-                                                            <option value="25.1">25,1 Kg</option>
-                                                            <option value="50.2">50,2 Kg</option>
+                                                            <option value="25.10">25,1 Kg</option>
+                                                            <option value="50.20">50,2 Kg</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -4281,10 +4281,10 @@ class UltravioletController extends Controller
     {
         if ($request->ajax()) {
             $idUV = $request['id'];
-            $totalWeights = number_format($request['total_weights'],2);
-            $sackSelect = number_format($request['sack_select'],2);
+            $totalWeights = $request['total_weights'];
+            $sackSelect = $request['sack_select'];
             $totalSack = $request['total_sack'];
-            $residualQuotient = number_format($request['residual_quotient'],2);
+            $residualQuotient = $request['residual_quotient'];
             $dataLabel = $request['data_label'];
             $statusUV = $request['status_uv'];
             foreach ($idUV as $key => $idUV) {
@@ -4306,7 +4306,7 @@ class UltravioletController extends Controller
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 if ($statusUV == 'finish') {
-                    if($sackSelect[$key] == 0 || $totalSack[$key] == 0 || $totalSack[$key] == 'NaN' || $residualQuotient[$key] == 0) {
+                    if($sackSelect[$key] == 0 || $totalSack[$key] == 0 || $totalSack[$key] == 'NaN') {
                         $getNettoUnder = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
@@ -4363,10 +4363,10 @@ class UltravioletController extends Controller
                             //->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
                             ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 96, 97, 98, 99])
                             ->update(array(
-                                'ketentuan_karung' => $sackSelect[$key],
+                                'ketentuan_karung' => number_format($sackSelect[$key],2),
                                 'hasil_bagi_karung' => $totalSack[$key],
-                                'sisa_hasil_berat' => $residualQuotient[$key],
-                                'sisa_hasil_berat_sh' => $residualQuotient[$key],
+                                'sisa_hasil_berat' => number_format($residualQuotient[$key],2),
+                                'sisa_hasil_berat_sh' => number_format($residualQuotient[$key],2),
                                 'label_ultraviolet' => $dataLabel[$key],
                                 'label_ultraviolet_barcode' => $dataLabelBarcode,
                                 'label_sample' => $dataLabelBarcodeSample,

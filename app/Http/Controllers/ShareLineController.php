@@ -1704,8 +1704,10 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $product = $request['product'];
-            $sack = number_format($request['sack'],2);
-            $weight = number_format($request['weight'],2);
+            $sackWeightBeforeDev = $request['sack'];
+            $sack = number_format($sackWeightBeforeDev, 2);
+            $weightBeforeDev = $request['weight'];
+            $weight = number_format($weightBeforeDev, 2);
             $status = $request['status'];
             $newDate = date('dmy', strtotime(Carbon::now()));
             if ($status == 'packing') {
@@ -1722,6 +1724,8 @@ class ShareLineController extends Controller
                     ->whereNot('ultraviolets.total_berat', null)
                     ->whereNot('ultraviolets.sisa_hasil_berat', null)
                     ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                    ->whereNot('ultraviolets.ketentuan_karung', 0)
+                    ->whereNot('ultraviolets.ketentuan_karung', null)
                     ->select('ultraviolets.*')
                     ->first();
                 $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
@@ -1763,6 +1767,8 @@ class ShareLineController extends Controller
                     ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
                     ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
                     ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                    ->whereNot('ultraviolets.ketentuan_karung', 0)
+                    ->whereNot('ultraviolets.ketentuan_karung', null)
                     ->select('ultraviolets.*')
                     ->first();
                 $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
@@ -1777,7 +1783,7 @@ class ShareLineController extends Controller
                     ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
                     ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
                     ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
-                    //->whereNot('ultraviolets.sisa_hasil_berat',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat', null)
                     ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                     ->pluck('ultraviolets.sisa_hasil_berat_sh')
                     ->sum();
@@ -1815,11 +1821,6 @@ class ShareLineController extends Controller
                 ->latest('ultraviolets.created_at')
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
-            /* if ($getSumDataSHFinishBeforeFromUV == $weight) {
-                $getSumDataSHFinishBefore = $getSumDataSHFinishBeforeFromUV;
-            } else {
-                $getSumDataSHFinishBefore = $weight;
-            } */
             $getSumDataSHFinishBefore = $weight;
             if (!$checkDataSHFinish) {
                 $deviationSack = ~~($getSumDataSHFinishBefore / $sack);
@@ -1929,7 +1930,7 @@ class ShareLineController extends Controller
                 $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $explodedLabel[5];
                 $labelSampleBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $sumDataSHForNew = $getSumDataSHFinishBefore /* + $getDataSHFinish->total_berat */;
-                $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
+                $deviationSackForNew = number_format(~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung), 2);
                 $finalSumDeviationSackForNew = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                 if ($getDataSHFinish) {
                     $addNewDataSHFinish = DB::table('ultraviolets')->insertGetId([
