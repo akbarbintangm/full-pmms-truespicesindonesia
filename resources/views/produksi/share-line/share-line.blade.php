@@ -2255,7 +2255,11 @@
                 var sack_value = parseFloat($(this).val()) || 0;
                 var new_total_sack = Math.sqrt(total_weight / sack_value);
                 var total_residual = total_weight % sack_value;
-                $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
+                if (total_residual.toFixed(2) == sack_value) {
+                    $(this).closest('tr').find('.result').html(0);
+                } else {
+                    $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
+                }
                 $(this).closest('tr').find('.save-sh-finish').removeAttr('disabled', 'disabled');
             });
             $(document).on('keyup', '.remaining-result', function() {
@@ -2267,7 +2271,11 @@
                     var total_weight = $(this).val();
                     var new_total_sack = Math.sqrt(total_weight / sack_value);
                     var total_residual = total_weight % sack_value;
-                    $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
+                    if (total_residual.toFixed(2) == sack_value) {
+                        $(this).closest('tr').find('.result').html(0);
+                    } else {
+                        $(this).closest('tr').find('.result').html(total_residual.toFixed(2));
+                    }
                 }
             });
             $(document).on('click', '.save-sh-finish', function(e) {
@@ -2729,21 +2737,18 @@
             $(document).ready(function() {
                 $('.button-save').prop('disabled', true);
                 $('.button-update').prop('disabled', true);
-
                 function btnAddEnabled() {
                     var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val().trim() === '' ||
                         // $('.user-select').val().trim() === '' ||
                         $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() === '';
                     $('.button-save').prop('disabled', buttonDisabled);
                 }
-
                 function btnUpdateEnabled() {
                     var buttonDisabled = $('.label-select-update').val().trim() === '' || $('.leader-select-update').val().trim() === '' ||
                         // $('.user-select-update').val().trim() === '' ||
                         $('.shift-select-update').val().trim() === '' || $('.supervisor-select-update').val().trim() === '';
                     $('.button-update').prop('disabled', buttonDisabled);
                 }
-
                 // change form add
                 $('.label-select').on('change', btnAddEnabled);
                 $('.leader-select').on('change', btnAddEnabled);
@@ -2751,7 +2756,6 @@
                 // $('.user-select').on('change', btnAddEnabled);
                 $('.shift-select').on('change', btnAddEnabled);
                 $('.supervisor-select').on('change', btnAddEnabled);
-
                 // change form update
                 $('.label-select-update').on('change', btnUpdateEnabled);
                 $('.leader-select-update').on('change', btnUpdateEnabled);
@@ -2759,7 +2763,6 @@
                 // $('.user-select-update').on('change', btnUpdateEnabled);
                 $('.shift-select-update').on('change', btnUpdateEnabled);
                 $('.supervisor-select-update').on('change', btnUpdateEnabled);
-
             });
         });
     </script>
