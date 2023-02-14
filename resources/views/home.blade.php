@@ -270,7 +270,9 @@
                                                                         <div class="card-inner">
                                                                             <div class="row my-2">
                                                                                 <div class="col-lg">
-                                                                                    {{-- <h5 class="mb-3">Stok Opname Raw Materials</h5> --}}
+                                                                                    <div class="form-group">
+                                                                                        <input type="text" class="form-control" placeholder="Cari Raw Materials..">
+                                                                                    </div>
                                                                                 </div>
                                                                                 <div class="col-lg text-right">
                                                                                     <div class="form-group">
@@ -290,7 +292,7 @@
                                                                                         <th>No.</th>
                                                                                         <th>Tanggal</th>
                                                                                         <th>Raw Materials</th>
-                                                                                        <th>Stok Akhir Bruto (Kg)</th>
+                                                                                        {{-- <th>Stok Akhir Bruto (Kg)</th> --}}
                                                                                         <th>Stok Akhir Netto (Kg)</th>
                                                                                     </tr>
                                                                                 </thead>
@@ -371,7 +373,9 @@
                                                                         <div class="card-inner table-responsive-xl">
                                                                             <div class="row my-2">
                                                                                 <div class="col-lg">
-                                                                                    {{-- <h5 class="mb-3">Stok Opname Raw Materials</h5> --}}
+                                                                                    <div class="form-group">
+                                                                                        <input type="text" class="form-control" placeholder="Cari Finish Goods..">
+                                                                                    </div>
                                                                                 </div>
                                                                                 <div class="col-lg text-right">
                                                                                     <div class="form-group">
@@ -388,7 +392,7 @@
                                                                                     <tr>
                                                                                         <th>No.</th>
                                                                                         <th>Tanggal</th>
-                                                                                        <th>Raw Materials</th>
+                                                                                        <th>Finish Goods</th>
                                                                                         <th>Stok Akhir Netto (Kg)</th>
                                                                                     </tr>
                                                                                 </thead>
@@ -634,10 +638,10 @@
                                                                         </div>
                                                                         <div class="col-lg-2 col-2 text-right">
                                                                             <button class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
-                                                                                <p><u>Mark all as read</u></p>
+                                                                                <em class="ni ni-undo mr-1"></em>Reload
                                                                             </button>
                                                                             <button class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
-                                                                                <h5><em class="ni ni-file-check"></em></h5>
+                                                                                <h5><em class="ni ni-undo"></em></h5>
                                                                             </button>
                                                                         </div>
                                                                     </div>
@@ -844,12 +848,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
-                        data: 'last_bruto',
-                        name: 'last_bruto',
-                        orderable: true,
-                        searchable: true
-                    },
+                    // {
+                    //     data: 'last_bruto',
+                    //     name: 'last_bruto',
+                    //     orderable: true,
+                    //     searchable: true
+                    // },
                     {
                         data: 'last_netto',
                         name: 'last_netto',
