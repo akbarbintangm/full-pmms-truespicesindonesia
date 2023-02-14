@@ -648,6 +648,7 @@ Route::middleware(['auth'])->group(function () {
         // Production
         Route::get('/reports/production/summary', 'production_summary')->name('production-summary');
         Route::get('/reports/production/summary-po', 'production_summary_po')->name('production-summary-po');
+        Route::get('/reports/production/line', 'production_line')->name('production-line');
         /* Transfer */
         Route::get('/reports/transfer/global', 'transfer_global')->name('transfer-global');
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');

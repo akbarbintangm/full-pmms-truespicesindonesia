@@ -20,6 +20,7 @@ use App\Exports\LabelZ;
 use App\Exports\MetalDetectorReports;
 use App\Exports\ProductionReportsSummary;
 use App\Exports\ProductionReportsSummaryPO;
+use App\Exports\ProductionReportsByLine;
 use App\Exports\RapidTestMainReports;
 use App\Exports\RapidTestReprocessReports;
 use App\Exports\RackingReports;
@@ -248,11 +249,40 @@ class ReportController extends Controller
 
     public function production_summary_po(Request $request)
     {
+        $labels = $request['po'];
+        $getDate = DB::table('share_lines')
+            ->where('id_label', $labels)
+            ->pluck('created_at')
+            ->first();
+        $pluckLabel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->where('labels.id', $labels)
+            ->select('labels.*', 'raw_materials.kode_bahan_baku')
+            ->pluck('raw_materials.kode_bahan_baku')
+            ->first();
+        $printExcel = (new ProductionReportsSummaryPO())->label($labels)->download('LAP. PROD | ' . $pluckLabel . date('d-m-Y', strtotime($getDate)) . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
+    public function production_by_line(Request $request)
+    {
         $exploded = str_replace('-', ',', $request['label']);
         $labels = explode(',', $exploded);
+        $pluckLine = DB::table('lines')
+            ->where('id', $request['line'])
+            ->pluck('line')
+            ->first();
+        $pluckSuperVisor = DB::table('users')
+            ->where('id', $request['supervisor'])
+            ->pluck('name')
+            ->first();
         $getDate = DB::table('share_lines')
             ->where('id_production', $labels[0])
             ->where('id_label', $labels[1])
+            ->where('id_supervisor', $request['supervisor'])
+            ->where('shift', $request['shift'])
             ->pluck('created_at')
             ->first();
         $pluckLabel = DB::table('labels')
@@ -261,10 +291,18 @@ class ReportController extends Controller
             ->select('labels.*', 'raw_materials.kode_bahan_baku')
             ->pluck('raw_materials.kode_bahan_baku')
             ->first();
-        $printExcel = (new ProductionReportsSummaryPO())
+        $pluckSupplier = DB::table('labels')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->where('labels.id', $labels[1])
+            ->select('labels.*', 'suppliers.kode_supplier')
+            ->pluck('suppliers.kode_supplier')
+            ->first();
+        $printExcel = (new ProductionReportsByLine())
             ->production($labels[0])
             ->label($labels[1])
-            ->download('LAP. PROD | ' . $pluckLabel . date('d-m-Y', strtotime($getDate)) . '.xlsx');
+            ->shift($request['shift'])
+            ->supervisor($request['supervisor'])
+            ->download('LAP. PROD BY LINE | ' . $pluckLabel . '.' . $pluckSupplier . '-' . $request['shift'] . ' (' . $pluckSuperVisor . ') - ' . $pluckLine . ' - ' . date('d-m-Y', strtotime($getDate)) . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }

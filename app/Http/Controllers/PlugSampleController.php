@@ -440,6 +440,7 @@ class PlugSampleController extends Controller
                             ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
                             ->where('share_lines.shift', $shift)
                             ->where('share_lines.id_supervisor', $supervisorProduction)
+                            ->whereNot('ultraviolets.hasil_bagi_karung', 0)
                             ->select('ultraviolets.*')
                             ->get();
                         if ($UVInLabelProduction) {

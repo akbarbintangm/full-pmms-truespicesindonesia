@@ -4426,7 +4426,7 @@ class UltravioletController extends Controller
                         ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
                         ->update([
                             'ketentuan_karung' => $getNettoUnder,
-                            'hasil_bagi_karung' => 1,
+                            'hasil_bagi_karung' => 0,
                             'sisa_hasil_berat' => $getNettoUnder,
                             'sisa_hasil_berat_sh' => $getNettoUnder,
                             'label_ultraviolet' => $dataLabel[$key],
@@ -4447,8 +4447,8 @@ class UltravioletController extends Controller
                         ->update([
                             'ketentuan_karung' => number_format($sackSelect[$key], 2),
                             'hasil_bagi_karung' => $totalSack[$key],
-                            'sisa_hasil_berat' => number_format($residualQuotient[$key], 0),
-                            'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 0),
+                            'sisa_hasil_berat' => number_format($residualQuotient[$key], 2),
+                            'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 2),
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
                             'label_sample' => $dataLabelBarcodeSample,
@@ -4669,7 +4669,7 @@ class UltravioletController extends Controller
                             ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 96, 97, 98, 99])
                             ->update([
                                 'ketentuan_karung' => $getNettoUnder,
-                                'hasil_bagi_karung' => 1,
+                                'hasil_bagi_karung' => 0,
                                 'sisa_hasil_berat' => $getNettoUnder,
                                 'sisa_hasil_berat_sh' => $getNettoUnder,
                                 'label_ultraviolet' => $dataLabel[$key],

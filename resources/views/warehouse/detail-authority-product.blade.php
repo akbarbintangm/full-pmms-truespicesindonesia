@@ -76,7 +76,7 @@
                                                     <div class="card-body">
                                                         <div class="my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-sm-6">
+                                                                {{-- <div class="col-sm-6">
                                                                     <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-pallet">0</b>
@@ -85,7 +85,7 @@
                                                                         <div class="title"><em class="icon ni ni-layer-fill"></em>
                                                                             Total Pallet</div>
                                                                     </div>
-                                                                </div>
+                                                                </div> --}}
                                                                 <div class="col-sm-6">
                                                                     <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
@@ -275,7 +275,7 @@
             var token = '{{ Session::token() }}';
             var url = '{{ route('count-pallet-detail-authority-product', ['id' => ':data']) }}';
             url = url.replace(':data', data);
-            $.ajax({
+            /* $.ajax({
                 url: url,
                 method: 'GET',
                 _token: token,
@@ -293,7 +293,7 @@
                     //error.play();
                     //clearconsole();
                 }
-            });
+            }); */
             return data;
         }
 

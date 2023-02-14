@@ -3088,7 +3088,7 @@
                     $(this).closest('.loop-print-not-ultraviolet').attr('data-total-weights', total_weights_not_uv.toFixed(2));
                     $(this).closest('.loop-print-not-ultraviolet').attr('data-sack-select', sack_select_not_uv);
                     $(this).closest('.loop-print-not-ultraviolet').attr('data-total-sack', new_total_sack_not_uv_converted.toFixed(0));
-                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', total_residual_not_uv.toFixed(2));
+                    $(this).closest('.loop-print-not-ultraviolet').attr('data-residual-quotient', 0);
                 } else {
                     $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv.toFixed(0));
                     $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv.toFixed(2));

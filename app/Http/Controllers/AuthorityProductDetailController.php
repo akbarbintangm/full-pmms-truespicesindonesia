@@ -221,10 +221,10 @@ class AuthorityProductDetailController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         $updateDataDetailAuthorityProduct = DB::table('authority_product_details')
-                            // ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                            // ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
-                            //->where('racking_details.id_racking', $arrayRackData[$key])
-                            // ->where('racking_details.status', 1)
+                            ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                            ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
+                            ->where('racking_details.id_racking', $arrayRackData[$key])
+                            ->where('racking_details.status', 1)
                             ->where('authority_product_details.id', $getDataDetailAuthorityProduct->id)
                             ->where('authority_product_details.status_move', 0)
                             ->where('authority_product_details.status_sack', 0)
@@ -352,16 +352,16 @@ class AuthorityProductDetailController extends Controller
                     return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada OKKPD Sudah ada!']);
                 } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail) {
                     $getDataRackingDetail = DB::table('racking_details')
-                        ->join('authority_product_details', 'authority_product_details.id_racking_details', 'racking_details.id')
+                        //->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
                         ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                         ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
                         ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                         // ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('pallet_productions.pallet_code_barcode', $barcode)
                         ->where('racking_details.status', 0)
-                        ->where('authority_product_details.status', 0)
-                        ->where('authority_product_details.status_move', 1)
-                        ->where('authority_product_details.status_sack', 0)
+                        // ->where('authority_product_details.status', 0)
+                        // ->where('authority_product_details.status_move', 1)
+                        // ->where('authority_product_details.status_sack', 0)
                         ->whereNotIn('racking_details.status', [1, 2])
                         ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
                         ->get();
@@ -385,7 +385,7 @@ class AuthorityProductDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            } else {
+                            } else if ($getDataRackingDetail->id_rapid_test != null || $getDataRackingDetail->id_rapid_test_detail != null) {
                                 $addDetailAuthorityProduct = DB::table('authority_product_details')->insertGetId([
                                     'id_authority_product' => $getDataAuthorityProduct->id,
                                     'id_racking' => $getDataRackingDetail->id_racking,
