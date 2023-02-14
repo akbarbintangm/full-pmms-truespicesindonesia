@@ -3081,7 +3081,7 @@
                 var residual_quotient_not_uv = parseFloat($(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html()) || 0;
                 var new_total_sack_not_uv = ~~(total_weights_not_uv / sack_select_not_uv);
                 var total_residual_not_uv = total_weights_not_uv % sack_select_not_uv;
-                if (total_residual_not_uv.toFixed(2) == sack_select) {
+                if (total_residual_not_uv.toFixed(2) == sack_select_not_uv) {
                     var new_total_sack_not_uv_converted = total_weights_not_uv / sack_select_not_uv;
                     $(this).closest('.loop-print-not-ultraviolet').find('.total-sack-not-ultraviolet').val(new_total_sack_not_uv_converted.toFixed(0));
                     $(this).closest('.loop-print-not-ultraviolet').find('.residual-quotient-not-ultraviolet').html(total_residual_not_uv.toFixed(2));

@@ -65,6 +65,7 @@ class AuthorityProductDetailController extends Controller
                 ->select('racking_details.id_pallet_production')
                 ->where('authority_product_details.id_authority_product', $id)
                 ->groupBy('racking_details.id_racking')
+                ->groupBy('racking_details.id_racking_racking_detail')
                 ->count();
             if ($countTotalPalletAuthorityProduct) {
                 return json_encode(['code' => 1, 'count' => $countTotalPalletAuthorityProduct]);
@@ -156,6 +157,9 @@ class AuthorityProductDetailController extends Controller
                     ->where('authority_product_details.id_authority_product', $id)
                     ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
                     ->whereIn('racking_details.id_racking', $arrayRackData)
+                    ->where('authority_product_details.status_move', 0)
+                    ->where('authority_product_details.status_sack', 0)
+                    ->where('authority_product_details.status', 0)
                     ->select('authority_product_details.*')
                     ->get();
                 if ($getDataDetailAuthorityProduct) {
@@ -217,9 +221,14 @@ class AuthorityProductDetailController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         $updateDataDetailAuthorityProduct = DB::table('authority_product_details')
-                            ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                            ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
+                            // ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                            // ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
                             //->where('racking_details.id_racking', $arrayRackData[$key])
+                            // ->where('racking_details.status', 1)
+                            ->where('authority_product_details.id', $getDataDetailAuthorityProduct->id)
+                            ->where('authority_product_details.status_move', 0)
+                            ->where('authority_product_details.status_sack', 0)
+                            ->where('authority_product_details.status', 0)
                             ->update([
                                 'authority_product_details.status_move' => 1,
                                 'authority_product_details.updated_by' => Auth::user()->id,
@@ -343,12 +352,16 @@ class AuthorityProductDetailController extends Controller
                     return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada OKKPD Sudah ada!']);
                 } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail) {
                     $getDataRackingDetail = DB::table('racking_details')
+                        ->join('authority_product_details', 'authority_product_details.id_racking_details', 'racking_details.id')
                         ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                         ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
                         ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                         // ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('pallet_productions.pallet_code_barcode', $barcode)
                         ->where('racking_details.status', 0)
+                        ->where('authority_product_details.status', 0)
+                        ->where('authority_product_details.status_move', 1)
+                        ->where('authority_product_details.status_sack', 0)
                         ->whereNotIn('racking_details.status', [1, 2])
                         ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
                         ->get();

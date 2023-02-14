@@ -1074,7 +1074,7 @@ class ShareLineController extends Controller
                 if ($getDataSHFinish) {
                     $totalWeight = $totalWeightOld /* + $getDataSHFinish->sisa_hasil_berat_sh */;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
-                    $deviationSackForNew = number_format(~~($totalWeight / $getDataSHFinish->ketentuan_karung),2);
+                    $deviationSackForNew = number_format(~~($totalWeight / $getDataSHFinish->ketentuan_karung), 2);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                     $reset = '';
                 } else {
@@ -1268,7 +1268,7 @@ class ShareLineController extends Controller
                 if ($getDataSHFinish) {
                     $totalWeight = $totalWeightOld + $getDataUVFinishForSum + $getDataSHFinish->sisa_hasil_berat_sh;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
-                    $deviationSackForNew = number_format(~~($totalWeight / $getDataSHFinish->ketentuan_karung),2);
+                    $deviationSackForNew = number_format(~~($totalWeight / $getDataSHFinish->ketentuan_karung), 2);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                     $reset = '';
                 } else {
@@ -1794,12 +1794,12 @@ class ShareLineController extends Controller
                 ->first();
             $getSumDataSHFinishBefore = $weight;
             if (!$checkDataSHFinish) {
-                $deviationSack = number_format(~~($getSumDataSHFinishBefore / $sack),2);
+                $deviationSack = number_format(~~($getSumDataSHFinishBefore / $sack), 2);
                 $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - $sack * $deviationSack, 2);
                 if ($finalSumDeviationSack == $sack) {
-                    $deviationSackForNew = number_format($getSumDataSHFinishBefore / $sack,2);
-                    $finalSumDeviationSackForNew = number_format(0,2);
-                } else { 
+                    $deviationSackForNew = number_format($getSumDataSHFinishBefore / $sack, 2);
+                    $finalSumDeviationSackForNew = number_format(0, 2);
+                } else {
                     $deviationSackForNew = $deviationSack;
                     $finalSumDeviationSackForNew = $finalSumDeviationSack;
                 }
@@ -1905,9 +1905,9 @@ class ShareLineController extends Controller
                 $deviationSack = number_format(~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung), 2);
                 $finalSumDeviationSack = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
                 if ($finalSumDeviationSack == $getDataSHFinish->ketentuan_karung) {
-                    $deviationSackForNew = number_format($sumDataSHForNew / $getDataSHFinish->ketentuan_karung,2);
-                    $finalSumDeviationSackForNew = number_format(0,2);
-                } else { 
+                    $deviationSackForNew = number_format($sumDataSHForNew / $getDataSHFinish->ketentuan_karung, 2);
+                    $finalSumDeviationSackForNew = number_format(0, 2);
+                } else {
                     $deviationSackForNew = $deviationSack;
                     $finalSumDeviationSackForNew = $finalSumDeviationSack;
                 }
