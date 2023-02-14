@@ -2253,7 +2253,7 @@
                 var total_weight = $(this).closest('tr').find('.remaining-result').val();
                 var final_weight = parseFloat($(this).closest('tr').find('.result').html()) || 0;
                 var sack_value = parseFloat($(this).val()) || 0;
-                var new_total_sack = Math.sqrt(total_weight / sack_value);
+                var new_total_sack = ~~(total_weight / sack_value);
                 var total_residual = total_weight % sack_value;
                 if (total_residual.toFixed(2) == sack_value) {
                     $(this).closest('tr').find('.result').html(0);
@@ -2269,7 +2269,7 @@
                 var find_final_weight = $(this).closest('tr').find('.result').html();
                 if (find_sack_value && find_final_weight) {
                     var total_weight = $(this).val();
-                    var new_total_sack = Math.sqrt(total_weight / sack_value);
+                    var new_total_sack = ~~(total_weight / sack_value);
                     var total_residual = total_weight % sack_value;
                     if (total_residual.toFixed(2) == sack_value) {
                         $(this).closest('tr').find('.result').html(0);
@@ -2283,7 +2283,8 @@
                 var status = $(this).data('status');
                 var product = $(this).data('product');
                 var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
-                var total_weight = $(this).closest('tr').find('.remaining-result').val();
+                var total_weight = parseFloat($(this).closest('tr').find('.remaining-result').val()) || 0;
+                var result_weight = parseFloat($(this).closest('tr').find('.result').html()) || 0;
                 var id_production = $(this).closest('#modal-sh-next').data('id-production');
                 var id_label = $(this).closest('#modal-sh-next').data('id-label');
                 var url_add_finish_sh = '{{ route('add-sh-finish-ultraviolet', [':idp', ':idl']) }}';
@@ -2309,6 +2310,7 @@
                                 product: product,
                                 sack: sack_value,
                                 weight: total_weight,
+                                remaining: result_weight,
                             },
                             async: true,
                             dataType: 'json',
@@ -2690,8 +2692,7 @@
                 var label = $(this).closest('#modal-print').find('.label-select').val();
                 var shift = $(this).closest('#modal-print').find('.shift-select').val();
                 var supervisor = $(this).closest('#modal-print').find('.supervisor-select').val();
-                var url =
-                    '{{ route('production-summary') }}?label=:label&shift=:shift&supervisor=:supervisor';
+                var url = '{{ route('production-summary') }}?label=:label&shift=:shift&supervisor=:supervisor';
                 url = url.replace(':label', label);
                 url = url.replace(':shift', shift);
                 url = url.replace(':supervisor', supervisor);
@@ -2713,11 +2714,9 @@
             });
             $(document).on('click', '.btn-summary-print-po', function(e) {
                 e.preventDefault();
-                var label = $(this).closest('#modal-print-po').find('.label-select').val();
-                var url =
-                    '{{ route('production-summary-po') }}?label=:label';
-                url = url.replace(':label', label);
-                // url = url.replace(':label', label);
+                var po = $(this).closest('#modal-print-po').find('.po-select').val();
+                var url = '{{ route('production-summary-po') }}?po=:po';
+                url = url.replace(':po', po);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table-share-all').DataTable().ajax.reload(null, false);
@@ -2733,16 +2732,17 @@
                     toast: true
                 });
             });
-
             $(document).ready(function() {
                 $('.button-save').prop('disabled', true);
                 $('.button-update').prop('disabled', true);
+
                 function btnAddEnabled() {
                     var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val().trim() === '' ||
                         // $('.user-select').val().trim() === '' ||
                         $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() === '';
                     $('.button-save').prop('disabled', buttonDisabled);
                 }
+
                 function btnUpdateEnabled() {
                     var buttonDisabled = $('.label-select-update').val().trim() === '' || $('.leader-select-update').val().trim() === '' ||
                         // $('.user-select-update').val().trim() === '' ||

@@ -937,7 +937,6 @@ class ShareLineController extends Controller
             $tableSHFinish = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
-
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1691,6 +1690,8 @@ class ShareLineController extends Controller
             $sack = number_format($sackWeightBeforeDev, 2);
             $weightBeforeDev = $request['weight'];
             $weight = number_format($weightBeforeDev, 2);
+            $remainingBeforeDev = $request['remaining'];
+            $remaining = number_format($remainingBeforeDev, 2);
             $status = $request['status'];
             $newDate = date('dmy', strtotime(Carbon::now()));
             if ($status == 'packing') {
@@ -1798,7 +1799,7 @@ class ShareLineController extends Controller
                 $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - $sack * $deviationSack, 2);
                 if ($finalSumDeviationSack == $sack) {
                     $deviationSackForNew = number_format($getSumDataSHFinishBefore / $sack, 2);
-                    $finalSumDeviationSackForNew = number_format(0, 2);
+                    $finalSumDeviationSackForNew = 0;
                 } else {
                     $deviationSackForNew = $deviationSack;
                     $finalSumDeviationSackForNew = $finalSumDeviationSack;
@@ -1816,9 +1817,9 @@ class ShareLineController extends Controller
                     'status_final' => 1,
                     'total_berat' => $getSumDataSHFinishBefore,
                     'ketentuan_karung' => $sack,
-                    'hasil_bagi_karung' => $deviationSack,
-                    'sisa_hasil_berat' => $finalSumDeviationSack,
-                    'sisa_hasil_berat_sh' => $finalSumDeviationSack,
+                    'hasil_bagi_karung' => $deviationSackForNew,
+                    'sisa_hasil_berat' => $finalSumDeviationSackForNew,
+                    'sisa_hasil_berat_sh' => $finalSumDeviationSackForNew,
                     'status_ultraviolet' => $statusUV,
                     'label_ultraviolet' => $labelUltravioletSH,
                     'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
@@ -1904,9 +1905,9 @@ class ShareLineController extends Controller
                 $sumDataSHForNew = $getSumDataSHFinishBefore /* + $getDataSHFinish->total_berat */;
                 $deviationSack = number_format(~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung), 2);
                 $finalSumDeviationSack = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
-                if ($finalSumDeviationSack == $getDataSHFinish->ketentuan_karung) {
-                    $deviationSackForNew = number_format($sumDataSHForNew / $getDataSHFinish->ketentuan_karung, 2);
-                    $finalSumDeviationSackForNew = number_format(0, 2);
+                if ($finalSumDeviationSack == number_format($getDataSHFinish->ketentuan_karung,2)) {
+                    $deviationSackForNew = number_format($sumDataSHForNew / $getDataSHFinish->ketentuan_karung,2);
+                    $finalSumDeviationSackForNew = 0;
                 } else {
                     $deviationSackForNew = $deviationSack;
                     $finalSumDeviationSackForNew = $finalSumDeviationSack;

@@ -527,6 +527,7 @@ class RackingDetailController extends Controller
                             ]);
                             $deleteDataDetailRacking = DB::table('racking_details')
                                 ->where('id_plug_sample_detail', $arrayData)
+                                ->where('status', 0)
                                 ->delete();
                         }
                     }
