@@ -93,7 +93,7 @@
 
 @section('meta-link')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.datatables.net/datetime/1.3.0/css/dataTables.dateTime.min.css">
+    <link href="https://cdn.datatables.net/datetime/1.3.0/css/dataTables.dateTime.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -195,7 +195,7 @@
                                                                 </ul>
                                                             </div>
                                                             <div class="col-lg-4 col-sm-12 text-sm-center pt-3 text-right">
-                                                                <button class="btn btn-secondary w-100 text-center" data-toggle="modal" data-target="#print-stock-opname"><em class="ni ni-printer mr-1"></em>Export Laporan Stock Opname</button>
+                                                                <button class="btn btn-secondary w-100 text-center" data-target="#print-stock-opname" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export Laporan Stock Opname</button>
                                                             </div>
                                                         </div>
                                                         <div class="tab-content">
@@ -247,15 +247,9 @@
                                                                                                             <div class="analytic-data analytic-ov-data">
                                                                                                                 <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
                                                                                                                 <div class="amount">
-                                                                                                                    {{ $rawCarousel->total_bruto != 0 ? $rawCarousel->total_bruto : 0 }}
+                                                                                                                    {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}
                                                                                                                     Kg</div>
                                                                                                             </div>
-                                                                                                            {{-- <div class="analytic-data analytic-ov-data">
-                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
-                                                                                                                <div class="amount">
-                                                                                                                    {{ $rawCarousel->total_netto }}
-                                                                                                                    Kg</div>
-                                                                                                            </div> --}}
                                                                                                         </div>
                                                                                                     </div>
                                                                                                 </div>
@@ -271,16 +265,16 @@
                                                                             <div class="row my-2">
                                                                                 <div class="col-lg">
                                                                                     <div class="form-group">
-                                                                                        <input type="text" class="form-control" placeholder="Cari Raw Materials..">
+                                                                                        <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-lg text-right">
                                                                                     <div class="form-group">
                                                                                         <div class="form-control-wrap">
                                                                                             <div class="input-daterange date-picker-range input-group">
-                                                                                                <input type="text" class="form-control date-range-raw" id="min-date" />
+                                                                                                <input class="form-control" id="min-date-raw" type="text" />
                                                                                                 <div class="input-group-addon">TO</div>
-                                                                                                <input type="text" class="form-control date-range-raw" id="max-date" />
+                                                                                                <input class="form-control" id="max-date-raw" type="text" />
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -292,7 +286,6 @@
                                                                                         <th>No.</th>
                                                                                         <th>Tanggal</th>
                                                                                         <th>Raw Materials</th>
-                                                                                        {{-- <th>Stok Akhir Bruto (Kg)</th> --}}
                                                                                         <th>Stok Akhir Netto (Kg)</th>
                                                                                     </tr>
                                                                                 </thead>
@@ -347,12 +340,6 @@
                                                                                                     </div>
                                                                                                     <div class="analytic-ov">
                                                                                                         <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                                            {{-- <div class="analytic-data analytic-ov-data">
-                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
-                                                                                                                <div class="amount">
-                                                                                                                    {{ $finishCarousel->total_bruto }}
-                                                                                                                    Kg</div>
-                                                                                                            </div> --}}
                                                                                                             <div class="analytic-data analytic-ov-data">
                                                                                                                 <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
                                                                                                                 <div class="amount">
@@ -374,14 +361,16 @@
                                                                             <div class="row my-2">
                                                                                 <div class="col-lg">
                                                                                     <div class="form-group">
-                                                                                        <input type="text" class="form-control" placeholder="Cari Finish Goods..">
+                                                                                        <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-lg text-right">
                                                                                     <div class="form-group">
                                                                                         <div class="form-control-wrap">
-                                                                                            <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
-                                                                                                <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                                                                            <div class="input-daterange date-picker-range input-group">
+                                                                                                <input class="form-control" id="date-min-finish" type="text" />
+                                                                                                <div class="input-group-addon">TO</div>
+                                                                                                <input class="form-control" id="date-max-finish" type="text" />
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -682,7 +671,6 @@
                                                                                 Elmasalafi - <span class="badge badge-outline-secondary text-secondary">Shift 2</span>
                                                                             </span> <br>
                                                                             <small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s') }} WIB</s>
-
                                                                         </div>
                                                                         <div class="progress-amount">
                                                                             <h5 class="text-right">2.50%</h5>
@@ -730,12 +718,12 @@
                         <div class="form-group">
                             <div class="form-control-wrap">
                                 <div class="form-group">
-                                    <label for="" class="form-label">Tanggal Produksi</label>
+                                    <label class="form-label" for="">Tanggal Produksi</label>
                                     <div class="form-control-wrap">
                                         <div class="form-icon form-icon-left">
                                             <em class="icon ni ni-calendar"></em>
                                         </div>
-                                        <input type="text" class="form-control date-picker" data-date-format="dd-mm-yyyy">
+                                        <input class="form-control date-picker date-stock" data-date-format="dd-mm-yyyy" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -764,10 +752,138 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.min.js?ver=2.9.1') }}"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <!--DateRangePicker -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.3.0/js/dataTables.dateTime.min.js"></script>
     <script>
+        function reloadTableRaw(productName, dateMin, dateMax) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-raw-home') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {
+                    product: productName,
+                    date_min: dateMin,
+                    date_max: dateMax
+                },
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // var table_raw = $('.table-raw').DataTable();
+                    // table_raw.destroy();
+                },
+                success: function(data) {
+                    var table_raw = $('.table-raw').DataTable({
+                        "bDestroy": true,
+                        autoWidth: true,
+                        processing: true,
+                        data: data,
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'date',
+                                name: 'date',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'raw',
+                                name: 'raw',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'last_netto',
+                                name: 'last_netto',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return true;
+        }
+
+        function reloadTableFinishY(productName, dateMin, dateMax) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-raw-home') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {
+                    product: productName,
+                    date_min: dateMin,
+                    date_max: dateMax
+                },
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // var table_finish = $('.table-finish').DataTable();
+                    // table_finish.destroy();
+                },
+                success: function(data) {
+                    var table_finish = $('.table-finish').DataTable({
+                        "bDestroy": true,
+                        autoWidth: true,
+                        processing: true,
+                        data: data,
+                        ajax: '{{ route('all-finish-home') }}',
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            }, {
+                                data: 'date',
+                                name: 'date',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'raw',
+                                name: 'raw',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'last_netto',
+                                name: 'last_netto',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return true;
+        }
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -775,7 +891,15 @@
                 }
             });
             var token = '{{ Session::token() }}';
-
+            reloadTableRaw(null, null, null);
+            reloadTableY(null, null, null);
+            $(document).on('change', '#min-date-raw, #max-date-raw, #product-raw', function(e) {
+                e.preventDefault();
+                var min_date = $('#min-date-raw').val();
+                var max_date = $('#max-date-raw').val();
+                var product = $('#product-raw').val();
+                reloadTableRaw(product, min_date, max_date);
+            });
             var table_production = $('.table-production').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -825,196 +949,101 @@
                     }
                 ]
             });
-            var table_raw = $('.table-raw').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('all-raw-home') }}",
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'date',
-                        name: 'date',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'raw',
-                        name: 'raw',
-                        orderable: true,
-                        searchable: true
-                    },
-                    // {
-                    //     data: 'last_bruto',
-                    //     name: 'last_bruto',
-                    //     orderable: true,
-                    //     searchable: true
-                    // },
-                    {
-                        data: 'last_netto',
-                        name: 'last_netto',
-                        orderable: true,
-                        searchable: true
-                    }
-                ]
+            $(document).on('click', '.btn-print-stok-opname', function(e) {
+                e.preventDefault();
+                var date = $('.date-stock').val();
+                var url = '{{ route('stock-opname-report') }}?date=:date';
+                url = url.replace(':date', date);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table-production').DataTable().ajax.reload(null, false);
+                reloadTableRaw(null, null, null);
+                reloadTableY(null, null, null);
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
             });
-            var table_finish = $('.table-finish').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-finish-home') }}',
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
-                    }, {
-                        data: 'date',
-                        name: 'date',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'raw',
-                        name: 'raw',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'last_netto',
-                        name: 'last_netto',
-                        orderable: true,
-                        searchable: true
-                    }
-                ]
+            var Lowl = $("#owl-demo");
+            Lowl.owlCarousel({
+                items: 1, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: Number, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
             });
-
-            // Custom filtering function which will search data in column four between two values
-            $.fn.dataTable.ext.search.push(
-                function(settings, data, dataIndex) {
-                    var min = $('#min-date').val();
-                    var max = $('#max-date').val();
-                    var date = new Date(data[1]);
-
-                    if (
-                        (min === null && max === null) ||
-                        (min === null && date <= max) ||
-                        (min <= date && max === null) ||
-                        (min <= date && date <= max)
-                    ) {
-                        return true;
-                    }
-                    return false;
-                }
-            );
-            // Refilter the table
-            $('#min-date, #max-date').on('change', function() {
-                table_raw.draw();
+            var Lowl = $("#owl-raw");
+            Lowl.owlCarousel({
+                items: 1, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: Number, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
             });
-
-        });
-        var Lowl = $("#owl-demo");
-        Lowl.owlCarousel({
-            items: 1, //10 items above 1000px browser width
-            itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-            itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-            itemsTablet: [600, 2], //2 items between 600 and 0;
-            //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-            dots: true,
-            stagePadding: Number, //stagePadding: 50,
-            loop: false,
-            margin: 30,
-            pagination: true,
-            margin: 15,
-            nav: true,
-            navText: [
-                '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-            ],
-        });
-        var Lowl = $("#owl-raw");
-        Lowl.owlCarousel({
-            items: 1, //10 items above 1000px browser width
-            itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-            itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-            itemsTablet: [600, 2], //2 items between 600 and 0;
-            itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
-            //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-            dots: true,
-            stagePadding: Number, //stagePadding: 50,
-            loop: false,
-            margin: 30,
-            pagination: true,
-            margin: 15,
-            nav: true,
-            navText: [
-                '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-            ],
-        });
-        var Lowl = $("#owl-finish");
-        Lowl.owlCarousel({
-            items: 1, //10 items above 1000px browser width
-            itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-            itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-            itemsTablet: [600, 2], //2 items between 600 and 0;
-            itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
-            dots: true,
-            stagePadding: Number, //stagePadding: 50,
-            loop: false,
-            margin: 30,
-            pagination: true,
-            margin: 15,
-            nav: true,
-            navText: [
-                '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-            ],
-        });
-        var Lowl = $("#owl-demo2");
-        Lowl.owlCarousel({
-            items: 1, //10 items above 1000px browser width
-            itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-            itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-            itemsTablet: [600, 2], //2 items between 600 and 0;
-            //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-            dots: true,
-            stagePadding: Number, //stagePadding: 50,
-            loop: false,
-            margin: 30,
-            pagination: true,
-            margin: 15,
-            nav: true,
-            navText: [
-                '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-            ],
-        });
-
-        $(document).on('click', '.btn-print-stok-opname', function(e) {
-            e.preventDefault();
-            var date_start = $('.date-start').val();
-            var date_end = $('.date-end').val();
-            var url =
-                '{{ route('stock-opname-report') }}?date_start=:date_start&date_end=:date_end';
-            url = url.replace(':date_start', date_start);
-            url = url.replace(':date_end', date_end);
-            location.href = url;
-            $('.button-close-modal').trigger('click');
-            $('.table-raw').DataTable().ajax.reload(null, false);
-            $('.table-finish').DataTable().ajax.reload(null, false);
-            $('.table-production').DataTable().ajax.reload(null, false);
-            Swal.fire({
-                position: 'top-end',
-                icon: 'success',
-                title: 'Print Report Berhasil',
-                showConfirmButton: false,
-                timer: 3000,
-                toast: true
+            var Lowl = $("#owl-finish");
+            Lowl.owlCarousel({
+                items: 1, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: Number, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
+            });
+            var Lowl = $("#owl-demo2");
+            Lowl.owlCarousel({
+                items: 1, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: Number, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
             });
         });
     </script>
