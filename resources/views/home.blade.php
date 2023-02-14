@@ -725,9 +725,14 @@
                     <form class="form-validate is-alter">
                         <div class="form-group">
                             <div class="form-control-wrap">
-                                <label for="" class="form-label">Filter Tanggal</label>
-                                <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                <div class="form-group">
+                                    <label for="" class="form-label">Tanggal Produksi</label>
+                                    <div class="form-control-wrap">
+                                        <div class="form-icon form-icon-left">
+                                            <em class="icon ni ni-calendar"></em>
+                                        </div>
+                                        <input type="text" class="form-control date-picker" data-date-format="dd-mm-yyyy">
+                                    </div>
                                 </div>
                             </div>
                         </div>
