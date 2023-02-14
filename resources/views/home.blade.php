@@ -206,58 +206,36 @@
                                                                             <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
                                                                         </div>
                                                                         <div class="owl-carousel owl-theme" id="owl-raw">
-                                                                            @if (empty($rawCarousel))
-                                                                                <div class="item">
-                                                                                    <div class="img-box">
-                                                                                        <div class="card card-bordered h-100">
-                                                                                            <div class="card-inner">
-                                                                                                <div class="card-title-group g-2 pb-3">
-                                                                                                    <div class="card-title card-title-sm mx-auto">
-                                                                                                        <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
-                                                                                                        <h5 class="text-center">Belum Ada Aktivitas
-                                                                                                        </h5>
+                                                                            <div class="item">
+                                                                                <div class="img-box">
+                                                                                    <div class="card card-bordered h-100">
+                                                                                        <div class="card-inner">
+                                                                                            <div class="card-title-group g-2 pb-3">
+                                                                                                <div class="card-title card-title-sm">
+                                                                                                    {{-- <h5>{{ $rawCarousel->kode_bahan_baku }} - {{ $rawCarousel->nama_bahan_baku }}</h5> --}}
+                                                                                                </div>
+                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                        <li class="nav-item">
+                                                                                                            <a class="nav-link">
+                                                                                                                {{-- {{ date('l, d F Y', strtotime($rawCarousel->created_at)) }} --}}
+                                                                                                            </a>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="analytic-ov">
+                                                                                                <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                                    <div class="analytic-data analytic-ov-data">
+                                                                                                        <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
+                                                                                                        <div class="amount">{{-- {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}Kg --}}</div>
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
-                                                                            @else
-                                                                                @foreach ($rawCarousel as $rawCarousel)
-                                                                                    <div class="item">
-                                                                                        <div class="img-box">
-                                                                                            <div class="card card-bordered h-100">
-                                                                                                <div class="card-inner">
-                                                                                                    <div class="card-title-group g-2 pb-3">
-                                                                                                        <div class="card-title card-title-sm">
-                                                                                                            <h5>{{ $rawCarousel->kode_bahan_baku }} - {{ $rawCarousel->nama_bahan_baku }}</h5>
-                                                                                                        </div>
-                                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                                <li class="nav-item">
-                                                                                                                    <a class="nav-link">
-                                                                                                                        {{ date('l, d F Y', strtotime($rawCarousel->created_at)) }}
-                                                                                                                    </a>
-                                                                                                                </li>
-                                                                                                            </ul>
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                    <div class="analytic-ov">
-                                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Bruto</div>
-                                                                                                                <div class="amount">
-                                                                                                                    {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}
-                                                                                                                    Kg</div>
-                                                                                                            </div>
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                @endforeach
-                                                                            @endif
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                     <div class="card card-preview">
@@ -305,7 +283,7 @@
                                                                             <h4 class="mt-4 mb-2">Stok Finish Goods (Y)</h4>
                                                                         </div>
                                                                         <div class="owl-carousel owl-theme" id="owl-finish">
-                                                                            @if (empty($finishCarousel))
+                                                                            @if (empty($productivityCarousel))
                                                                                 <div class="item">
                                                                                     <div class="img-box">
                                                                                         <div class="card card-bordered h-100">
@@ -833,7 +811,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var url = '{{ route('all-raw-home') }}';
+            /* var url = '{{ route('all-finish-home') }}';
             $.ajax({
                 url: url,
                 method: 'GET',
@@ -887,7 +865,7 @@
                     //error.play();
                     //clearconsole();
                 }
-            });
+            }); */
             return true;
         }
         $(document).ready(function() {
@@ -898,13 +876,20 @@
             });
             var token = '{{ Session::token() }}';
             reloadTableRaw(null, null, null);
-            reloadTableY(null, null, null);
-            $(document).on('change', '#min-date-raw, #max-date-raw, #product-raw', function(e) {
+            reloadTableFinishY(null, null, null);
+            $(document).on('click', '.btn-search-raw', function(e) {
                 e.preventDefault();
                 var min_date = $('#min-date-raw').val();
                 var max_date = $('#max-date-raw').val();
                 var product = $('#product-raw').val();
                 reloadTableRaw(product, min_date, max_date);
+            });
+            $(document).on('click', '.btn-search-finish', function(e) {
+                e.preventDefault();
+                var min_date = $('#min-date-finish').val();
+                var max_date = $('#max-date-finish').val();
+                var product = $('#product-finish').val();
+                reloadTableFinishY(product, min_date, max_date);
             });
             var table_production = $('.table-production').DataTable({
                 autoWidth: true,
