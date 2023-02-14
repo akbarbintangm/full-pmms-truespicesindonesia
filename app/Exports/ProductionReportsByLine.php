@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ProductionReportsSummaryPO implements FromView, WithStyles
+class ProductionReportsByLine implements FromView, WithStyles
 {
     use Exportable;
 
