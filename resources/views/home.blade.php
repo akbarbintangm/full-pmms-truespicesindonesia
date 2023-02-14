@@ -263,12 +263,12 @@
                                                                     <div class="card card-preview">
                                                                         <div class="card-inner">
                                                                             <div class="row my-2">
-                                                                                <div class="col-lg">
+                                                                                <div class="col-lg-5">
                                                                                     <div class="form-group">
                                                                                         <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="col-lg text-right">
+                                                                                <div class="col-lg-5">
                                                                                     <div class="form-group">
                                                                                         <div class="form-control-wrap">
                                                                                             <div class="input-daterange date-picker-range input-group">
@@ -278,6 +278,9 @@
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
+                                                                                </div>
+                                                                                <div class="col-lg-2 text-right">
+                                                                                    <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
                                                                                 </div>
                                                                             </div>
                                                                             <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
@@ -359,12 +362,12 @@
                                                                     <div class="card card-preview">
                                                                         <div class="card-inner table-responsive-xl">
                                                                             <div class="row my-2">
-                                                                                <div class="col-lg">
+                                                                                <div class="col-lg-5">
                                                                                     <div class="form-group">
                                                                                         <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="col-lg text-right">
+                                                                                <div class="col-lg-5">
                                                                                     <div class="form-group">
                                                                                         <div class="form-control-wrap">
                                                                                             <div class="input-daterange date-picker-range input-group">
@@ -374,6 +377,9 @@
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
+                                                                                </div>
+                                                                                <div class="col-lg-2 text-right">
+                                                                                    <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
                                                                                 </div>
                                                                             </div>
                                                                             <table class="table-finish table-fg table-responsive-lg table-responsive-sm w-100 table">
