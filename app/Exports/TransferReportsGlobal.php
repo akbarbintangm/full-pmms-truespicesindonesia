@@ -56,7 +56,6 @@ class TransferReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
-        // Column Table
         $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C6')->getFont()->setBold(true)->setSize('12');

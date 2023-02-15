@@ -45,14 +45,6 @@ class HomeController extends Controller
             ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
             ->where('share_lines.created_at', '>=', Carbon::now()->today())
             ->get();
-        $rawCarousel = DB::table('labels')
-            ->join('label_details', 'label_details.id_label', 'labels.id')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id AND labels.id_bahan_baku = raw_materials.id) AS total_netto'))
-            //->where('labels.created_at', '>=', Carbon::now()->today())
-            ->where('label_details.status', 0)
-            ->groupBy('labels.id_bahan_baku')
-            ->get();
         $finishCarousel = DB::table('share_lines')
             ->join('ultraviolets', 'ultraviolets.id_share_line', 'share_lines.id')
             ->join('productions', 'productions.id', 'share_lines.id_production')
@@ -63,7 +55,54 @@ class HomeController extends Controller
             // ->whereNot('ultraviolets.status', 1)
             // ->groupBy('labels.id_bahan_baku')
             ->get();
-        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'rawCarousel', 'finishCarousel'));
+        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'finishCarousel'));
+    }
+
+    public function get_all_raw_carousel(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataArrayCarouselRaw = [];
+            $dataArrayCarouselRaw = array_fill_keys(array_keys($dataArrayCarouselRaw), 0);
+            $rawCarousel = DB::table('labels')
+                ->join('label_details', 'label_details.id_label', 'labels.id')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                //->where('labels.created_at', '>=', Carbon::now()->today())
+                ->where('label_details.status', 0)
+                ->groupBy('labels.id_bahan_baku')
+                ->get();
+            if ($rawCarousel) {
+                foreach ($rawCarousel as $key => $rawCarousel) {
+                    $sumNetto = DB::table('label_details')
+                        ->where('status', 0)
+                        ->where('id_label', $rawCarousel->id)
+                        //->where('created_at', '>=', Carbon::now()->today())
+                        ->select('berat_netto')
+                        ->sum('berat_netto');
+                    $sumSample = DB::table('labels')
+                        ->join('label_details', 'label_details.id_label', 'labels.id')
+                        ->where('label_details.status', 0)
+                        ->where('labels.id', $rawCarousel->id)
+                        //->where('created_at', '>=', Carbon::now()->today())
+                        ->select('labels.berat_sampel')
+                        ->sum('labels.berat_sampel');
+                    $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
+                    array_push($dataArrayCarouselRaw, [
+                        'index' => $key + 1,
+                        'code_raw' => $rawCarousel->kode_bahan_baku,
+                        'name_raw' => $rawCarousel->nama_bahan_baku,
+                        'created' => date('l, d M Y', strtotime($rawCarousel->created_at)),
+                        'last_netto' => $sumNettoAfterSample,
+                        'code' => 1,
+                    ]);
+                }
+            }
+            return json_encode($dataArrayCarouselRaw);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 
     public function get_all_raw(Request $request)
@@ -160,19 +199,61 @@ class HomeController extends Controller
         }
     }
 
+    public function get_all_finish_carousel(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataArrayCarouselFinish = [];
+            $dataArrayCarouselFinish = array_fill_keys(array_keys($dataArrayCarouselFinish), 0);
+            $finishCarousel = DB::table('labels')
+                ->join('label_details', 'label_details.id_label', 'labels.id')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                //->where('labels.created_at', '>=', Carbon::now()->today())
+                ->where('label_details.status', 0)
+                ->groupBy('labels.id_bahan_baku')
+                ->get();
+            if ($finishCarousel) {
+                foreach ($finishCarousel as $key => $finishCarousel) {
+                    $sumNetto = DB::table('label_details')
+                        ->where('status', 0)
+                        ->where('id_label', $finishCarousel->id)
+                        //->where('created_at', '>=', Carbon::now()->today())
+                        ->select('berat_netto')
+                        ->sum('berat_netto');
+                    $sumSample = DB::table('labels')
+                        ->join('label_details', 'label_details.id_label', 'labels.id')
+                        ->where('label_details.status', 0)
+                        ->where('labels.id', $finishCarousel->id)
+                        //->where('created_at', '>=', Carbon::now()->today())
+                        ->select('labels.berat_sampel')
+                        ->sum('labels.berat_sampel');
+                    $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
+                    array_push($dataArrayCarouselFinish, [
+                        'index' => $key + 1,
+                        'code_raw' => $finishCarousel->kode_bahan_baku,
+                        'name_raw' => $finishCarousel->nama_bahan_baku,
+                        'created' => date('l, d M Y', strtotime($finishCarousel->created_at)),
+                        'last_netto' => $sumNettoAfterSample,
+                        'code' => 1,
+                    ]);
+                }
+            }
+            return json_encode($dataArrayCarouselFinish);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_finish(Request $request)
     {
         if ($request->ajax()) {
-            /* DB::table('share_lines')
-                ->join('productions', 'productions.id', 'share_lines.id_production')
-                ->join('labels', 'labels.id', 'share_lines.id_label')
-                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                ->select('share_lines.id', 'share_lines.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku'); */
             $dateMin = date('Y-m-d 00:00:00', strtotime($request['date_min']));
             $dateMax = date('Y-m-d 23:53:00', strtotime($request['date_max']));
             $nameProduct = Str::squish($request['product']);
-            $dataArrayLabelRaw = [];
-            $dataArrayLabelRaw = array_fill_keys(array_keys($dataArrayLabelRaw), 0);
+            $dataArrayLabelFinish = [];
+            $dataArrayLabelFinish = array_fill_keys(array_keys($dataArrayLabelFinish), 0);
             if ($dateMin == null || $dateMax == null || $nameProduct == null) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -203,14 +284,13 @@ class HomeController extends Controller
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
                     ->groupBy('date')
                     ->get();
-            } elseif ($nameProduct != null || ($dateMin == null && $dateMax == null)) {
+            } elseif ($nameProduct != null || ($dateMin == null || $dateMax == null)) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                     ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'))
                     ->where('label_details.status', 0)
-                    ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
-                    // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
+                    //->whereBetween('labels.created_at', [date('Y-m-d 00:00:00'), Carbon::now()])
                     ->groupBy('date')
                     ->get();
             } else {
@@ -226,10 +306,10 @@ class HomeController extends Controller
             }
             if ($dataHome) {
                 foreach ($dataHome as $key => $dataHome) {
-                    $dataHomeRaw['id'] = $dataHome->id;
-                    $dataHomeRaw['created_at'] = $dataHome->created_at;
-                    $dataHomeRaw['kode_bahan_baku'] = $dataHome->kode_bahan_baku;
-                    $dataHomeRaw['nama_bahan_baku'] = $dataHome->nama_bahan_baku;
+                    $dataHomeFinish['id'] = $dataHome->id;
+                    $dataHomeFinish['created_at'] = $dataHome->created_at;
+                    $dataHomeFinish['kode_bahan_baku'] = $dataHome->kode_bahan_baku;
+                    $dataHomeFinish['nama_bahan_baku'] = $dataHome->nama_bahan_baku;
                     $sumNetto = DB::table('label_details')
                         ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dataHome->date)
                         ->select('berat_netto')
@@ -239,11 +319,11 @@ class HomeController extends Controller
                         ->select('berat_sampel')
                         ->sum('berat_sampel');
                     $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
-                    $dataHomeRaw['netto'] = $sumNettoAfterSample;
-                    $dataDate = View::make('components.home.finish-y.date', $dataHomeRaw);
-                    $dataProduct = View::make('components.home.finish-y.bahan-baku', $dataHomeRaw);
-                    $dataNetto = View::make('components.home.finish-y.last-netto', $dataHomeRaw);
-                    array_push($dataArrayLabelRaw, [
+                    $dataHomeFinish['netto'] = $sumNettoAfterSample;
+                    $dataDate = View::make('components.home.finish-y.date', $dataHomeFinish);
+                    $dataProduct = View::make('components.home.finish-y.bahan-baku', $dataHomeFinish);
+                    $dataNetto = View::make('components.home.finish-y.last-netto', $dataHomeFinish);
+                    array_push($dataArrayLabelFinish, [
                         'DT_RowIndex' => $key + 1,
                         'date' => "$dataDate",
                         'raw' => "$dataProduct",
@@ -252,7 +332,7 @@ class HomeController extends Controller
                     ]);
                 }
             }
-            return json_encode($dataArrayLabelRaw);
+            return json_encode($dataArrayLabelFinish);
         } else {
             return redirect()
                 ->back()
@@ -432,6 +512,60 @@ class HomeController extends Controller
                 ->rawColumns(['check', 'label', 'total_berat', 'status'])
                 ->escapeColumns([])
                 ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_shrink_production(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataArrayCarouselShrinkProduction = [];
+            $dataArrayCarouselShrinkProduction = array_fill_keys(array_keys($dataArrayCarouselShrinkProduction), 0);
+            /* $shrinkProductionCarousel = DB::table('labels')
+                ->join('label_details', 'label_details.id_label', 'labels.id')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                ->where('label_details.status', 0)
+                ->groupBy('labels.id_bahan_baku')
+                ->get(); */
+            /* if ($shrinkProductionCarousel) {
+                foreach ($shrinkProductionCarousel as $key => $shrinkProductionCarousel) {
+                    array_push($dataArrayCarouselShrinkProduction, [
+                        'code' => null,
+                        'count' => null,
+                        'index' => null,
+                        'code_raw' => null,
+                        'name_raw' => null,
+                        'created_by' => null,
+                        'shift' => null,
+                        'created_at' => null,
+                        'percent' => null,
+                        'id_label' => null,
+                        'id_production' => null,
+                        'id_shift' => null,
+                        'id_supervisor' => null,
+                    ]);
+                }
+            } */
+            array_push($dataArrayCarouselShrinkProduction, [
+                'code' => null,
+                'count' => null,
+                'index' => null,
+                'code_raw' => null,
+                'name_raw' => null,
+                'created_by' => null,
+                'shift' => null,
+                'created_at' => null,
+                'percent' => null,
+                'id_label' => null,
+                'id_production' => null,
+                'id_shift' => null,
+                'id_supervisor' => null,
+            ]);
+            return json_encode($dataArrayCarouselShrinkProduction);
         } else {
             return redirect()
                 ->back()

@@ -90,17 +90,14 @@ class RapidTestMainReports implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Column Table
         $sheet
             ->getStyle('E11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Table TTD
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        // set judul sheet
         $dataRapidTest = DB::table('rapid_tests')
             ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
             ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')

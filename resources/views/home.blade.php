@@ -206,7 +206,7 @@
                                                                             <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
                                                                         </div>
                                                                         <div class="owl-carousel owl-theme" id="owl-raw">
-                                                                            <div class="item">
+                                                                            <div class="item item-owl-raw">
                                                                                 <div class="img-box">
                                                                                     <div class="card card-bordered h-100">
                                                                                         <div class="card-inner">
@@ -217,7 +217,7 @@
                                                                                                 <div class="card-tools d-none d-sm-block shrink-0">
                                                                                                     <ul class="nav nav-switch-s2 nav-tabs bg-white">
                                                                                                         <li class="nav-item">
-                                                                                                            <a class="nav-link">
+                                                                                                            <a class="nav-link card-date">
                                                                                                                 {{-- {{ date('l, d F Y', strtotime($rawCarousel->created_at)) }} --}}
                                                                                                             </a>
                                                                                                         </li>
@@ -228,7 +228,37 @@
                                                                                                 <div class="analytic-data-group analytic-ov-group g-3">
                                                                                                     <div class="analytic-data analytic-ov-data">
                                                                                                         <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
-                                                                                                        <div class="amount">{{-- {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}Kg --}}</div>
+                                                                                                        <div class="amount card-amount">{{-- {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}Kg --}}</div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="item item-owl-raw">
+                                                                                <div class="img-box">
+                                                                                    <div class="card card-bordered h-100">
+                                                                                        <div class="card-inner">
+                                                                                            <div class="card-title-group g-2 pb-3">
+                                                                                                <div class="card-title card-title-sm">
+                                                                                                    {{-- <h5>{{ $rawCarousel->kode_bahan_baku }} - {{ $rawCarousel->nama_bahan_baku }}</h5> --}}
+                                                                                                </div>
+                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                        <li class="nav-item">
+                                                                                                            <a class="nav-link card-date">
+                                                                                                                {{-- {{ date('l, d F Y', strtotime($rawCarousel->created_at)) }} --}}
+                                                                                                            </a>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="analytic-ov">
+                                                                                                <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                                    <div class="analytic-data analytic-ov-data">
+                                                                                                        <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
+                                                                                                        <div class="amount card-amount">{{-- {{ $rawCarousel->total_netto != 0 ? $rawCarousel->total_netto : 0 }}Kg --}}</div>
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
@@ -739,6 +769,43 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.3.0/js/dataTables.dateTime.min.js"></script>
     <script>
+        function reloadCarouselRaw(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-raw-carousel-home') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
+                    // atau juga bisa nge create elemen div div nya disini
+                },
+                success: function(data) {
+                    $.each(data, function(index, item) {
+                        // item.index Untuk ID setiap class/id attr
+                        // item.code_raw - item.name_raw Untuk judul Carousel
+                        // item.created Untuk tanggal Carousel
+                        // item.last_netto Untuk berat netto Carousel
+                        // hapus semua komen ini jika sudah dicoding
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return true;
+        }
+
         function reloadTableRaw(productName, dateMin, dateMax) {
             $.ajaxSetup({
                 headers: {
@@ -804,6 +871,43 @@
             return true;
         }
 
+        function reloadCarouselFinish(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-finish-carousel-home') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
+                    // atau juga bisa nge create elemen div div nya disini
+                },
+                success: function(data) {
+                    $.each(data, function(index, item) {
+                        // item.index Untuk ID setiap class/id attr
+                        // item.code_raw - item.name_raw Untuk judul Carousel
+                        // item.created Untuk tanggal Carousel
+                        // item.last_netto Untuk berat netto Carousel
+                        // hapus semua komen ini jika sudah dicoding
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return true;
+        }
+
         function reloadTableFinishY(productName, dateMin, dateMax) {
             $.ajaxSetup({
                 headers: {
@@ -811,7 +915,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            /* var url = '{{ route('all-finish-home') }}';
+            var url = '{{ route('all-finish-home') }}';
             $.ajax({
                 url: url,
                 method: 'GET',
@@ -865,7 +969,50 @@
                     //error.play();
                     //clearconsole();
                 }
-            }); */
+            });
+            return true;
+        }
+
+        function reloadShrinkProduction(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-shrink-production-home') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
+                    // atau juga bisa nge create elemen div div nya disini
+                },
+                success: function(data) {
+                    $.each(data, function(index, item) {
+                        // item.code Untuk icon peringatan di judul tab Penyusutan
+                        // item.count Untuk total di judul tab Penyusutan
+                        // item.index Untuk ID setiap class/id attr
+                        // item.code_raw - item.name_raw(opsional) Untuk judul
+                        // item.created_by Untuk nama user
+                        // item.shift Untuk shift user
+                        // item.created_at Untuk tanggal dibuat
+                        // item.percent Untuk persentase
+                        // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
+                        // rumus progress-bar (width): 100/item.percent
+                        // hapus semua komen ini jika sudah dicoding
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
             return true;
         }
         $(document).ready(function() {
@@ -875,8 +1022,20 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            // diaktifkan ketika sudah ready aja
+            /* setInterval(function() {
+                $('.table-production').DataTable().ajax.reload(null, false);
+                reloadTableRaw(null, null, null);
+                reloadTableFinishY(null, null, null);
+                reloadCarouselRaw();
+                reloadCarouselFinish();
+                reloadShrinkProduction();
+            }, 120000); */
             reloadTableRaw(null, null, null);
             reloadTableFinishY(null, null, null);
+            reloadCarouselRaw();
+            reloadCarouselFinish();
+            reloadShrinkProduction();
             $(document).on('click', '.btn-search-raw', function(e) {
                 e.preventDefault();
                 var min_date = $('#min-date-raw').val();

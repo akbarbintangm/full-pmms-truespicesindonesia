@@ -40,15 +40,12 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
         foreach (range('B', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-
         $count_label = DB::table('shipment_details')
             ->join('shipments', 'shipments.id', 'shipment_details.id_shipment')
             ->where('shipment_details.id_shipment', $this->id)
             ->count();
-
         // Rumus Excel Sesuai/Tidak Sesuai Packing List
         // =IF(D4="","",IF(G4="","",IF(ISNA(MATCH(E4,$G$4:$G$1503,0)),"TIDAK SESUAI PACKING LIST","SESUAI PACKING LIST")))
-
         // Rumus Duplikat
         // =IF(E4="","",IF(COUNTIF($E$4:$E$1501,E4)>1,"DUPLIKAT","OK"))
         for ($c = 16; $c <= $count_label + 15; $c++) {

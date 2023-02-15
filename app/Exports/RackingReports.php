@@ -90,17 +90,14 @@ class RackingReports implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Column Table
         $sheet
             ->getStyle('E12')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Table TTD
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        // set judul sheet
         $dataRacking = DB::table('rackings')
             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
             ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')

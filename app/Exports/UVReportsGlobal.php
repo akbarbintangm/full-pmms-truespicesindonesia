@@ -92,12 +92,10 @@ class UVReportsGlobal implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('UV | ' . $fetchLabel);
-
         $sheet->getStyle('D3:D11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -131,92 +129,6 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('productions.id', $this->production)
             ->where('share_lines.id', $this->share_line)
             ->get();
-        /* $pluckNumberUltraviolet = DB::table('ultraviolets')
-            ->select('ultraviolets.no_bagian')
-            ->where('ultraviolets.id_share_line', $this->share_line)
-            ->where('ultraviolets.id_production', $this->production)
-            ->where('ultraviolets.id_label', $this->label)
-            ->get();
-        $dataUVArray = [];
-        $dataUVArray = array_fill_keys(array_keys($dataUVArray), 0);
-        foreach($pluckNumberUltraviolet as $key=>$pluckNumberUltraviolet) {
-            $newNumber = $key;
-            $productFinishUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',1)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->pluck('ultraviolets.produk_bahan_baku')
-                ->first();
-            $totalWeightFinishUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',1)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->pluck('ultraviolets.total_berat')
-                ->first();
-            $nettoWeightFinishUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',1)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->pluck('ultraviolets.berat_netto_ultraviolet')
-                ->first();
-            $shrinkFinishUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',1)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->pluck('ultraviolets.susut_ultraviolet')
-                ->first();
-            $productRejectUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',0)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
-                ->pluck('ultraviolets.produk_bahan_baku')
-                ->first();
-            $totalWeightRejectUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.status_sorting',0)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->where('ultraviolets.no_bagian',$newNumber)
-                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
-                ->pluck('ultraviolets.total_berat')
-                ->first();
-            $dataSumNetto = DB::table('ultraviolets')
-                //->where('ultraviolets.status_ultraviolet',1)
-                ->where('ultraviolets.id_share_line', $this->share_line)
-                ->where('ultraviolets.id_production', $this->production)
-                ->where('ultraviolets.id_label', $this->label)
-                ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
-                ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
-                ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
-                //->whereNot('ultraviolets.susut_ultraviolet',null)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
-                ->pluck('ultraviolets.berat_netto_ultraviolet')
-                ->sum();
-            $calcFinishPercents = number_format(($nettoWeightFinishUltraviolet/$dataSumNetto)*100,2) . '%';
-            $calcRejectPercents = number_format(($nettoWeightRejectUltraviolet/$dataSumNetto)*100,2) . '%';
-            array_push($dataUVArray, [
-                'number' => $newNumber,
-                'product_finish' => $productFinishUltraviolet,
-                'finish_total' => $totalWeightFinishUltraviolet,
-                'finish_netto' => $nettoWeightFinishUltraviolet,
-                'product_reject' => $productRejectUltraviolet,
-                'reject_total' => $totalWeightRejectUltraviolet,
-                'shrink' => $shrinkFinishUltraviolet,
-                'percent_finish' => $calcFinishPercents,
-                'percent_reject' => $calcRejectPercents
-            ]);
-        } */
         $dataUltravioletProduct = [];
         $dataUltravioletProduct = array_fill_keys(array_keys($dataUltravioletProduct), 0);
         $dataUltravioletByProduct = [];
@@ -248,15 +160,6 @@ class UVReportsGlobal implements FromView, WithStyles
             ->pluck('cuttings.berat_netto_cutting')
             ->sum();
         $calcFinish = $dataFinishSorting + $dataFinishCutting;
-        /* $dataInputTotalWeight = DB::table('ultraviolets')
-            ->where('ultraviolets.id_share_line', $this->share_line)
-            ->where('ultraviolets.id_production', $this->production)
-            ->where('ultraviolets.id_label', $this->label)
-            //->where('ultraviolets.status_sorting',1)
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
-            ->pluck('ultraviolets.berat_netto_ultraviolet')
-            ->sum(); */
         $subTotalProductNetto = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -414,8 +317,6 @@ class UVReportsGlobal implements FromView, WithStyles
             'subTotalByProductPercent' => number_format($subTotalByProductPercent, 2),
             'dataUltravioletProduct' => $dataUltravioletProduct,
             'dataUltravioletByProduct' => $dataUltravioletByProduct,
-        ])
-            ->with('dataUltravioletProduct', json_encode($dataUltravioletProduct, true))
-            ->with('dataUltravioletByProduct', json_encode($dataUltravioletByProduct, true));
+        ])->with('dataUltravioletProduct', json_encode($dataUltravioletProduct, true))->with('dataUltravioletByProduct', json_encode($dataUltravioletByProduct, true));
     }
 }

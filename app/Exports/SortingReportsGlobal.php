@@ -106,7 +106,6 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Column Table
         $sheet
             ->getStyle('A13')
             ->getFont()
@@ -300,7 +299,6 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ],
             ],
         ]);
-        // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
                 'allBorders' => [

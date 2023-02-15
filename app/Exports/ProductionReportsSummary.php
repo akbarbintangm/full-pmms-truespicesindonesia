@@ -69,13 +69,11 @@ class ProductionReportsSummary implements FromView, WithStyles
         $sheet->getStyle(
         'D5')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D6')->getFont()->setBold(true)->setSize('12');
-        // Column Table
         // $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
-        // // Table TTD
         // $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');

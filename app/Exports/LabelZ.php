@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class LabelZ implements FromView , WithStyles
+class LabelZ implements FromView, WithStyles
 {
     use Exportable;
 
@@ -57,16 +57,16 @@ class LabelZ implements FromView , WithStyles
         return $this;
     }
 
-
     public function styles(Worksheet $sheet)
     {
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        if($this->status == 'ultraviolet') {
+        if ($this->status == 'ultraviolet') {
             $sheet->setTitle('Label Z - Reject UV');
             return $sheet;
-        } if($this->status == 'sorting') {
+        }
+        if ($this->status == 'sorting') {
             $sheet->setTitle('Label Z - Reject Sortir');
             return $sheet;
         }
@@ -77,7 +77,7 @@ class LabelZ implements FromView , WithStyles
         $printAllRejectLabel = DB::table('ultraviolets')
             ->join('labels', 'labels.id', 'ultraviolets.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
+            ->select('ultraviolets.*', 'raw_materials.nama_bahan_baku')
             ->where('ultraviolets.id_share_line', $this->id)
             ->where('ultraviolets.id_production', $this->idp)
             ->where('ultraviolets.id_label', $this->idl)
@@ -85,7 +85,7 @@ class LabelZ implements FromView , WithStyles
             ->whereIn('ultraviolets.id', $this->number)
             ->get();
         return view('report.label-z', [
-            'printAllRejectLabel' => $printAllRejectLabel
+            'printAllRejectLabel' => $printAllRejectLabel,
         ]);
     }
 }

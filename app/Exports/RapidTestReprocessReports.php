@@ -90,13 +90,11 @@ class RapidTestReprocessReports implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Column Table
         $sheet
             ->getStyle('E11')
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // Table TTD
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }

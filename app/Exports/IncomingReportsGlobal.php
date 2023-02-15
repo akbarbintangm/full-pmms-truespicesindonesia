@@ -51,7 +51,6 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('A5')->getFont()->setBold(true)->setSize('12');
-        // Column Table
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C7')->getFont()->setBold(true)->setSize('12');
@@ -71,7 +70,6 @@ class IncomingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-
         return $sheet;
     }
 

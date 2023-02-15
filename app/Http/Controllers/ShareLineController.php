@@ -1934,7 +1934,7 @@ class ShareLineController extends Controller
                 $labelSampleBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $sumDataSHForNew = $getSumDataSHFinishBefore /* + $getDataSHFinish->total_berat */;
                 $deviationSack = number_format(~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung), 2);
-                $finalSumDeviationSack = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
+                $finalSumDeviationSack = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSack, 2);
                 if ($finalSumDeviationSack == number_format($getDataSHFinish->ketentuan_karung,2)) {
                     $deviationSackForNew = number_format($sumDataSHForNew / $getDataSHFinish->ketentuan_karung,2);
                     $finalSumDeviationSackForNew = 0;

@@ -120,7 +120,6 @@ class IncomingReportsSummary implements FromView, WithStyles
     //     $drawing->setPath(public_path('/lib/images/logo-full.png'));
     //     $drawing->setHeight(90);
     //     $drawing->setCoordinates('A1');
-
     //     return $drawing;
     // }
 

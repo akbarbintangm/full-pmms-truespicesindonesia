@@ -41,22 +41,75 @@ class CrackingReportsGlobal implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        $pluckLabelTransfer = DB::table('labels')->where('id', $this->label)->pluck('label')->first();
-
-        $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle('C6')->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle('E6')->getFont()->setBold(true)->setSize('14');
-        // Column Table
-        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('F7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G7')->getFont()->setBold(true)->setSize('12');
+        $pluckLabelTransfer = DB::table('labels')
+            ->where('id', $this->label)
+            ->pluck('label')
+            ->first();
+        $sheet
+            ->getStyle('A1')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('18');
+        $sheet
+            ->getStyle('A2')
+            ->getFont()
+            ->setBold(false)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A4')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A6')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('C6')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('E6')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('B7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('C7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('D7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('E7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('F7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
+        $sheet
+            ->getStyle('G7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('12');
         foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
@@ -67,7 +120,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
         $sheet->getStyle('A6:B6')->applyFromArray([
             'borders' => [
@@ -75,7 +128,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
         $sheet->getStyle('C6:D6')->applyFromArray([
             'borders' => [
@@ -83,29 +136,58 @@ class CrackingReportsGlobal implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
-
         return $sheet;
     }
 
     public function view(): View
     {
-        $firstHour = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.created_at')->first();
-        $lastHour = DB::table('crackings')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->latest('crackings.id')->pluck('crackings.created_at')->first();
-        $pluckLabelTransfer = DB::table('labels')->where('id',$this->label)->pluck('label')->first();
-        $shift = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.shift')->first();
-        $sumSusutTotal = DB::table('crackings')->select('crackings.susut_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.susut_cracking')->sum();
-        $sumNettoTotal = DB::table('crackings')->select('crackings.berat_netto_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.berat_netto_cracking')->sum();
-        $dataGlobal = DB::table('crackings')->select('crackings.*')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->get();
+        $firstHour = DB::table('productions')
+            ->where('productions.id', $this->production)
+            ->where('productions.id_label', $this->label)
+            ->pluck('productions.created_at')
+            ->first();
+        $lastHour = DB::table('crackings')
+            ->where('crackings.id_production', $this->production)
+            ->where('crackings.id_label', $this->label)
+            ->latest('crackings.id')
+            ->pluck('crackings.created_at')
+            ->first();
+        $pluckLabelTransfer = DB::table('labels')
+            ->where('id', $this->label)
+            ->pluck('label')
+            ->first();
+        $shift = DB::table('productions')
+            ->where('productions.id', $this->production)
+            ->where('productions.id_label', $this->label)
+            ->pluck('productions.shift')
+            ->first();
+        $sumSusutTotal = DB::table('crackings')
+            ->select('crackings.susut_cracking')
+            ->where('crackings.id_production', $this->production)
+            ->where('crackings.id_label', $this->label)
+            ->pluck('crackings.susut_cracking')
+            ->sum();
+        $sumNettoTotal = DB::table('crackings')
+            ->select('crackings.berat_netto_cracking')
+            ->where('crackings.id_production', $this->production)
+            ->where('crackings.id_label', $this->label)
+            ->pluck('crackings.berat_netto_cracking')
+            ->sum();
+        $dataGlobal = DB::table('crackings')
+            ->select('crackings.*')
+            ->where('crackings.id_production', $this->production)
+            ->where('crackings.id_label', $this->label)
+            ->get();
         return view('report.cracking-global', [
             'pluckLabelTransfer' => $pluckLabelTransfer,
             'dataGlobal' => $dataGlobal,
             'firstHour' => $firstHour,
             'lastHour' => $lastHour,
             'shift' => $shift,
-            'sumSusutTotal' => number_format($sumSusutTotal,2),
-            'sumNettoTotal' => number_format($sumNettoTotal,2)
+            'sumSusutTotal' => number_format($sumSusutTotal, 2),
+            'sumNettoTotal' => number_format($sumNettoTotal, 2),
         ]);
     }
 }

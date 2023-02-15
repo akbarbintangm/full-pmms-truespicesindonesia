@@ -640,6 +640,8 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
+        /* Dashboard */
+        Route::get('/reports/dashboard/stock-opname', 'stock_opname_report')->name('stock-opname-report');
         /* Print Labels */
         Route::get('/reports/print/labels/x', 'label_x')->name('print-label-x');
         Route::get('/reports/print/labels/y', 'label_y')->name('print-label-y');
@@ -678,6 +680,5 @@ Route::middleware(['auth'])->group(function () {
         /* Shipment */
         Route::get('/reports/shipments/global', 'shipments_report')->name('shipments-report');
         Route::get('/reports/shipments/template', 'shipments_template_report')->name('shipments-template-report');
-        Route::get('/reports/dashboard/stock-opname', 'stock_opname_report')->name('stock-opname-report');
     });
 });

@@ -40,7 +40,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->getFont()
             ->setSize(14)
             ->setBold(true);
-
         $sheet->getRowDimension('1')->setRowHeight(23);
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
@@ -52,7 +51,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             $sheet->getColumnDimension($column)->setWidth(18);
         }
         $sheet->getColumnDimension('D')->setWidth(12);
-
         $sheet
             ->fromArray([], null, 'D10', false, false)
             ->getStyle('D10')
@@ -98,7 +96,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->getStyle('K12')
             ->getAlignment()
             ->setWrapText(true);
-
         $dataMetalDetector = DB::table('metal_detectors')
             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
@@ -119,7 +116,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
-
         $drawing2 = new Drawing();
         $drawing2->setName('Stamps');
         $drawing2->setDescription('TrueSpices Indonesia');
@@ -129,7 +125,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $drawing2->setCoordinates('G5');
         $drawing2->setOffsetX(1.5);
         $drawing2->setOffsetY(2.0);
-
         return [$drawing, $drawing2];
     }
 
@@ -143,9 +138,7 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
-
         $drawing1 = new Drawing();
-
         return $drawing;
     }
 

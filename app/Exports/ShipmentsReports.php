@@ -40,7 +40,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $sheet->getColumnDimension('I')->setWidth(13);
         $sheet->getColumnDimension('D')->setWidth(1);
         $sheet->getColumnDimension('H')->setWidth(1);
-        // Table TTD
         foreach (range('B', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
@@ -50,7 +49,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         foreach (range('J', 'K') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        // set judul sheet
         $dataAuthorityProduct = DB::table('shipments')
             ->select('shipments.*')
             ->where('shipments.id', $this->id)

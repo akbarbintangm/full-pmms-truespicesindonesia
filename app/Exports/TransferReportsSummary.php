@@ -57,10 +57,8 @@ class TransferReportsSummary implements FromView, WithStyles
         $sheet->getStyle('B10')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C10')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D10')->getFont()->setBold(true)->setSize('12');
-        // Column Table
         $sheet->getStyle('E10')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F10')->getFont()->setBold(true)->setSize('12');
-        // Table TTD
         $sheet->getStyle('A17')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B17')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C17')->getFont()->setBold(true)->setSize('12');
@@ -87,7 +85,6 @@ class TransferReportsSummary implements FromView, WithStyles
                 ],
             ]
         ]);
-
         return $sheet;
     }
 

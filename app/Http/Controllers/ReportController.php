@@ -12,6 +12,7 @@ use App\Exports\TransferReportsSummary;
 use App\Exports\UVReportsGlobal;
 // use App\Exports\WIPReports;
 
+use App\Exports\HomeStockOpnameReports;
 use App\Exports\LabelX;
 use App\Exports\LabelY;
 use App\Exports\LabelY_by_product;
@@ -44,6 +45,14 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
+    public function home_stock_opname(Request $request)
+    {
+        $printExcel = (new HomeStockOpnameReports())->download('Data Stock Opname.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
+
     public function label_x(Request $request)
     {
         $number = str_replace('-', ',', $request['number']);

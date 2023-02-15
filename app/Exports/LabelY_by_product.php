@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class LabelY_by_product implements FromView , WithStyles
+class LabelY_by_product implements FromView, WithStyles
 {
     use Exportable;
 
@@ -71,8 +71,8 @@ class LabelY_by_product implements FromView , WithStyles
             ->where('ultraviolets.status_sorting', 1)
             ->whereIn('ultraviolets.id', [$this->number])
             //->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
-            ->select('ultraviolets.*'/* ,'raw_materials.nama_bahan_baku' */)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
+            ->select('ultraviolets.*' /* ,'raw_materials.nama_bahan_baku' */)
             ->first();
         for ($value = 0; $value < $printAllFinishLabel->hasil_bagi_karung; $value++) {
             $explodedLabelNew = DB::table('ultraviolets')
@@ -82,7 +82,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
                 //->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
             $explodedLabelBarcodeNew = DB::table('ultraviolets')
@@ -92,7 +92,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
                 //->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
             $explodedProductNew = DB::table('ultraviolets')
@@ -102,7 +102,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
                 //->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
             $explodedSackNew = DB::table('ultraviolets')
@@ -113,20 +113,19 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.status_final', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
                 //->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                 ->pluck('ultraviolets.ketentuan_karung')
                 ->first();
             $dataReturnLabel[] = [
                 'produk_bahan_baku' => $explodedProductNew,
-                'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
-                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1,
-                'ketentuan_karung' => number_format($explodedSackNew,0)
+                'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
+                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1,
+                'ketentuan_karung' => number_format($explodedSackNew, 0),
             ];
         }
         return view('report.label-y', [
             'printAllFinishLabel' => $printAllFinishLabel,
-            'dataReturnLabel' => $dataReturnLabel
+            'dataReturnLabel' => $dataReturnLabel,
         ])->with('dataReturnLabel', json_encode($dataReturnLabel, true));
-
     }
 }
