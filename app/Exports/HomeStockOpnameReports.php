@@ -28,6 +28,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
 
+    public function date(string $date)
+    {
+        $this->date = $date;
+        return $this;
+    }
     public function drawings()
     {
         $drawing = new Drawing();
@@ -43,21 +48,83 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
     public function styles(Worksheet $sheet)
     {
-        // Table TTD
-        foreach (range('A', 'M') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
+        // Set Column Width
+        $sheet->getColumnDimension('A')->setAutoSize(true);
+        foreach (range('B', 'M') as $column) {
+            $sheet->getColumnDimension($column)->setWidth(12);
         }
 
+        $sheet
+            ->fromArray([], null, 'B6', false, false)
+            ->getStyle('B6')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'C6', false, false)
+            ->getStyle('C6')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'K6', false, false)
+            ->getStyle('K6')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'B11', false, false)
+            ->getStyle('B11')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'C11', false, false)
+            ->getStyle('C11')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'K11', false, false)
+            ->getStyle('K11')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'D7', false, false)
+            ->getStyle('D7')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'E7', false, false)
+            ->getStyle('E7')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'F7', false, false)
+            ->getStyle('F7')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'D12', false, false)
+            ->getStyle('D12')
+            ->getAlignment()
+            ->setWrapText(true);
+
+        $sheet
+            ->fromArray([], null, 'E12', false, false)
+            ->getStyle('E12')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'F12', false, false)
+            ->getStyle('F12')
+            ->getAlignment()
+            ->setWrapText(true);
+
         // set judul sheet
-        $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime(Carbon::now())) . ')');
-        // $sheet->getStyle('A12:D12')->applyFromArray([
-        //     'borders' => [
-        //         'allBorders' => [
-        //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-        //             'color' => ['argb' => '000000'],
-        //         ],
-        //     ],
-        // ]);
+        $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime($this->date)) . ')');
+
         return $sheet;
     }
 

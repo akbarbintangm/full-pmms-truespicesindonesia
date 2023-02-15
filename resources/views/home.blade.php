@@ -672,7 +672,7 @@
                                         <div class="form-icon form-icon-left">
                                             <em class="icon ni ni-calendar"></em>
                                         </div>
-                                        <input class="form-control date-picker date-stock" data-date-format="yyyy-mm-dd" type="text">
+                                        <input class="form-control date-picker date-stock" data-date-format="dd-mm-yyyy" placeholder="{{ date('d-m-Y') }}" type="text">
                                     </div>
                                 </div>
                             </div>
