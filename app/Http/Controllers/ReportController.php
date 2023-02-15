@@ -556,4 +556,13 @@ class ReportController extends Controller
             return $printExcel;
         }
     }
+
+    public function stock_opname_report(Request $request)
+    {
+        $date = date('Y-m-d', strtotime($request['date']));
+        $printExcel = (new HomeStockOpnameReports())->date($date)->download('Laporan Stock Opname (' . date('d-m-Y', strtotime($date)) . ').xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
 }
