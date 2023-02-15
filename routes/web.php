@@ -92,6 +92,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dashboard/all-raw-carousel', 'get_all_raw_carousel')->name('all-raw-carousel-home');
         Route::get('/dashboard/all-finish', 'get_all_finish')->name('all-finish-home');
         Route::get('/dashboard/all-finish-carousel', 'get_all_finish_carousel')->name('all-finish-carousel-home');
+        Route::get('/dashboard/all-shrink-production', 'get_all_shrink_production')->name('all-shrink-production-home');
         Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_uv_home')->name('all-finish-uv-home');
         Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_uv_home')->name('all-reject-uv-home');
     });

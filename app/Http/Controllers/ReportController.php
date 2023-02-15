@@ -301,6 +301,7 @@ class ReportController extends Controller
             ->production($labels[0])
             ->label($labels[1])
             ->shift($request['shift'])
+            ->line($request['line'])
             ->supervisor($request['supervisor'])
             ->download('LAP. PROD BY LINE | ' . $pluckLabel . '.' . $pluckSupplier . '-' . $request['shift'] . ' (' . $pluckSuperVisor . ') - ' . $pluckLine . ' - ' . date('d-m-Y', strtotime($getDate)) . '.xlsx');
         if ($printExcel) {
