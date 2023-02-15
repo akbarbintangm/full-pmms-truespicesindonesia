@@ -680,5 +680,7 @@ Route::middleware(['auth'])->group(function () {
         /* Shipment */
         Route::get('/reports/shipments/global', 'shipments_report')->name('shipments-report');
         Route::get('/reports/shipments/template', 'shipments_template_report')->name('shipments-template-report');
+        // Stock Opname 
+        Route::get('/reports/dashboard/stock-opname', 'stock_opname_report')->name('stock-opname-report');
     });
 });

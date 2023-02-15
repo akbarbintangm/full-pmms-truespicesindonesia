@@ -734,7 +734,7 @@
                                         <div class="form-icon form-icon-left">
                                             <em class="icon ni ni-calendar"></em>
                                         </div>
-                                        <input class="form-control date-picker date-stock" data-date-format="dd-mm-yyyy" type="text">
+                                        <input class="form-control date-picker date-stock" data-date-format="yyyy-mm-dd" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -744,7 +744,7 @@
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="button-print-shipment btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-print-stok-opname btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
