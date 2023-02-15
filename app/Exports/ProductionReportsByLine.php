@@ -172,7 +172,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $dataSortingByProduct = array_fill_keys(array_keys($dataSortingByProduct), 0);
         $subTotalProductNettoSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[1])
@@ -189,7 +189,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $subTotalByProductNettoSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[0])
@@ -213,7 +213,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $getDataSortingProduct = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[1])
@@ -227,7 +227,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($getDataSortingProduct as $key=>$getDataSortingProduct) {
             $sumTotalNettoSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
@@ -242,7 +242,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
@@ -256,7 +256,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkRejectSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
@@ -281,7 +281,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $getDataSortingByProduct = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[0])
@@ -295,7 +295,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($getDataSortingByProduct as $key=>$getDataSortingByProduct) {
             $sumTotalNettoSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
@@ -310,7 +310,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
@@ -324,7 +324,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkRejectSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
@@ -362,7 +362,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $dataInputTotalWeightCutting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             // ->where('sortings.status_sorting',1)
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status',[/* 0, */1])
@@ -379,7 +379,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         if($dataInputTotalWeightCutting) {
             $subTotalProductDustNettoCutting = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[0])
@@ -395,7 +395,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $subTotalProductTracingNettoCutting = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[1])
@@ -411,7 +411,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $subTotalProductFinishNettoCutting = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[1])
@@ -433,7 +433,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             }
             $subTotalByProductNettoCutting = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('cuttings.status_sorting',0)
@@ -461,7 +461,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             }
             $getDataCuttingTracingProduct = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[1])
@@ -479,7 +479,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($getDataCuttingTracingProduct as $key=>$getDataCuttingTracingProduct) {
                 $sumTotalNettoCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
@@ -497,7 +497,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
@@ -514,7 +514,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkRejectCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
@@ -531,7 +531,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkDustCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
@@ -549,7 +549,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                 $dataInputTotalWeightCutting = DB::table('sortings')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    ->where('sortings.id_share_line', $this->share_line)
+                    // ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
                     // ->where('sortings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
@@ -574,7 +574,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             }
             $getDataCuttingProduct = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[1])
@@ -592,7 +592,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($getDataCuttingProduct as $key=>$getDataCuttingProduct) {
                 $sumTotalNettoCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
@@ -610,7 +610,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
@@ -627,7 +627,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkRejectCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
@@ -644,7 +644,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkDustCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
@@ -662,7 +662,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                 $dataInputTotalWeightCutting = DB::table('sortings')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    ->where('sortings.id_share_line', $this->share_line)
+                    // ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
                     // ->where('sortings.no_bagian', $getDataCuttingProduct->no_bagian)
@@ -686,7 +686,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             }
             $getDataCuttingDustProduct = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->whereIn('cuttings.status_sorting',[0])
@@ -705,7 +705,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($getDataCuttingDustProduct as $key=>$getDataCuttingDustProduct) {
                 $sumTotalNettoCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
@@ -723,7 +723,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
@@ -740,7 +740,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkRejectCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
@@ -757,7 +757,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkDustCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
@@ -775,7 +775,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                 $dataInputTotalWeightCutting = DB::table('sortings')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    ->where('sortings.id_share_line', $this->share_line)
+                    // ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
                     // ->where('sortings.no_bagian', $getDataCuttingDustProduct->no_bagian)
@@ -800,7 +800,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             }
             $getDataCuttingByProduct = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                ->where('cuttings.id_share_line', $this->share_line)
+                // ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('cuttings.status_sorting',0)
@@ -819,7 +819,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($getDataCuttingByProduct as $key=>$getDataCuttingByProduct) {
                 $sumTotalNettoCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
@@ -837,7 +837,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
@@ -854,7 +854,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkRejectCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
@@ -871,7 +871,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                     ->sum();
                 $sumTotalShrinkDustCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
@@ -889,7 +889,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                 $dataInputTotalWeightCutting = DB::table('sortings')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    ->where('sortings.id_share_line', $this->share_line)
+                    // ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
                     // ->where('sortings.no_bagian', $getDataCuttingByProduct->no_bagian)
@@ -921,7 +921,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $dataFinishSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             // ->where('sortings.status_sorting',1)
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             // ->whereIn('sortings.status',[/* 0, */3,9])
@@ -935,7 +935,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $dataFinishCutting = DB::table('cuttings')
             ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
             // ->where('cuttings.status_sorting',1)
-            ->where('cuttings.id_share_line', $this->share_line)
+            // ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
             // ->whereIn('cuttings.status',[/* 1, */3])
@@ -972,7 +972,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         // }
         $subTotalProductNettoUltraviolet = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1,0])
@@ -992,7 +992,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $subTotalByProductNettoUltraviolet = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
@@ -1018,7 +1018,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $getDataUltravioletProduct = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1])
@@ -1033,7 +1033,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($getDataUltravioletProduct as $key=>$getDataUltravioletProduct) {
             $sumTotalNettoUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
@@ -1048,7 +1048,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
@@ -1062,7 +1062,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
@@ -1088,7 +1088,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $getDataUltravioletProductInReject = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
@@ -1105,7 +1105,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($getDataUltravioletProductInReject as $key=>$getDataUltravioletProductInReject) {
             $sumTotalNettoUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProductInReject->no_bagian)
@@ -1122,7 +1122,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProductInReject->no_bagian)
@@ -1136,7 +1136,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletProductInReject->no_bagian)
@@ -1162,7 +1162,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $getDataUltravioletByProduct = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
@@ -1179,7 +1179,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($getDataUltravioletByProduct as $key=>$getDataUltravioletByProduct) {
             $sumTotalNettoUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
@@ -1194,7 +1194,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
@@ -1208,7 +1208,7 @@ class ProductionReportsByLine implements FromView, WithStyles
                 ->sum();
             $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
@@ -1242,7 +1242,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $subTotalSummaryProduct = null;
         $summaryProductFromCutting = DB::table('cuttings')
             ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-            ->where('cuttings.id_share_line', $this->share_line)
+            // ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
             ->whereIn('cuttings.status_sorting',[1])
@@ -1257,7 +1257,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($summaryProductFromCutting as $key=>$summaryProductFromCutting) {
                 $sumTotalNettoCutting = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $summaryProductFromCutting->no_bagian)
@@ -1283,7 +1283,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $summaryProductFromUltraviolet = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1])
@@ -1299,7 +1299,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($summaryProductFromUltraviolet as $key=>$summaryProductFromUltraviolet) {
                 $sumTotalNettoUltraviolet = DB::table('ultraviolets')
                     ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                    ->where('ultraviolets.id_share_line', $this->share_line)
+                    // ->where('ultraviolets.id_share_line', $this->share_line)
                     ->where('ultraviolets.id_production', $this->production)
                     ->where('ultraviolets.id_label', $this->label)
                     // ->where('ultraviolets.no_bagian', $summaryProductFromUltraviolet->no_bagian)
@@ -1326,7 +1326,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $summaryProductFromSortingShell = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[1])
@@ -1341,7 +1341,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($summaryProductFromSortingShell as $key=>$summaryProductFromSortingShell) {
                 $sumTotalNettoSortingShell = DB::table('sortings')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    ->where('sortings.id_share_line', $this->share_line)
+                    // ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
                     // ->where('sortings.no_bagian', $summaryProductFromSortingShell->no_bagian)
@@ -1368,7 +1368,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $summaryProductFromUltravioletShell = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1])
@@ -1384,7 +1384,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($summaryProductFromUltravioletShell as $key=>$summaryProductFromUltravioletShell) {
                 $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
                     ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                    ->where('ultraviolets.id_share_line', $this->share_line)
+                    // ->where('ultraviolets.id_share_line', $this->share_line)
                     ->where('ultraviolets.id_production', $this->production)
                     ->where('ultraviolets.id_label', $this->label)
                     // ->where('ultraviolets.no_bagian', $summaryProductFromUltravioletShell->no_bagian)
@@ -1410,7 +1410,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $summaryProductFromCuttingDust = DB::table('cuttings')
             ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-            ->where('cuttings.id_share_line', $this->share_line)
+            // ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
             ->whereIn('cuttings.status_sorting',[0])
@@ -1425,7 +1425,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             foreach($summaryProductFromCuttingDust as $key=>$summaryProductFromCuttingDust) {
                 $sumTotalNettoSortingShell = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    ->where('cuttings.id_share_line', $this->share_line)
+                    // ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
                     // ->where('cuttings.no_bagian', $summaryProductFromCuttingDust->no_bagian)
@@ -1453,7 +1453,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         $subTotalPercentsSummaryProduct = number_format($subTotalSummaryProduct/$totalSumCrackingByLabelAndShift*100,2);
         $summaryByProductFromCuttingReject = DB::table('cuttings')
             ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-            ->where('cuttings.id_share_line', $this->share_line)
+            // ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
             ->whereIn('cuttings.status_sorting',[0])
@@ -1466,7 +1466,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->sum();
         $summaryByProductFromUltravioletReject = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
@@ -1495,7 +1495,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         ]);
         $summaryByProductFromSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[0])
@@ -1508,7 +1508,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->get();
         $sumSummaryByProductFromSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            ->where('sortings.id_share_line', $this->share_line)
+            // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[0])
@@ -1521,7 +1521,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($summaryByProductFromSorting as $key=>$summaryByProductFromSorting) {
             $sumTotalNettoSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                ->where('sortings.id_share_line', $this->share_line)
+                // ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 // ->where('sortings.no_bagian', $summaryByProductFromSorting->no_bagian)
@@ -1546,7 +1546,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         }
         $summaryByProductFromUltravioletShell = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->where('ultraviolets.status_sorting',0)
@@ -1560,7 +1560,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->get();
         $sumSummaryByProductFromUltravioletShell = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            ->where('ultraviolets.id_share_line', $this->share_line)
+            // ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->where('ultraviolets.status_sorting',0)
@@ -1574,7 +1574,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach($summaryByProductFromUltravioletShell as $key=>$summaryByProductFromUltravioletShell) {
             $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->where('ultraviolets.id_share_line', $this->share_line)
+                // ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 // ->where('ultraviolets.no_bagian', $summaryByProductFromUltravioletShell->no_bagian)
