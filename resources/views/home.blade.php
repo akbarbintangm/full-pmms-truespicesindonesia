@@ -189,7 +189,7 @@
                                                                         <a class="nav-link active" data-toggle="tab" href="#raw-materials">Raw Materials (X)</a>
                                                                     </li>
                                                                     <li class="nav-item">
-                                                                        <a class="nav-link today" data-toggle="tab" href="#finish-goods">Finish Goods (Y)</a>
+                                                                        <a class="nav-link" data-toggle="tab" href="#finish-goods">Finish Goods (Y)</a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -199,85 +199,77 @@
                                                         </div>
                                                         <div class="tab-content">
                                                             <div class="tab-pane active" id="raw-materials" role="tabpanel">
-                                                                <div class="">
-                                                                    <div class="">
-                                                                        <div class="text-lg-left text-center">
-                                                                            <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
-                                                                        </div>
-                                                                        <div class="owl-carousel owl-theme" id="owl-raw">
-                                                                            <div class="item item-owl-raw">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link card-date">
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="analytic-ov">
-                                                                                                <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                                    <div class="analytic-data analytic-ov-data">
-                                                                                                        <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
-                                                                                                        <div class="amount card-amount"></div>
-                                                                                                    </div>
-                                                                                                </div>
+                                                                <div class="text-lg-left text-center">
+                                                                    <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
+                                                                </div>
+                                                                <div class="owl-carousel owl-theme" id="owl-raw">
+                                                                    <div class="item item-owl-raw">
+                                                                        <div class="img-box">
+                                                                            <div class="card card-bordered h-100">
+                                                                                <div class="card-inner">
+                                                                                    <div class="card-title-group g-2 pb-3">
+                                                                                        <div class="card-title card-title-sm">
+                                                                                        </div>
+                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                <li class="nav-item">
+                                                                                                    <a class="nav-link card-date">
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="analytic-ov">
+                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
+                                                                                                <div class="amount card-amount"></div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="card card-preview">
-                                                                        <div class="card-inner">
-                                                                            <div class="row my-2">
-                                                                                <div class="col-lg-5">
-                                                                                    <div class="form-group">
-                                                                                        <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="col-lg-5">
-                                                                                    <div class="form-group">
-                                                                                        <div class="form-control-wrap">
-                                                                                            <div class="input-daterange date-picker-range input-group">
-                                                                                                <input class="form-control" id="min-date-raw" type="text" />
-                                                                                                <div class="input-group-addon">TO</div>
-                                                                                                <input class="form-control" id="max-date-raw" type="text" />
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="col-lg-2 text-right">
-                                                                                    <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
-                                                                                </div>
-                                                                            </div>
-                                                                            <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
-                                                                                <thead>
-                                                                                    <tr>
-                                                                                        <th>No.</th>
-                                                                                        <th>Tanggal</th>
-                                                                                        <th>Raw Materials</th>
-                                                                                        <th>Stok Akhir Netto (Kg)</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody></tbody>
-                                                                            </table>
                                                                         </div>
                                                                     </div>
                                                                 </div>
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner">
+                                                                        <div class="row my-2">
+                                                                            <div class="col-lg-5">
+                                                                                <div class="form-group">
+                                                                                    <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-lg-5">
+                                                                                <div class="form-group">
+                                                                                    <div class="form-control-wrap">
+                                                                                        <div class="input-daterange date-picker-range input-group">
+                                                                                            <input class="form-control" id="min-date-raw" type="text" />
+                                                                                            <div class="input-group-addon">TO</div>
+                                                                                            <input class="form-control" id="max-date-raw" type="text" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-lg-2 text-right">
+                                                                                <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                            </div>
+                                                                        </div>
+                                                                        <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Tanggal</th>
+                                                                                    <th>Raw Materials</th>
+                                                                                    <th>Stok Akhir Netto (Kg)</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody></tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="tab-pane" id="finish-goods" role="tabpanel">
-                                                        <div class="">
-                                                            <div class="">
+                                                            <div class="tab-pane" id="finish-goods" role="tabpanel">
                                                                 <div class="text-lg-left text-center">
                                                                     <h4 class="mt-4 mb-2">Stok Finish Goods (Y)</h4>
                                                                 </div>
@@ -323,9 +315,9 @@
                                                                                 <div class="form-group">
                                                                                     <div class="form-control-wrap">
                                                                                         <div class="input-daterange date-picker-range input-group">
-                                                                                            <input class="form-control" id="date-min-finish" type="text" />
+                                                                                            <input class="form-control" id="min-date-finish" type="text" />
                                                                                             <div class="input-group-addon">TO</div>
-                                                                                            <input class="form-control" id="date-max-finish" type="text" />
+                                                                                            <input class="form-control" id="max-date-finish" type="text" />
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -334,7 +326,7 @@
                                                                                 <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
                                                                             </div>
                                                                         </div>
-                                                                        <table class="table-finish table-fg table-responsive-lg table-responsive-sm w-100 table">
+                                                                        <table class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th>No.</th>
@@ -368,7 +360,7 @@
                                                                 </div>
                                                             </div>
                                                         @else
-                                                            <div class="owl-carousel owl-theme" id="owl-demo">
+                                                            <div class="owl-carousel owl-theme" id="owl-incoming">
                                                                 @foreach ($incomingCarousel as $incomingCarousel)
                                                                     <div class="item">
                                                                         <div class="img-box">
@@ -409,32 +401,20 @@
                                                                                     <div class="analytic-ov">
                                                                                         <div class="analytic-data-group analytic-ov-group g-3">
                                                                                             <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
-                                                                                                    Karung</div>
-                                                                                                <div class="amount">
-                                                                                                    {{ $incomingCarousel->total_karung }}
-                                                                                                    Karung</div>
+                                                                                                <div class="title"><em class="icon ni ni-archived mr-1"></em>Total Karung</div>
+                                                                                                <div class="amount">{{ $incomingCarousel->total_karung }} Karung</div>
                                                                                             </div>
                                                                                             <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
-                                                                                                    Berat Aktual</div>
-                                                                                                <div class="amount">
-                                                                                                    {{ $incomingCarousel->total_aktual }}
-                                                                                                    Kg</div>
+                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total Berat Aktual</div>
+                                                                                                <div class="amount">{{ $incomingCarousel->total_aktual }} Kg</div>
                                                                                             </div>
                                                                                             <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total
-                                                                                                    Sudah Ditransfer</div>
-                                                                                                <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span>
-                                                                                                    Karung
-                                                                                                </div>
+                                                                                                <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total Sudah Ditransfer</div>
+                                                                                                <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span> Karung</div>
                                                                                             </div>
                                                                                             <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total
-                                                                                                    Belum Ditransfer</div>
-                                                                                                <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span>
-                                                                                                    Karung
-                                                                                                </div>
+                                                                                                <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total Belum Ditransfer</div>
+                                                                                                <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span> Karung</div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -465,7 +445,7 @@
                                                                 </div>
                                                             </div>
                                                         @else
-                                                            <div class="owl-carousel owl-theme" id="owl-demo2">
+                                                            <div class="owl-carousel owl-theme" id="owl-productivity">
                                                                 @foreach ($productivityCarousel as $productivityCarousel)
                                                                     <div class="item">
                                                                         <div class="img-box">
@@ -725,11 +705,16 @@
                 },
                 success: function(data) {
                     $.each(data, function(index, item) {
-                        // item.index Untuk ID setiap class/id attr
-                        // item.code_raw - item.name_raw Untuk judul Carousel
-                        // item.created Untuk tanggal Carousel
-                        // item.last_netto Untuk berat netto Carousel
-                        // hapus semua komen ini jika sudah dicoding
+                        if (item.code == 1) {
+                            // item.index Untuk ID setiap class/id attr
+                            // item.code_raw - item.name_raw Untuk judul Carousel
+                            // item.created Untuk tanggal Carousel
+                            // item.last_netto Untuk berat netto Carousel
+                            // hapus semua komen ini jika sudah dicoding
+                        } else if (item.code == 0) {
+                            // disini jika tidak ada label harian, alias kosong
+                            // langsung tambahkan carousel tidak ada harian (seperti produktivitas)
+                        }
                     });
                 },
                 error: function(data, xhr, status, error) {
@@ -827,11 +812,16 @@
                 },
                 success: function(data) {
                     $.each(data, function(index, item) {
-                        // item.index Untuk ID setiap class/id attr
-                        // item.code_raw - item.name_raw Untuk judul Carousel
-                        // item.created Untuk tanggal Carousel
-                        // item.last_netto Untuk berat netto Carousel
-                        // hapus semua komen ini jika sudah dicoding
+                        if (item.code == 1) {
+                            // item.index Untuk ID setiap class/id attr
+                            // item.code_raw - item.name_raw Untuk judul Carousel
+                            // item.created Untuk tanggal Carousel
+                            // item.last_netto Untuk berat netto Carousel
+                            // hapus semua komen ini jika sudah dicoding
+                        } else if (item.code == 0) {
+                            // disini jika tidak ada label harian, alias kosong
+                            // langsung tambahkan carousel tidak ada harian (seperti produktivitas)
+                        }
                     });
                 },
                 error: function(data, xhr, status, error) {
@@ -863,16 +853,15 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    // var table_finish = $('.table-finish').DataTable();
+                    // var table_finish = $('.table-finish-goods').DataTable();
                     // table_finish.destroy();
                 },
                 success: function(data) {
-                    var table_finish = $('.table-finish').DataTable({
+                    var table_finish = $('.table-finish-goods').DataTable({
                         "bDestroy": true,
                         autoWidth: true,
                         processing: true,
                         data: data,
-                        ajax: '{{ route('all-finish-home') }}',
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
@@ -929,10 +918,11 @@
                 },
                 success: function(data) {
                     $.each(data, function(index, item) {
+                        if (item.code == 1) {
                         // item.code Untuk icon peringatan di judul tab Penyusutan
                         // item.count Untuk total di judul tab Penyusutan
                         // item.index Untuk ID setiap class/id attr
-                        // item.code_raw - item.name_raw(opsional) Untuk judul
+                        // item.code_raw (label) - item.name_raw(nama bahan baku) Untuk judul
                         // item.created_by Untuk nama user
                         // item.shift Untuk shift user
                         // item.created_at Untuk tanggal dibuat
@@ -940,6 +930,10 @@
                         // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
                         // rumus progress-bar (width): 100/item.percent
                         // hapus semua komen ini jika sudah dicoding
+                        } else if (item.code == 0) {
+                            // disini jika tidak ada penyusutan, alias kosong
+                            // langsung tambahkan carousel tidak ada penyusutan
+                        }
                     });
                 },
                 error: function(data, xhr, status, error) {
@@ -1043,7 +1037,10 @@
                 $('.button-close-modal').trigger('click');
                 $('.table-production').DataTable().ajax.reload(null, false);
                 reloadTableRaw(null, null, null);
-                reloadTableY(null, null, null);
+                reloadTableFinishY(null, null, null);
+                reloadCarouselRaw();
+                reloadCarouselFinish();
+                reloadShrinkProduction();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
@@ -1053,25 +1050,8 @@
                     toast: true
                 });
             });
-            $("#owl-demo").owlCarousel({
-                items: 1, //10 items above 1000px browser width
-                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-                itemsTablet: [600, 2], //2 items between 600 and 0;
-                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-                dots: true,
-                stagePadding: 10, //stagePadding: 50,
-                loop: false,
-                margin: 30,
-                pagination: true,
-                margin: 15,
-                nav: true,
-                navText: [
-                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-                ],
-            });
             $("#owl-raw").owlCarousel({
+                rtl: false,
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
@@ -1091,6 +1071,7 @@
                 ],
             });
             $("#owl-finish").owlCarousel({
+                rtl: false,
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
@@ -1108,12 +1089,32 @@
                     '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
                 ],
             });
-            $("#owl-demo2").owlCarousel({
+            $("#owl-incoming").owlCarousel({
+                rtl: false,
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                 itemsTablet: [600, 2], //2 items between 600 and 0;
-                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                dots: true,
+                stagePadding: 10, //stagePadding: 50,
+                loop: false,
+                margin: 30,
+                pagination: true,
+                margin: 15,
+                nav: true,
+                navText: [
+                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                ],
+            });
+            $("#owl-productivity").owlCarousel({
+                rtl: false,
+                items: 1, //10 items above 1000px browser width
+                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                itemsTablet: [600, 2], //2 items between 600 and 0;
+                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
                 dots: true,
                 stagePadding: 10, //stagePadding: 50,
                 loop: false,
