@@ -45,17 +45,7 @@ class HomeController extends Controller
             ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
             ->where('share_lines.created_at', '>=', Carbon::now()->today())
             ->get();
-        $finishCarousel = DB::table('share_lines')
-            ->join('ultraviolets', 'ultraviolets.id_share_line', 'share_lines.id')
-            ->join('productions', 'productions.id', 'share_lines.id_production')
-            ->join('labels', 'labels.id', 'share_lines.id_label')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('share_lines.id', 'labels.label', 'share_lines.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('(SELECT COUNT(ultraviolets.id_share_line) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_karung'), DB::raw('(SELECT SUM(ultraviolets.berat_netto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_netto'), DB::raw('(SELECT SUM(ultraviolets.berat_bruto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_bruto'))
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
-            // ->whereNot('ultraviolets.status', 1)
-            // ->groupBy('labels.id_bahan_baku')
-            ->get();
-        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'finishCarousel'));
+        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel'));
     }
 
     public function get_all_raw_carousel(Request $request)
@@ -202,6 +192,16 @@ class HomeController extends Controller
     public function get_all_finish_carousel(Request $request)
     {
         if ($request->ajax()) {
+            /* $finishCarousel = DB::table('share_lines')
+            ->join('ultraviolets', 'ultraviolets.id_share_line', 'share_lines.id')
+            ->join('productions', 'productions.id', 'share_lines.id_production')
+            ->join('labels', 'labels.id', 'share_lines.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('share_lines.id', 'labels.label', 'share_lines.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('(SELECT COUNT(ultraviolets.id_share_line) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_karung'), DB::raw('(SELECT SUM(ultraviolets.berat_netto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_netto'), DB::raw('(SELECT SUM(ultraviolets.berat_bruto_ultraviolet) FROM ultraviolets WHERE ultraviolets.id_share_line = share_lines.id GROUP BY ultraviolets.id_share_line) AS total_bruto'))
+            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            // ->whereNot('ultraviolets.status', 1)
+            // ->groupBy('labels.id_bahan_baku')
+            ->get(); */
             $dataArrayCarouselFinish = [];
             $dataArrayCarouselFinish = array_fill_keys(array_keys($dataArrayCarouselFinish), 0);
             $finishCarousel = DB::table('labels')
