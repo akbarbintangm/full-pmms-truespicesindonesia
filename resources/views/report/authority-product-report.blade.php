@@ -56,18 +56,16 @@
             <thead>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Tanggal</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataAuthorityProduct->date_authority_product)) }}</td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
+                    <td align="left" colspan="6" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataAuthorityProduct->date_authority_product)) }}</td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Pallet Number</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">:
+                    <td align="left" colspan="6" style="border: 1px solid #000000">:
                         @foreach ($getCodePalletOfDetailAuthorityProduct as $key => $getCodePalletOfDetailAuthorityProduct)
                             {{ $getCodePalletOfDetailAuthorityProduct->pallet_code }},
                         @endforeach
                     </td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
             </thead>

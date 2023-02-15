@@ -56,50 +56,44 @@
             <thead>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Tanggal</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataShipment->date_shipment)) }}</td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
+                    <td align="left" colspan="6" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataShipment->date_shipment)) }}</td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Reff. No</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ $getDataShipment->reference_number }}</td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
+                    <td align="left" colspan="6" style="border: 1px solid #000000">: {{ $getDataShipment->reference_number }}</td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">No. Surat Jalan</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">: {{ $getDataShipment->passport_number }}</td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
+                    <td align="left" colspan="6" style="border: 1px solid #000000">: {{ $getDataShipment->passport_number }}</td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Desc. Of Goods</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">:
+                    <td align="left" colspan="6" style="border: 1px solid #000000">:
                         @foreach (json_decode($dataShipmentGoods) as $key => $dataShipmentGoodsName)
                             {{ $dataShipmentGoodsName->name_goods }},
                         @endforeach
                     </td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Bag Qty</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">:
+                    <td align="left" colspan="6" style="border: 1px solid #000000">:
                         @foreach (json_decode($dataShipmentGoods) as $key => $dataShipmentGoodsTotal)
                             {{ $dataShipmentGoodsTotal->total_goods }},
                         @endforeach
                     </td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
                 <tr>
                     <th align="left" style="border: 1px solid #000000">Pallet Number</th>
-                    <td align="left" colspan="2" style="border: 1px solid #000000">:
+                    <td align="left" colspan="6" style="border: 1px solid #000000">:
                         @foreach ($getCodePalletOfDetailShipment as $key => $getCodePalletOfDetailShipment)
                             {{ $getCodePalletOfDetailShipment->pallet_code }},
                         @endforeach
                     </td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                     <td align="left" colspan="4" style="border: 1px solid #000000"></td>
                 </tr>
             </thead>
@@ -141,12 +135,12 @@
                                 $keyNow = $keys + $getDataShipment->row_excel;
                             @endphp
                             {{-- @if ($dataShipmentDetailRow->label_key == $keys && $dataShipmentDetailRow->pallet_key == $key && $dataShipmentDetailPalletBatchRow->name_pallet_batch == $dataShipmentDetailRow->name_pallet_batch) --}}
-                                <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
-                                <td align="center" style="border: 1px solid #000000">
-                                    {{ $dataShipmentDetailRow->name_pallet_batch . ' ' . $dataShipmentDetailRow->shipment_label }}
-                                </td>
-                                <td align="center" style="border: 1px solid #000000"></td>
-                                <td></td>
+                            <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
+                            <td align="center" style="border: 1px solid #000000">
+                                {{ $dataShipmentDetailRow->name_pallet_batch . ' ' . $dataShipmentDetailRow->shipment_label }}
+                            </td>
+                            <td align="center" style="border: 1px solid #000000"></td>
+                            <td></td>
                             {{-- @endif --}}
                         @endforeach
                     </tr>
