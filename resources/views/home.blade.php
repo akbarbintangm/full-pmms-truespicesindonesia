@@ -867,7 +867,7 @@
                     // table_finish.destroy();
                 },
                 success: function(data) {
-                    /* var table_finish = $('.table-finish').DataTable({
+                    var table_finish = $('.table-finish').DataTable({
                         "bDestroy": true,
                         autoWidth: true,
                         processing: true,
@@ -897,7 +897,7 @@
                                 searchable: true
                             }
                         ]
-                    }); */
+                    });
                 },
                 error: function(data, xhr, status, error) {
                     //errorMessageToast();
