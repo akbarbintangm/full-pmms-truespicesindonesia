@@ -1392,6 +1392,25 @@
                     cache: true
                 }
             });
+            $('.line-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('lines-other-share-line') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             $('.label-select').select2({
                 placeholder: 'Pilih Label',
                 ajax: {

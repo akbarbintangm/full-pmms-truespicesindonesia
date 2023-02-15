@@ -489,6 +489,36 @@ class ShareLineController extends Controller
         }
     }
 
+    public function get_lines_other_share_line(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('lines')
+                    ->select('lines.*')
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line ' . $tag->line];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('lines')
+                ->select('lines.*')
+                ->where('lines.line', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line ' . $tag->line];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_shift_share_line(Request $request)
     {
         if ($request->ajax()) {

@@ -319,6 +319,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/monthly', 'get_share_line_monthly')->name('monthly-share-line');
         Route::get('/share-line/shift', 'get_shift_share_line')->name('shift-share-line');
         Route::get('/share-line/lines', 'get_lines_share_line')->name('lines-share-line');
+        Route::get('/share-line/lines-other', 'get_lines_other_share_line')->name('lines-other-share-line');
         Route::get('/share-line/lines-update', 'get_lines_update_share_line')->name('lines-update-share-line');
         Route::get('/share-line/count', 'get_count_share_line')->name('count-share-line');
         Route::get('/share-line/label', 'get_label_share_line')->name('label-share-line');
