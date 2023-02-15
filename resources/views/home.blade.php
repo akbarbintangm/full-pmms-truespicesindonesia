@@ -408,127 +408,124 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="incoming" role="tabpanel">
-                                                        <div class="">
-                                                            <div class="">
-                                                                <h4 class="mb-2">Incoming Bahan Baku</h4>
-                                                                <div class="owl-carousel owl-theme" id="owl-demo">
-                                                                    @if (empty($checkIncomingCarousel))
-                                                                        <div class="item">
-                                                                            <div class="img-box">
-                                                                                <div class="card card-bordered h-100">
-                                                                                    <div class="card-inner">
-                                                                                        <div class="card-title-group g-2 pb-3">
-                                                                                            <div class="card-title card-title-sm mx-auto">
-                                                                                                <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
-                                                                                                <h5 class="text-center">Belum Ada Aktivitas</h5>
+                                                        <h4 class="mb-2">Incoming Bahan Baku</h4>
+                                                        @if (empty($checkIncomingCarousel))
+                                                            <div class="item">
+                                                                <div class="img-box">
+                                                                    <div class="card card-bordered h-100">
+                                                                        <div class="card-inner">
+                                                                            <div class="card-title-group g-2 pb-3">
+                                                                                <div class="card-title card-title-sm mx-auto">
+                                                                                    <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}">
+                                                                                    <h5 class="text-center">Belum Ada Aktivitas</h5>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        @else
+                                                            <div class="owl-carousel owl-theme" id="owl-demo">
+                                                                @foreach ($incomingCarousel as $incomingCarousel)
+                                                                    <div class="item">
+                                                                        <div class="img-box">
+                                                                            <div class="card card-bordered h-100">
+                                                                                <div class="card-inner">
+                                                                                    <div class="card-title-group g-2 pb-3">
+                                                                                        <div class="card-title card-title-sm">
+                                                                                            <h3>{{ $incomingCarousel->label }}</h3>
+                                                                                            <div class="row">
+                                                                                                <span class="ml-3">
+                                                                                                    <h6><em class="icon ni ni-bag mr-2"></em>
+                                                                                                        {{ $incomingCarousel->kode_bahan_baku }}
+                                                                                                        -
+                                                                                                        {{ $incomingCarousel->nama_bahan_baku }}
+                                                                                                    </h6>
+                                                                                                </span>
+                                                                                                <span class="mx-5">
+                                                                                                    <h6><em class="icon ni ni-users mr-2"></em>
+                                                                                                        {{ $incomingCarousel->kode_supplier }}
+                                                                                                        -
+                                                                                                        {{ $incomingCarousel->nama_supplier }}
+                                                                                                    </h6>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
+                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                                <li class="nav-item">
+                                                                                                    <a class="nav-link">
+                                                                                                        {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
+                                                                                                        -
+                                                                                                        {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="analytic-ov">
+                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
+                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
+                                                                                                    Karung</div>
+                                                                                                <div class="amount">
+                                                                                                    {{ $incomingCarousel->total_karung }}
+                                                                                                    Karung</div>
+                                                                                            </div>
+                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
+                                                                                                    Berat Aktual</div>
+                                                                                                <div class="amount">
+                                                                                                    {{ $incomingCarousel->total_aktual }}
+                                                                                                    Kg</div>
+                                                                                            </div>
+                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                                    Sudah Ditransfer</div>
+                                                                                                <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span>
+                                                                                                    Karung
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                                    Belum Ditransfer</div>
+                                                                                                <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span>
+                                                                                                    Karung
+                                                                                                </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                    @else
-                                                                        @foreach ($incomingCarousel as $incomingCarousel)
-                                                                            <div class="item">
-                                                                                <div class="img-box">
-                                                                                    <div class="card card-bordered h-100">
-                                                                                        <div class="card-inner">
-                                                                                            <div class="card-title-group g-2 pb-3">
-                                                                                                <div class="card-title card-title-sm">
-                                                                                                    <h3>{{ $incomingCarousel->label }}</h3>
-                                                                                                    <div class="row">
-                                                                                                        <span class="ml-3">
-                                                                                                            <h6><em class="icon ni ni-bag mr-2"></em>
-                                                                                                                {{ $incomingCarousel->kode_bahan_baku }}
-                                                                                                                -
-                                                                                                                {{ $incomingCarousel->nama_bahan_baku }}
-                                                                                                            </h6>
-                                                                                                        </span>
-                                                                                                        <span class="mx-5">
-                                                                                                            <h6><em class="icon ni ni-users mr-2"></em>
-                                                                                                                {{ $incomingCarousel->kode_supplier }}
-                                                                                                                -
-                                                                                                                {{ $incomingCarousel->nama_supplier }}
-                                                                                                            </h6>
-                                                                                                        </span>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                                    <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                        <li class="nav-item">
-                                                                                                            <a class="nav-link">
-                                                                                                                {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
-                                                                                                                -
-                                                                                                                {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
-                                                                                                            </a>
-                                                                                                        </li>
-                                                                                                    </ul>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="analytic-ov">
-                                                                                                <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                                    <div class="analytic-data analytic-ov-data">
-                                                                                                        <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
-                                                                                                            Karung</div>
-                                                                                                        <div class="amount">
-                                                                                                            {{ $incomingCarousel->total_karung }}
-                                                                                                            Karung</div>
-                                                                                                    </div>
-                                                                                                    <div class="analytic-data analytic-ov-data">
-                                                                                                        <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
-                                                                                                            Berat Aktual</div>
-                                                                                                        <div class="amount">
-                                                                                                            {{ $incomingCarousel->total_aktual }}
-                                                                                                            Kg</div>
-                                                                                                    </div>
-                                                                                                    <div class="analytic-data analytic-ov-data">
-                                                                                                        <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total
-                                                                                                            Sudah Ditransfer</div>
-                                                                                                        <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span>
-                                                                                                            Karung
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                    <div class="analytic-data analytic-ov-data">
-                                                                                                        <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total
-                                                                                                            Belum Ditransfer</div>
-                                                                                                        <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span>
-                                                                                                            Karung
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endforeach
-                                                                    @endif
-                                                                </div>
+                                                                    </div>
+                                                                @endforeach
                                                             </div>
-                                                        </div>
+                                                        @endif
                                                     </div>
                                                     <div class="tab-pane" id="produktivitas" role="tabpanel">
                                                         <div class="">
                                                             <div class="">
                                                                 <h4 class="mb-2">Produktivitas</h4>
-                                                                <div class="owl-carousel owl-theme" id="owl-demo2">
-                                                                    @if (empty($checkProductivityCarousel))
-                                                                        <div class="item">
-                                                                            <div class="img-box">
-                                                                                <div class="card card-bordered h-100">
-                                                                                    <div class="card-inner">
-                                                                                        <div class="card-title-group g-2 pb-3">
-                                                                                            <div class="card-title card-title-sm mx-auto">
-                                                                                                <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50">
-                                                                                                <h5 class="text-center">Belum Ada Aktivitas
-                                                                                                </h5>
-                                                                                            </div>
+                                                                @if (empty($checkProductivityCarousel))
+                                                                    <div class="item">
+                                                                        <div class="img-box">
+                                                                            <div class="card card-bordered h-100">
+                                                                                <div class="card-inner">
+                                                                                    <div class="card-title-group g-2 pb-3">
+                                                                                        <div class="card-title card-title-sm mx-auto">
+                                                                                            <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}">
+                                                                                            <h5 class="text-center">Belum Ada Aktivitas
+                                                                                            </h5>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                    @else
+                                                                    </div>
+                                                                @else
+                                                                    <div class="owl-carousel owl-theme" id="owl-demo2">
+
                                                                         @foreach ($productivityCarousel as $productivityCarousel)
                                                                             <div class="item">
                                                                                 <div class="img-box">
@@ -604,8 +601,8 @@
                                                                                 </div>
                                                                             </div>
                                                                         @endforeach
-                                                                    @endif
-                                                                </div>
+                                                                    </div>
+                                                                @endif
                                                             </div>
                                                         </div>
                                                         <div class="col-xxl-12">
@@ -1118,15 +1115,14 @@
                     toast: true
                 });
             });
-            var Lowl = $("#owl-demo");
-            Lowl.owlCarousel({
+            $("#owl-demo").owlCarousel({
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                 itemsTablet: [600, 2], //2 items between 600 and 0;
                 //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
                 dots: true,
-                stagePadding: Number, //stagePadding: 50,
+                stagePadding: 10, //stagePadding: 50,
                 loop: false,
                 margin: 30,
                 pagination: true,
@@ -1137,8 +1133,7 @@
                     '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
                 ],
             });
-            var Lowl = $("#owl-raw");
-            Lowl.owlCarousel({
+            $("#owl-raw").owlCarousel({
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
@@ -1146,7 +1141,7 @@
                 itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
                 //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
                 dots: true,
-                stagePadding: Number, //stagePadding: 50,
+                stagePadding: 10, //stagePadding: 50,
                 loop: false,
                 margin: 30,
                 pagination: true,
@@ -1157,15 +1152,14 @@
                     '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
                 ],
             });
-            var Lowl = $("#owl-finish");
-            Lowl.owlCarousel({
+            $("#owl-finish").owlCarousel({
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                 itemsTablet: [600, 2], //2 items between 600 and 0;
                 itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
                 dots: true,
-                stagePadding: Number, //stagePadding: 50,
+                stagePadding: 10, //stagePadding: 50,
                 loop: false,
                 margin: 30,
                 pagination: true,
@@ -1176,15 +1170,14 @@
                     '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
                 ],
             });
-            var Lowl = $("#owl-demo2");
-            Lowl.owlCarousel({
+            $("#owl-demo2").owlCarousel({
                 items: 1, //10 items above 1000px browser width
                 itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                 itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                 itemsTablet: [600, 2], //2 items between 600 and 0;
                 //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
                 dots: true,
-                stagePadding: Number, //stagePadding: 50,
+                stagePadding: 10, //stagePadding: 50,
                 loop: false,
                 margin: 30,
                 pagination: true,
