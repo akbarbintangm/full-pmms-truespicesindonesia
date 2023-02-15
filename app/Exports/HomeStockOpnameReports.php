@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
@@ -26,12 +27,6 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 {
     use Exportable;
-
-    public function date(string $date)
-    {
-        $this->date = $date;
-        return $this;
-    }
 
     public function drawings()
     {
@@ -54,7 +49,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         }
 
         // set judul sheet
-        $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime($this->date)) . ')');
+        $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime(Carbon::now())) . ')');
         // $sheet->getStyle('A12:D12')->applyFromArray([
         //     'borders' => [
         //         'allBorders' => [

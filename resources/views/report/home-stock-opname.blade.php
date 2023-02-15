@@ -98,11 +98,9 @@
                 </tr>
             </tbody>
         </table>
-
         {{-- Table Finish Goods --}}
         <table class="table-borderless">
             <thead class="text-left">
-
                 <tr>
                     <th align="center" style="border: 1px solid #000000; font-style: bold;"></th>
                     <th align="right" style="border: 1px solid #000000; font-style: bold; background-color: #FEF2CC;">{{ date('d F Y') }}</th>
@@ -164,7 +162,6 @@
             </tbody>
         </table>
     </div>
-
 </body>
 
 </html>

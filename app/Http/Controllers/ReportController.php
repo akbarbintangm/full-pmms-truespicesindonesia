@@ -45,9 +45,9 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
-    public function home_stock_opname(Request $request)
+    public function stock_opname_report(Request $request)
     {
-        $printExcel = (new HomeStockOpnameReports())->download('Data Stock Opname.xlsx');
+        $printExcel = (new HomeStockOpnameReports())->download('Laporan Stock Opname (' . date('d-m-Y', strtotime(Carbon::now())) . ').xlsx');
         if ($printExcel) {
             return $printExcel;
         }
@@ -552,15 +552,6 @@ class ReportController extends Controller
             ->where('shipments.id', $request['id'])
             ->first();
         $printExcel = (new ShipmentsTemplateReports())->id($request['id'])->download('Laporan Template Shipment ' . $dataShipment->passport_number . '.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-        }
-    }
-
-    public function stock_opname_report(Request $request)
-    {
-        $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new HomeStockOpnameReports())->date($date)->download('Laporan Stock Opname (' . date('d-m-Y', strtotime($date)) . ').xlsx');
         if ($printExcel) {
             return $printExcel;
         }
