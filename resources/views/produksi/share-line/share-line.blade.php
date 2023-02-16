@@ -2812,11 +2812,11 @@
             });
             $(document).on('click', '.btn-summary-print-line', function(e) {
                 e.preventDefault();
-                var production = $(this).closest('#modal-print').find('.production-select').val();
-                var label = $(this).closest('#modal-print').find('.label-select').val();
-                var shift = $(this).closest('#modal-print').find('.shift-select').val();
-                var line = $(this).closest('#modal-print').find('.line-select-summary').val();
-                var supervisor = $(this).closest('#modal-print').find('.supervisor-select').val();
+                var line = $(this).data('line');
+                var production = $(this).data('id-production');
+                var shift = $(this).data('id-shift');
+                var label = $(this).data('id-label');
+                var supervisor = $(this).data('id-supervisor');
                 var url = '{{ route('production-line') }}?production=:production&label=:label&shift=:shift&supervisor=:supervisor&line=:line';
                 url = url.replace(':production', production);
                 url = url.replace(':label', label);

@@ -13,6 +13,16 @@
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>
                 </li>
+                <li>
+                    <a class="btn-summary-print-line justify" data-id-label="{{ $id_label }}" data-id-production="{{ $id_production }}" data-id-shift="{{ $id_shift }}" data-id-supervisor="{{ $id_supervisor }}" data-id="{{ $id }}" data-label="{{ $label }}" data-line="{{ $line }}" data-shift="{{ $shift }}" style="cursor:pointer;">
+                        <span><em class="icon ni ni-printer mr-2"></em>Export Gabungan</span>
+                    </a>
+                </li>
+                {{-- <li>
+                    <a class="print-data justify" data-id="{{ $id }}" style="cursor:pointer;">
+                        <span><em class="icon ni ni-printer mr-2"></em>Export Gabungan</span>
+                    </a>
+                </li> --}}
             </ul>
         </div>
     </div>

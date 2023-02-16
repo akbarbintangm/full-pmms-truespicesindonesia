@@ -281,7 +281,7 @@ class ReportController extends Controller
         // $exploded = str_replace('-', ',', $request['label']);
         // $labels = explode(',', $exploded);
         $pluckLine = DB::table('lines')
-            ->where('id', $request['line'])
+            ->where('line', $request['line'])
             ->pluck('line')
             ->first();
         $pluckSuperVisor = DB::table('users')
