@@ -11,27 +11,7 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
-    <style>
-        .border {
-            border: 1px solid #000000;
-        }
-
-        .bold {
-            font-weight: bold;
-        }
-
-        .fill-yellow {
-            background-color: #FFFF00;
-        }
-
-        .fill-blue {
-            background-color: #C0DAD9;
-        }
-
-        .fill-gray {
-            background-color: #D9D9D9;
-        }
-    </style>
+    
 </head>
 
 <body class="bg-white p-1">
@@ -72,8 +52,6 @@
                     <th>TANGGAL. PRODUKSI</th>
                     <td>: {{ date('l, d M Y', strtotime($getDate)) }}</td>
                     <th></th>
-                    <th>JAM KERJA</th>
-                    <td>: ... JAM</td>
                 </tr>
                 <tr>
                     <td align="center"></td>
@@ -130,9 +108,9 @@
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="3">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="center" colspan="3">
                         PROSES SORTIR</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="2">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="left" colspan="2">
                         Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
@@ -202,9 +180,9 @@
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="3">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="center" colspan="3">
                         PROSES CUTTING</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="2">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="left" colspan="2">
                         Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
@@ -274,9 +252,9 @@
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="3">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="center" colspan="3">
                         PROSES UV</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="center" colspan="2">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#5bb1f3;" align="left" colspan="2">
                         Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
@@ -358,7 +336,7 @@
                 <tr>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Admin Produksi</td>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Supervisor Produksi</td>
-                    <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4" colspan="2"></td>
+                    <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4" colspan="2">HR/GA &amp; Adm. Manager</td>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Finance</td>
                 </tr>
             </tbody>

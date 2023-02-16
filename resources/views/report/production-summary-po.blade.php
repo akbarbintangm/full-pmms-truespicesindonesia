@@ -10,28 +10,6 @@
     <title>{{ config('app.name', 'TruSpices Indonesia') }}</title>
     <link href="//fonts.gstatic.com" rel="dns-prefetch">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-
-    <style>
-        .border {
-            border: 1px solid #000000;
-        }
-
-        .bold {
-            font-weight: bold;
-        }
-
-        .fill-yellow {
-            background-color: #FFFF00;
-        }
-
-        .fill-blue {
-            background-color: #C0DAD9;
-        }
-
-        .fill-gray {
-            background-color: #D9D9D9;
-        }
-    </style>
 </head>
 
 <body class="bg-white p-1">
@@ -51,29 +29,17 @@
                     <th>NAMA BAHAN BAKU</th>
                     <td>: {{ $rawMaterials->nama_bahan_baku }}</td>
                     <th></th>
-                    <th>SUPERVISOR</th>
-                    <td>: </td>
                 </tr>
                 <tr>
                     <th>NO. PO</th>
                     <td>: {{ $labels->no_po }}</td>
                     <th></th>
-                    <th>SHIFT</th>
-                    <td>: </td>
                 </tr>
                 <tr>
                     <th>NAMA SUPPLIER</th>
                     <td>: {{ $supplier->nama_supplier }}</td>
                     <th></th>
-                    <th>JUMLAH MANPOWER</th>
-                    <td>: ... ORANG</td>
-                </tr>
-                <tr>
-                    <th>TANGGAL. PRODUKSI</th>
-                    <td>: {{ date('l, d M Y', strtotime($getDate)) }}</td>
-                    <th></th>
-                    <th>JAM KERJA</th>
-                    <td>: ... JAM</td>
+
                 </tr>
             </thead>
         </table>
@@ -83,7 +49,7 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;">
+                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#53b94d;">
                         PROSES CRACKING</th>
                 </tr>
             </thead>
@@ -128,8 +94,10 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;">
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold; background-color:#53b94d;">
                         PROSES SORTIR</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="left" colspan="2">
+                        Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -198,8 +166,10 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;">
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold; background-color:#53b94d;">
                         PROSES CUTTING</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="left" colspan="2">
+                        Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -268,8 +238,10 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;">
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold; background-color:#53b94d;">
                         PROSES UV</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="left" colspan="2">
+                        Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -338,8 +310,10 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;">
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold; background-color:#53b94d;">
                         LAIN - LAIN</th>
+                        <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="left" colspan="2">
+                        Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
             <tbody>
@@ -375,8 +349,10 @@
         <table>
             <thead>
                 <tr>
-                    <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#92D050;">
+                    <th align="center" colspan="3" style="border: 1px solid #000000; font-weight: bold; background-color:#92D050;">
                         SUMMARY</th>
+                        <th style="border: 1px solid #000000; font-weight: bold; background-color:#09d609;" align="left" colspan="2">
+                        Jam Masuk - Selesai : ........ - .........</th>
                 </tr>
             </thead>
             <tbody>
@@ -395,6 +371,7 @@
                 <tr>
                     <th align="center" colspan="5" style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;">
                         PRODUK</th>
+                        
                 </tr>
                 @foreach (json_decode($dataSummaryProduct) as $key => $dataSummaryProduct)
                     <tr>

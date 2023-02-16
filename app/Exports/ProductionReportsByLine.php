@@ -105,19 +105,10 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->getFont()
             ->setBold(true)
             ->setSize('12');
-        // $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('D22')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('E22')->getFont()->setBold(true)->setSize('12');
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
+        
         $sheet->setTitle('PROD. NMSA - 1 | ' . date('d-m-Y'));
 
         return $sheet;

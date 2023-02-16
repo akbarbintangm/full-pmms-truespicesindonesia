@@ -268,7 +268,15 @@ class ReportController extends Controller
             ->select('labels.*', 'raw_materials.kode_bahan_baku')
             ->pluck('raw_materials.kode_bahan_baku')
             ->first();
-        $printExcel = (new ProductionReportsSummaryPO())->label($labels)->download('LAP. PROD | ' . $pluckLabel . date('d-m-Y', strtotime($getDate)) . '.xlsx');
+        $getLabels = DB::table('labels')
+            ->where('id', $request['po'])
+            ->select('labels.*')
+            ->first();
+        $supplier = DB::table('suppliers')
+            ->where('id', $getLabels->id_supplier)
+            ->select('suppliers.*')
+            ->first();
+        $printExcel = (new ProductionReportsSummaryPO())->label($labels)->download('Summary PO_' . $pluckLabel . '_' . $supplier->kode_supplier . '_' . $getLabels->no_po . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
