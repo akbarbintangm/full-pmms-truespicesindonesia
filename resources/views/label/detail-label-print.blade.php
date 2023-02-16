@@ -73,7 +73,17 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataLabel->label }}
+                                                        <div class="row">
+                                                            <div class="col-lg">
+                                                                <em class="icon ni ni-scan mr-2"></em>{{ $dataLabel->label }}
+                                                            </div>
+                                                            <div class="col-lg text-right">
+                                                                <p class="card-text text-right">
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }} - {{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }} WIB
+                                                                </p>
+                                                            </div>
+                                                        </div>
+
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -175,7 +185,7 @@
                                                                             <button class="btn btn-outline-primary btn-dim save-sample"><em class="ni ni-check"></em></button>
                                                                         </div>
                                                                     @else
-                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" readonly type="number" value="{{$countTotalSampleWeight}}">
+                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" readonly type="number" value="{{ $countTotalSampleWeight }}">
                                                                         <div class="input-group-append">
                                                                             <button class="btn btn-outline-primary btn-dim reset-sample"><em class="ni ni-undo"></em></button>
                                                                         </div>
@@ -184,11 +194,22 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-xl-4">
-                                                            <p class="card-text my-3 text-right">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
-                                                                WIB
-                                                            </p>
+                                                            <label for=""><em class="ni ni-notes mr-1"></em>Notes</label>
+                                                            <div class="form-control-wrap">
+                                                                <div class="input-group">
+                                                                    @if (empty($countTotalSampleWeight))
+                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" type="number">
+                                                                        <div class="input-group-append">
+                                                                            <button class="btn btn-outline-primary btn-dim save-sample"><em class="ni ni-check"></em></button>
+                                                                        </div>
+                                                                    @else
+                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" readonly type="number" value="{{ $countTotalSampleWeight }}">
+                                                                        <div class="input-group-append">
+                                                                            <button class="btn btn-outline-primary btn-dim reset-sample"><em class="ni ni-undo"></em></button>
+                                                                        </div>
+                                                                    @endif
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -588,13 +609,13 @@
             });
             $(document).on('click', '.reset-sample', function(e) {
                 e.preventDefault();
-                $('.input-sample').val('').removeAttr('readonly','readonly');
+                $('.input-sample').val('').removeAttr('readonly', 'readonly');
                 $(this).removeClass('reset-sample').addClass('save-sample').html('<em class="ni ni-check"></em>');
             })
             $(document).on('click', '.save-sample', function(e) {
                 e.preventDefault();
                 var sample_weight = $('.input-sample').val();
-                $('.input-sample').attr('readonly','readonly');
+                $('.input-sample').attr('readonly', 'readonly');
                 $(this).removeClass('save-sample').addClass('reset-sample').html('<em class="ni ni-undo"></em>');
                 var url_sample = '{{ route('save-sample-weight', ['id' => $dataLabel->id]) }}';
                 $.ajax({
@@ -653,8 +674,8 @@
             var i = $('.table-body tr').length;
             var loop = 0;
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
-            $('.print-all-row').attr('disabled', 'disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
-            $('.print-selected-row').attr('disabled', 'disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-selected-row').attr('disabled', 'disabled').attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
             $('.reset-all-row').on('click', function(e) {
                 e.preventDefault();
                 Swal.fire({
@@ -723,8 +744,8 @@
                                             reloadDotsNotifications();
                                             $('.add-sack').removeAttr('disabled', 'disabled');
                                             $('.sak-select').removeAttr('disabled', 'disabled').addClass('is-invalid').removeClass('is-valid');
-                                            $('.add-first-row').attr('disabled','disabled');
-                                            $('.save-all-row').attr('disabled','disabled');
+                                            $('.add-first-row').attr('disabled', 'disabled');
+                                            $('.save-all-row').attr('disabled', 'disabled');
                                             Swal.fire(
                                                 'Deleted!',
                                                 'Seluruh sak berhasil di reset.',

@@ -2864,6 +2864,30 @@
                     toast: true
                 });
             });
+            $(document).on('click', '.print-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('production-line') }}?id=:id';
+                url = url.replace(':id', id);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table-share-all').DataTable().ajax.reload(null, false);
+                $('.table-share-today').DataTable().ajax.reload(null, false);
+                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                reloadCountShareLine();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+            });
             $(document).ready(function() {
                 $('.button-save').prop('disabled', true);
                 $('.button-update').prop('disabled', true);
