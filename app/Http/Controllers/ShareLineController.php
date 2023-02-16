@@ -39,7 +39,7 @@ class ShareLineController extends Controller
                 ->join('users as users_leader', 'users_leader.id', 'share_lines.id_leader')
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
-                ->select('share_lines.id', 'share_lines.id_shift', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                 ->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
@@ -94,7 +94,7 @@ class ShareLineController extends Controller
                     $dataShareLine['id_production'] = $row->id_production;
                     $dataShareLine['id_label'] = $row->id_label;
                     $dataShareLine['id_supervisor'] = $row->id_supervisor;
-                    $dataShareLine['id_shift'] = $row->id_shift;
+                    $dataShareLine['id_shift'] = $row->shifts;
                     $dataShareLine['label'] = $row->label;
                     $dataShareLine['shift'] = $shiftShareLine;
                     $dataShareLine['line'] = $row->line;
@@ -125,7 +125,7 @@ class ShareLineController extends Controller
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                 ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                ->select('share_lines.id', 'share_lines.id_shift', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                 ->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
@@ -180,7 +180,7 @@ class ShareLineController extends Controller
                     $dataShareLine['id_production'] = $row->id_production;
                     $dataShareLine['id_label'] = $row->id_label;
                     $dataShareLine['id_supervisor'] = $row->id_supervisor;
-                    $dataShareLine['id_shift'] = $row->id_shift;
+                    $dataShareLine['id_shift'] = $row->shifts;
                     $dataShareLine['label'] = $row->label;
                     $dataShareLine['shift'] = $shiftShareLine;
                     $dataShareLine['line'] = $row->line;
@@ -211,7 +211,7 @@ class ShareLineController extends Controller
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                 ->where('share_lines.created_at', '>=', Carbon::now()->yesterday())
-                ->select('share_lines.id', 'share_lines.id_shift', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                 ->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
@@ -266,7 +266,7 @@ class ShareLineController extends Controller
                     $dataShareLine['id_production'] = $row->id_production;
                     $dataShareLine['id_label'] = $row->id_label;
                     $dataShareLine['id_supervisor'] = $row->id_supervisor;
-                    $dataShareLine['id_shift'] = $row->id_shift;
+                    $dataShareLine['id_shift'] = $row->shifts;
                     $dataShareLine['label'] = $row->label;
                     $dataShareLine['shift'] = $shiftShareLine;
                     $dataShareLine['line'] = $row->line;
@@ -297,7 +297,7 @@ class ShareLineController extends Controller
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                 ->whereBetween('share_lines.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
-                ->select('share_lines.id', 'share_lines.id_shift', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                 ->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
@@ -352,7 +352,7 @@ class ShareLineController extends Controller
                     $dataShareLine['id_production'] = $row->id_production;
                     $dataShareLine['id_label'] = $row->id_label;
                     $dataShareLine['id_supervisor'] = $row->id_supervisor;
-                    $dataShareLine['id_shift'] = $row->id_shift;
+                    $dataShareLine['id_shift'] = $row->shifts;
                     $dataShareLine['label'] = $row->label;
                     $dataShareLine['shift'] = $shiftShareLine;
                     $dataShareLine['line'] = $row->line;
@@ -383,7 +383,7 @@ class ShareLineController extends Controller
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                 ->whereBetween('share_lines.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-                ->select('share_lines.id', 'share_lines.id_shift', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
+                ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                 ->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
@@ -438,7 +438,7 @@ class ShareLineController extends Controller
                     $dataShareLine['id_production'] = $row->id_production;
                     $dataShareLine['id_label'] = $row->id_label;
                     $dataShareLine['id_supervisor'] = $row->id_supervisor;
-                    $dataShareLine['id_shift'] = $row->id_shift;
+                    $dataShareLine['id_shift'] = $row->shifts;
                     $dataShareLine['label'] = $row->label;
                     $dataShareLine['shift'] = $shiftShareLine;
                     $dataShareLine['line'] = $row->line;
