@@ -49,7 +49,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
     public function styles(Worksheet $sheet)
     {
         $sheet->getColumnDimension('A')->setAutoSize(true);
-        foreach (range('B', 'M') as $column) {
+        foreach (range('B', 'N') as $column) {
             $sheet->getColumnDimension($column)->setWidth(12);
         }
         $sheet
@@ -68,6 +68,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getAlignment()
             ->setWrapText(true);
         $sheet
+            ->fromArray([], null, 'N6', false, false)
+            ->getStyle('N6')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
             ->fromArray([], null, 'B11', false, false)
             ->getStyle('B11')
             ->getAlignment()
@@ -80,6 +85,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet
             ->fromArray([], null, 'K11', false, false)
             ->getStyle('K11')
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'N11', false, false)
+            ->getStyle('N11')
             ->getAlignment()
             ->setWrapText(true);
         $sheet

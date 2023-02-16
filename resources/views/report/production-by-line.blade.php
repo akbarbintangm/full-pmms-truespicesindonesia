@@ -91,10 +91,11 @@
                     <td style="border: 1px solid #000000;" align="left" colspan="2" rowspan="8"></td>
                 </tr>
                 <tr>
-                    <td style="border: 1px solid #000000; vertical-align: top;" align="left" rowspan="7"> 
+                    <td style="border: 1px solid #000000; vertical-align: top;" align="left" rowspan="7">
                         @foreach ($usersForLine as $key => $usersForLine)
                             {{ $key + 2 }}. {{ $usersForLine->name }} (Anggota) <br>
-                        @endforeach</td>
+                        @endforeach
+                    </td>
                     <td style="border: 1px solid #000000;" align="left">Datang Telat</td>
                 </tr>
                 <tr>
@@ -357,7 +358,7 @@
                 <tr>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Admin Produksi</td>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Supervisor Produksi</td>
-                    <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4" colspan="2">Warehouse</td>
+                    <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4" colspan="2"></td>
                     <td style="font-weight: bold; border: 1px solid #000000; " align="center" rowspan="4">Finance</td>
                 </tr>
             </tbody>
