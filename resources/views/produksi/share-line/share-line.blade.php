@@ -1392,7 +1392,7 @@
                     cache: true
                 }
             });
-            $('.line-select').select2({
+            $('.line-select-summary').select2({
                 placeholder: 'Pilih Shift',
                 ajax: {
                     url: '{{ route('lines-other-share-line') }}',
@@ -2814,7 +2814,7 @@
                 e.preventDefault();
                 var label = $(this).closest('#modal-print').find('.label-select').val();
                 var shift = $(this).closest('#modal-print').find('.shift-select').val();
-                var line = $(this).closest('#modal-print').find('.line-select').val();
+                var line = $(this).closest('#modal-print').find('.line-select-summary').val();
                 var supervisor = $(this).closest('#modal-print').find('.supervisor-select').val();
                 var url = '{{ route('production-line') }}?label=:label&shift=:shift&supervisor=:supervisor&line=:line';
                 url = url.replace(':label', label);
