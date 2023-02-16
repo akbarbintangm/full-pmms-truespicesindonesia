@@ -128,11 +128,13 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
     public function view(): View
     {
-        $dateNow = date('d-m-Y', strtotime($this->date));
+        $dateNow = date('Y-m-d', strtotime($this->date));
         $dataArrayLabelRaw = [];
         $dataArrayLabelRaw = array_fill_keys(array_keys($dataArrayLabelRaw), 0);
+        $totalAllRaw = null;
         $dataArrayUltraviolet = [];
         $dataArrayUltraviolet = array_fill_keys(array_keys($dataArrayUltraviolet), 0);
+        $totalAllUltraviolet = null;
         $dataIncoming = DB::table('labels')
             ->join('label_details', 'label_details.id_label', 'labels.id')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -147,7 +149,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
             ->groupBy('ultraviolets.produk_bahan_baku')
             ->get();
-        foreach ($dataIncoming as $key => $dataIncoming) {
+        foreach ($dataIncoming as $keys => $dataIncoming) {
             $sumNettoYesterday = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -159,7 +161,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<=', $dateNow)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleYesterday = number_format($sumNetto - $sumSample, 2);
+            $sumNettoAfterSampleYesterday = $sumNettoYesterday - $sumSampleYesterday;
             $sumNettoToday = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -168,39 +170,41 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->sum('label_details.berat_netto');
             $sumSampleToday = DB::table('labels')
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleToday = number_format($sumNetto - $sumSample, 2);
+            $sumNettoAfterSampleToday = $sumNettoToday - $sumSampleToday;
             $sumNettoTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.berat_netto_tf')
                 ->sum('production_details.berat_netto_tf');
-            $nettoTransferToday = number_format($sumNettoTransferToday, 2);
+            $nettoTransferToday = $sumNettoTransferToday;
             $sumShrinkTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(cproduction_details.reated_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.susut')
                 ->sum('production_details.susut');
-            $shrinkTransferToday = number_format($sumShrinkTransferToday, 2);
+            $shrinkTransferToday = $sumShrinkTransferToday;
             $sumNettoCleanTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.berat_bersih')
                 ->sum('production_details.berat_bersih');
-            $nettoCleanTransferToday = number_format($sumNettoCleanTransferToday, 2);
-            $lastNettoToday = number_format($sumNettoAfterSampleYesterday + $sumNettoAfterSampleToday - $nettoTransferToday, 2);
+            $nettoCleanTransferToday = $sumNettoCleanTransferToday;
+            $lastNettoRawToday = $sumNettoAfterSampleYesterday + $sumNettoAfterSampleToday - $nettoTransferToday;
+            $totalAllRaw += $lastNettoRawToday;
             array_push($dataArrayLabelRaw, [
-                'key' => $key + 1,
-                'stock_netto_incoming_before' => $sumNettoAfterSample,
-                'stock_netto_incoming_today' => $sumNettoAfterSampleToday,
-                'netto_transfer_today' => $nettoTransferToday,
-                'shrink_transfer_today' => $shrinkTransferToday,
-                'netto_clean_transfer_today' => $nettoCleanTransferToday,
+                'key' => $keys + 1,
+                'product' => $dataIncoming->nama_bahan_baku,
+                'stock_netto_incoming_before' => number_format($sumNettoAfterSampleYesterday, 2),
+                'stock_netto_incoming_today' => number_format($sumNettoAfterSampleToday, 2),
+                'netto_transfer_today' => number_format($nettoTransferToday, 2),
+                'shrink_transfer_today' => number_format($shrinkTransferToday, 2),
+                'netto_clean_transfer_today' => number_format($nettoCleanTransferToday, 2),
                 'finish_goods_ultraviolet_today' => 0,
                 'reject_ultraviolet_today' => 0,
                 'shrink_ultraviolet_today' => 0,
@@ -208,12 +212,12 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 'in_shipment_today' => 0,
                 'shrink_shipment_today' => 0,
                 'total_shipment_today' => 0,
-                'last_netto_today' => $lastNettoToday,
+                'last_netto_today' => $lastNettoRawToday,
                 'code' => 1,
             ]);
         }
-        foreach ($dataUltraviolet as $key => $dataUltraviolet) {
-            $sumNettoYesterday = DB::table('ultraviolets')
+        foreach ($dataUltraviolet as $keys => $dataUltraviolet) {
+            $sumNettoUltravioletYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
@@ -240,6 +244,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                         $dataRapidDetails = DB::table('rapid_test_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                             ->where('rapid_test_details.id', $getDataRackingForShipment->id_rapid_test_detail)
+                            ->where('rapid_test_details.id_ultraviolet', $getDataRackingForShipment->id_ultraviolet)
                             ->select('rapid_test_details.*')
                             ->first();
                         if ($dataRapidDetails->sack_weight_after_reprocess != null) {
@@ -250,34 +255,40 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                     } else {
                         $countTotalWeight += DB::table('plug_sample_details')
                             ->where('plug_sample_details.id', $getDataRackingForShipment->id_plug_sample_detail)
+                            ->where('plug_sample_details.id_ultraviolet', $getDataRackingForShipment->id_ultraviolet)
                             ->pluck('plug_sample_details.hasil_sampel')
                             ->first();
                     }
                 }
-                $sumShipmentToday = number_format($countTotalWeight, 2);
+                $sumShipmentToday = $countTotalWeight;
             } else {
                 $sumShipmentToday = 0;
             }
-            $lastNettoToday = number_format($sumNettoYesterday - $sumFinishGoodsToday - $sumShipmentToday, 2);
+            $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
+            $totalAllUltraviolet += $lastNettoUltravioletToday;
             array_push($dataArrayUltraviolet, [
-                'key' => $key + 1,
-                'stock_netto_incoming_before' => $sumNettoAfterSample,
+                'key' => $keys + 1,
+                'product' => $dataUltraviolet->produk_bahan_baku,
+                'stock_netto_incoming_before' => number_format($sumNettoUltravioletYesterday, 2),
                 'stock_netto_incoming_today' => 0,
                 'netto_transfer_today' => 0,
                 'shrink_transfer_today' => 0,
                 'netto_clean_transfer_today' => 0,
-                'finish_goods_ultraviolet_today' => $sumFinishGoodsToday,
+                'finish_goods_ultraviolet_today' => number_format($sumFinishGoodsToday, 2),
                 'reject_ultraviolet_today' => 0,
                 'shrink_ultraviolet_today' => 0,
-                'total_ultraviolet_today' => $sumFinishGoodsToday,
-                'in_shipment_today' => $sumShipmentToday,
+                'total_ultraviolet_today' => number_format($sumFinishGoodsToday, 2),
+                'in_shipment_today' => number_format($sumShipmentToday, 2),
                 'shrink_shipment_today' => 0,
                 'total_shipment_today' => 0,
-                'last_netto_today' => $lastNettoToday,
+                'last_netto_today' => number_format($lastNettoUltravioletToday, 2),
                 'code' => 1,
             ]);
         }
         return view('report.home-stock-opname', [
+            'date' => $dateNow,
+            'totalAllRaw' => number_format($totalAllRaw, 2),
+            'totalAllUltraviolet' => number_format($totalAllUltraviolet, 2),
             'dataArrayLabelRaw' => $dataArrayLabelRaw,
             'dataArrayUltraviolet' => $dataArrayUltraviolet,
         ])
