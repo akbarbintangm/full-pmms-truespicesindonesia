@@ -118,6 +118,160 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
     public function view(): View
     {
-        return view('report.home-stock-opname');
+        $dateNow = date('d-m-Y', strtotime($this->date));
+        $dataArrayLabelRaw = [];
+        $dataArrayLabelRaw = array_fill_keys(array_keys($dataArrayLabelRaw), 0);
+        $dataArrayUltraviolet = [];
+        $dataArrayUltraviolet = array_fill_keys(array_keys($dataArrayUltraviolet), 0);
+        $dataIncoming = DB::table('labels')
+            ->join('label_details', 'label_details.id_label', 'labels.id')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('labels.id', 'labels.id_bahan_baku', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+            ->where(DB::raw("DATE_FORMAT(labels.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('labels.id_bahan_baku')
+            ->get();
+        $dataUltraviolet = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 1)
+            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
+            ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get();
+        foreach ($dataIncoming as $key => $dataIncoming) {
+            $sumNettoYesterday = DB::table('label_details')
+                ->join('labels', 'labels.id', 'label_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '<=', $dateNow)
+                ->select('label_details.berat_netto')
+                ->sum('label_details.berat_netto');
+            $sumSampleYesterday = DB::table('labels')
+                ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<=', $dateNow)
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
+            $sumNettoAfterSampleYesterday = number_format($sumNetto - $sumSample, 2);
+            $sumNettoToday = DB::table('label_details')
+                ->join('labels', 'labels.id', 'label_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('label_details.berat_netto')
+                ->sum('label_details.berat_netto');
+            $sumSampleToday = DB::table('labels')
+                ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
+            $sumNettoAfterSampleToday = number_format($sumNetto - $sumSample, 2);
+            $sumNettoTransferToday = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('production_details.berat_netto_tf')
+                ->sum('production_details.berat_netto_tf');
+            $nettoTransferToday = number_format($sumNettoTransferToday, 2);
+            $sumShrinkTransferToday = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(cproduction_details.reated_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('production_details.susut')
+                ->sum('production_details.susut');
+            $shrinkTransferToday = number_format($sumShrinkTransferToday, 2);
+            $sumNettoCleanTransferToday = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('production_details.berat_bersih')
+                ->sum('production_details.berat_bersih');
+            $nettoCleanTransferToday = number_format($sumNettoCleanTransferToday, 2);
+            $lastNettoToday = number_format($sumNettoAfterSampleYesterday + $sumNettoAfterSampleToday - $nettoTransferToday, 2);
+            array_push($dataArrayLabelRaw, [
+                'key' => $key + 1,
+                'stock_netto_incoming_before' => $sumNettoAfterSample,
+                'stock_netto_incoming_today' => $sumNettoAfterSampleToday,
+                'netto_transfer_today' => $nettoTransferToday,
+                'shrink_transfer_today' => $shrinkTransferToday,
+                'netto_clean_transfer_today' => $nettoCleanTransferToday,
+                'finish_goods_ultraviolet_today' => 0,
+                'reject_ultraviolet_today' => 0,
+                'shrink_ultraviolet_today' => 0,
+                'total_ultraviolet_today' => 0,
+                'in_shipment_today' => 0,
+                'shrink_shipment_today' => 0,
+                'total_shipment_today' => 0,
+                'last_netto_today' => $lastNettoToday,
+                'code' => 1,
+            ]);
+        }
+        foreach ($dataUltraviolet as $key => $dataUltraviolet) {
+            $sumNettoYesterday = DB::table('ultraviolets')
+                ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<=', $dateNow)
+                ->select('ultraviolets.berat_netto_ultraviolet')
+                ->sum('ultraviolets.berat_netto_ultraviolet');
+            $sumFinishGoodsToday = DB::table('ultraviolets')
+                ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('ultraviolets.berat_netto_ultraviolet')
+                ->sum('ultraviolets.berat_netto_ultraviolet');
+            $checkUltravioletInShipment = DB::table('shipment_details')
+                ->where('id_ultraviolet', $dataUltraviolet->id)
+                ->select('*')
+                ->first();
+            if ($checkUltravioletInShipment) {
+                $getDataRackingForShipment = DB::table('racking_details')
+                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                    ->join('shipment_details', 'shipment_details.id_racking_details', 'racking_details.id')
+                    ->select('racking_details.*')
+                    ->where('shipment_details.id_ultraviolet', $dataUltraviolet->id)
+                    ->get();
+                foreach ($getDataRackingForShipment as $key => $getDataRackingForShipment) {
+                    if ($getDataRackingForShipment->id_rapid_test_detail != null) {
+                        $dataRapidDetails = DB::table('rapid_test_details')
+                            ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                            ->where('rapid_test_details.id', $getDataRackingForShipment->id_rapid_test_detail)
+                            ->select('rapid_test_details.*')
+                            ->first();
+                        if ($dataRapidDetails->sack_weight_after_reprocess != null) {
+                            $countTotalWeight += $dataRapidDetails->sack_weight_after_reprocess;
+                        } else {
+                            $countTotalWeight += $dataRapidDetails->sack_weight;
+                        }
+                    } else {
+                        $countTotalWeight += DB::table('plug_sample_details')
+                            ->where('plug_sample_details.id', $getDataRackingForShipment->id_plug_sample_detail)
+                            ->pluck('plug_sample_details.hasil_sampel')
+                            ->first();
+                    }
+                }
+                $sumShipmentToday = number_format($countTotalWeight, 2);
+            } else {
+                $sumShipmentToday = 0;
+            }
+            $lastNettoToday = number_format($sumNettoYesterday - $sumFinishGoodsToday - $sumShipmentToday, 2);
+            array_push($dataArrayUltraviolet, [
+                'key' => $key + 1,
+                'stock_netto_incoming_before' => $sumNettoAfterSample,
+                'stock_netto_incoming_today' => 0,
+                'netto_transfer_today' => 0,
+                'shrink_transfer_today' => 0,
+                'netto_clean_transfer_today' => 0,
+                'finish_goods_ultraviolet_today' => $sumFinishGoodsToday,
+                'reject_ultraviolet_today' => 0,
+                'shrink_ultraviolet_today' => 0,
+                'total_ultraviolet_today' => $sumFinishGoodsToday,
+                'in_shipment_today' => $sumShipmentToday,
+                'shrink_shipment_today' => 0,
+                'total_shipment_today' => 0,
+                'last_netto_today' => $lastNettoToday,
+                'code' => 1,
+            ]);
+        }
+        return view('report.home-stock-opname', [
+            'dataArrayLabelRaw' => $dataArrayLabelRaw,
+            'dataArrayUltraviolet' => $dataArrayUltraviolet,
+        ])
+            ->with('dataArrayLabelRaw', json_encode($dataArrayLabelRaw, true))
+            ->with('dataArrayUltraviolet', json_encode($dataArrayUltraviolet, true));
     }
 }
