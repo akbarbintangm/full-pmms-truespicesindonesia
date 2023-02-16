@@ -92,8 +92,6 @@ class ReportController extends Controller
 
     public function label_y_byproduct(Request $request)
     {
-        /* $number = str_replace('-', ',', $request['number']);
-         $numbers = explode(',', $number); */
         $fetchLabel = DB::table('labels')
             ->where('id', $request['label'])
             ->pluck('label')
@@ -278,8 +276,6 @@ class ReportController extends Controller
 
     public function production_by_line(Request $request)
     {
-        // $exploded = str_replace('-', ',', $request['label']);
-        // $labels = explode(',', $exploded);
         $pluckLine = DB::table('lines')
             ->where('id', $request['line'])
             ->pluck('line')

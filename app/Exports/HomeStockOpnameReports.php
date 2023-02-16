@@ -48,18 +48,15 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
     public function styles(Worksheet $sheet)
     {
-        // Set Column Width
         $sheet->getColumnDimension('A')->setAutoSize(true);
         foreach (range('B', 'M') as $column) {
             $sheet->getColumnDimension($column)->setWidth(12);
         }
-
         $sheet
             ->fromArray([], null, 'B6', false, false)
             ->getStyle('B6')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'C6', false, false)
             ->getStyle('C6')
@@ -70,13 +67,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('K6')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'B11', false, false)
             ->getStyle('B11')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'C11', false, false)
             ->getStyle('C11')
@@ -87,13 +82,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('K11')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'D7', false, false)
             ->getStyle('D7')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'E7', false, false)
             ->getStyle('E7')
@@ -104,13 +97,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('F7')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'D12', false, false)
             ->getStyle('D12')
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet
             ->fromArray([], null, 'E12', false, false)
             ->getStyle('E12')
@@ -121,10 +112,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('F12')
             ->getAlignment()
             ->setWrapText(true);
-
-        // set judul sheet
         $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime($this->date)) . ')');
-
         return $sheet;
     }
 

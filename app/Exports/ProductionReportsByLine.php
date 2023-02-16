@@ -947,29 +947,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('cuttings.berat_netto_cutting')
             ->sum();
-        // if($dataFinishSorting && $dataFinishCutting) {
-        //     $calcFinishUltraviolet = $dataFinishSorting + $dataFinishCutting;
-        // } else {
-        //     $calcFinishUltraviolet = 0;
-        // }
         $calcFinishUltraviolet = $dataFinishSorting + $dataFinishCutting;
-        // $getCalcFinishUltraviolet = DB::table('ultraviolets')
-        //     ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-            // ->where('ultraviolets.id_share_line', $this->share_line)
-            // ->where('ultraviolets.id_production', $this->production)
-        //     ->where('ultraviolets.id_label', $this->label)
-        //     ->whereIn('ultraviolets.status_sorting',[1,0])
-        //     ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
-            // ->where('share_lines.line', $getLineIDName)
-            // ->where('share_lines.shift',$this->shift)
-            // ->where('share_lines.id_supervisor',$this->supervisor)
-        //     ->pluck('ultraviolets.berat_netto_ultraviolet')
-        //     ->sum();
-        // if($getCalcFinishUltraviolet) {
-        //     $calcFinishUltraviolet = $getCalcFinishUltraviolet;
-        // } else {
-        //     $calcFinishUltraviolet = 0;
-        // }
         $subTotalProductNettoUltraviolet = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
             // ->where('ultraviolets.id_share_line', $this->share_line)

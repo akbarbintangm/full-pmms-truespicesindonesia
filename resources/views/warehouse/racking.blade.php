@@ -690,6 +690,51 @@
             //$('.button-save-racking').removeAttr('data-action');
         }
 
+        function reloadCarouselFinishGoods(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('all-finish-goods-racking') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
+                    // atau juga bisa nge create elemen div div nya disini
+                },
+                success: function(data) {
+                    $.each(data, function(index, item) {
+                        if (item.code == 1) {
+                            // item.index Untuk ID setiap class/id attr
+                            // item.label Untuk Label untuk judul carousel
+                            // item.code_raw - item.name_raw Untuk sub judul Carousel kiri (nama bahan baku)
+                            // item.code_supplier - item.name_supplier Untuk sub judul Carousel kanan (nama supplier)
+                            // item.created Untuk tanggal Carousel
+                            // item.total_sack Untuk total karung Carousel
+                            // item.total_weight Untuk total berat aktual Carousel
+                            // hapus semua komen ini jika sudah dicoding
+                        } else if (item.code == 0) {
+                            // disini jika tidak ada label harian, alias kosong
+                            // langsung tambahkan carousel tidak ada harian (seperti produktivitas)
+                        }
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    //errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return true;
+        }
+
         function reloadTableSearch(data_label) {
             $.ajaxSetup({
                 headers: {
@@ -858,6 +903,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCarouselFinishGoods();
             reloadCountRacking();
             reloadCountSackRacking();
             reloadCountWeightRacking();
@@ -1184,6 +1230,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1196,6 +1243,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1208,6 +1256,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1220,6 +1269,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1232,6 +1282,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1244,6 +1295,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1256,6 +1308,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
@@ -1309,6 +1362,7 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCarouselFinishGoods();
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1329,6 +1383,7 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCarouselFinishGoods();
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1395,6 +1450,7 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCarouselFinishGoods();
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1415,6 +1471,7 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
+                            reloadCarouselFinishGoods();
                             reloadCountRacking();
                             reloadCountSackRacking();
                             reloadCountWeightRacking();
@@ -1470,6 +1527,7 @@
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
                                     $('.table-history').DataTable().ajax.reload(null, false);
+                                    reloadCarouselFinishGoods();
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1490,6 +1548,7 @@
                                     $('.table-weekly').DataTable().ajax.reload(null, false);
                                     $('.table-monthly').DataTable().ajax.reload(null, false);
                                     $('.table-history').DataTable().ajax.reload(null, false);
+                                    reloadCarouselFinishGoods();
                                     reloadCountRacking();
                                     reloadCountSackRacking();
                                     reloadCountWeightRacking();
@@ -1515,6 +1574,7 @@
                             }
                         });
                     } else if (result.isDenied) {
+                        reloadCarouselFinishGoods();
                         reloadCountRacking();
                         reloadCountSackRacking();
                         reloadCountWeightRacking();
@@ -1560,6 +1620,7 @@
                 $('.table-weekly').DataTable().ajax.reload(null, false);
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
+                reloadCarouselFinishGoods();
                 reloadCountRacking();
                 reloadCountSackRacking();
                 reloadCountWeightRacking();
