@@ -28,6 +28,96 @@ class RackingController extends Controller
         return view('warehouse/racking', compact('firstName', 'lastName'));
     }
 
+    public function get_all_finish_goods_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataArrayCarouselFinish = [];
+            $dataArrayCarouselFinish = array_fill_keys(array_keys($dataArrayCarouselFinish), 0);
+            $dataHome = DB::table('racking_details')
+                ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at')
+                // ->groupBy('rackings.id_pallet_production')
+                // ->groupBy('rackings.id_pallet_warehouse')
+                ->groupBy('plug_sample_details.label_sample_short')
+                ->get();
+            if ($dataHome) {
+                foreach ($dataHome as $keys => $dataHome) {
+                    $getDataForCarousel = DB::table('racking_details')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                        ->where('plug_sample_details.label_sample_short', $dataHome->label_sample_short);
+                    $countTotalSack = $getDataForCarousel->select('plug_sample_details.label_sample_short')->count('plug_sample_details.label_sample_short');
+                    $countTotalWeight = null;
+                    $getDataDetailRacking = $getDataForCarousel->select('racking_details.*')->get();
+                    $getFirstDetailRacking = $getDataForCarousel->select('racking_details.*')->first();
+                    $getDetailShareLines = DB::table('ultraviolets')
+                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                        ->join('labels', 'labels.id', 'share_lines.id_label')
+                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                        ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+                        ->where('ultraviolets.id', $getFirstDetailRacking->id_ultraviolet)
+                        ->select('raw_materials.kode_bahan_baku', 'raw_materials.nama_bahan_baku', 'suppliers.kode_supplier', 'suppliers.nama_supplier')
+                        ->first();
+                    $codeRaw = $getDetailShareLines->kode_bahan_baku;
+                    $nameRaw = $getDetailShareLines->nama_bahan_baku;
+                    $codeSupplier = $getDetailShareLines->kode_supplier;
+                    $nameSupplier = $getDetailShareLines->nama_supplier;
+                    foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
+                        if ($getDataDetailRacking->id_rapid_test_detail != null) {
+                            $dataRapidDetails = DB::table('rapid_test_details')
+                                ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                                ->where('rapid_test_details.id', $getDataDetailRacking->id_rapid_test_detail)
+                                ->select('rapid_test_details.*')
+                                ->first();
+                            if ($dataRapidDetails->sack_weight_after_reprocess != null) {
+                                $countTotalWeight += $dataRapidDetails->sack_weight_after_reprocess;
+                            } else {
+                                $countTotalWeight += $dataRapidDetails->sack_weight;
+                            }
+                        } else {
+                            $countTotalWeight += DB::table('plug_sample_details')
+                                ->where('plug_sample_details.id', $getDataDetailRacking->id_plug_sample_detail)
+                                ->pluck('plug_sample_details.hasil_sampel')
+                                ->first();
+                        }
+                    }
+                    array_push($dataArrayCarouselFinish, [
+                        'index' => $keys + 1,
+                        'label' => $dataHome->label_sample_short,
+                        'code_raw' => $codeRaw,
+                        'name_raw' => $nameRaw,
+                        'code_supplier' => $codeSupplier,
+                        'name_supplier' => $nameSupplier,
+                        'created' => date('l, d F Y', strtotime($dataHome->created_at)),
+                        'total_sack' => $countTotalSack,
+                        'total_weight' => $countTotalWeight,
+                        'code' => 1,
+                    ]);
+                }
+            } else {
+                array_push($dataArrayCarouselFinish, [
+                    'index' => 1,
+                    'label' => null,
+                    'code_raw' => null,
+                    'name_raw' => null,
+                    'code_supplier' => null,
+                    'name_supplier' => null,
+                    'created' => null,
+                    'total_sack' => null,
+                    'total_weight' => null,
+                    'code' => 0,
+                ]);
+            }
+            return json_encode($dataArrayCarouselFinish);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_count_racking(Request $request)
     {
         if ($request->ajax()) {

@@ -564,6 +564,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/sack', 'get_sack_racking')->name('count-sack-racking');
         Route::get('/racking/weight', 'get_weight_racking')->name('count-weight-racking');
         Route::get('/racking/all', 'get_all_racking')->name('all-racking');
+        Route::get('/racking/all-finish-goods', 'get_all_finish_goods_racking')->name('all-finish-goods-racking');
         Route::get('/racking/history', 'get_history_racking')->name('history-racking');
         Route::get('/racking/today', 'get_today_racking')->name('today-racking');
         Route::get('/racking/yesterday', 'get_yesterday_racking')->name('yesterday-racking');
