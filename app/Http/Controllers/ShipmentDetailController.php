@@ -357,7 +357,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods1[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods1[1]%")
                             ->count();
                     } elseif ($dataGoods2) {
                         $replaceLabel2 = str_replace(['/'], '.', $dataGoods2->label_ultraviolet);
@@ -366,7 +366,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods2[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods2[1]%")
                             ->count();
                     } elseif ($dataGoods3) {
                         $replaceLabel3 = str_replace(['/'], '.', $dataGoods3->label_ultraviolet);
@@ -375,7 +375,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods3[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods3[1]%")
                             ->count();
                     } elseif ($dataGoods4) {
                         $replaceLabel4 = str_replace(['/'], '.', $dataGoods4->label_ultraviolet);
@@ -384,7 +384,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods4[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods4[1]%")
                             ->count();
                     } elseif ($dataGoods5) {
                         $replaceLabel5 = str_replace(['/'], '.', $dataGoods5->label_ultraviolet);
@@ -393,7 +393,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods5[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods5[1]%")
                             ->count();
                     } elseif ($dataGoods6) {
                         $replaceLabel6 = str_replace(['/'], '.', $dataGoods6->label_ultraviolet);
@@ -402,7 +402,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods6[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods6[1]%")
                             ->count();
                     } elseif ($dataGoods7) {
                         $replaceLabel7 = str_replace(['/'], '.', $dataGoods7->label_ultraviolet);
@@ -411,7 +411,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods7[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods7[1]%")
                             ->count();
                     } elseif ($dataGoods8) {
                         $replaceLabel8 = str_replace(['/'], '.', $dataGoods8->label_ultraviolet);
@@ -420,7 +420,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods8[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods8[1]%")
                             ->count();
                     } elseif ($dataGoods9) {
                         $replaceLabel9 = str_replace(['/'], '.', $dataGoods9->label_ultraviolet);
@@ -429,7 +429,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods9[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods9[1]%")
                             ->count();
                     } elseif ($dataGoods10) {
                         $replaceLabel10 = str_replace(['/'], '.', $dataGoods10->label_ultraviolet);
@@ -438,7 +438,7 @@ class ShipmentDetailController extends Controller
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.%$getNameLabelGoods10[1]%")
+                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods10[1]%")
                             ->count();
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Tidak Sesuai Daftar Produk!']);

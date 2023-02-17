@@ -207,19 +207,6 @@ class AuthorityProductDetailController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                         }
-                    }
-                    if ($createAuthorityProductInRacking) {
-                        DB::table('histories')->insert([
-                            'name_history' => 'Move Detail Authority Product',
-                            'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - ' . $getPalletAuthorityProduct->pallet_code,
-                            'alert_history' => 'warning',
-                            'action_history' => 'arrow-right',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
                         $updateDataDetailAuthorityProduct = DB::table('authority_product_details')
                             ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                             ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
@@ -234,6 +221,19 @@ class AuthorityProductDetailController extends Controller
                                 'authority_product_details.updated_by' => Auth::user()->id,
                                 'authority_product_details.updated_at' => Carbon::now(),
                             ]);
+                    }
+                    if ($createAuthorityProductInRacking) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Move Detail Authority Product',
+                            'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - ' . $getPalletAuthorityProduct->pallet_code,
+                            'alert_history' => 'warning',
+                            'action_history' => 'arrow-right',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
                     }
                 }
                 return json_encode(['code' => 1, 'message' => 'Pindah OKKPD berhasil!']);
