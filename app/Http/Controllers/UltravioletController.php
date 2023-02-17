@@ -4405,7 +4405,27 @@ class UltravioletController extends Controller
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
-                if ($totalSack[$key] == 0) {
+                if ($sackSelect[$key] != null || $sackSelect[$key] != '' || $totalSack[$key] != 0 || $totalSack[$key] != 'NaN') {
+                    $updateLastUV[] = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line', $id)
+                        ->where('ultraviolets.id_production', $idp)
+                        ->where('ultraviolets.id_label', $idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.no_bagian', $idUVExplode)
+                        //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+                        ->update([
+                            'ketentuan_karung' => number_format($sackSelect[$key], 2),
+                            'hasil_bagi_karung' => $totalSack[$key],
+                            'sisa_hasil_berat' => number_format($residualQuotient[$key], 2),
+                            'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 2),
+                            'label_ultraviolet' => $dataLabel[$key],
+                            'label_ultraviolet_barcode' => $dataLabelBarcode,
+                            'label_sample' => $dataLabelBarcodeSample,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                } else {
                     $getNettoUnder = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -4429,26 +4449,6 @@ class UltravioletController extends Controller
                             'hasil_bagi_karung' => 1,
                             'sisa_hasil_berat' => $getNettoUnder,
                             'sisa_hasil_berat_sh' => $getNettoUnder,
-                            'label_ultraviolet' => $dataLabel[$key],
-                            'label_ultraviolet_barcode' => $dataLabelBarcode,
-                            'label_sample' => $dataLabelBarcodeSample,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                } else {
-                    $updateLastUV[] = DB::table('ultraviolets')
-                        ->where('ultraviolets.id_share_line', $id)
-                        ->where('ultraviolets.id_production', $idp)
-                        ->where('ultraviolets.id_label', $idl)
-                        ->where('ultraviolets.status_sorting', 1)
-                        ->where('ultraviolets.no_bagian', $idUVExplode)
-                        //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
-                        ->update([
-                            'ketentuan_karung' => number_format($sackSelect[$key], 2),
-                            'hasil_bagi_karung' => $totalSack[$key],
-                            'sisa_hasil_berat' => number_format($residualQuotient[$key], 2),
-                            'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 2),
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
                             'label_sample' => $dataLabelBarcodeSample,
@@ -4644,7 +4644,40 @@ class UltravioletController extends Controller
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 if ($statusUV == 'finish') {
-                    if ($sackSelect[$key] == 0 || $totalSack[$key] == 0 || $totalSack[$key] == 'NaN') {
+                    if ($sackSelect[$key] != null || $sackSelect[$key] != '' || $totalSack[$key] != 0 || $totalSack[$key] != 'NaN') {
+                        $updateLastUV = DB::table('ultraviolets')
+                            ->where('ultraviolets.id_share_line', $id)
+                            ->where('ultraviolets.id_production', $idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            //->where('ultraviolets.status_sorting', 1)
+                            ->where('ultraviolets.id', $idUVExplode)
+                            //->whereIn('ultraviolets.status',[95])
+                            ->whereIn('ultraviolets.status_ultraviolet', [95])
+                            //->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 96, 97, 98, 99])
+                            ->update([
+                                'ketentuan_karung' => number_format($sackSelect[$key], 2),
+                                'hasil_bagi_karung' => $totalSack[$key],
+                                'sisa_hasil_berat' => number_format($residualQuotient[$key], 2),
+                                'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 2),
+                                'label_ultraviolet' => $dataLabel[$key],
+                                'label_ultraviolet_barcode' => $dataLabelBarcode,
+                                'label_sample' => $dataLabelBarcodeSample,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                        $historyUpdateUV[] = [
+                            'name_history' => 'Update Not Ultraviolet',
+                            'content_history' => 'Update Bukan Ultraviolet By Product, Product: ' . $productLabel->produk_bahan_baku . ' - Label: ' . $productLabel->label_ultraviolet,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                    } else {
                         $getNettoUnder = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
@@ -4672,39 +4705,6 @@ class UltravioletController extends Controller
                                 'hasil_bagi_karung' => 1,
                                 'sisa_hasil_berat' => $getNettoUnder,
                                 'sisa_hasil_berat_sh' => $getNettoUnder,
-                                'label_ultraviolet' => $dataLabel[$key],
-                                'label_ultraviolet_barcode' => $dataLabelBarcode,
-                                'label_sample' => $dataLabelBarcodeSample,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                        $historyUpdateUV[] = [
-                            'name_history' => 'Update Not Ultraviolet',
-                            'content_history' => 'Update Bukan Ultraviolet By Product, Product: ' . $productLabel->produk_bahan_baku . ' - Label: ' . $productLabel->label_ultraviolet,
-                            'alert_history' => 'warning',
-                            'action_history' => 'edit',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ];
-                    } else {
-                        $updateLastUV = DB::table('ultraviolets')
-                            ->where('ultraviolets.id_share_line', $id)
-                            ->where('ultraviolets.id_production', $idp)
-                            ->where('ultraviolets.id_label', $idl)
-                            //->where('ultraviolets.status_sorting', 1)
-                            ->where('ultraviolets.id', $idUVExplode)
-                            //->whereIn('ultraviolets.status',[95])
-                            ->whereIn('ultraviolets.status_ultraviolet', [95])
-                            //->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
-                            ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 96, 97, 98, 99])
-                            ->update([
-                                'ketentuan_karung' => number_format($sackSelect[$key], 2),
-                                'hasil_bagi_karung' => $totalSack[$key],
-                                'sisa_hasil_berat' => number_format($residualQuotient[$key], 2),
-                                'sisa_hasil_berat_sh' => number_format($residualQuotient[$key], 2),
                                 'label_ultraviolet' => $dataLabel[$key],
                                 'label_ultraviolet_barcode' => $dataLabelBarcode,
                                 'label_sample' => $dataLabelBarcodeSample,
