@@ -1153,7 +1153,6 @@ class ShareLineController extends Controller
                     'copy' => "$copy",
                     'code' => 1,
                 ]);
-                //}
             }
             return json_encode($dataSHFinish);
         } else {
@@ -1260,6 +1259,25 @@ class ShareLineController extends Controller
                 ]);
             }
             foreach ($tableSHFinishFromSHFinish as $key => $tableSHFinishFromSHFinish) {
+                $totalWeightOldest = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromSHFinish->produk_bahan_baku)
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                    ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.susut_ultraviolet', null)
+                    ->whereNot('ultraviolets.total_berat', null)
+                    //->whereNot('ultraviolets.ketentuan_karung',null)
+                    //->whereNot('ultraviolets.hasil_bagi_karung',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                    ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                    ->sum();
                 $totalWeightOld = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     ->where('ultraviolets.status_sorting', 1)
@@ -1310,7 +1328,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['user'] = $tableSHFinishFromSHFinish->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromSHFinish->created_at;
                 if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld + $getDataUVFinishForSum + $getDataSHFinish->sisa_hasil_berat_sh;
+                    $totalWeight = $totalWeightOldest + $totalWeightOld + $getDataUVFinishForSum + $getDataSHFinish->sisa_hasil_berat_sh;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
                     $deviationSackForNew = number_format(~~($totalWeight / $getDataSHFinish->ketentuan_karung), 2);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
@@ -1602,124 +1620,6 @@ class ShareLineController extends Controller
                 ]);
             }
             return json_encode($dataSHReject);
-        } else {
-            return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
-        }
-    }
-
-    public function all_history_finish_sh(Request $request, $idp, $idl)
-    {
-        if ($request->ajax()) {
-            $tableHistorySHFinish = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->select('ultraviolets.*', 'users1.name')
-                ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.status_final', 1)
-                //->where('ultraviolets.id_production',$idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->whereIn('ultraviolets.status_ultraviolet', [94])
-                ->get();
-            $dataSHFinishHistory = [];
-            $dataSHFinishHistory = array_fill_keys(array_keys($dataSHFinishHistory), 0);
-            /* if($tableHistorySHFinish) {
-                foreach ($tableHistorySHFinish as $key => $tableHistorySHFinish) {
-                    $dataReturnSHFinishHistory['status'] = 'printed';
-                    $dataReturnSHFinishHistory['hasil_bagi_karung'] = $tableHistorySHFinish->hasil_bagi_karung;
-                    $dataReturnSHFinishHistory['label_ultraviolet'] = $tableHistorySHFinish->label_ultraviolet;
-                    $product = $tableHistorySHFinish->produk_bahan_baku;
-                    $label = View::make('components.production.share-line.sh.finish.label', $dataReturnSHFinishHistory);
-                    $remainingResult = $tableHistorySHFinish->total_berat . ' Kg';
-                    $sack = $tableHistorySHFinish->ketentuan_karung . ' Kg';
-                    $result = $tableHistorySHFinish->sisa_hasil_berat . ' Kg';
-                    $printed = $tableHistorySHFinish->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHFinish->created_at));
-                    array_push($dataSHFinishHistory, [
-                        'product' => $product,
-                        'label' => "$label",
-                        'remaining_result' => $remainingResult,
-                        'sack' => $sack,
-                        'result' => $result,
-                        'printed' => $printed,
-                        'code' => 1
-                    ]);
-                }
-            } */
-            return json_encode($dataSHFinishHistory);
-        } else {
-            return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
-        }
-    }
-
-    public function all_history_reject_sh(Request $request, $idp, $idl)
-    {
-        if ($request->ajax()) {
-            $tableHistorySHReject = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->select('ultraviolets.*', 'users1.name')
-                ->where('ultraviolets.status_sorting', 0)
-                ->where('ultraviolets.status_final', 0)
-                //->where('ultraviolets.id_production',$idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->whereIn('ultraviolets.status_ultraviolet', [94])
-                ->get();
-            $dataSHRejectHistory = [];
-            $dataSHRejectHistory = array_fill_keys(array_keys($dataSHRejectHistory), 0);
-            /* if($tableHistorySHReject) {
-                foreach ($tableHistorySHReject as $key => $tableHistorySHReject) {
-                    $product = $tableHistorySHReject->produk_bahan_baku;
-                    $label = $tableHistorySHReject->label_ultraviolet;
-                    $remainingResult = $tableHistorySHReject->total_berat;
-                    $printed = $tableHistorySHReject->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHReject->created_at));
-                    array_push($dataSHRejectHistory, [
-                        'product' => $product,
-                        'label' => $label,
-                        'remaining_result' => $remainingResult,
-                        'printed' => $printed,
-                        'code' => 1
-                    ]);
-                }
-            } */
-            return json_encode($dataSHRejectHistory);
-        } else {
-            return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
-        }
-    }
-
-    public function all_history_sorting_cutting_sh(Request $request, $idp, $idl)
-    {
-        if ($request->ajax()) {
-            $tableHistorySHSortingCutting = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->select('ultraviolets.*', 'users1.name')
-                ->where('ultraviolets.status_sorting', 0)
-                ->where('ultraviolets.status_final', 1)
-                //->where('ultraviolets.id_production',$idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->whereIn('ultraviolets.status_ultraviolet', [94])
-                ->get();
-            $dataSHSortingCuttingHistory = [];
-            $dataSHSortingCuttingHistory = array_fill_keys(array_keys($dataSHSortingCuttingHistory), 0);
-            /* if($tableHistorySHSortingCutting) {
-                foreach ($tableHistorySHSortingCutting as $key => $tableHistorySHSortingCutting) {
-                    $product = $tableHistorySHSortingCutting->produk_bahan_baku;
-                    $label = $tableHistorySHSortingCutting->label_ultraviolet;
-                    $remainingResult = $tableHistorySHSortingCutting->total_berat;
-                    $printed = $tableHistorySHSortingCutting->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHSortingCutting->created_at));
-                    array_push($dataSHSortingCuttingHistory, [
-                        'product' => $product,
-                        'label' => $label,
-                        'remaining_result' => $remainingResult,
-                        'printed' => $printed,
-                        'code' => 1
-                    ]);
-                }
-            } */
-            return json_encode($dataSHSortingCuttingHistory);
         } else {
             return redirect()
                 ->back()

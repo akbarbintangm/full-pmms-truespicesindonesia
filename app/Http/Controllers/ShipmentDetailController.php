@@ -289,7 +289,7 @@ class ShipmentDetailController extends Controller
                         ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('racking_details.status', 0)
                         ->whereNotIn('racking_details.status', [1, 2])
-                        ->select('racking_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
+                        ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_shipment', 'pallet_productions.pallet_code')
                         ->first();
                     $getDataAuthorityProductDetail = DB::table('authority_product_details')
                         ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
@@ -298,8 +298,110 @@ class ShipmentDetailController extends Controller
                         ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('authority_product_details.status_sack', 1)
                         ->where('authority_product_details.status', 0)
-                        ->select('authority_product_details.*', 'plug_sample_details.label_sample', 'pallet_productions.pallet_code')
+                        ->select('authority_product_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_shipment', 'pallet_productions.pallet_code')
                         ->first();
+                    if ($getDataRackingDetail) {
+                        $addDetailShipmentWithoutRapidTestFromRacking = [
+                            'id_shipment' => $getDataShipment->id,
+                            'id_authority_product' => null,
+                            'id_authority_product_detail' => null,
+                            'id_racking' => $getDataRackingDetail->id_racking,
+                            'id_racking_detail' => $getDataRackingDetail->id,
+                            'id_rapid_test' => null,
+                            'id_rapid_test_detail' => null,
+                            'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
+                            'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
+                            'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
+                            'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                        $addDetailShipmentWithRapidTestFromRacking = [
+                            'id_shipment' => $getDataShipment->id,
+                            'id_authority_product' => null,
+                            'id_authority_product_detail' => null,
+                            'id_racking' => $getDataRackingDetail->id_racking,
+                            'id_racking_detail' => $getDataRackingDetail->id,
+                            'id_rapid_test' => $getDataRackingDetail->id_rapid_test,
+                            'id_rapid_test_detail' => $getDataRackingDetail->id_rapid_test_detail,
+                            'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
+                            'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
+                            'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
+                            'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                        $historyAddDetailShipmentFromRacking = [
+                            'name_history' => 'Add Detail Shipment from Racking',
+                            'content_history' => 'Tambah Detail Shipment dari Racking Berhasil - ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                    }
+                    if ($getDataAuthorityProductDetail) {
+                        $addDetailShipmentWithoutRapidTestFromAuthorityProduct = [
+                            'id_shipment' => $getDataShipment->id,
+                            'id_authority_product' => $getDataAuthorityProductDetail->id_authority_product,
+                            'id_authority_product_detail' => $getDataAuthorityProductDetail->id,
+                            'id_racking' => $getDataAuthorityProductDetail->id_racking,
+                            'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
+                            'id_rapid_test' => null,
+                            'id_rapid_test_detail' => null,
+                            'id_plug_sample' => $getDataAuthorityProductDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataAuthorityProductDetail->id_plug_sample_detail,
+                            'id_metal_detector' => $getDataAuthorityProductDetail->id_metal_detector,
+                            'id_metal_detector_detail' => $getDataAuthorityProductDetail->id_metal_detector_detail,
+                            'id_ultraviolet' => $getDataAuthorityProductDetail->id_ultraviolet,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                        $addDetailShipmentWithRapidTestFromAuthorityProduct = [
+                            'id_shipment' => $getDataShipment->id,
+                            'id_authority_product' => null,
+                            'id_authority_product_detail' => null,
+                            'id_racking' => $getDataAuthorityProductDetail->id_racking,
+                            'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
+                            'id_rapid_test' => null,
+                            'id_rapid_test_detail' => null,
+                            'id_plug_sample' => $getDataAuthorityProductDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataAuthorityProductDetail->id_plug_sample_detail,
+                            'id_metal_detector' => $getDataAuthorityProductDetail->id_metal_detector,
+                            'id_metal_detector_detail' => $getDataAuthorityProductDetail->id_metal_detector_detail,
+                            'id_ultraviolet' => $getDataAuthorityProductDetail->id_ultraviolet,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                        $historyAddDetailShipmentFromAuthorityProduct = [
+                            'name_history' => 'Add Detail Shipment from Authority Product',
+                            'content_history' => 'Tambah Detail Shipment dari OKKPD Berhasil - ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ];
+                    }
                     $dataGoods1 = DB::table('shipments')
                         ->join('ultraviolets', 'ultraviolets.id', 'shipments.id_product_1')
                         ->select('shipments.*', 'ultraviolets.label_ultraviolet')
@@ -353,251 +455,705 @@ class ShipmentDetailController extends Controller
                     if ($dataGoods1) {
                         $replaceLabel1 = str_replace(['/'], '.', $dataGoods1->label_ultraviolet);
                         $getNameLabelGoods1 = explode('.', $replaceLabel1);
+                        $labelShipment1 = $getNameLabelGoods1[1];
                         $countDataGoods1 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods1[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment1)
                             ->count();
-                    } elseif ($dataGoods2) {
+                    }
+                    if ($dataGoods2) {
                         $replaceLabel2 = str_replace(['/'], '.', $dataGoods2->label_ultraviolet);
                         $getNameLabelGoods2 = explode('.', $replaceLabel2);
+                        $labelShipment2 = $getNameLabelGoods2[1];
                         $countDataGoods2 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods2[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment2)
                             ->count();
-                    } elseif ($dataGoods3) {
+                    }
+                    if ($dataGoods3) {
                         $replaceLabel3 = str_replace(['/'], '.', $dataGoods3->label_ultraviolet);
                         $getNameLabelGoods3 = explode('.', $replaceLabel3);
+                        $labelShipment3 = $getNameLabelGoods3[1];
                         $countDataGoods3 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods3[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment3)
                             ->count();
-                    } elseif ($dataGoods4) {
+                    }
+                    if ($dataGoods4) {
                         $replaceLabel4 = str_replace(['/'], '.', $dataGoods4->label_ultraviolet);
                         $getNameLabelGoods4 = explode('.', $replaceLabel4);
+                        $labelShipment4 = $getNameLabelGoods4[1];
                         $countDataGoods4 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods4[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment4)
                             ->count();
-                    } elseif ($dataGoods5) {
+                    }
+                    if ($dataGoods5) {
                         $replaceLabel5 = str_replace(['/'], '.', $dataGoods5->label_ultraviolet);
                         $getNameLabelGoods5 = explode('.', $replaceLabel5);
+                        $labelShipment5 = $getNameLabelGoods5[1];
                         $countDataGoods5 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods5[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment5)
                             ->count();
-                    } elseif ($dataGoods6) {
+                    }
+                    if ($dataGoods6) {
                         $replaceLabel6 = str_replace(['/'], '.', $dataGoods6->label_ultraviolet);
                         $getNameLabelGoods6 = explode('.', $replaceLabel6);
+                        $labelShipment6 = $getNameLabelGoods6[1];
                         $countDataGoods6 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods6[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment6)
                             ->count();
-                    } elseif ($dataGoods7) {
+                    }
+                    if ($dataGoods7) {
                         $replaceLabel7 = str_replace(['/'], '.', $dataGoods7->label_ultraviolet);
                         $getNameLabelGoods7 = explode('.', $replaceLabel7);
+                        $labelShipment7 = $getNameLabelGoods7[1];
                         $countDataGoods7 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods7[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment7)
                             ->count();
-                    } elseif ($dataGoods8) {
+                    }
+                    if ($dataGoods8) {
                         $replaceLabel8 = str_replace(['/'], '.', $dataGoods8->label_ultraviolet);
                         $getNameLabelGoods8 = explode('.', $replaceLabel8);
+                        $labelShipment8 = $getNameLabelGoods8[1];
                         $countDataGoods8 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods8[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment8)
                             ->count();
-                    } elseif ($dataGoods9) {
+                    }
+                    if ($dataGoods9) {
                         $replaceLabel9 = str_replace(['/'], '.', $dataGoods9->label_ultraviolet);
                         $getNameLabelGoods9 = explode('.', $replaceLabel9);
+                        $labelShipment9 = $getNameLabelGoods9[1];
                         $countDataGoods9 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods9[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment9)
                             ->count();
-                    } elseif ($dataGoods10) {
+                    }
+                    if ($dataGoods10) {
                         $replaceLabel10 = str_replace(['/'], '.', $dataGoods10->label_ultraviolet);
                         $getNameLabelGoods10 = explode('.', $replaceLabel10);
+                        $labelShipment10 = $getNameLabelGoods10[1];
                         $countDataGoods10 = DB::table('shipment_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
                             ->select('shipment_details.*')
                             ->where('shipment_details.id_shipment', $id)
-                            ->where('plug_sample_details.label_sample', 'LIKE', "Y.$getNameLabelGoods10[1]%")
+                            ->where('plug_sample_details.label_sample_shipment', $labelShipment10)
                             ->count();
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Input Scan Tidak Sesuai Daftar Produk!']);
                     }
-                    if ($countDataGoods1 <= $dataGoods1->total_product_1 || $countDataGoods2 <= $dataGoods2->total_product_2 || $countDataGoods3 <= $dataGoods3->total_product_3 || $countDataGoods4 <= $dataGoods4->total_product_4 || $countDataGoods5 <= $dataGoods5->total_product_5 || $countDataGoods6 <= $dataGoods6->total_product_6 || $countDataGoods7 <= $dataGoods7->total_product_7 || $countDataGoods8 <= $dataGoods8->total_product_8 || $countDataGoods9 <= $dataGoods9->total_product_9 || $countDataGoods10 <= $dataGoods10->total_product_10) {
-                        if ($getDataRackingDetail) {
-                            if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
-                                $addDetailShipment = DB::table('shipment_details')->insertGetId([
-                                    'id_shipment' => $getDataShipment->id,
-                                    'id_authority_product' => null,
-                                    'id_authority_product_detail' => null,
-                                    'id_racking' => $getDataRackingDetail->id_racking,
-                                    'id_racking_detail' => $getDataRackingDetail->id,
-                                    'id_rapid_test' => null,
-                                    'id_rapid_test_detail' => null,
-                                    'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
-                                    'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            } else {
-                                $addDetailShipment = DB::table('shipment_details')->insertGetId([
-                                    'id_shipment' => $getDataShipment->id,
-                                    'id_authority_product' => null,
-                                    'id_authority_product_detail' => null,
-                                    'id_racking' => $getDataRackingDetail->id_racking,
-                                    'id_racking_detail' => $getDataRackingDetail->id,
-                                    'id_rapid_test' => $getDataRackingDetail->id_rapid_test,
-                                    'id_rapid_test_detail' => $getDataRackingDetail->id_rapid_test_detail,
-                                    'id_plug_sample' => $getDataRackingDetail->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataRackingDetail->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataRackingDetail->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataRackingDetail->id_metal_detector_detail,
-                                    'id_ultraviolet' => $getDataRackingDetail->id_ultraviolet,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            }
-                            if ($addDetailShipment) {
-                                $updateDetailSample = DB::table('racking_details')
-                                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
-                                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                                    ->where('plug_sample_details.label_sample_barcode', $barcode)
-                                    ->whereNot('racking_details.status', 1)
-                                    ->update([
-                                        'racking_details.status' => 2,
-                                        'racking_details.updated_by' => Auth::user()->id,
-                                        'racking_details.updated_at' => Carbon::now(),
-                                    ]);
-                                if ($updateDetailSample) {
-                                    DB::table('histories')->insert([
-                                        'name_history' => 'Add Detail Shipment from Racking',
-                                        'content_history' => 'Tambah Detail Shipment dari Racking Berhasil - ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample,
-                                        'alert_history' => 'success',
-                                        'action_history' => 'plus',
-                                        'status' => 1,
-                                        'created_by' => Auth::user()->id,
-                                        'created_at' => Carbon::now(),
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                    if (($labelShipment1 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment1)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment1)) {
+                        if ($countDataGoods1 >= $dataGoods1->total_product_1 || $countDataGoods1 == $dataGoods1->total_product_1) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment1 . ' melebihi kapasitas produk! Batas: ' . $dataGoods1->total_product_1]);
+                        } else {
+                            if ($dataGoods1 && $countDataGoods1 <= $dataGoods1->total_product_1 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment1) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                 }
-                            } else {
-                                return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
-                            }
-                        } elseif ($getDataAuthorityProductDetail) {
-                            if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
-                                $addDetailShipment = DB::table('shipment_details')->insertGetId([
-                                    'id_shipment' => $getDataShipment->id,
-                                    'id_authority_product' => null,
-                                    'id_authority_product_detail' => null,
-                                    'id_racking' => $getDataAuthorityProductDetail->id_racking,
-                                    'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
-                                    'id_rapid_test' => null,
-                                    'id_rapid_test_detail' => null,
-                                    'id_plug_sample' => $getDataAuthorityProductDetail->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataAuthorityProductDetail->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataAuthorityProductDetail->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataAuthorityProductDetail->id_metal_detector_detail,
-                                    'id_ultraviolet' => $getDataAuthorityProductDetail->id_ultraviolet,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            } else {
-                                $addDetailShipment = DB::table('shipment_details')->insertGetId([
-                                    'id_shipment' => $getDataShipment->id,
-                                    'id_authority_product' => $getDataAuthorityProductDetail->id_authority_product,
-                                    'id_authority_product_detail' => $getDataAuthorityProductDetail->id,
-                                    'id_racking' => $getDataAuthorityProductDetail->id_racking,
-                                    'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
-                                    'id_rapid_test' => null,
-                                    'id_rapid_test_detail' => null,
-                                    'id_plug_sample' => $getDataAuthorityProductDetail->id_plug_sample,
-                                    'id_plug_sample_detail' => $getDataAuthorityProductDetail->id_plug_sample_detail,
-                                    'id_metal_detector' => $getDataAuthorityProductDetail->id_metal_detector,
-                                    'id_metal_detector_detail' => $getDataAuthorityProductDetail->id_metal_detector_detail,
-                                    'id_ultraviolet' => $getDataAuthorityProductDetail->id_ultraviolet,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            }
-                            if ($addDetailShipment) {
-                                $updateDetailSample = DB::table('authority_product_details')
-                                    ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                                    ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
-                                    ->where('plug_sample_details.label_sample_barcode', $barcode)
-                                    ->update([
-                                        'authority_product_details.status' => 1,
-                                        'authority_product_details.updated_by' => Auth::user()->id,
-                                        'authority_product_details.updated_at' => Carbon::now(),
-                                    ]);
-                                if ($updateDetailSample) {
-                                    DB::table('histories')->insert([
-                                        'name_history' => 'Add Detail Shipment from Authority Product',
-                                        'content_history' => 'Tambah Detail Shipment dari OKKPD Berhasil - ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample,
-                                        'alert_history' => 'success',
-                                        'action_history' => 'plus',
-                                        'status' => 1,
-                                        'created_by' => Auth::user()->id,
-                                        'created_at' => Carbon::now(),
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                            } elseif ($dataGoods1 && $countDataGoods1 <= $dataGoods1->total_product_1 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment1) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
                                 } else {
-                                    return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
                                 }
-                            } else {
-                                return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
                             }
-                        } else {
-                            return json_encode(['code' => 0, 'message' => 'Sampel tidak ditemukan!']);
                         }
-                    } elseif ($countDataGoods1 == $dataGoods1->total_product_1 || $countDataGoods2 == $dataGoods2->total_product_2 || $countDataGoods3 == $dataGoods3->total_product_3 || $countDataGoods4 == $dataGoods4->total_product_4 || $countDataGoods5 == $dataGoods5->total_product_5 || $countDataGoods6 == $dataGoods6->total_product_6 || $countDataGoods7 == $dataGoods7->total_product_7 || $countDataGoods8 == $dataGoods8->total_product_8 || $countDataGoods9 == $dataGoods9->total_product_9 || $countDataGoods10 == $dataGoods10->total_product_10) {
-                        return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
-                    } elseif ($countDataGoods1 >= $dataGoods1->total_product_1 || $countDataGoods2 >= $dataGoods2->total_product_2 || $countDataGoods3 >= $dataGoods3->total_product_3 || $countDataGoods4 >= $dataGoods4->total_product_4 || $countDataGoods5 >= $dataGoods5->total_product_5 || $countDataGoods6 >= $dataGoods6->total_product_6 || $countDataGoods7 >= $dataGoods7->total_product_7 || $countDataGoods8 >= $dataGoods8->total_product_8 || $countDataGoods9 >= $dataGoods9->total_product_9 || $countDataGoods10 >= $dataGoods10->total_product_10) {
-                        return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
+                    } elseif (($labelShipment2 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment2)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment2)) {
+                        if ($countDataGoods2 >= $dataGoods2->total_product_2 || $countDataGoods2 == $dataGoods2->total_product_2) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment2 . ' melebihi kapasitas produk! Batas: ' . $dataGoods2->total_product_2]);
+                        } else {
+                            if ($dataGoods2 && $countDataGoods2 <= $dataGoods2->total_product_2 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment2) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods2 && $countDataGoods2 <= $dataGoods2->total_product_2 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment2) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment3 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment3)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment3)) {
+                        if ($countDataGoods3 >= $dataGoods3->total_product_3 || $countDataGoods3 == $dataGoods3->total_product_3) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment3 . ' melebihi kapasitas produk! Batas: ' . $dataGoods3->total_product_3]);
+                        } else {
+                            if ($dataGoods3 && $countDataGoods3 <= $dataGoods3->total_product_3 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment3) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods3 && $countDataGoods3 <= $dataGoods3->total_product_3 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment3) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment4 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment4)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment4)) {
+                        if ($countDataGoods4 >= $dataGoods4->total_product_4 || $countDataGoods4 == $dataGoods4->total_product_4) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment4 . ' melebihi kapasitas produk! Batas: ' . $dataGoods4->total_product_4]);
+                        } else {
+                            if ($dataGoods4 && $countDataGoods4 <= $dataGoods4->total_product_4 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment4) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods4 && $countDataGoods4 <= $dataGoods4->total_product_4 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment4) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment5 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment5)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment5)) {
+                        if ($countDataGoods5 >= $dataGoods5->total_product_5 || $countDataGoods5 == $dataGoods5->total_product_5) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment5 . ' melebihi kapasitas produk! Batas: ' . $dataGoods5->total_product_5]);
+                        } else {
+                            if ($dataGoods5 && $countDataGoods5 <= $dataGoods5->total_product_5 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment5) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods5 && $countDataGoods5 <= $dataGoods5->total_product_5 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment5) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment6 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment6)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment6)) {
+                        if ($countDataGoods6 >= $dataGoods6->total_product_6 || $countDataGoods6 == $dataGoods6->total_product_6) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment6 . ' melebihi kapasitas produk! Batas: ' . $dataGoods6->total_product_6]);
+                        } else {
+                            if ($dataGoods6 && $countDataGoods6 <= $dataGoods6->total_product_6 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment6) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods6 && $countDataGoods6 <= $dataGoods6->total_product_6 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment6) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment7 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment7)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment7)) {
+                        if ($countDataGoods7 >= $dataGoods7->total_product_7 || $countDataGoods7 == $dataGoods7->total_product_7) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment7 . ' melebihi kapasitas produk! Batas: ' . $dataGoods7->total_product_7]);
+                        } else {
+                            if ($dataGoods7 && $countDataGoods7 <= $dataGoods7->total_product_7 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment7) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods7 && $countDataGoods7 <= $dataGoods7->total_product_7 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment7) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment8 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment8)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment8)) {
+                        if ($countDataGoods8 >= $dataGoods8->total_product_8 || $countDataGoods8 == $dataGoods8->total_product_8) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment8 . ' melebihi kapasitas produk! Batas: ' . $dataGoods8->total_product_8]);
+                        } else {
+                            if ($dataGoods8 && $countDataGoods8 <= $dataGoods8->total_product_8 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment8) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods8 && $countDataGoods8 <= $dataGoods8->total_product_8 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment8) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment9 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment9)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment9)) {
+                        if ($countDataGoods9 >= $dataGoods9->total_product_9 || $countDataGoods9 == $dataGoods9->total_product_9) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment9 . ' melebihi kapasitas produk! Batas: ' . $dataGoods9->total_product_9]);
+                        } else {
+                            if ($dataGoods9 && $countDataGoods9 <= $dataGoods9->total_product_9 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment9) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods9 && $countDataGoods9 <= $dataGoods9->total_product_9 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment9) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
+                    } elseif (($labelShipment10 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment10)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment10)) {
+                        if ($countDataGoods10 >= $dataGoods10->total_product_10 || $countDataGoods10 == $dataGoods10->total_product_10) {
+                            return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment10 . ' melebihi kapasitas produk! Batas: ' . $dataGoods10->total_product_10]);
+                        } else {
+                            if ($dataGoods10 && $countDataGoods10 <= $dataGoods10->total_product_10 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment10) {
+                                if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromRacking);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromRacking);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('racking_details')
+                                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->whereNot('racking_details.status', 1)
+                                        ->update([
+                                            'racking_details.status' => 2,
+                                            'racking_details.updated_by' => Auth::user()->id,
+                                            'racking_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
+                                }
+                            } elseif ($dataGoods10 && $countDataGoods10 <= $dataGoods10->total_product_10 && $getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment10) {
+                                if ($getDataAuthorityProductDetail->id_rapid_test == null || $getDataAuthorityProductDetail->id_rapid_test_detail == null || $getDataAuthorityProductDetail->id_authority_product == null || $getDataAuthorityProductDetail->id == null) {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithoutRapidTestFromAuthorityProduct);
+                                } else {
+                                    $addDetailShipment = DB::table('shipment_details')->insertGetId($addDetailShipmentWithRapidTestFromAuthorityProduct);
+                                }
+                                if ($addDetailShipment) {
+                                    $updateDetailSample = DB::table('authority_product_details')
+                                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'authority_product_details.id_plug_sample_detail')
+                                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                        ->update([
+                                            'authority_product_details.status' => 1,
+                                            'authority_product_details.updated_by' => Auth::user()->id,
+                                            'authority_product_details.updated_at' => Carbon::now(),
+                                        ]);
+                                    if ($updateDetailSample) {
+                                        DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
+                                        return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+                                    } else {
+                                        return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
+                                    }
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Input Scan Shipment gagal disimpan!']);
+                                }
+                            }
+                        }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Data melebihi kapasitas produk!']);
+                        return json_encode(['code' => 0, 'message' => 'Input Scan Tidak Sesuai Daftar Produk!']);
                     }
                 }
             } else {

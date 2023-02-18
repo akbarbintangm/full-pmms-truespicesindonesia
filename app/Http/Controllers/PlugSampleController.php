@@ -461,6 +461,8 @@ class PlugSampleController extends Controller
                                     $labelShortenedArray = explode('.', $labelShortened);
                                     $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
                                     $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
+                                    $labelSampleShipment = $labelShortenedArray[1];
+                                    $labelSampleShipmentBarcode = $labelShortenedArray[1];
                                     for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
                                         $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                             'id_plug_sample' => $addSample,
@@ -469,6 +471,8 @@ class PlugSampleController extends Controller
                                             'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
                                             'label_sample_short' => $labelSampleShortened,
                                             'label_sample_short_barcode' => $labelSampleShortenedBarcode,
+                                            'label_sample_shipment' => $labelSampleShipment,
+                                            'label_sample_shipment_barcode' => $labelSampleShipmentBarcode,
                                             'no_bagian' => $sackLists + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
                                             'sampel' => null,
@@ -580,6 +584,8 @@ class PlugSampleController extends Controller
                                             'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + $sackNumber + 1,
                                             'label_sample_short' => $labelSampleShortened,
                                             'label_sample_short_barcode' => $labelSampleShortenedBarcode,
+                                            'label_sample_shipment' => $labelSampleShipment,
+                                            'label_sample_shipment_barcode' => $labelSampleShipmentBarcode,
                                             'no_bagian' => $sackLists + $sackNumber + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
                                             'sampel' => null,

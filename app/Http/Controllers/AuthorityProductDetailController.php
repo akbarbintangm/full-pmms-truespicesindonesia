@@ -156,7 +156,7 @@ class AuthorityProductDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->where('authority_product_details.id_authority_product', $id)
                     ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
-                    ->whereIn('racking_details.id_racking', $arrayRackData)
+                    //->whereIn('racking_details.id_racking', $arrayRackData)
                     ->where('authority_product_details.status_move', 0)
                     ->where('authority_product_details.status_sack', 0)
                     ->where('authority_product_details.status', 0)
@@ -190,8 +190,8 @@ class AuthorityProductDetailController extends Controller
                                 'id_pallet_production' => $getDataRackingFromRequest->id_pallet_production,
                                 'id_pallet_warehouse' => $getDataRackingFromRequest->id_pallet_warehouse,
                                 'id_racking' => $rackingForm,
-                                'id_rapid_test' => $getDataDetailAuthorityProduct->rapid_test,
-                                'id_rapid_test_detail' => $getDataDetailAuthorityProduct->rapid_test_detail,
+                                'id_rapid_test' => $getDataDetailAuthorityProduct->id_rapid_test,
+                                'id_rapid_test_detail' => $getDataDetailAuthorityProduct->id_rapid_test_detail,
                                 'id_plug_sample' => $getDataDetailAuthorityProduct->id_plug_sample,
                                 'id_plug_sample_detail' => $getDataDetailAuthorityProduct->id_plug_sample_detail,
                                 'id_metal_detector' => $getDataDetailAuthorityProduct->id_metal_detector,
@@ -207,21 +207,20 @@ class AuthorityProductDetailController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                         }
-                        $updateDataDetailAuthorityProduct = DB::table('authority_product_details')
-                            ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
-                            ->where('racking_details.id_pallet_production', $arrayPalletData[$key])
-                            ->where('racking_details.id_racking', $arrayRackData[$key])
-                            ->where('racking_details.status', 1)
-                            ->where('authority_product_details.id', $getDataDetailAuthorityProduct->id)
-                            ->where('authority_product_details.status_move', 0)
-                            ->where('authority_product_details.status_sack', 0)
-                            ->where('authority_product_details.status', 0)
-                            ->update([
-                                'authority_product_details.status_move' => 1,
-                                'authority_product_details.updated_by' => Auth::user()->id,
-                                'authority_product_details.updated_at' => Carbon::now(),
-                            ]);
                     }
+                    $updateDataDetailAuthorityProduct = DB::table('authority_product_details')
+                        ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                        ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
+                        //->whereIn('racking_details.id_racking', $arrayRackData)
+                        ->where('racking_details.status', 1)
+                        ->where('authority_product_details.status_move', 0)
+                        ->where('authority_product_details.status_sack', 0)
+                        ->where('authority_product_details.status', 0)
+                        ->update([
+                            'authority_product_details.status_move' => 1,
+                            'authority_product_details.updated_by' => Auth::user()->id,
+                            'authority_product_details.updated_at' => Carbon::now(),
+                        ]);
                     if ($createAuthorityProductInRacking) {
                         DB::table('histories')->insert([
                             'name_history' => 'Move Detail Authority Product',
@@ -263,6 +262,7 @@ class AuthorityProductDetailController extends Controller
                     $dataDetailAuthorityProduct['id'] = $row->id;
                     $dataDetailAuthorityProduct['status'] = $row->status;
                     $dataDetailAuthorityProduct['status_move'] = $row->status_move;
+                    $dataDetailAuthorityProduct['status_sack'] = $row->status_sack;
                     $dataDetailAuthorityProduct['id_pallet_production'] = $row->id_pallet_production;
                     $dataDetailAuthorityProduct['id_racking'] = $row->id_racking;
                     // $dataDetailAuthorityProduct['id_plug_sample_detail'] = $row->id_plug_sample_detail;

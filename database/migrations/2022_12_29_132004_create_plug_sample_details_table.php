@@ -20,6 +20,8 @@ return new class extends Migration {
             $table->string('label_sample_barcode');
             $table->string('label_sample_short');
             $table->string('label_sample_short_barcode');
+            $table->string('label_sample_shipment');
+            $table->string('label_sample_shipment_barcode');
             $table->integer('no_bagian');
             $table->float('berat_sampel', 10, 2)->nullable();
             $table->float('sampel', 10, 2)->nullable();
