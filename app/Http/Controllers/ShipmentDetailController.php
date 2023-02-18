@@ -288,6 +288,7 @@ class ShipmentDetailController extends Controller
                         ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                         ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('racking_details.status', 0)
+                        ->where('rackings.status', 1)
                         ->whereNotIn('racking_details.status', [1, 2])
                         ->select('racking_details.*', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_shipment', 'pallet_productions.pallet_code')
                         ->first();

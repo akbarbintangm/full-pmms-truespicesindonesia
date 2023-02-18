@@ -340,6 +340,7 @@ class AuthorityProductDetailController extends Controller
                     //->where('plug_sample_details.label_sample_barcode', $barcode)
                     ->where('pallet_productions.pallet_code_barcode', $barcode)
                     ->where('racking_details.status', 1)
+                    ->where('rackings.status', 1)
                     ->select('racking_details.*')
                     ->first();
                 $getLabelDataSampleDetail = DB::table('pallet_productions')
@@ -359,6 +360,7 @@ class AuthorityProductDetailController extends Controller
                         // ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('pallet_productions.pallet_code_barcode', $barcode)
                         ->where('racking_details.status', 0)
+                        ->where('rackings.status', 1)
                         // ->where('authority_product_details.status', 0)
                         // ->where('authority_product_details.status_move', 1)
                         // ->where('authority_product_details.status_sack', 0)

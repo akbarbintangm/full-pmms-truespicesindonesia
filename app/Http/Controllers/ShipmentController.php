@@ -56,7 +56,7 @@ class ShipmentController extends Controller
                     ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                     ->select(/* 'racking_details.*',  */ 'ultraviolets.id', 'plug_sample_details.label_sample_shipment')
-                    // ->where('racking_details.status', 0)
+                    ->where('racking_details.status', 0)
                     ->groupBy('plug_sample_details.label_sample_shipment')
                     ->get();
                 $tags2 = DB::table('authority_product_details')
@@ -64,7 +64,7 @@ class ShipmentController extends Controller
                     ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                     ->select(/* 'authority_product_details.*',  */ 'ultraviolets.id', 'plug_sample_details.label_sample_shipment')
-                    // ->where('authority_product_details.status', 0)
+                    ->where('authority_product_details.status', 0)
                     ->groupBy('plug_sample_details.label_sample_shipment')
                     ->get();
                 $formatted_tags = [];
@@ -80,7 +80,7 @@ class ShipmentController extends Controller
                 ->join('ultraviolets', 'ultraviolets.id', 'racking_details.id_ultraviolet')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                 ->select(/* 'racking_details.*',  */ 'ultraviolets.id', 'plug_sample_details.label_sample_shipment')
-                // ->where('racking_details.status', 0)
+                ->where('racking_details.status', 0)
                 ->where('plug_sample_details.label_sample_shipment', 'LIKE', "%$term%")
                 ->groupBy('plug_sample_details.label_sample_shipment')
                 ->get();
@@ -89,7 +89,7 @@ class ShipmentController extends Controller
                 ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                 ->select(/* 'authority_product_details.*',  */ 'ultraviolets.id', 'plug_sample_details.label_sample_shipment')
-                // ->where('authority_product_details.status', 0)
+                ->where('authority_product_details.status', 0)
                 ->where('plug_sample_details.label_sample_shipment', 'LIKE', "%$term%")
                 ->groupBy('plug_sample_details.label_sample_shipment')
                 ->get();

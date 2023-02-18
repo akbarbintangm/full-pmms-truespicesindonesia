@@ -657,7 +657,7 @@
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountRacking(id);
                                     reloadDotsNotifications();
-                                    location.href = url_back_rapid_test;
+                                    location.href = url_back_racking;
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
