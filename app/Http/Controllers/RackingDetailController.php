@@ -252,6 +252,7 @@ class RackingDetailController extends Controller
                     $getDataRapidTestDetail = DB::table('rapid_test_details')
                         ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                         ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('rapid_test_details.status_sack', 1)
                         ->where('rapid_test_details.status', 0)
                         ->whereNotIn('rapid_test_details.status', [1])
                         ->select('plug_sample_details.hasil_sampel', 'plug_sample_details.label_sample', 'rapid_test_details.*')

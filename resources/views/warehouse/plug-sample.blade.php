@@ -58,7 +58,7 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
-                                                    <li>
+                                                    {{-- <li>
                                                         <div class="drodown">
                                                             <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
@@ -71,7 +71,7 @@
                                                                 </ul>
                                                             </div>
                                                         </div>
-                                                    </li>
+                                                    </li> --}}
                                                 </ul>
                                             </div>
                                         </div>
@@ -216,7 +216,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-lg">
+                        {{-- <div class="col-lg">
                             <div class="row">
                                 <div class="col-lg">
                                     <label class="form-label">Ambil Sample dari Rapid Test</label>
@@ -240,7 +240,7 @@
                                     <select class="shift-select shift-sh-rapid-test form-control" data-search="on"></select>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="col-lg">
                             <div class="row">
                                 <div class="col-lg">
@@ -393,9 +393,8 @@
             </div>
         </div>
     </div>
-    </div>
-
-    <div class="modal fade" id="print-global">
+    
+    {{-- <div class="modal fade" id="print-global">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -426,12 +425,12 @@
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
-                            {{-- <div class="col">
+                            <div class="col">
                                 <div class="form-group text-right mt-3">
                                     <button type="submit" class="btn btn-lg btn-danger"><em
                                             class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
-                            </div> --}}
+                            </div>
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
                                     <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
@@ -508,12 +507,12 @@
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
-                            {{-- <div class="col">
+                            <div class="col">
                                 <div class="form-group text-right mt-3">
                                     <button type="submit" class="btn btn-lg btn-danger"><em
                                             class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
-                            </div> --}}
+                            </div>
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
                                     <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
@@ -527,7 +526,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')

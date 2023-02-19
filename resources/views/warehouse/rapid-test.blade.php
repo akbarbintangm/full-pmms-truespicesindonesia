@@ -240,9 +240,9 @@
                         </tbody>
                     </table>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                        <button class="button-reset-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
-                        <button class="button-save-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
+                        <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-sh-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
+                        <button class="button-save-sh-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">

@@ -487,7 +487,7 @@ class RapidTestDetailController extends Controller
                     ->select('rapid_test_details.reprocess', 'plug_sample_details.hasil_sampel', 'plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 if ($action == 'reprocess') {
-                    /* if ($weightSackToProduction != null || $weightSackAfterReprocess == null || $statusSack == '') {
+                    if ($weightSackToProduction != null) {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([
@@ -512,7 +512,7 @@ class RapidTestDetailController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                         }
                     }
-                    if ($weightSackToProduction != null || $weightSackAfterReprocess != null || $statusSack == '') {
+                    if ($weightSackAfterReprocess != null) {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([
@@ -537,7 +537,7 @@ class RapidTestDetailController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                         }
                     }
-                    if ($weightSackToProduction == null || $weightSackAfterReprocess == null || $statusSack != '') {
+                    if ($statusSack != '' || $statusSack != ' ') {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([
@@ -562,35 +562,10 @@ class RapidTestDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                         }
-                    } */
-                    // return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
-                    $updateDetailRapidTest = DB::table('rapid_test_details')
-                        ->where('id', $idDetailRapidTest)
-                        ->update([
-                            'sack_weight_to_production' => $weightSackToProduction,
-                            'sack_weight_after_reprocess' => $weightSackAfterReprocess,
-                            'reprocess' => $getDataDetailRapidTest->reprocess + 1,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                    if ($updateDetailRapidTest) {
-                        DB::table('histories')->insert([
-                            'name_history' => 'Update Detail Reprocess Rapid Test',
-                            'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
-                            'alert_history' => 'warning',
-                            'action_history' => 'edit',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                        return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                     }
+                    return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                 } elseif ($action == 'passed') {
-                    if ($statusSack != '') {
+                    if ($statusSack != '' || $statusSack != ' ') {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([

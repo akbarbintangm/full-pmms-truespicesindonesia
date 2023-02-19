@@ -158,7 +158,7 @@ class AuthorityProductDetailController extends Controller
                     ->whereIn('racking_details.id_pallet_production', $arrayPalletData)
                     //->whereIn('racking_details.id_racking', $arrayRackData)
                     ->where('authority_product_details.status_move', 0)
-                    ->where('authority_product_details.status_sack', 0)
+                    //->where('authority_product_details.status_sack', 0)
                     ->where('authority_product_details.status', 0)
                     ->select('authority_product_details.*')
                     ->get();
@@ -214,7 +214,7 @@ class AuthorityProductDetailController extends Controller
                         //->whereIn('racking_details.id_racking', $arrayRackData)
                         ->where('racking_details.status', 1)
                         ->where('authority_product_details.status_move', 0)
-                        ->where('authority_product_details.status_sack', 0)
+                        //->where('authority_product_details.status_sack', 0)
                         ->where('authority_product_details.status', 0)
                         ->update([
                             'authority_product_details.status_move' => 1,
