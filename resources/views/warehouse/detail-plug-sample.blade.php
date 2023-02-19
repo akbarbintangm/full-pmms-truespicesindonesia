@@ -98,7 +98,7 @@
                                 <div class="mt-3">
                                     <div class="card card-preview">
                                         <div class="card-inner">
-                                            <div class="row">
+                                            {{-- <div class="row">
                                                 <div class="col">
                                                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                         <div class="alert-text">
@@ -115,7 +115,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                             <div class="row">
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>

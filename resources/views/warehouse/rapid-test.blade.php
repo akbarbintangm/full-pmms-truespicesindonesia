@@ -54,9 +54,10 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
-                                                                Form</span>
-                                                        </button>
+                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span> Buat Form</span></button>
+                                                    </li>
+                                                    <li class="nk-block-tools-opt">
+                                                        <button class="btn btn-dark" data-target="#modal-sh-rapid-test" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span> Sisa Hasil</span></button>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -220,6 +221,37 @@
             @include('layouts.footer')
         </div>
     </div>
+    <div class="modal fade" id="modal-sh-rapid-test">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sisa Hasil Rapid Test</h5>
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table>
+                        <thead>
+                            <tr></tr>
+                        </thead>
+                        <tbody>
+                            <tr></tr>
+                        </tbody>
+                    </table>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-reset-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
+                        <button class="button-save-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">

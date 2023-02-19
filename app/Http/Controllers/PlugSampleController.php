@@ -381,6 +381,37 @@ class PlugSampleController extends Controller
         }
     }
 
+    public function get_rapid_test_plug_sample(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('labels')
+                    ->select('labels.*')
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('labels')
+                ->select('labels.*')
+                ->where('labels.label', 'LIKE', "%$term%")
+                ->orWhere('labels.label_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_supervisor_plug_sample(Request $request)
     {
         if ($request->ajax()) {
@@ -558,6 +589,8 @@ class PlugSampleController extends Controller
                                     $labelShortenedArray = explode('.', $labelShortened);
                                     $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
                                     $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
+                                    $labelSampleShipment = $labelShortenedArray[1];
+                                    $labelSampleShipmentBarcode = $labelShortenedArray[1];
                                     $getDataSHFinish = DB::table('ultraviolets')
                                         //->where('ultraviolets.status', 0)
                                         //->where('ultraviolets.status_sample', 0)

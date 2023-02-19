@@ -244,20 +244,20 @@
             <div class="nk-menu-content @yield('wip-menu-content')" data-content="navOther">
                 <h5 class="title">Warehouse</h5>
                 <ul class="nk-menu @yield('wip-menu')">
-                    <li class="nk-menu-item @yield('wip-master-menu-item')">
+                    {{-- <li class="nk-menu-item @yield('wip-master-menu-item')">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span>
                         </a>
                         <ul class="nk-menu-sub">
-                            {{-- <li class="nk-menu-item @yield('wip-data-menu-item')">
+                            <li class="nk-menu-item @yield('wip-data-menu-item')">
                                 <a href="{{ route('wip-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Work In Progress</span></a>
-                            </li> --}}
+                            </li>
                             <li class="nk-menu-item @yield('wis-data-menu-item')">
                                 <a href="{{ route('wip-spreadsheet') }}" class="nk-menu-link"><span class="nk-menu-text">Pallet Spreadsheet</span></a>
                             </li>
                         </ul>
-                    </li>
+                    </li> --}}
                     <li class="nk-menu-item @yield('as-menu-item')">
                         <a href="{{ route('plug-sample') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-policy-fill"></em></span>
@@ -304,7 +304,6 @@
                             <span class="nk-menu-icon"><em class="icon ni ni-user-fill"></em></span>
                             <span class="nk-menu-text">Karyawan</span></a>
                     </li>
-
                 </ul>
             </div>
             {{-- <div class="nk-menu-content @yield('menu-akses-content')" data-content="navMenu">

@@ -219,6 +219,31 @@
                         <div class="col-lg">
                             <div class="row">
                                 <div class="col-lg">
+                                    <label class="form-label">Ambil Sample dari Rapid Test</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Sample QC</label>
+                                <div class="form-control-wrap">
+                                    <input class="date-sh-rapid-test date form-control date-picker" readonly type="text" value="{{ date('d/m/Y') }}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Label Rapid Test</label>
+                                <div class="form-control-wrap">
+                                    <select class="rapid-test-select label-sh-rapid-test form-control" data-search="on"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Shift</label>
+                                <div class="form-control-wrap">
+                                    <select class="shift-select shift-sh-rapid-test form-control" data-search="on"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <div class="row">
+                                <div class="col-lg">
                                     <label class="form-label">Ambil Sample dari Sisa Hasil</label>
                                 </div>
                             </div>
@@ -513,10 +538,12 @@
         function resetInputForm() {
             $('.label-select').val(null).trigger("change");
             $('.po-select').val(null).trigger("change");
+            $('.rapid-test-select').val(null).trigger("change");
             $('.supervisor-select').val(null).trigger("change");
             $('.shift-select').val(null).trigger("change");
             $('.label-select').removeAttr('disabled', 'disabled');
             $('.po-select').removeAttr('disabled', 'disabled');
+            $('.rapid-test-select').removeAttr('disabled', 'disabled');
             $('.supervisor-select').removeAttr('disabled', 'disabled');
             $('.shift-select').removeAttr('disabled', 'disabled');
             $('.date-sample').val('').removeAttr('disabled', 'disabled');
@@ -573,6 +600,12 @@
             return data;
         }
 
+        function dataSHRapidTestDisabled(data) {
+            $('.label-sh-rapid-test').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
+            $('.shift-sh-rapid-test').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
+            return data;
+        }
+
         function dataSHDisabled(data) {
             $('.label-sh').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             $('.shift-sh').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
@@ -603,6 +636,25 @@
             });
             var token = '{{ Session::token() }}';
             reloadCountSample();
+            $('.rapid-test-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('rapid-test-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             $('.shift-select').select2({
                 placeholder: 'Pilih Shift',
                 ajax: {
@@ -924,6 +976,36 @@
                 $('.table-monthly').DataTable().ajax.reload(null, false);
                 reloadCountSample();
             });
+            $(document).on('change', '.label-sh-rapid-test', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Sisa Hasil Rapid Test.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataShareLineDisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
+            });
+            $(document).on('change', '.shift-sh-rapid-test', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Sisa Hasil Rapid Test.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataShareLineDisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
+            });
             $(document).on('change', '.label-sh', function(e) {
                 e.preventDefault();
                 Swal.fire({
@@ -936,6 +1018,7 @@
                 });
                 dataSampleDisabled();
                 dataShareLineDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
             });
             $(document).on('change', '.shift-sh', function(e) {
@@ -950,6 +1033,7 @@
                 });
                 dataSampleDisabled();
                 dataShareLineDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
             });
             $(document).on('change', '.label-share-line', function(e) {
@@ -964,6 +1048,7 @@
                 });
                 dataSampleDisabled();
                 dataSHDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.shift-share-line', function(e) {
@@ -978,6 +1063,7 @@
                 });
                 dataSampleDisabled();
                 dataSHDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.supervisor-share-line', function(e) {
@@ -992,6 +1078,7 @@
                 });
                 dataSampleDisabled();
                 dataSHDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.shift-sample', function(e) {
@@ -1006,6 +1093,7 @@
                 });
                 dataShareLineDisabled();
                 dataSHDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
             });
             $(document).on('click', '.date-sample', function(e) {
@@ -1020,6 +1108,7 @@
                 });
                 dataShareLineDisabled();
                 dataSHDisabled();
+                dataSHRapidTestDisabled();
                 $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
             });
             $(document).on('click', '.button-reset-sample', function(e) {
