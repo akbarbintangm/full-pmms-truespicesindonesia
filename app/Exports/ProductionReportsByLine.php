@@ -108,7 +108,7 @@ class ProductionReportsByLine implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        
+
         $sheet->setTitle('PROD. NMSA - 1 | ' . date('d-m-Y'));
 
         return $sheet;
@@ -157,17 +157,24 @@ class ProductionReportsByLine implements FromView, WithStyles
         $dataCrackingProduct = [];
         $dataCrackingProduct = array_fill_keys(array_keys($dataCrackingProduct), 0);
         /* Cracking */
+        
         $sumCrackingByLabelAndShift = DB::table('crackings')
-            ->join('productions', 'productions.id', 'crackings.id_production')
-            ->join('labels', 'labels.id', 'crackings.id_label')
-            ->join('shifts', 'shifts.id', 'productions.shift')
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
-            ->where('productions.id', $this->production)
-            ->where('productions.shift', $this->shift)
-            ->where('labels.id', $this->label)
+            // ->where('crackings.no_bagian', $fetchSortings->no_bagian)
             ->pluck('crackings.berat_netto_cracking')
-            ->sum();
+            ->first();
+        // $sumCrackingByLabelAndShift = DB::table('crackings')
+        //     ->join('productions', 'productions.id', 'crackings.id_production')
+        //     ->join('labels', 'labels.id', 'crackings.id_label')
+        //     ->join('shifts', 'shifts.id', 'productions.shift')
+        //     ->where('crackings.id_production', $this->production)
+        //     ->where('crackings.id_label', $this->label)
+        //     ->where('productions.id', $this->production)
+        //     ->where('productions.shift', $this->shift)
+        //     ->where('labels.id', $this->label)
+        //     ->pluck('crackings.berat_netto_cracking')
+        //     ->sum();
         $sumShrinkCrackingByLabelAndShift = DB::table('crackings')
             ->join('productions', 'productions.id', 'crackings.id_production')
             ->join('labels', 'labels.id', 'crackings.id_label')

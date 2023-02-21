@@ -114,7 +114,7 @@ class ProductionReportsSummaryPO implements FromView, WithStyles
             ->where('id', $getLabels->id_supplier)
             ->select('suppliers.*')
             ->first();
-        $sheet->setTitle('' . $pluckLabel . '_' . $supplier->nama_supplier . '_' . $getLabels->no_po . '');
+        $sheet->setTitle('SUMMARY PO');
         $sheet->getStyle('A8:E13')->applyFromArray([
             'borders' => [
                 'allBorders' => [
