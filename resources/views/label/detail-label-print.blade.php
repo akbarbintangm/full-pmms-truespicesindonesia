@@ -197,15 +197,15 @@
                                                             <label for=""><em class="ni ni-notes mr-1"></em>Notes</label>
                                                             <div class="form-control-wrap">
                                                                 <div class="input-group">
-                                                                    @if (empty($countTotalSampleWeight))
-                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" type="number">
+                                                                    @if (empty($notes))
+                                                                        <input class="form-control input-notes" placeholder="Cth : 0.1 Kg" type="text">
                                                                         <div class="input-group-append">
-                                                                            <button class="btn btn-outline-primary btn-dim save-sample"><em class="ni ni-check"></em></button>
+                                                                            <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
                                                                         </div>
                                                                     @else
-                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" readonly type="number" value="{{ $countTotalSampleWeight }}">
+                                                                        <input class="form-control input-notes" placeholder="Cth : 0.1 Kg" readonly type="text" value="{{ $notes }}">
                                                                         <div class="input-group-append">
-                                                                            <button class="btn btn-outline-primary btn-dim reset-sample"><em class="ni ni-undo"></em></button>
+                                                                            <button class="btn btn-outline-primary btn-dim reset-notes"><em class="ni ni-undo"></em></button>
                                                                         </div>
                                                                     @endif
                                                                 </div>
@@ -612,6 +612,7 @@
                 $('.input-sample').val('').removeAttr('readonly', 'readonly');
                 $(this).removeClass('reset-sample').addClass('save-sample').html('<em class="ni ni-check"></em>');
             })
+
             $(document).on('click', '.save-sample', function(e) {
                 e.preventDefault();
                 var sample_weight = $('.input-sample').val();
@@ -625,6 +626,69 @@
                     enctype: 'multipart/form-data',
                     data: {
                         sample_weight: sample_weight,
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            getCountLabel();
+                            getWeightsLabel();
+                            getWeightsSampleLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadDotsNotifications();
+                            getCountLabel();
+                            getWeightsLabel();
+                            getWeightsSampleLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            })
+            $(document).on('click', '.reset-notes', function(e) {
+                e.preventDefault();
+                $('.input-notes').val('').removeAttr('readonly', 'readonly');
+                $(this).removeClass('reset-notes').addClass('save-notes').html('<em class="ni ni-check"></em>');
+            })
+            $(document).on('click', '.save-notes', function(e) {
+                e.preventDefault();
+                var sample_notes = $('.input-notes').val();
+                $('.input-notes').attr('readonly', 'readonly');
+                $(this).removeClass('save-notes').addClass('reset-notes').html('<em class="ni ni-undo"></em>');
+                var url_notes = '{{ route('save-notes', ['id' => $dataLabel->id]) }}';
+                $.ajax({
+                    url: url_notes,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        sample_notes: sample_notes,
                     },
                     dataType: 'json',
                     async: true,

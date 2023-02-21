@@ -35,6 +35,10 @@ class LabelDetailController extends Controller
             ->where('labels.id', $id)
             ->pluck('berat_sampel')
             ->first();
+        $notes = DB::table('labels')
+            ->where('labels.id', $id)
+            ->pluck('notes')
+            ->first();
         $dataLabel = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
@@ -48,7 +52,7 @@ class LabelDetailController extends Controller
             ->where('label_details.id_label', $id)
             ->where('labels.id', $id)
             ->get();
-        return view('label/detail-label-print', compact('firstName', 'lastName', 'listSackWeight', 'countTotalSampleWeight', 'countTotalSackWeight', 'dataLabel', 'dataDetailLabel'));
+        return view('label/detail-label-print', compact('firstName', 'lastName', 'listSackWeight', 'countTotalSampleWeight', 'countTotalSackWeight', 'dataLabel', 'dataDetailLabel', 'notes'));
     }
 
     public function get_count_sack_label(Request $request, $id)
@@ -196,6 +200,44 @@ class LabelDetailController extends Controller
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Input Berat Sample kosong, mohon isikan ulang.']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function save_notes(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $notes = $request['sample_notes'];
+            if ($notes != null) {
+                $updateNotesBefore = DB::table('labels')
+                    ->where('labels.id', $id)
+                    ->update([
+                        'notes' => $notes,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                DB::table('histories')->insert([
+                    'name_history' => 'Add Notes',
+                    'content_history' => 'Tambah Catatan : ' . $notes,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                if ($updateNotesBefore) {
+                    return json_encode(['code' => 1, 'message' => 'Update Notes berhasil. <br> Catatan : ' . $notes]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Notes ' . $notes . ' gagal ditambahkan, mohon isikan ulang.']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input notes kosong, mohon isikan ulang.']);
             }
         } else {
             return redirect()

@@ -234,6 +234,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print/{id}/detail/sack/get/samples', 'get_total_sack_weight_sample')->name('get-weights-sample-label-print');
         Route::get('/label-print/{id}/detail/sack/get', 'get_sack_weight')->name('get-sak-label-print');
         Route::get('/label-print/{id}/detail/sample', 'save_sample_weight')->name('save-sample-weight');
+        Route::get('/label-print/{id}/detail/notes', 'save_notes')->name('save-notes');
         Route::get('/label-print/{id}/detail/all', 'get_all_detail_label')->name('get-detail-label-print');
         Route::get('/label-print/{id}/detail/add', 'add_detail')->name('add-detail-label-print');
         Route::get('/label-print/{id}/detail/save', 'save_detail')->name('save-detail-label-print');
