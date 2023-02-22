@@ -388,9 +388,8 @@ class HomeController extends Controller
                 ->join('users as users_leader', 'users_leader.id', 'share_lines.id_leader')
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
-                ->select('share_lines.id', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'raw_materials.kode_bahan_baku as kode_bahan_baku', 'raw_materials.nama_bahan_baku as nama_bahan_baku', 'suppliers.kode_supplier as kode_supplier', 'suppliers.nama_supplier as nama_supplier', 'share_lines.line', 'users_leader.name as user_leader', 'users_line.name as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
-                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                ;
+                ->select('share_lines.id', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'raw_materials.kode_bahan_baku as kode_bahan_baku', 'raw_materials.nama_bahan_baku as nama_bahan_baku', 'suppliers.kode_supplier as kode_supplier', 'suppliers.nama_supplier as nama_supplier', 'share_lines.line', 'users_leader.name as user_leader', 'users_line.name as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by');
+            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
             return Datatables::of($dataHome)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {

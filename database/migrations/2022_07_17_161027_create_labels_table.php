@@ -21,6 +21,7 @@ return new class extends Migration {
             $table->string('no_po');
             $table->bigInteger('id_bahan_baku');
             $table->bigInteger('id_supplier');
+            $table->text('notes')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
