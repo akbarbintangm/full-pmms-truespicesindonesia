@@ -618,7 +618,7 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
-                    $('#owl-raw').html();
+                    $('#owl-raw').html('');
                 },
                 success: function(data) {
                     var html = "";
@@ -746,7 +746,7 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
-                    $('#owl-finish').html();
+                    $('#owl-finish').html('');
                 },
                 success: function(data) {
                     var html = "";
@@ -867,8 +867,8 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.count-tab').html();
-                    $('#owl-shrink').html();
+                    $('.count-tab').html('');
+                    $('#owl-shrink').html('');
                 },
                 success: function(data) {
                     var html = "";
