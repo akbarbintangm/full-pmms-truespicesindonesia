@@ -175,7 +175,7 @@
                                                         <a class="nav-link" data-toggle="tab" href="#produktivitas">Produktivitas</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan"><em class="ni ni-alert mr-1"></em> Penyusutan (2)</a>
+                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan"><em class="ni ni-alert mr-1"></em>Penyusutan <span class="count-tab ml-1">(0)</span></a>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -203,34 +203,7 @@
                                                                     <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
                                                                 </div>
                                                                 <div class="owl-carousel owl-theme" id="owl-raw">
-                                                                    <div class="item item-owl-raw">
-                                                                        <div class="img-box">
-                                                                            <div class="card card-bordered h-100">
-                                                                                <div class="card-inner">
-                                                                                    <div class="card-title-group g-2 pb-3">
-                                                                                        <div class="card-title card-title-sm">
-                                                                                        </div>
-                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                <li class="nav-item">
-                                                                                                    <a class="nav-link card-date">
-                                                                                                    </a>
-                                                                                                </li>
-                                                                                            </ul>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="analytic-ov">
-                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
-                                                                                                <div class="amount card-amount"></div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
+
                                                                 </div>
                                                                 <div class="card card-preview">
                                                                     <div class="card-inner">
@@ -274,34 +247,7 @@
                                                                     <h4 class="mt-4 mb-2">Stok Finish Goods (Y)</h4>
                                                                 </div>
                                                                 <div class="owl-carousel owl-theme" id="owl-finish">
-                                                                    <div class="item">
-                                                                        <div class="img-box">
-                                                                            <div class="card card-bordered h-100">
-                                                                                <div class="card-inner">
-                                                                                    <div class="card-title-group g-2 pb-3">
-                                                                                        <div class="card-title card-title-sm">
-                                                                                            <h5></h5>
-                                                                                        </div>
-                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                                                <li class="nav-item">
-                                                                                                    <a class="nav-link"></a>
-                                                                                                </li>
-                                                                                            </ul>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="analytic-ov">
-                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div>
-                                                                                                <div class="amount"></div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
+
                                                                 </div>
                                                                 <div class="card card-preview">
                                                                     <div class="card-inner table-responsive-xl">
@@ -526,17 +472,34 @@
                                                         <div class="col-xxl-12">
                                                             <div class="card card-preview">
                                                                 <div class="card-inner table-responsive-xl">
-                                                                    <h5 class="mb-3">Produksi Hari Ini</h5>
-                                                                    <table class="table-production w-100 table">
+                                                                    <div class="row my-2">
+                                                                        <div class="col-lg-5">
+                                                                            <div class="form-group">
+                                                                                <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-5">
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <div class="input-daterange date-picker-range input-group">
+                                                                                        <input class="form-control" id="min-date-finish" type="text" />
+                                                                                        <div class="input-group-addon">TO</div>
+                                                                                        <input class="form-control" id="max-date-finish" type="text" />
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-2 text-right">
+                                                                            <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                        </div>
+                                                                    </div>
+                                                                    <table class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
                                                                         <thead>
                                                                             <tr>
-                                                                                <th>Label</th>
-                                                                                <th>Line</th>
-                                                                                <th>Team Leader</th>
-                                                                                <th>Shift</th>
-                                                                                <th>Supervisor</th>
-                                                                                <th>Keterangan</th>
-                                                                                <th>Aksi</th>
+                                                                                <th>No.</th>
+                                                                                <th>Tanggal</th>
+                                                                                <th>Finish Goods</th>
+                                                                                <th>Stok Akhir Netto (Kg)</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody></tbody>
@@ -555,67 +518,19 @@
                                                                             <p>Daftar Susut Harian Produksi Diatas 1%.</p>
                                                                         </div>
                                                                         <div class="col-lg-2 col-2 text-right">
-                                                                            <button class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
+                                                                            <a href="{{ route('reset') }}" class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
                                                                                 <em class="ni ni-undo mr-1"></em>Reload
-                                                                            </button>
-                                                                            <button class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
+                                                                            </a>
+                                                                            <a href="{{ route('reset') }}" class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
                                                                                 <h5><em class="ni ni-undo"></em></h5>
-                                                                            </button>
+                                                                            </a>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="progress-list gy-5">
-                                                                <div class="progress-wrap">
-                                                                    <div class="progress-text">
-                                                                        <div class="progress-label">
-                                                                            <h6>X.NMSA.ELM.9999</h6>
-                                                                            <span>
-                                                                                <em class="ni ni-user mr-1"></em>
-                                                                                Enrico Reky - <span class="badge badge-outline-secondary text-secondary">Shift 1</span>
-                                                                            </span> <br>
-                                                                            <small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s') }} WIB</s>
-                                                                        </div>
-                                                                        <div class="progress-amount">
-                                                                            <h5 class="text-right">1.30%</h5>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-lg-10 col-12">
-                                                                            <div class="progress progress-md mt-lg-3 mb-3">
-                                                                                <div class="progress-bar" data-progress="1.30"></div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="col-lg-2 col-12 text-right">
-                                                                            <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="progress-wrap">
-                                                                    <div class="progress-text">
-                                                                        <div class="progress-label">
-                                                                            <h6>X.NMSA.RDY.1234</h6>
-                                                                            <span>
-                                                                                <em class="ni ni-user mr-1"></em>
-                                                                                Elmasalafi - <span class="badge badge-outline-secondary text-secondary">Shift 2</span>
-                                                                            </span> <br>
-                                                                            <small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s') }} WIB</s>
-                                                                        </div>
-                                                                        <div class="progress-amount">
-                                                                            <h5 class="text-right">2.50%</h5>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-lg-10 col-12">
-                                                                            <div class="progress progress-md mt-lg-3 mb-3">
-                                                                                <div class="progress-bar" data-progress="2.50"></div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="col-lg-2 col-12 text-right">
-                                                                            <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
+                                                                <div class="list-shrink"></div>
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -702,19 +617,40 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
+                    $('#owl-raw').html();
                 },
                 success: function(data) {
+                    var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            // item.index Untuk ID setiap class/id attr
-                            // item.code_raw - item.name_raw Untuk judul Carousel
-                            // item.created Untuk tanggal Carousel
-                            // item.last_netto Untuk berat netto Carousel
-                            // hapus semua komen ini jika sudah dicoding
+                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.code_raw + ' - ' + item.name_raw + '</h5></div><div class="card-tools d-none d-sm-block shrink-0"><ul class="nav nav-switch-s2 nav-tabs bg-white"><li class="nav-item"><a class="nav-link card-date">' + item.created + '</a></li></ul></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3"><div class="analytic-data analytic-ov-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
                         } else if (item.code == 0) {
-                            // disini jika tidak ada label harian, alias kosong
-                            // langsung tambahkan carousel tidak ada harian (seperti produktivitas)
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
+                            // $(html).insertAfter('#owl-raw');
                         }
+                    });
+                    $('#owl-raw').html(html);
+                    $("#owl-raw").owlCarousel({
+                        rtl: false,
+                        items: 1, //10 items above 1000px browser width
+                        itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                        itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                        itemsTablet: [600, 2], //2 items between 600 and 0;
+                        itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                        //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+                        dots: true,
+                        stagePadding: 10, //stagePadding: 50,
+                        loop: false,
+                        margin: 30,
+                        pagination: true,
+                        margin: 15,
+                        nav: true,
+                        // jsonPath: 'json/customData.json',
+                        jsonSuccess: reloadCarouselRaw,
+                        navText: [
+                            '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                            '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                        ],
                     });
                 },
                 error: function(data, xhr, status, error) {
@@ -809,23 +745,40 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
+                    $('#owl-finish').html();
                 },
                 success: function(data) {
+                    var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            // item.index Untuk ID setiap class/id attr
-                            // item.code_raw - item.name_raw Untuk judul Carousel
-                            // item.created Untuk tanggal Carousel
-                            // item.last_netto Untuk berat netto Carousel
-                            // hapus semua komen ini jika sudah dicoding
+                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.name_raw + '</h5></div><div class="card-tools d-none d-sm-block shrink-0"><ul class="nav nav-switch-s2 nav-tabs bg-white"><li class="nav-item"><a class="nav-link card-date">' + item.created + '</a></li></ul></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3"><div class="analytic-data analytic-ov-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
                         } else if (item.code == 0) {
-                            // disini jika tidak ada label harian, alias kosong
-                            // langsung tambahkan carousel tidak ada harian (seperti produktivitas)
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
                         }
+                    });
+                    $('#owl-finish').html(html);
+                    $("#owl-finish").owlCarousel({
+                        rtl: false,
+                        items: 1, //10 items above 1000px browser width
+                        itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                        itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                        itemsTablet: [600, 2], //2 items between 600 and 0;
+                        itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                        dots: true,
+                        stagePadding: 10, //stagePadding: 50,
+                        loop: false,
+                        margin: 30,
+                        pagination: true,
+                        margin: 15,
+                        nav: true,
+                        navText: [
+                            '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                            '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                        ],
                     });
                 },
                 error: function(data, xhr, status, error) {
-                    //errorMessageToast();
+                    errorMessageToast();
                     //error.play();
                     //clearconsole();
                 }
@@ -889,7 +842,7 @@
                     });
                 },
                 error: function(data, xhr, status, error) {
-                    //errorMessageToast();
+                    // errorMessageToast();
                     //error.play();
                     //clearconsole();
                 }
@@ -915,26 +868,40 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
+                    $('.count-tab').html();
                 },
                 success: function(data) {
+                    var html = '';
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                        // item.code Untuk icon peringatan di judul tab Penyusutan
-                        // item.count Untuk total di judul tab Penyusutan
-                        // item.index Untuk ID setiap class/id attr
-                        // item.code_raw (label) - item.name_raw(nama bahan baku) Untuk judul
-                        // item.created_by Untuk nama user
-                        // item.shift Untuk shift user
-                        // item.created_at Untuk tanggal dibuat
-                        // item.percent Untuk persentase
-                        // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
-                        // rumus progress-bar (width): 100/item.percent
-                        // hapus semua komen ini jika sudah dicoding
+                            // item.code Untuk icon peringatan di judul tab Penyusutan
+                            // item.count Untuk total di judul tab Penyusutan
+                            // item.index Untuk ID setiap class/id attr
+                            // item.code_raw (label) - item.name_raw(nama bahan baku) Untuk judul
+                            // item.created_by Untuk nama user
+                            // item.shift Untuk shift user
+                            // item.created_at Untuk tanggal dibuat
+                            // item.percent Untuk persentase
+                            // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
+                            // rumus progress-bar (width): 100/item.percent
+                            // hapus semua komen ini jika sudah dicoding
+                            $('.count-tab').html(item.count);
+                            html += '<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center" data-id-label="' + item.id_label + '", data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '", data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>';
+                            // content.append('<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>');
+                            // $('.list-shrink').html(html);
+
                         } else if (item.code == 0) {
                             // disini jika tidak ada penyusutan, alias kosong
                             // langsung tambahkan carousel tidak ada penyusutan
+                            html += '<div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div>';
+                            // content.append('<div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div>');
+                            // $('.list-shrink').html(html);
                         }
                     });
+                    $('.list-shrink').html(html);
+
+                    // $('.count-tab').html(data.count);
+
                 },
                 error: function(data, xhr, status, error) {
                     //errorMessageToast();
@@ -952,14 +919,14 @@
             });
             var token = '{{ Session::token() }}';
             // diaktifkan ketika sudah ready aja
-            /* setInterval(function() {
+            setInterval(function() {
                 $('.table-production').DataTable().ajax.reload(null, false);
                 reloadTableRaw(null, null, null);
                 reloadTableFinishY(null, null, null);
                 reloadCarouselRaw();
                 reloadCarouselFinish();
                 reloadShrinkProduction();
-            }, 120000); */
+            }, 120000);
             reloadTableRaw(null, null, null);
             reloadTableFinishY(null, null, null);
             reloadCarouselRaw();
@@ -1050,45 +1017,9 @@
                     toast: true
                 });
             });
-            $("#owl-raw").owlCarousel({
-                rtl: false,
-                items: 1, //10 items above 1000px browser width
-                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-                itemsTablet: [600, 2], //2 items between 600 and 0;
-                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
-                //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
-                dots: true,
-                stagePadding: 10, //stagePadding: 50,
-                loop: false,
-                margin: 30,
-                pagination: true,
-                margin: 15,
-                nav: true,
-                navText: [
-                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-                ],
-            });
-            $("#owl-finish").owlCarousel({
-                rtl: false,
-                items: 1, //10 items above 1000px browser width
-                itemsDesktop: [1000, 2], //5 items between 1000px and 901px
-                itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
-                itemsTablet: [600, 2], //2 items between 600 and 0;
-                itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
-                dots: true,
-                stagePadding: 10, //stagePadding: 50,
-                loop: false,
-                margin: 30,
-                pagination: true,
-                margin: 15,
-                nav: true,
-                navText: [
-                    '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
-                    '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
-                ],
-            });
+
+
+
             $("#owl-incoming").owlCarousel({
                 rtl: false,
                 items: 1, //10 items above 1000px browser width
