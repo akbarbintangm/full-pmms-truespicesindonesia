@@ -528,9 +528,10 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="progress-list gy-5">
-                                                                <div class="list-shrink"></div>
+                                                            <div class="owl-carousel owl-theme" id="owl-shrink">
+                                                                {{-- <div class="progress-list gy-5">
 
+                                                                </div> --}}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -866,12 +867,11 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
-                    // atau juga bisa nge create elemen div div nya disini
                     $('.count-tab').html();
+                    $('#owl-shrink').html();
                 },
                 success: function(data) {
-                    var html = '';
+                    var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
                             // item.code Untuk icon peringatan di judul tab Penyusutan
@@ -886,21 +886,38 @@
                             // rumus progress-bar (width): 100/item.percent
                             // hapus semua komen ini jika sudah dicoding
                             $('.count-tab').html(item.count);
-                            html += '<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center" data-id-label="' + item.id_label + '", data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '", data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>';
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + 100 / item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + 100 / item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center" data-id-label="' + item.id_label + '", data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '", data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
                             // content.append('<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>');
                             // $('.list-shrink').html(html);
 
                         } else if (item.code == 0) {
                             // disini jika tidak ada penyusutan, alias kosong
                             // langsung tambahkan carousel tidak ada penyusutan
-                            html += '<div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div>';
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div></div></div></div></div></div>';
                             // content.append('<div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div>');
                             // $('.list-shrink').html(html);
                         }
                     });
-                    $('.list-shrink').html(html);
-
-                    // $('.count-tab').html(data.count);
+                    $('#owl-shrink').html(html);
+                    $("#owl-shrink").owlCarousel({
+                        rtl: false,
+                        items: 1, //10 items above 1000px browser width
+                        itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+                        itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+                        itemsTablet: [600, 2], //2 items between 600 and 0;
+                        itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
+                        dots: true,
+                        stagePadding: 10, //stagePadding: 50,
+                        loop: false,
+                        margin: 30,
+                        pagination: true,
+                        margin: 15,
+                        nav: true,
+                        navText: [
+                            '<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>',
+                            '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'
+                        ],
+                    });
 
                 },
                 error: function(data, xhr, status, error) {
