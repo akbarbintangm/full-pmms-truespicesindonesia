@@ -78,14 +78,14 @@ class HomeController extends Controller
                     $sumNetto = DB::table('label_details')
                         ->where('status', 0)
                         ->where('id_label', $rawCarousel->id)
-                        // ->where('created_at', '>=', Carbon::now()->today())
+                        ->where('created_at', '>=', Carbon::now()->today())
                         ->select('berat_netto')
                         ->sum('berat_netto');
                     $sumSample = DB::table('labels')
                         ->join('label_details', 'label_details.id_label', 'labels.id')
                         ->where('label_details.status', 0)
                         ->where('labels.id', $rawCarousel->id)
-                        // ->where('labels.created_at', '>=', Carbon::now()->today())
+                        ->where('labels.created_at', '>=', Carbon::now()->today())
                         ->select('labels.berat_sampel')
                         ->sum('labels.berat_sampel');
                     $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
