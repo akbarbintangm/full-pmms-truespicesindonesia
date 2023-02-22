@@ -593,7 +593,7 @@
                 beforeSend: function() {
                     // disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
                     // atau juga bisa nge create elemen div div nya disini
-                    $('#owl-racking').html();
+                    $('#owl-racking').html('');
                 },
                 success: function(data) {
                     var html = '';
