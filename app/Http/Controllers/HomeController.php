@@ -26,16 +26,16 @@ class HomeController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
         $checkIncomingCarousel = DB::table('labels')
-            ->where('labels.created_at', '>=', Carbon::now()->today())
+            // ->where('labels.created_at', '>=', Carbon::now()->today())
             ->first();
         $checkProductivityCarousel = DB::table('share_lines')
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
             ->first();
         $incomingCarousel = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
             ->select('labels.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung'), DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"), DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer"))
-            ->where('labels.created_at', '>=', Carbon::now()->today())
+            // ->where('labels.created_at', '>=', Carbon::now()->today())
             ->get();
         $productivityCarousel = DB::table('share_lines')
             ->join('labels', 'labels.id', 'share_lines.id_label')
@@ -43,7 +43,7 @@ class HomeController extends Controller
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
             ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
             ->get();
         return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel'));
     }
@@ -54,7 +54,7 @@ class HomeController extends Controller
             $dataArrayCarouselRaw = [];
             $dataArrayCarouselRaw = array_fill_keys(array_keys($dataArrayCarouselRaw), 0);
             $checkRawCarouselToday = DB::table('labels')
-                ->where('labels.created_at', '>=', Carbon::now()->today())
+                // ->where('labels.created_at', '>=', Carbon::now()->today())
                 ->first();
             $rawCarousel = DB::table('labels')
                 ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -389,7 +389,8 @@ class HomeController extends Controller
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                 ->select('share_lines.id', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'raw_materials.kode_bahan_baku as kode_bahan_baku', 'raw_materials.nama_bahan_baku as nama_bahan_baku', 'suppliers.kode_supplier as kode_supplier', 'suppliers.nama_supplier as nama_supplier', 'share_lines.line', 'users_leader.name as user_leader', 'users_line.name as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
-                ->where('share_lines.created_at', '>=', Carbon::now()->today());
+                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                ;
             return Datatables::of($dataHome)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
@@ -562,7 +563,7 @@ class HomeController extends Controller
             $shrinkProductionCarousel = DB::table('share_lines')
                 ->join('users', 'users.id', 'share_lines.created_by')
                 ->select('share_lines.*', 'users.name')
-                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                 ->get();
             if ($shrinkProductionCarousel) {
                 foreach ($shrinkProductionCarousel as $keys => $shrinkProductionCarousel) {
@@ -632,7 +633,7 @@ class HomeController extends Controller
                         ->whereIn('cuttings.status', [1])
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('cuttings.*')
                         ->groupBy('cuttings.produk_bahan_baku')
                         ->get();
@@ -649,7 +650,7 @@ class HomeController extends Controller
                                 ->where('cuttings.status', 1)
                                 ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                                 ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ->pluck('cuttings.berat_netto_cutting')
                                 ->sum();
                             $calcPercentsCutting = number_format(($sumTotalNettoCutting / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -666,7 +667,7 @@ class HomeController extends Controller
                         ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('ultraviolets.*')
                         ->groupBy('ultraviolets.produk_bahan_baku')
                         ->get();
@@ -684,7 +685,7 @@ class HomeController extends Controller
                                 ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
                                 ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                                 ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                                 ->sum();
                             $calcPercentsUltraviolet = number_format(($sumTotalNettoUltraviolet / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -700,7 +701,7 @@ class HomeController extends Controller
                         ->where('sortings.status', 0)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('sortings.*')
                         ->groupBy('sortings.produk_bahan_baku')
                         ->get();
@@ -718,7 +719,7 @@ class HomeController extends Controller
                                 ->where('sortings.status', 0)
                                 ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                                 ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
                             $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -735,7 +736,7 @@ class HomeController extends Controller
                         ->where('ultraviolets.status_ultraviolet', 95)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('ultraviolets.*')
                         ->groupBy('ultraviolets.produk_bahan_baku')
                         ->get();
@@ -752,7 +753,7 @@ class HomeController extends Controller
                                 ->where('ultraviolets.status_ultraviolet', 95)
                                 ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                                 ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                                 ->sum();
                             $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -768,7 +769,7 @@ class HomeController extends Controller
                         ->where('cuttings.status', 5)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('cuttings.*')
                         ->groupBy('cuttings.produk_bahan_baku')
                         ->get();
@@ -786,7 +787,7 @@ class HomeController extends Controller
                                 ->where('cuttings.status', 5)
                                 ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                                 ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ->pluck('cuttings.berat_netto_cutting')
                                 ->sum();
                             $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -804,7 +805,7 @@ class HomeController extends Controller
                         ->whereIn('cuttings.status', [6])
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $summaryByProductFromUltravioletReject = DB::table('ultraviolets')
@@ -818,7 +819,7 @@ class HomeController extends Controller
                         ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     if ($summaryByProductFromUltravioletReject) {
@@ -837,7 +838,7 @@ class HomeController extends Controller
                         ->where('sortings.status', 0)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('sortings.*')
                         ->groupBy('sortings.produk_bahan_baku')
                         ->get();
@@ -850,7 +851,7 @@ class HomeController extends Controller
                         ->where('sortings.status', 0)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
                     foreach ($summaryByProductFromSorting as $key => $summaryByProductFromSorting) {
@@ -866,7 +867,7 @@ class HomeController extends Controller
                             ->where('sortings.status', 0)
                             ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                             ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
                         $calcPercentsSorting = number_format(($sumTotalNettoSorting / $totalSumCrackingByLabelAndShift) * 100, 2);
@@ -881,7 +882,7 @@ class HomeController extends Controller
                         ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('ultraviolets.*')
                         ->groupBy('ultraviolets.produk_bahan_baku')
                         ->get();
@@ -895,7 +896,7 @@ class HomeController extends Controller
                         ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     foreach ($summaryByProductFromUltravioletShell as $key => $summaryByProductFromUltravioletShell) {
@@ -911,7 +912,7 @@ class HomeController extends Controller
                             ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
                             ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                             ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                             ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->sum();
                         $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
