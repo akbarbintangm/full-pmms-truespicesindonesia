@@ -63,7 +63,7 @@ class HomeController extends Controller
                 ->where('label_details.status', 0)
                 // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                 // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
-                ->groupBy('raw_materials.nama_bahan_baku', 'labels.id_bahan_baku', 'labels.id')
+                ->groupBy('labels.id_bahan_baku')
                 ->get();
             if (!$checkRawCarouselToday) {
                 array_push($dataArrayCarouselRaw, [
@@ -134,7 +134,7 @@ class HomeController extends Controller
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
-                    ->groupBy('date', 'raw_materials.nama_bahan_baku', 'labels.id')
+                    ->groupBy('date')
                     ->get();
             } elseif ($dateMin != null || $dateMax != null || $nameProduct != null) {
                 $dataHome = DB::table('labels')
@@ -144,7 +144,7 @@ class HomeController extends Controller
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
-                    ->groupBy('date', 'raw_materials.nama_bahan_baku', 'labels.id')
+                    ->groupBy('date')
                     ->get();
             } elseif (($dateMin != null && $dateMax != null) || $nameProduct == null) {
                 $dataHome = DB::table('labels')
@@ -154,7 +154,7 @@ class HomeController extends Controller
                     ->where('label_details.status', 0)
                     //->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
-                    ->groupBy('date', 'labels.id')
+                    ->groupBy('date')
                     ->get();
             } elseif ($nameProduct != null || ($dateMin == null || $dateMax == null)) {
                 $dataHome = DB::table('labels')
@@ -164,7 +164,7 @@ class HomeController extends Controller
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     //->whereBetween('labels.created_at', [date('Y-m-d 00:00:00'), Carbon::now()])
-                    ->groupBy('raw_materials.nama_bahan_baku', 'labels.id')
+                    ->groupBy('date')
                     ->get();
             } else {
                 $dataHome = DB::table('labels')
@@ -174,7 +174,7 @@ class HomeController extends Controller
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
-                    ->groupBy('date', 'raw_materials.nama_bahan_baku', 'labels.id')
+                    ->groupBy('date')
                     ->get();
             }
             if ($dataHome) {
