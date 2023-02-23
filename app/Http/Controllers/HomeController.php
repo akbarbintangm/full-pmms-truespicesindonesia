@@ -59,10 +59,9 @@ class HomeController extends Controller
             $rawCarousel = DB::table('labels')
                 ->join('label_details', 'label_details.id_label', 'labels.id')
                 ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                ->select('labels.id', 'labels.id_bahan_baku', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
-                // ->where('labels.created_at', '>=', Carbon::now()->today())
+                ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                 ->where('label_details.status', 0)
-                ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                ->groupBy('raw_materials.nama_bahan_baku', 'labels.id_bahan_baku')
                 ->get();
             if (!$checkRawCarouselToday) {
                 array_push($dataArrayCarouselRaw, [
@@ -75,20 +74,20 @@ class HomeController extends Controller
                 ]);
             } elseif ($rawCarousel) {
                 foreach ($rawCarousel as $key => $rawCarousel) {
-                    $sumNetto = DB::table('labels')
-                        ->join('label_details', 'label_details.id_label', 'labels.id')
-                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                        ->where('label_details.status', 0)
-                        ->select('label_details.berat_netto', 'raw_materials.nama_bahan_baku', 'labels.id_bahan_baku,')
-                        ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
-                        ->sum('label_details.berat_netto');
-                    $sumSample = DB::table('labels')
-                        ->join('label_details', 'label_details.id_label', 'labels.id')
-                        ->where('label_details.status', 0)
-                        ->select('labels.berat_sampel')
-                        ->groupBy('labels.id_bahan_baku')
-                        ->sum('labels.berat_sampel');
-                    $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
+                    // $sumNetto = DB::table('labels')
+                    //     ->join('label_details', 'label_details.id_label', 'labels.id')
+                    //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                    //     ->where('label_details.status', 0)
+                    //     ->select('label_details.berat_netto')
+                    //     ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku')
+                    //     ->sum('label_details.berat_netto');
+                    // $sumSample = DB::table('labels')
+                    //     ->join('label_details', 'label_details.id_label', 'labels.id')
+                    //     // ->where('label_details.status', 0)
+                    //     ->select('labels.berat_sampel')
+                    //     ->groupBy('labels.id', 'labels.created_at')
+                    //     ->sum('labels.berat_sampel');
+                    // $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
                     array_push($dataArrayCarouselRaw, [
                         'index' => $key + 1,
                         'code_raw' => $rawCarousel->kode_bahan_baku,
@@ -129,7 +128,7 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
+                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
@@ -139,7 +138,7 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
+                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
@@ -149,7 +148,7 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
+                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                     ->where('label_details.status', 0)
                     //->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
@@ -159,7 +158,7 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
+                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     //->whereBetween('labels.created_at', [date('Y-m-d 00:00:00'), Carbon::now()])
@@ -169,7 +168,7 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('SUM(labels.berat_sampel) AS sample'))
+                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
@@ -186,16 +185,13 @@ class HomeController extends Controller
                     //     ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dataHome->date)
                     //     ->where('status', 0)
                     //     ->select('berat_netto')
-                    //     ->groupBy('labels.id', 'raw_materials.nama_bahan_baku')
+                    //     ->groupBy(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
                     //     ->sum('berat_netto');
                     // $sumSample = DB::table('labels')
-                    //     ->join('label_details', 'label_details.id_label', 'labels.id')
-                    //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    //     ->select('labels.berat_sampel', 'label_details.berat_netto')
-                    //     ->where(DB::raw("DATE_FORMAT(labels.created_at, '%Y-%m-%d')"), '=', $dataHome->date)
-                    //     ->where('label_details.status', 0)
-                    //     ->groupBy('labels.id', 'raw_materials.nama_bahan_baku')
-                    //     ->pluck('labels.berat_sampel');
+                    //     ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dataHome->date)
+                    //     ->select('berat_sampel')
+                    //     ->groupBy(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+                    //     ->sum('berat_sampel');
                     // $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
                     $dataHomeRaw['netto'] = number_format($dataHome->netto - $dataHome->sample, 2);
                     // $dataHomeRaw['netto'] = $sumNettoAfterSample;
