@@ -61,7 +61,9 @@ class HomeController extends Controller
                 ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                 ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS netto'), DB::raw('labels.berat_sampel AS sample'))
                 ->where('label_details.status', 0)
-                ->groupBy('raw_materials.nama_bahan_baku', 'labels.id_bahan_baku')
+                // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
+                // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
+                ->groupBy('raw_materials.nama_bahan_baku', 'labels.id_bahan_baku', 'labels.id')
                 ->get();
             if (!$checkRawCarouselToday) {
                 array_push($dataArrayCarouselRaw, [
