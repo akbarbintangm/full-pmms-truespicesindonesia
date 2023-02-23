@@ -224,17 +224,17 @@ class HomeController extends Controller
             $dataArrayCarouselFinish = [];
             $dataArrayCarouselFinish = array_fill_keys(array_keys($dataArrayCarouselFinish), 0);
             $checkFinishCarouselToday = DB::table('share_lines')
-                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                 ->first();
             $finishCarousel = DB::table('ultraviolets')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->join('productions', 'productions.id', 'share_lines.id_production')
                 ->join('labels', 'labels.id', 'share_lines.id_label')
                 ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                ->select('ultraviolets.produk_bahan_baku', 'ultraviolets.created_at', 'share_lines.id', 'labels.label', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                ->select('ultraviolets.produk_bahan_baku', 'ultraviolets.created_at', 'share_lines.id', 'labels.label', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
                 ->where('ultraviolets.status_sorting', 1)
                 ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
-                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                 ->groupBy('ultraviolets.produk_bahan_baku')
                 ->get();
             if (!$checkFinishCarouselToday) {
@@ -252,7 +252,7 @@ class HomeController extends Controller
                         ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
                         ->where('ultraviolets.status_sorting', 1)
                         ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
-                        ->where('ultraviolets.created_at', '>=', Carbon::now()->today())
+                        // ->where('ultraviolets.created_at', '>=', Carbon::now()->today())
                         ->select('ultraviolets.berat_netto_ultraviolet')
                         ->sum('ultraviolets.berat_netto_ultraviolet');
                     $sumNettoNumbered = number_format($sumNetto, 2);
@@ -260,8 +260,8 @@ class HomeController extends Controller
                         'index' => $key + 1,
                         'code_raw' => null,
                         'name_raw' => $finishCarousel->produk_bahan_baku,
-                        'created' => date('l, d F Y', strtotime($finishCarousel->created_at)),
-                        'last_netto' => $sumNettoNumbered,
+                        'created' => date('l, d F Y', strtotime(Carbon::now()->today())),
+                        'last_netto' => number_format($finishCarousel->last_netto, 2),
                         'code' => 1,
                     ]);
                 }
