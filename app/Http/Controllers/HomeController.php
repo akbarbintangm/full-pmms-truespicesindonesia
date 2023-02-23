@@ -54,15 +54,15 @@ class HomeController extends Controller
             $dataArrayCarouselRaw = [];
             $dataArrayCarouselRaw = array_fill_keys(array_keys($dataArrayCarouselRaw), 0);
             $checkRawCarouselToday = DB::table('labels')
-                ->where('labels.created_at', '>=', Carbon::now()->today())
+                // ->where('labels.created_at', '>=', Carbon::now()->today())
                 ->first();
             $rawCarousel = DB::table('labels')
                 ->join('label_details', 'label_details.id_label', 'labels.id')
                 ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                ->select('labels.id', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                ->select('labels.id', 'labels.id_bahan_baku', 'labels.label', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('SUM(label_details.berat_netto)-SUM(labels.berat_sampel) AS last_netto'))
                 // ->where('labels.created_at', '>=', Carbon::now()->today())
                 ->where('label_details.status', 0)
-                ->groupBy('labels.id_bahan_baku')
+                ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
                 ->get();
             if (!$checkRawCarouselToday) {
                 array_push($dataArrayCarouselRaw, [
@@ -75,26 +75,30 @@ class HomeController extends Controller
                 ]);
             } elseif ($rawCarousel) {
                 foreach ($rawCarousel as $key => $rawCarousel) {
-                    $sumNetto = DB::table('label_details')
-                        ->where('status', 0)
-                        ->where('id_label', $rawCarousel->id)
-                        ->where('created_at', '>=', Carbon::now()->today())
-                        ->select('berat_netto')
-                        ->sum('berat_netto');
+                    $sumNetto = DB::table('labels')
+                        ->join('label_details', 'label_details.id_label', 'labels.id')
+                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                        ->where('label_details.status', 0)
+                        // ->where('labels.created_at', '>=', Carbon::now()->today())
+                        ->select('label_details.berat_netto', 'raw_materials.nama_bahan_baku', 'labels.id_bahan_baku,')
+                        ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                        ->sum('label_details.berat_netto');
                     $sumSample = DB::table('labels')
                         ->join('label_details', 'label_details.id_label', 'labels.id')
+                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                         ->where('label_details.status', 0)
-                        ->where('labels.id', $rawCarousel->id)
-                        ->where('labels.created_at', '>=', Carbon::now()->today())
-                        ->select('labels.berat_sampel')
+                        // ->where('labels.created_at', '>=', Carbon::now()->today())
+                        ->select('labels.berat_sampel', 'raw_materials.nama_bahan_baku', 'labels.id_bahan_baku,')
+                        ->groupBy('labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+                        // ->where('labels.created_at', '>=', Carbon::now()->today())
                         ->sum('labels.berat_sampel');
                     $sumNettoAfterSample = number_format($sumNetto - $sumSample, 2);
                     array_push($dataArrayCarouselRaw, [
                         'index' => $key + 1,
                         'code_raw' => $rawCarousel->kode_bahan_baku,
                         'name_raw' => $rawCarousel->nama_bahan_baku,
-                        'created' => date('l, d F Y', strtotime($rawCarousel->created_at)),
-                        'last_netto' => $sumNettoAfterSample,
+                        'created' => date('D, d F Y', strtotime(Carbon::now()->today())),
+                        'last_netto' => number_format($rawCarousel->last_netto, 2),
                         'code' => 1,
                     ]);
                 }
@@ -837,7 +841,7 @@ class HomeController extends Controller
                         ->where('sortings.status', 0)
                         ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                         ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                         ->select('sortings.*')
                         ->groupBy('sortings.produk_bahan_baku')
                         ->get();
