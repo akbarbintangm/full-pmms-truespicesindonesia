@@ -2812,12 +2812,14 @@
             });
             $(document).on('click', '.btn-summary-print-line', function(e) {
                 e.preventDefault();
+                var share_line = $(this).data('id');
                 var line = $(this).data('line');
                 var production = $(this).data('id-production');
                 var shift = $(this).data('id-shift');
                 var label = $(this).data('id-label');
                 var supervisor = $(this).data('id-supervisor');
-                var url = '{{ route('production-line') }}?production=:production&label=:label&shift=:shift&supervisor=:supervisor&line=:line';
+                var url = '{{ route('production-line') }}?share_line=:share_line&production=:production&label=:label&shift=:shift&supervisor=:supervisor&line=:line';
+                url = url.replace(':share_line', share_line);
                 url = url.replace(':production', production);
                 url = url.replace(':label', label);
                 url = url.replace(':shift', shift);
