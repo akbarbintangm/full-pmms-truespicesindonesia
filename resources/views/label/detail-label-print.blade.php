@@ -180,7 +180,7 @@
                                                             <div class="form-control-wrap">
                                                                 <div class="input-group">
                                                                     @if (empty($countTotalSampleWeight))
-                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" type="number">
+                                                                        <input class="form-control input-sample" placeholder="Cth : 0.1 Kg" type="number" value="{{ $countTotalSampleWeight ? $countTotalSampleWeight : 0.0 }}">
                                                                         <div class="input-group-append">
                                                                             <button class="btn btn-outline-primary btn-dim save-sample"><em class="ni ni-check"></em></button>
                                                                         </div>

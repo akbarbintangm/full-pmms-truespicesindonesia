@@ -314,14 +314,14 @@ class ReportController extends Controller
         $fetchLine = DB::table('share_lines')
             ->where('id', $request['share_line'])
             ->pluck('line')
-            ->first();  
+            ->first();
         $printExcel = (new ProductionReportsByLine())
+            ->share_line($request['share_line'])
             ->production($request['production'])
             ->label($request['label'])
             ->shift($request['shift'])
             ->line($request['line'])
             ->supervisor($request['supervisor'])
-            ->share_line($request['share_line'])
             ->download('LAP. PROD BY LINE | ' . $pluckLabel . '.' . $pluckSupplier . '-' . $request['shift'] . ' (' . $pluckSuperVisor . ') - ' . $pluckLine . ' - ' . date('d-m-Y', strtotime($getDate)) . '.xlsx');
         if ($printExcel) {
             return $printExcel;
