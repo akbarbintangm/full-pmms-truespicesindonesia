@@ -2894,20 +2894,12 @@
             });
             $(document).ready(function() {
                 $('.button-save').prop('disabled', true);
-                $('.button-update').prop('disabled', true);
 
                 function btnAddEnabled() {
                     var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val().trim() === '' ||
                         // $('.user-select').val().trim() === '' ||
                         $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() === '';
                     $('.button-save').prop('disabled', buttonDisabled);
-                }
-
-                function btnUpdateEnabled() {
-                    var buttonDisabled = $('.label-select-update').val().trim() === '' || $('.leader-select-update').val().trim() === '' ||
-                        // $('.user-select-update').val().trim() === '' ||
-                        $('.shift-select-update').val().trim() === '' || $('.supervisor-select-update').val().trim() === '';
-                    $('.button-update').prop('disabled', buttonDisabled);
                 }
                 // change form add
                 $('.label-select').on('change', btnAddEnabled);
@@ -2916,13 +2908,6 @@
                 // $('.user-select').on('change', btnAddEnabled);
                 $('.shift-select').on('change', btnAddEnabled);
                 $('.supervisor-select').on('change', btnAddEnabled);
-                // change form update
-                $('.label-select-update').on('change', btnUpdateEnabled);
-                $('.leader-select-update').on('change', btnUpdateEnabled);
-                // $('.line-sel input:radio').on('click', btnUpdateEnabled);
-                // $('.user-select-update').on('change', btnUpdateEnabled);
-                $('.shift-select-update').on('change', btnUpdateEnabled);
-                $('.supervisor-select-update').on('change', btnUpdateEnabled);
             });
         });
     </script>
