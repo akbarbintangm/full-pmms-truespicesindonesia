@@ -111,13 +111,13 @@
                                                             <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
                                                                 <strong>Label Barcode</strong> di field input dibawah ini.</small>
                                                             <div class="row mt-2">
-                                                                <div class="col-lg-6">
+                                                                <div class="col-lg-8">
                                                                     <input class="input-scan-rapid-test form-control form-control-lg" type="text">
                                                                 </div>
-                                                                <div class="col-lg-2">
+                                                                <div class="col-lg-2  w-100">
                                                                     <button class="button-scan-rapid-test btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
                                                                 </div>
-                                                                <div class="col-lg-4">
+                                                                {{-- <div class="col-lg-4">
                                                                     <div class="input-group form-control-select">
                                                                         @if ($checkStatusDataDetailRapidTest == '' || $checkStatusDataDetailRapidTest == 10)
                                                                             <select class="form-control form-control-lg status-action-rapid-test" data-search="on" style="cursor: pointer;">
@@ -147,7 +147,7 @@
                                                                             </div>
                                                                         @endif
                                                                     </div>
-                                                                </div>
+                                                                </div> --}}
                                                             </div>
                                                         </div>
                                                     </div>
