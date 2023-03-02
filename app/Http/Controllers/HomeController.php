@@ -31,6 +31,9 @@ class HomeController extends Controller
         $checkProductivityCarousel = DB::table('share_lines')
             ->where('share_lines.created_at', '>=', Carbon::now()->today())
             ->first();
+        $checkShrinkCarousel = DB::table('share_lines')
+            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+            ->first();
         $incomingCarousel = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')

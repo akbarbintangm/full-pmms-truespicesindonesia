@@ -528,11 +528,25 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="owl-carousel owl-theme" id="owl-shrink">
-                                                                {{-- <div class="progress-list gy-5">
-
-                                                                </div> --}}
-                                                            </div>
+                                                            @if (empty($checkShrinkCarousel))
+                                                                <div class="item">
+                                                                    <div class="img-box">
+                                                                        <div class="card card-bordered h-100">
+                                                                            <div class="card-inner">
+                                                                                <div class="card-title-group g-2 pb-3">
+                                                                                    <div class="card-title card-title-sm mx-auto text-center">
+                                                                                        <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50%">
+                                                                                        <h5 class="text-center">Tidak Ada Penyusutan lebih dari 1% Hari ini.</h5>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            @else
+                                                                <div class="owl-carousel owl-theme" id="owl-shrink">
+                                                                </div>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 </div>
@@ -891,8 +905,8 @@
                             // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
                             // rumus progress-bar (width): 100/item.percent
                             // hapus semua komen ini jika sudah dicoding
-                            $('.count-tab').html('('+ item.count +')');
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em>'+ item.created_at + ' WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
+                            $('.count-tab').html('(' + item.count + ')');
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em>' + item.created_at + ' WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
                             // content.append('<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>');
                             // $('.list-shrink').html(html);
 
