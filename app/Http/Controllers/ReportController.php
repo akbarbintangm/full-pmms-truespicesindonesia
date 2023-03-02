@@ -254,6 +254,44 @@ class ReportController extends Controller
             return $printExcel;
         }
     }
+    
+    public function production_summary_home(Request $request)
+    {
+        $exploded = str_replace('-', ',', $request['label']);
+        $labels = explode(',', $exploded);
+        $pluckSuperVisor = DB::table('users')
+            ->where('id', $request['supervisor'])
+            ->pluck('name')
+            ->first();
+        $getDate = DB::table('share_lines')
+            ->where('id_production', $request['production'])
+            ->where('id_label', $request['label'])
+            ->where('id_supervisor', $request['supervisor'])
+            ->where('shift', $request['shift'])
+            ->pluck('created_at')
+            ->first();
+        $pluckLabel = DB::table('labels')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->where('labels.id', $request['label'])
+            ->select('labels.*', 'raw_materials.kode_bahan_baku')
+            ->pluck('raw_materials.kode_bahan_baku')
+            ->first();
+        $pluckSupplier = DB::table('labels')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->where('labels.id', $request['label'])
+            ->select('labels.*', 'suppliers.kode_supplier')
+            ->pluck('suppliers.kode_supplier')
+            ->first();
+        $printExcel = (new ProductionReportsSummary())
+            ->production($request['production'])
+            ->label($request['label'])
+            ->shift($request['shift'])
+            ->supervisor($request['supervisor'])
+            ->download('LAP. PROD | ' . $pluckLabel . '.' . $pluckSupplier . '-' . $request['shift'] . ' (' . $pluckSuperVisor . ') ' . date('d-m-Y', strtotime($getDate)) . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
+    }
 
     public function production_summary_po(Request $request)
     {

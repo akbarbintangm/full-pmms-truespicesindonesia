@@ -891,8 +891,8 @@
                             // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
                             // rumus progress-bar (width): 100/item.percent
                             // hapus semua komen ini jika sudah dicoding
-                            $('.count-tab').html(item.count);
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+ item.created_at +')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
+                            $('.count-tab').html('('+ item.count +')');
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em>'+ item.created_at + ' WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
                             // content.append('<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>');
                             // $('.list-shrink').html(html);
 
@@ -907,14 +907,14 @@
                     $('#owl-shrink').html(html);
                     $("#owl-shrink").owlCarousel({
                         rtl: false,
-                        items: 1, //10 items above 1000px browser width
+                        items: 2, //10 items above 1000px browser width
                         itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                         itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                         itemsTablet: [600, 2], //2 items between 600 and 0;
                         itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
                         dots: true,
                         stagePadding: 10, //stagePadding: 50,
-                        loop: false,
+                        loop: true,
                         margin: 30,
                         pagination: true,
                         margin: 15,
@@ -1043,11 +1043,12 @@
 
             $(document).on('click', '.btn-summary-print', function(e) {
                 e.preventDefault();
-                // var production = $(this).data('id-production');
+                var production = $(this).data('id-production');
                 var shift = $(this).data('id-shift');
                 var label = $(this).data('id-label');
                 var supervisor = $(this).data('id-supervisor');
-                var url = '{{ route('production-summary') }}?label=:label&shift=:shift&supervisor=:supervisor';
+                var url = '{{ route('production-summary-home') }}?production=:production&label=:label&shift=:shift&supervisor=:supervisor';
+                url = url.replace(':production', production);
                 url = url.replace(':label', label);
                 url = url.replace(':shift', shift);
                 url = url.replace(':supervisor', supervisor);
