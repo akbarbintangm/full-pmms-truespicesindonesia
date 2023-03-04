@@ -640,7 +640,7 @@
                     var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.code_raw + ' - ' + item.name_raw + '</h5></div><div class="card-tools d-none d-sm-block shrink-0"><ul class="nav nav-switch-s2 nav-tabs bg-white"><li class="nav-item"><a class="nav-link card-date">' + item.created + '</a></li></ul></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3"><div class="analytic-data analytic-ov-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
+                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.code_raw + ' - ' + item.name_raw + '</h5></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3""><div class="analytic-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
                         } else if (item.code == 0) {
                             html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
                             // $(html).insertAfter('#owl-raw');
@@ -649,7 +649,7 @@
                     $('#owl-raw').html(html);
                     $("#owl-raw").owlCarousel({
                         rtl: false,
-                        items: 1, //10 items above 1000px browser width
+                        items: 2, //10 items above 1000px browser width
                         itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                         itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                         itemsTablet: [600, 2], //2 items between 600 and 0;
