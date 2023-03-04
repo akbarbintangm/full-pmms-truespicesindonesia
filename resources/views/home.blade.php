@@ -890,34 +890,16 @@
                     $('.count-tab').html('');
                     $('#owl-shrink').html('');
                     $('#owl-shrink').owlCarousel('destroy');
-                    // $('#owl-shrink').data('owl.carousel').destroy();
                 },
                 success: function(data) {
                     var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            // item.code Untuk icon peringatan di judul tab Penyusutan
-                            // item.count Untuk total di judul tab Penyusutan
-                            // item.index Untuk ID setiap class/id attr
-                            // item.code_raw (label) - item.name_raw(nama bahan baku) Untuk judul
-                            // item.created_by Untuk nama user
-                            // item.shift Untuk shift user
-                            // item.created_at Untuk tanggal dibuat
-                            // item.percent Untuk persentase
-                            // item.id_label, item.id_production, item.id_shift, item.id_supervisor ditaruh di button print export summary dengan contoh: data-id-label="+item.id_label+", data-id-production="+item.id_production+", dst.
-                            // rumus progress-bar (width): 100/item.percent
-                            // hapus semua komen ini jika sudah dicoding
                             $('.count-tab').html('(' + item.count + ')');
                             html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em>' + item.created_at + ' WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
-                            // content.append('<div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em> {{ date('D, d M Y - H:i:s', strtotime('+item.created_at+')) }} WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + '</h5></div></div><div class="row"><div class="col-lg-10 col-12"><div class="progress progress-md mt-lg-3 mb-3"><div class="progress-bar" data-progress="' + item.percent + '"></div></div></div><div class="col-lg-2 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div>');
-                            // $('.list-shrink').html(html);
 
                         } else if (item.code == 0) {
-                            // disini jika tidak ada penyusutan, alias kosong
-                            // langsung tambahkan carousel tidak ada penyusutan
                             html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div></div></div></div></div></div>';
-                            // content.append('<div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div>');
-                            // $('.list-shrink').html(html);
                         }
                     });
                     $('#owl-shrink').html(html);
