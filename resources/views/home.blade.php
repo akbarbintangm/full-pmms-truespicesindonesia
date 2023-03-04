@@ -205,42 +205,7 @@
                                                                 <div class="owl-carousel owl-theme" id="owl-raw">
 
                                                                 </div>
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner">
-                                                                        <div class="row my-2">
-                                                                            <div class="col-lg-5">
-                                                                                <div class="form-group">
-                                                                                    <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="col-lg-5">
-                                                                                <div class="form-group">
-                                                                                    <div class="form-control-wrap">
-                                                                                        <div class="input-daterange date-picker-range input-group">
-                                                                                            <input class="form-control" id="min-date-raw" type="text" />
-                                                                                            <div class="input-group-addon">TO</div>
-                                                                                            <input class="form-control" id="max-date-raw" type="text" />
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="col-lg-2 text-right">
-                                                                                <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
-                                                                            </div>
-                                                                        </div>
-                                                                        <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Tanggal</th>
-                                                                                    <th>Raw Materials</th>
-                                                                                    <th>Stok Akhir Netto (Kg)</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody></tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
+
                                                             </div>
                                                             <div class="tab-pane" id="finish-goods" role="tabpanel">
                                                                 <div class="text-lg-left text-center">
@@ -317,14 +282,14 @@
                                                                                             <h3>{{ $incomingCarousel->label }}</h3>
                                                                                             <div class="row">
                                                                                                 <span class="ml-3">
-                                                                                                    <h6><em class="icon ni ni-bag mr-2"></em>
+                                                                                                    <h6><em class="icon ni ni-bag mr-1"></em>
                                                                                                         {{ $incomingCarousel->kode_bahan_baku }}
                                                                                                         -
                                                                                                         {{ $incomingCarousel->nama_bahan_baku }}
                                                                                                     </h6>
                                                                                                 </span>
-                                                                                                <span class="mx-5">
-                                                                                                    <h6><em class="icon ni ni-users mr-2"></em>
+                                                                                                <span class="ml-3">
+                                                                                                    <h6><em class="icon ni ni-users mr-1"></em>
                                                                                                         {{ $incomingCarousel->kode_supplier }}
                                                                                                         -
                                                                                                         {{ $incomingCarousel->nama_supplier }}
@@ -371,6 +336,43 @@
                                                                 @endforeach
                                                             </div>
                                                         @endif
+
+                                                        <div class="card card-preview">
+                                                            <div class="card-inner">
+                                                                <div class="row my-2">
+                                                                    <div class="col-lg-5">
+                                                                        <div class="form-group">
+                                                                            <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-5">
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <div class="input-daterange date-picker-range input-group">
+                                                                                    <input class="form-control" id="min-date-raw" type="text" />
+                                                                                    <div class="input-group-addon">TO</div>
+                                                                                    <input class="form-control" id="max-date-raw" type="text" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 text-right">
+                                                                        <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                    </div>
+                                                                </div>
+                                                                <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>No.</th>
+                                                                            <th>Tanggal</th>
+                                                                            <th>Raw Materials</th>
+                                                                            <th>Stok Akhir Netto (Kg)</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody></tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="tab-pane" id="produktivitas" role="tabpanel">
                                                         <h4 class="mb-2">Produktivitas</h4>
@@ -731,7 +733,7 @@
                                 name: 'last_netto',
                                 orderable: true,
                                 searchable: true
-                            }
+                            },
                         ]
                     });
                 },

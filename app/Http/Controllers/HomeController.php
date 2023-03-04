@@ -139,57 +139,62 @@ class HomeController extends Controller
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
+                    ->select('labels.id', 'labels.created_at', 'labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
+                
             } elseif ($dateMin != null || $dateMax != null || $nameProduct != null) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
+                    ->select('labels.id', 'labels.created_at', 'labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
+                
             } elseif (($dateMin != null && $dateMax != null) || $nameProduct == null) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
+                    ->pluck('labels.id', 'labels.created_at', 'labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
                     ->where('label_details.status', 0)
                     //->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     ->whereBetween('labels.created_at', [$dateMin, $dateMax])
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
+                
             } elseif ($nameProduct != null || ($dateMin == null || $dateMax == null)) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
+                    ->select('labels.id', 'labels.created_at', 'labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
                     ->where('label_details.status', 0)
                     ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     //->whereBetween('labels.created_at', [date('Y-m-d 00:00:00'), Carbon::now()])
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
+                
             } else {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
                     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('labels.id', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
+                    ->select('labels.id', 'labels.created_at', 'labels.id_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('DATE_FORMAT(labels.created_at, "%Y-%m-%d") as date'), DB::raw('COUNT(*) as count'), DB::raw('SUM(label_details.berat_netto) AS last_netto'))
                     ->where('label_details.status', 0)
                     // ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$nameProduct%")
                     // ->whereBetween('labels.created_at', [$dateMin, $dateMax])
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
+                
             }
             if ($dataHome) {
                 foreach ($dataHome as $key => $dataHome) {
@@ -197,29 +202,16 @@ class HomeController extends Controller
                     $dataHomeRaw['created_at'] = $dataHome->created_at;
                     $dataHomeRaw['kode_bahan_baku'] = $dataHome->kode_bahan_baku;
                     $dataHomeRaw['nama_bahan_baku'] = $dataHome->nama_bahan_baku;
-                    $sumSample = DB::table('labels')
-                        ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dataHome->date)
-                        ->select('berat_sampel')
-                        ->groupBy('id')
-                        ->get();
-                    $totalSample = 0;
-                    foreach ($sumSample as $key => $sumSample) {
-                        $totalSample += $sumSample->berat_sampel;
-                    }
-                    $finishSumSample = $totalSample;
-                    $dataHomeRaw['netto'] = number_format($dataHome->last_netto - $finishSumSample, 2);
-                    // $dataHomeRaw['sample'] = number_format($finishSumSample, 2);
-                    // $dataHomeRaw['stock'] = number_format($dataHome->last_netto-$finishSumSample, 2);
+
+                    $dataHomeRaw['netto'] = number_format($dataHome->last_netto, 2);
                     $dataDate = View::make('components.home.raw.date', $dataHomeRaw);
                     $dataProduct = View::make('components.home.raw.bahan-baku', $dataHomeRaw);
                     $dataNetto = View::make('components.home.raw.last-netto', $dataHomeRaw);
-                    // $dataSample = View::make('components.home.raw.sample-netto', $dataHomeRaw);
                     array_push($dataArrayLabelRaw, [
                         'DT_RowIndex' => $key + 1,
                         'date' => "$dataDate",
                         'raw' => "$dataProduct",
                         'last_netto' => "$dataNetto",
-                        // 'sample_netto' => "$dataSample",
                         'code' => 1,
                     ]);
                 }

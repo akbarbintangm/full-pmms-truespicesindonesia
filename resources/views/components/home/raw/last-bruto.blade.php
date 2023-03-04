@@ -1,1 +1,1 @@
-{{ $bruto }} Kg
+{{ $sample }} Kg
