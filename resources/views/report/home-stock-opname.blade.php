@@ -74,12 +74,12 @@
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->last_netto_today }}</th>
+                        <th align="center" style="border: 1px solid #000000"></th>
                     </tr>
                 @endforeach
                 <tr>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</td>
-                    <td align="center" style="background-color: yellow; border: 1px solid #000000">{{ $totalAllRaw }}</td>
+                    <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
@@ -141,7 +141,7 @@
                 @endforeach
                 <tr>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</td>
-                    <td align="center" style="background-color: yellow; border: 1px solid #000000">{{ $totalAllUltraviolet }}</td>
+                    <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
                     <th align="center" style="background-color: yellow; border: 1px solid #000000"></th>

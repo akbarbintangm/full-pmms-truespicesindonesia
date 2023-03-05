@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Mar 04, 2023 at 04:20 AM
+-- Generation Time: Mar 05, 2023 at 04:44 AM
 -- Server version: 10.5.12-MariaDB-cll-lve
 -- PHP Version: 7.2.34
 
@@ -64,7 +64,7 @@ CREATE TABLE `authority_products` (
 --
 
 INSERT INTO `authority_products` (`id`, `row_excel`, `date_authority_product`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 25, '2023-03-03', 0, 1, 1, '2023-03-03 10:20:25', '2023-03-03 10:20:25');
+(2, 5, '2023-03-05', 0, 1, 1, '2023-03-05 06:15:04', '2023-03-05 06:15:04');
 
 -- --------------------------------------------------------
 
@@ -98,31 +98,13 @@ CREATE TABLE `authority_product_details` (
 --
 
 INSERT INTO `authority_product_details` (`id`, `id_authority_product`, `id_racking`, `id_racking_detail`, `id_rapid_test`, `id_rapid_test_detail`, `id_metal_detector`, `id_metal_detector_detail`, `id_plug_sample`, `id_plug_sample_detail`, `id_ultraviolet`, `status_sack`, `status_move`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 17, 190, NULL, NULL, 31, 334, 64, 546, 7180, 1, 0, 1, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:23:11'),
-(2, 1, 17, 191, NULL, NULL, 32, 360, 64, 554, 7194, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(3, 1, 17, 192, NULL, NULL, 32, 358, 64, 557, 7194, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(4, 1, 17, 193, NULL, NULL, 32, 356, 65, 559, 7196, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(5, 1, 17, 194, NULL, NULL, 32, 352, 66, 563, 7197, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(6, 1, 17, 195, NULL, NULL, 32, 348, 66, 566, 7197, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(7, 1, 17, 196, NULL, NULL, 32, 363, 64, 551, 7182, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(8, 1, 17, 197, NULL, NULL, 32, 362, 64, 556, 7194, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(9, 1, 17, 198, NULL, NULL, 32, 349, 66, 565, 7197, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(10, 1, 17, 199, NULL, NULL, 32, 355, 65, 560, 7196, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(11, 1, 17, 200, NULL, NULL, 31, 326, 64, 549, 7182, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(12, 1, 17, 201, NULL, NULL, 32, 353, 65, 562, 7196, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(13, 1, 17, 202, NULL, NULL, 31, 327, 64, 550, 7182, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(14, 1, 17, 203, NULL, NULL, 31, 332, 64, 547, 7180, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(15, 1, 17, 204, NULL, NULL, 32, 351, 66, 564, 7197, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(16, 1, 17, 205, NULL, NULL, 31, 335, 64, 545, 7180, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(17, 1, 17, 206, NULL, NULL, 32, 359, 64, 555, 7194, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(18, 1, 17, 207, NULL, NULL, 41, 520, 98, 568, 7703, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(19, 1, 17, 208, NULL, NULL, 31, 339, 64, 548, 7182, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(20, 1, 17, 209, NULL, NULL, 31, 336, 64, 544, 7178, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(21, 1, 17, 210, NULL, NULL, 32, 357, 65, 558, 7196, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(22, 1, 17, 211, NULL, NULL, 32, 364, 64, 552, 7182, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(23, 1, 17, 212, NULL, NULL, 32, 354, 65, 561, 7196, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(24, 1, 17, 213, NULL, NULL, 32, 361, 64, 553, 7194, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27'),
-(25, 1, 17, 214, NULL, NULL, 32, 350, 66, 567, 7197, 1, 0, 0, 1, 1, '2023-03-03 10:21:11', '2023-03-03 10:21:27');
+(26, 2, 29, 505, NULL, NULL, 69, 1018, 180, 1091, 8930, 1, 0, 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:29:26'),
+(27, 2, 29, 506, NULL, NULL, 69, 1033, 183, 1106, 8955, 1, 0, 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:29:34'),
+(28, 2, 29, 507, NULL, NULL, 69, 1034, 183, 1105, 8955, 1, 0, 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:29:41'),
+(29, 2, 29, 508, NULL, NULL, 69, 1038, 183, 1101, 8952, 1, 0, 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:29:49'),
+(30, 2, 29, 509, NULL, NULL, 69, 1039, 184, 1112, 8959, 1, 0, 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:29:55'),
+(33, 2, 30, 510, 37, 465, 70, 1076, 190, 1145, 9094, 1, 0, 1, 1, 1, '2023-03-05 06:26:53', '2023-03-05 06:29:13'),
+(34, 2, 30, 511, 37, 466, 70, 1078, 190, 1147, 9094, 1, 0, 1, 1, 1, '2023-03-05 06:26:53', '2023-03-05 06:29:19');
 
 -- --------------------------------------------------------
 
@@ -72871,7 +72853,41 @@ INSERT INTO `histories` (`id`, `name_history`, `content_history`, `alert_history
 (68268, 'Add Sample Weight', 'Tambah Berat Sample - 5 Kg', 'warning', 'edit', 1, 1, 1, '2023-03-04 10:57:35', '2023-03-04 10:57:35'),
 (68269, 'Add Sample Weight', 'Tambah Berat Sample - 0 Kg', 'warning', 'edit', 1, 1, 1, '2023-03-04 11:00:04', '2023-03-04 11:00:04'),
 (68270, 'Add Sample Weight', 'Tambah Berat Sample - 5 Kg', 'warning', 'edit', 1, 1, 1, '2023-03-04 11:04:41', '2023-03-04 11:04:41'),
-(68271, 'Add Sample Weight', 'Tambah Berat Sample - 0 Kg', 'warning', 'edit', 1, 1, 1, '2023-03-04 11:05:51', '2023-03-04 11:05:51');
+(68271, 'Add Sample Weight', 'Tambah Berat Sample - 0 Kg', 'warning', 'edit', 1, 1, 1, '2023-03-04 11:05:51', '2023-03-04 11:05:51'),
+(68272, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2023-03-04 12:04:49', '2023-03-04 12:04:49'),
+(68273, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-04 13:47:14', '2023-03-04 13:47:14'),
+(68274, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-04 13:53:27', '2023-03-04 13:53:27'),
+(68275, 'Update Password Profile', 'Update Password Profil', 'success', 'shield', 1, 1, 1, '2023-03-04 14:02:46', '2023-03-04 14:02:46'),
+(68276, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-04 14:02:53', '2023-03-04 14:02:53'),
+(68277, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2023-03-04 14:02:57', '2023-03-04 14:02:57'),
+(68278, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-04 14:30:35', '2023-03-04 14:30:35'),
+(68279, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2023-03-04 15:21:31', '2023-03-04 15:21:31'),
+(68280, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-04 16:30:03', '2023-03-04 16:30:03'),
+(68281, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-05 06:10:10', '2023-03-05 06:10:10'),
+(68282, 'Delete Detail Shipment', 'Hapus Detail Shipment Berhasil - P/421', 'danger', 'trash', 1, 1, 1, '2023-03-05 06:10:39', '2023-03-05 06:10:39'),
+(68283, 'Delete Shipment', 'Hapus Shipment Berhasil  - 2023-03-04 - 010203 - 700000', 'danger', 'trash', 1, 1, 1, '2023-03-05 06:10:46', '2023-03-05 06:10:46'),
+(68284, 'Delete Detail Authority Product', 'Hapus Detail OKKPD Berhasil - P/421', 'danger', 'trash', 1, 1, 1, '2023-03-05 06:10:57', '2023-03-05 06:10:57'),
+(68285, 'Delete Authority Product', 'Hapus Authority Product Berhasil  - 2023-03-03', 'danger', 'trash', 1, 1, 1, '2023-03-05 06:11:06', '2023-03-05 06:11:06'),
+(68286, 'Save Racking', 'Simpan Racking Berhasil - P/2 - LORONG 1', 'success', 'plus', 1, 1, 1, '2023-03-05 06:12:54', '2023-03-05 06:12:54'),
+(68287, 'Update Detail Rapid Test', 'Update Detail Rapid Test Berhasil - Y.NMBR-A.FBK.148/020323/GB/2', 'warning', 'edit', 1, 1, 1, '2023-03-05 06:13:58', '2023-03-05 06:13:58'),
+(68288, 'Update Detail Rapid Test', 'Update Detail Rapid Test Berhasil - Y.NMBR-A.FBK.148/020323/GB/4', 'warning', 'edit', 1, 1, 1, '2023-03-05 06:14:01', '2023-03-05 06:14:01'),
+(68289, 'Add Detail Racking from Rapid Test', 'Tambah Detail Racking dari Rapid Test Berhasil - Y.NMBR-A.FBK.148/020323/GB/2', 'success', 'plus', 1, 1, 1, '2023-03-05 06:14:07', '2023-03-05 06:14:07'),
+(68290, 'Add Detail Racking from Rapid Test', 'Tambah Detail Racking dari Rapid Test Berhasil - Y.NMBR-A.FBK.148/020323/GB/4', 'success', 'plus', 1, 1, 1, '2023-03-05 06:14:12', '2023-03-05 06:14:12'),
+(68291, 'Save Authority Product', 'Simpan Authority Product Berhasil - 2023-03-05', 'success', 'plus', 1, 1, 1, '2023-03-05 06:15:04', '2023-03-05 06:15:04'),
+(68292, 'Add Detail Authority Product from Racking', 'Tambah Detail OKKPD dari Racking Berhasil - P/501', 'success', 'plus', 1, 1, 1, '2023-03-05 06:16:44', '2023-03-05 06:16:44'),
+(68293, 'Add Detail Authority Product from Racking', 'Tambah Detail OKKPD dari Racking Berhasil - P/2', 'success', 'plus', 1, 1, 1, '2023-03-05 06:16:48', '2023-03-05 06:16:48'),
+(68294, 'Delete Detail Authority Product', 'Hapus Detail OKKPD Berhasil - P/2', 'danger', 'trash', 1, 1, 1, '2023-03-05 06:26:23', '2023-03-05 06:26:23'),
+(68295, 'Add Detail Authority Product from Racking', 'Tambah Detail OKKPD dari Racking Berhasil - P/2', 'success', 'plus', 1, 1, 1, '2023-03-05 06:26:53', '2023-03-05 06:26:53'),
+(68296, 'Update Status Detail Authority Product', 'Update Status Semua Sak Detail OKKPD Berhasil - Status: Lolos', 'success', 'plus', 1, 1, 1, '2023-03-05 06:27:01', '2023-03-05 06:27:01'),
+(68297, 'Save Shipment', 'Simpan Shipment Berhasil - 2023-03-06 - ref-tsi-060323 - sj-tsi-060323', 'success', 'plus', 1, 1, 1, '2023-03-05 06:27:43', '2023-03-05 06:27:43'),
+(68298, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/2 - Y.NMBR-A.FBK.148/020323/GB/2', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:13', '2023-03-05 06:29:13'),
+(68299, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/2 - Y.NMBR-A.FBK.148/020323/GB/4', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:19', '2023-03-05 06:29:19'),
+(68300, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/501 - Y.NMSHL-A.FBK.148/020323/Fi.1/3', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:26', '2023-03-05 06:29:26'),
+(68301, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/501 - Y.NMSHL-A.FBK.148/020323/Hi.1/3', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:34', '2023-03-05 06:29:34'),
+(68302, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/501 - Y.NMSHL-A.FBK.148/020323/Hi.1/2', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:41', '2023-03-05 06:29:41'),
+(68303, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/501 - Y.NMSHL-A.FBK.148/020323/Gi.1/1', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:49', '2023-03-05 06:29:49'),
+(68304, 'Add Detail Shipment from Authority Product', 'Tambah Detail Shipment dari OKKPD Berhasil - P/501 - Y.NMSHL-A.FBK.148/020323/Ji.1/3', 'success', 'plus', 1, 1, 1, '2023-03-05 06:29:55', '2023-03-05 06:29:55'),
+(68305, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-05 11:42:30', '2023-03-05 11:42:30');
 
 -- --------------------------------------------------------
 
@@ -76570,7 +76586,7 @@ CREATE TABLE `pallet_productions` (
 --
 
 INSERT INTO `pallet_productions` (`id`, `pallet_code`, `pallet_code_barcode`, `pallet_content`, `status`, `status_sample`, `status_metal_detector`, `status_rapid_test`, `status_racking`, `status_authority_product`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(2, 'P/2', 'P2', 0, 1, 1, 1, 1, 1, 1, 1, 13, '2023-01-15 11:02:22', '2023-02-27 16:26:46'),
+(2, 'P/2', 'P2', 0, 1, 1, 1, 1, 0, 1, 1, 1, '2023-01-15 11:02:22', '2023-03-05 06:12:54'),
 (3, 'P/27', 'P27', 0, 1, 1, 1, 1, 1, 1, 1, 6, '2023-01-17 15:27:38', '2023-02-09 15:06:08'),
 (4, 'P/28', 'P28', 0, 1, 1, 1, 0, 1, 1, 1, 13, '2023-01-17 15:28:16', '2023-02-10 16:51:44'),
 (5, 'P/3', 'P3', 0, 1, 1, 1, 1, 1, 1, 1, 13, '2023-01-17 15:28:22', '2023-02-10 16:07:02'),
@@ -76656,7 +76672,7 @@ INSERT INTO `pallet_warehouses` (`id`, `pallet_code`, `pallet_code_barcode`, `pa
 (6, 'I-A1', 'IA1', 0, 1, 1, 1, 1, 1, 1, 1, 6, '2023-01-24 18:35:30', '2023-02-09 15:06:08'),
 (7, 'I-A3', 'IA3', 0, 1, 1, 1, 1, 1, 1, 1, 6, '2023-01-24 19:31:46', '2023-02-09 15:06:13'),
 (8, 'II-D4', 'IID4', 0, 1, 1, 1, 1, 1, 1, 1, 6, '2023-02-02 08:32:40', '2023-02-09 15:06:19'),
-(9, 'LORONG 1', 'LORONG 1', 0, 1, 1, 1, 1, 1, 1, 6, 6, '2023-02-09 15:05:24', '2023-02-09 15:05:24'),
+(9, 'LORONG 1', 'LORONG 1', 0, 1, 1, 1, 1, 0, 1, 6, 1, '2023-02-09 15:05:24', '2023-03-05 06:12:54'),
 (10, 'LORONG 2', 'LORONG 2', 0, 1, 1, 1, 1, 0, 1, 6, 13, '2023-02-09 15:05:34', '2023-02-25 14:31:50'),
 (11, 'LORONG 3', 'LORONG 3', 0, 1, 1, 1, 1, 0, 1, 6, 13, '2023-02-09 15:05:42', '2023-02-22 17:46:30'),
 (12, 'LORONG 3.1', 'LORONG 3.1', 0, 1, 1, 1, 1, 0, 1, 6, 13, '2023-02-09 16:13:40', '2023-02-22 17:41:51'),
@@ -80325,7 +80341,8 @@ INSERT INTO `rackings` (`id`, `id_pallet_production`, `id_pallet_warehouse`, `da
 (26, 50, 10, '2023-02-25', 0, 13, 13, '2023-02-25 14:31:50', '2023-02-25 14:31:50'),
 (27, 54, 20, '1970-01-01', 0, 13, 13, '2023-02-27 16:41:42', '2023-02-27 16:41:42'),
 (28, 53, 21, '1970-01-01', 0, 13, 13, '2023-03-01 16:26:02', '2023-03-01 16:26:02'),
-(29, 57, 22, '2023-03-02', 0, 13, 13, '2023-03-02 15:36:36', '2023-03-02 15:36:36');
+(29, 57, 22, '2023-03-02', 0, 13, 13, '2023-03-02 15:36:36', '2023-03-02 15:36:36'),
+(30, 2, 9, '2023-03-04', 0, 1, 1, '2023-03-05 06:12:54', '2023-03-05 06:12:54');
 
 -- --------------------------------------------------------
 
@@ -80360,31 +80377,31 @@ CREATE TABLE `racking_details` (
 --
 
 INSERT INTO `racking_details` (`id`, `id_pallet_production`, `id_pallet_warehouse`, `id_racking`, `id_rapid_test`, `id_rapid_test_detail`, `id_metal_detector`, `id_metal_detector_detail`, `id_plug_sample`, `id_plug_sample_detail`, `id_ultraviolet`, `status_sack`, `status_merge`, `id_merger_from_pallet`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(190, 31, 18, 17, NULL, NULL, 31, 334, 64, 546, 7180, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:08:34', '2023-03-03 10:21:11'),
-(191, 31, 18, 17, NULL, NULL, 32, 360, 64, 554, 7194, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:08:43', '2023-03-03 10:21:11'),
-(192, 31, 18, 17, NULL, NULL, 32, 358, 64, 557, 7194, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:08:48', '2023-03-03 10:21:11'),
-(193, 31, 18, 17, NULL, NULL, 32, 356, 65, 559, 7196, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:04', '2023-03-03 10:21:11'),
-(194, 31, 18, 17, NULL, NULL, 32, 352, 66, 563, 7197, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:09', '2023-03-03 10:21:11'),
-(195, 31, 18, 17, NULL, NULL, 32, 348, 66, 566, 7197, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:20', '2023-03-03 10:21:11'),
-(196, 31, 18, 17, NULL, NULL, 32, 363, 64, 551, 7182, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:32', '2023-03-03 10:21:11'),
-(197, 31, 18, 17, NULL, NULL, 32, 362, 64, 556, 7194, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:35', '2023-03-03 10:21:11'),
-(198, 31, 18, 17, NULL, NULL, 32, 349, 66, 565, 7197, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:45', '2023-03-03 10:21:11'),
-(199, 31, 18, 17, NULL, NULL, 32, 355, 65, 560, 7196, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:09:54', '2023-03-03 10:21:11'),
-(200, 31, 18, 17, NULL, NULL, 31, 326, 64, 549, 7182, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:03', '2023-03-03 10:21:11'),
-(201, 31, 18, 17, NULL, NULL, 32, 353, 65, 562, 7196, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:07', '2023-03-03 10:21:11'),
-(202, 31, 18, 17, NULL, NULL, 31, 327, 64, 550, 7182, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:13', '2023-03-03 10:21:11'),
-(203, 31, 18, 17, NULL, NULL, 31, 332, 64, 547, 7180, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:16', '2023-03-03 10:21:11'),
-(204, 31, 18, 17, NULL, NULL, 32, 351, 66, 564, 7197, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:22', '2023-03-03 10:21:11'),
-(205, 31, 18, 17, NULL, NULL, 31, 335, 64, 545, 7180, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:49', '2023-03-03 10:21:11'),
-(206, 31, 18, 17, NULL, NULL, 32, 359, 64, 555, 7194, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:10:56', '2023-03-03 10:21:11'),
-(207, 31, 18, 17, NULL, NULL, 41, 520, 98, 568, 7703, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:07', '2023-03-03 10:21:11'),
-(208, 31, 18, 17, NULL, NULL, 31, 339, 64, 548, 7182, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:17', '2023-03-03 10:21:11'),
-(209, 31, 18, 17, NULL, NULL, 31, 336, 64, 544, 7178, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:21', '2023-03-03 10:21:11'),
-(210, 31, 18, 17, NULL, NULL, 32, 357, 65, 558, 7196, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:25', '2023-03-03 10:21:11'),
-(211, 31, 18, 17, NULL, NULL, 32, 364, 64, 552, 7182, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:34', '2023-03-03 10:21:11'),
-(212, 31, 18, 17, NULL, NULL, 32, 354, 65, 561, 7196, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:52', '2023-03-03 10:21:11'),
-(213, 31, 18, 17, NULL, NULL, 32, 361, 64, 553, 7194, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:11:56', '2023-03-03 10:21:11'),
-(214, 31, 18, 17, NULL, NULL, 32, 350, 66, 567, 7197, NULL, NULL, NULL, 1, 1, 1, '2023-02-21 16:12:08', '2023-03-03 10:21:11'),
+(190, 31, 18, 17, NULL, NULL, 31, 334, 64, 546, 7180, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:08:34', '2023-03-05 06:10:57'),
+(191, 31, 18, 17, NULL, NULL, 32, 360, 64, 554, 7194, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:08:43', '2023-03-05 06:10:57'),
+(192, 31, 18, 17, NULL, NULL, 32, 358, 64, 557, 7194, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:08:48', '2023-03-05 06:10:57'),
+(193, 31, 18, 17, NULL, NULL, 32, 356, 65, 559, 7196, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:04', '2023-03-05 06:10:57'),
+(194, 31, 18, 17, NULL, NULL, 32, 352, 66, 563, 7197, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:09', '2023-03-05 06:10:57'),
+(195, 31, 18, 17, NULL, NULL, 32, 348, 66, 566, 7197, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:20', '2023-03-05 06:10:57'),
+(196, 31, 18, 17, NULL, NULL, 32, 363, 64, 551, 7182, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:32', '2023-03-05 06:10:57'),
+(197, 31, 18, 17, NULL, NULL, 32, 362, 64, 556, 7194, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:35', '2023-03-05 06:10:57'),
+(198, 31, 18, 17, NULL, NULL, 32, 349, 66, 565, 7197, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:45', '2023-03-05 06:10:57'),
+(199, 31, 18, 17, NULL, NULL, 32, 355, 65, 560, 7196, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:09:54', '2023-03-05 06:10:57'),
+(200, 31, 18, 17, NULL, NULL, 31, 326, 64, 549, 7182, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:03', '2023-03-05 06:10:57'),
+(201, 31, 18, 17, NULL, NULL, 32, 353, 65, 562, 7196, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:07', '2023-03-05 06:10:57'),
+(202, 31, 18, 17, NULL, NULL, 31, 327, 64, 550, 7182, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:13', '2023-03-05 06:10:57'),
+(203, 31, 18, 17, NULL, NULL, 31, 332, 64, 547, 7180, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:16', '2023-03-05 06:10:57'),
+(204, 31, 18, 17, NULL, NULL, 32, 351, 66, 564, 7197, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:22', '2023-03-05 06:10:57'),
+(205, 31, 18, 17, NULL, NULL, 31, 335, 64, 545, 7180, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:49', '2023-03-05 06:10:57'),
+(206, 31, 18, 17, NULL, NULL, 32, 359, 64, 555, 7194, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:10:56', '2023-03-05 06:10:57'),
+(207, 31, 18, 17, NULL, NULL, 41, 520, 98, 568, 7703, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:07', '2023-03-05 06:10:57'),
+(208, 31, 18, 17, NULL, NULL, 31, 339, 64, 548, 7182, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:17', '2023-03-05 06:10:57'),
+(209, 31, 18, 17, NULL, NULL, 31, 336, 64, 544, 7178, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:21', '2023-03-05 06:10:57'),
+(210, 31, 18, 17, NULL, NULL, 32, 357, 65, 558, 7196, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:25', '2023-03-05 06:10:57'),
+(211, 31, 18, 17, NULL, NULL, 32, 364, 64, 552, 7182, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:34', '2023-03-05 06:10:57'),
+(212, 31, 18, 17, NULL, NULL, 32, 354, 65, 561, 7196, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:52', '2023-03-05 06:10:57'),
+(213, 31, 18, 17, NULL, NULL, 32, 361, 64, 553, 7194, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:11:56', '2023-03-05 06:10:57'),
+(214, 31, 18, 17, NULL, NULL, 32, 350, 66, 567, 7197, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:12:08', '2023-03-05 06:10:57'),
 (215, 21, 19, 18, NULL, NULL, 40, 490, 86, 449, 7533, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:15:58', '2023-02-21 16:15:58'),
 (216, 21, 19, 18, NULL, NULL, 31, 328, 64, 541, 7178, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:18:39', '2023-02-21 16:18:39'),
 (217, 21, 19, 18, NULL, NULL, 41, 522, 99, 572, 7704, NULL, NULL, NULL, 0, 1, 1, '2023-02-21 16:18:45', '2023-02-21 16:18:45'),
@@ -80674,11 +80691,13 @@ INSERT INTO `racking_details` (`id`, `id_pallet_production`, `id_pallet_warehous
 (502, 42, 16, 25, NULL, NULL, 69, 1026, 180, 1086, 8929, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 14:58:26', '2023-03-02 14:58:26'),
 (503, 42, 16, 25, NULL, NULL, 69, 1025, 180, 1087, 8929, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 14:58:35', '2023-03-02 14:58:35'),
 (504, 42, 16, 25, NULL, NULL, 69, 1024, 180, 1088, 8929, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 14:59:47', '2023-03-02 14:59:47'),
-(505, 57, 22, 29, NULL, NULL, 69, 1018, 180, 1091, 8930, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 15:37:13', '2023-03-02 15:37:13'),
-(506, 57, 22, 29, NULL, NULL, 69, 1033, 183, 1106, 8955, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 15:37:29', '2023-03-02 15:37:29'),
-(507, 57, 22, 29, NULL, NULL, 69, 1034, 183, 1105, 8955, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 15:37:58', '2023-03-02 15:37:58'),
-(508, 57, 22, 29, NULL, NULL, 69, 1038, 183, 1101, 8952, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 15:38:34', '2023-03-02 15:38:34'),
-(509, 57, 22, 29, NULL, NULL, 69, 1039, 184, 1112, 8959, NULL, NULL, NULL, 0, 13, 13, '2023-03-02 15:39:23', '2023-03-02 15:39:23');
+(505, 57, 22, 29, NULL, NULL, 69, 1018, 180, 1091, 8930, NULL, NULL, NULL, 1, 13, 1, '2023-03-02 15:37:13', '2023-03-05 06:16:44'),
+(506, 57, 22, 29, NULL, NULL, 69, 1033, 183, 1106, 8955, NULL, NULL, NULL, 1, 13, 1, '2023-03-02 15:37:29', '2023-03-05 06:16:44'),
+(507, 57, 22, 29, NULL, NULL, 69, 1034, 183, 1105, 8955, NULL, NULL, NULL, 1, 13, 1, '2023-03-02 15:37:58', '2023-03-05 06:16:44'),
+(508, 57, 22, 29, NULL, NULL, 69, 1038, 183, 1101, 8952, NULL, NULL, NULL, 1, 13, 1, '2023-03-02 15:38:34', '2023-03-05 06:16:44'),
+(509, 57, 22, 29, NULL, NULL, 69, 1039, 184, 1112, 8959, NULL, NULL, NULL, 1, 13, 1, '2023-03-02 15:39:23', '2023-03-05 06:16:44'),
+(510, 2, 9, 30, 37, 465, 70, 1076, 190, 1145, 9094, NULL, NULL, NULL, 1, 1, 1, '2023-03-05 06:14:07', '2023-03-05 06:26:53'),
+(511, 2, 9, 30, 37, 466, 70, 1078, 190, 1147, 9094, NULL, NULL, NULL, 1, 1, 1, '2023-03-05 06:14:12', '2023-03-05 06:26:53');
 
 -- --------------------------------------------------------
 
@@ -81190,8 +81209,8 @@ INSERT INTO `rapid_test_details` (`id`, `id_pallet_production`, `id_rapid_test`,
 (454, 55, 36, 70, 1067, 188, 1128, 9011, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 15:55:48', '2023-03-02 15:55:48'),
 (457, 44, 25, 70, 1075, 190, 1144, 9094, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:01:26', '2023-03-02 16:01:26'),
 (459, 44, 25, 70, 1077, 190, 1146, 9094, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:07:23', '2023-03-02 16:07:23'),
-(465, 58, 37, 70, 1076, 190, 1145, 9094, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:20:03', '2023-03-02 16:20:03'),
-(466, 58, 37, 70, 1078, 190, 1147, 9094, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:20:13', '2023-03-02 16:20:13'),
+(465, 58, 37, 70, 1076, 190, 1145, 9094, 0, 25.00, NULL, NULL, 1, 1, 13, 1, '2023-03-02 16:20:03', '2023-03-05 06:14:07'),
+(466, 58, 37, 70, 1078, 190, 1147, 9094, 0, 25.00, NULL, NULL, 1, 1, 13, 1, '2023-03-02 16:20:13', '2023-03-05 06:14:12'),
 (467, 55, 36, 70, 1074, 189, 1138, 9072, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:28:52', '2023-03-02 16:28:52'),
 (468, 39, 32, 57, 776, 143, 841, 8412, 0, 25.00, NULL, NULL, 10, 0, 1, 1, '2023-03-04 10:51:16', '2023-03-04 10:51:16');
 
@@ -82059,7 +82078,7 @@ CREATE TABLE `shipments` (
 --
 
 INSERT INTO `shipments` (`id`, `row_excel`, `date_shipment`, `reference_number`, `passport_number`, `id_product_1`, `total_product_1`, `id_product_2`, `total_product_2`, `id_product_3`, `total_product_3`, `id_product_4`, `total_product_4`, `id_product_5`, `total_product_5`, `id_product_6`, `total_product_6`, `id_product_7`, `total_product_7`, `id_product_8`, `total_product_8`, `id_product_9`, `total_product_9`, `id_product_10`, `total_product_10`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 25, '2023-03-04', '010203', '700000', 7533, 25, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 1, '2023-03-03 10:22:18', '2023-03-03 10:22:18');
+(2, 5, '2023-03-06', 'ref-tsi-060323', 'sj-tsi-060323', 9094, 2, 7180, 5, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 1, '2023-03-05 06:27:43', '2023-03-05 06:27:43');
 
 -- --------------------------------------------------------
 
@@ -82093,7 +82112,13 @@ CREATE TABLE `shipment_details` (
 --
 
 INSERT INTO `shipment_details` (`id`, `id_shipment`, `id_authority_product`, `id_authority_product_detail`, `id_racking`, `id_racking_detail`, `id_rapid_test`, `id_rapid_test_detail`, `id_metal_detector`, `id_metal_detector_detail`, `id_plug_sample`, `id_plug_sample_detail`, `id_ultraviolet`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 1, 17, 190, NULL, NULL, 31, 334, 64, 546, 7180, 0, 1, 1, '2023-03-03 10:23:11', '2023-03-03 10:23:11');
+(2, 2, NULL, NULL, 30, 510, NULL, NULL, 70, 1076, 190, 1145, 9094, 0, 1, 1, '2023-03-05 06:29:13', '2023-03-05 06:29:13'),
+(3, 2, NULL, NULL, 30, 511, NULL, NULL, 70, 1078, 190, 1147, 9094, 0, 1, 1, '2023-03-05 06:29:19', '2023-03-05 06:29:19'),
+(4, 2, 2, 26, 29, 505, NULL, NULL, 69, 1018, 180, 1091, 8930, 0, 1, 1, '2023-03-05 06:29:26', '2023-03-05 06:29:26'),
+(5, 2, 2, 27, 29, 506, NULL, NULL, 69, 1033, 183, 1106, 8955, 0, 1, 1, '2023-03-05 06:29:34', '2023-03-05 06:29:34'),
+(6, 2, 2, 28, 29, 507, NULL, NULL, 69, 1034, 183, 1105, 8955, 0, 1, 1, '2023-03-05 06:29:41', '2023-03-05 06:29:41'),
+(7, 2, 2, 29, 29, 508, NULL, NULL, 69, 1038, 183, 1101, 8952, 0, 1, 1, '2023-03-05 06:29:49', '2023-03-05 06:29:49'),
+(8, 2, 2, 30, 29, 509, NULL, NULL, 69, 1039, 184, 1112, 8959, 0, 1, 1, '2023-03-05 06:29:55', '2023-03-05 06:29:55');
 
 -- --------------------------------------------------------
 
@@ -95401,7 +95426,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `phone`, `staff_code`, `status_sdm`, `status`, `role`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `created_by`, `updated_by`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Administrator', NULL, NULL, NULL, 1, 'SA', 'administrator@gmail.com', NULL, '$2y$10$PD477vSYwl8uwRwJGy7IkewknzDt9SSgxNGFtTY/9xT02g4UazvMG', NULL, NULL, NULL, 1, 1, 'JFlDGcYEYywsSehm0DHoZwLFt481HGDdD6YuGAEbJJBPb2cZrZuejne828zv', '2022-11-14 15:43:08', '2022-11-14 15:43:08'),
+(1, 'Administrator', NULL, NULL, NULL, 1, 'SA', 'administrator@gmail.com', NULL, '$2y$10$L135JAOJUsilrx5mcpbDGuNCz0AgvpeOhIs7DvSXg5lCRTB.WVON2', NULL, NULL, NULL, 1, 1, 'OpMK87EaglIifyof6Cji8gBd9OJP9HzTCPSKKtGC79rLd9ip4umc6iR0Frgf', '2022-11-14 15:43:08', '2023-03-04 14:02:46'),
 (2, 'Developer', NULL, NULL, NULL, 0, 'SA', 'developer@gmail.com', NULL, '$2y$10$lNoRxRPHU0IBKyEqpA31O.d2p53fL.l3wdvewRTC.yskXtOq2Nlr6', NULL, NULL, NULL, 2, 1, NULL, '2022-11-14 15:43:08', '2022-12-02 22:26:18'),
 (3, 'Programmer', NULL, NULL, NULL, 0, 'SA', 'programmer@gmail.com', NULL, '$2y$10$UkmpCJjQPyN.o/9G1.y9zemwlteNp.CExTMAmMTHA1RXw7yTiNBnq', NULL, NULL, NULL, 3, 1, NULL, '2022-11-14 15:43:08', '2022-12-02 22:26:11'),
 (4, 'User', NULL, NULL, NULL, 0, 'FIN', 'user@gmail.com', NULL, '$2y$10$W0gZf621ELKCHZhh/vUEcuT3oBQTzbkdMKYWUkDcWh6/kPATBM2VK', NULL, NULL, NULL, 4, 4, NULL, '2022-11-14 15:43:08', '2022-11-14 15:43:08'),
@@ -95817,13 +95842,13 @@ ALTER TABLE `activity_log`
 -- AUTO_INCREMENT for table `authority_products`
 --
 ALTER TABLE `authority_products`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `authority_product_details`
 --
 ALTER TABLE `authority_product_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `crackings`
@@ -95847,7 +95872,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `histories`
 --
 ALTER TABLE `histories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68272;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68306;
 
 --
 -- AUTO_INCREMENT for table `labels`
@@ -95943,13 +95968,13 @@ ALTER TABLE `production_details`
 -- AUTO_INCREMENT for table `rackings`
 --
 ALTER TABLE `rackings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `racking_details`
 --
 ALTER TABLE `racking_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=510;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=512;
 
 --
 -- AUTO_INCREMENT for table `rapid_tests`
@@ -96003,13 +96028,13 @@ ALTER TABLE `shifts`
 -- AUTO_INCREMENT for table `shipments`
 --
 ALTER TABLE `shipments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `shipment_details`
 --
 ALTER TABLE `shipment_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `sortings`
