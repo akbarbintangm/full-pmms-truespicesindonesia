@@ -61,7 +61,6 @@ Route::get('/reset', function () {
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
-    //return redirect('/dashboard');
     return redirect()
         ->back()
         ->with('info', 'Data Cache telah dibersihkan.');
@@ -104,8 +103,8 @@ Route::middleware(['auth'])->group(function () {
     /* User */
     Route::controller(UserController::class)->group(function () {
         /* Users Lists */
-        Route::get('/user', 'index')->name('user');
         Route::get('/docs', 'docs')->name('docs');
+        Route::get('/user', 'index')->name('user');
         Route::get('/user/all', 'get_all_users')->name('all-user');
         Route::get('/user/last-id', 'get_last_id_users')->name('last-id-user');
         Route::get('/user/count', 'get_count_users')->name('count-user');

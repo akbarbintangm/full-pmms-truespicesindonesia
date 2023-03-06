@@ -19,41 +19,63 @@ use Kbs1\Abbreviations\HasAbbreviation;
 
 class HomeController extends Controller
 {
+    public function role() {
+        if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP') {
+            return 'grant';
+        } elseif (Auth::user()->role == 'AP') {
+            return 'redirect';
+        } elseif (Auth::user()->role == 'KB') {
+            return 'logout';
+        }
+    }
+
     public function index()
     {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        $checkIncomingCarousel = DB::table('labels')
-            ->where('labels.created_at', '>=', Carbon::now()->today())
-            ->first();
-        $checkProductivityCarousel = DB::table('share_lines')
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
-            ->first();
-        $checkShrinkCarousel = DB::table('share_lines')
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
-            ->first();
-        $incomingCarousel = DB::table('labels')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-            ->select('labels.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung'), DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"), DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer"))
-            ->where('labels.created_at', '>=', Carbon::now()->today())
-            ->get();
-        $productivityCarousel = DB::table('share_lines')
-            ->join('labels', 'labels.id', 'share_lines.id_label')
-            ->join('productions', 'productions.id', 'share_lines.id_production')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-            ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
-            ->where('share_lines.created_at', '>=', Carbon::now()->today())
-            ->get();
-        return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel'));
+        if ($this->role() == 'grant') {
+            $initialsName = Auth::user()->name;
+            $name_array = explode(' ', trim($initialsName));
+            $firstName = $name_array[0];
+            $lastName = $name_array[count($name_array) - 1];
+            $checkIncomingCarousel = DB::table('labels')
+                ->where('labels.created_at', '>=', Carbon::now()->today())
+                ->first();
+            $checkProductivityCarousel = DB::table('share_lines')
+                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                ->first();
+            $checkShrinkCarousel = DB::table('share_lines')
+                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                ->first();
+            $incomingCarousel = DB::table('labels')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+                ->select('labels.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung'), DB::raw('(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"), DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer"))
+                ->where('labels.created_at', '>=', Carbon::now()->today())
+                ->get();
+            $productivityCarousel = DB::table('share_lines')
+                ->join('labels', 'labels.id', 'share_lines.id_label')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+                ->select('labels.label', 'share_lines.*', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', DB::raw('(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung'), DB::raw('(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual'), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"), DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject"))
+                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                ->get();
+            return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel'));
+        } elseif($this->role() == 'redirect') {
+            return redirect()
+                ->back()
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
     }
 
     public function get_all_raw_carousel(Request $request)
     {
-        if ($request->ajax()) {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
             $dataArrayCarouselRaw = [];
             $dataArrayCarouselRaw = array_fill_keys(array_keys($dataArrayCarouselRaw), 0);
             $checkRawCarouselToday = DB::table('labels')
@@ -120,16 +142,27 @@ class HomeController extends Controller
                 ]);
             }
             return json_encode($dataArrayCarouselRaw);
-        } else {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_raw(Request $request)
     {
-        if ($request->ajax()) {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
             $dateMin = date('Y-m-d 00:00:00', strtotime($request['date_min']));
             $dateMax = date('Y-m-d 23:53:00', strtotime($request['date_max']));
             $nameProduct = Str::squish($request['product']);
@@ -146,7 +179,6 @@ class HomeController extends Controller
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
-                
             } elseif ($dateMin != null || $dateMax != null || $nameProduct != null) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -158,7 +190,6 @@ class HomeController extends Controller
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
-                
             } elseif (($dateMin != null && $dateMax != null) || $nameProduct == null) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -170,7 +201,6 @@ class HomeController extends Controller
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
-                
             } elseif ($nameProduct != null || ($dateMin == null || $dateMax == null)) {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -182,7 +212,6 @@ class HomeController extends Controller
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
-                
             } else {
                 $dataHome = DB::table('labels')
                     ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -194,7 +223,6 @@ class HomeController extends Controller
                     ->groupBy('date', 'labels.id_bahan_baku')
                     ->orderBy('date', 'desc')
                     ->get();
-                
             }
             if ($dataHome) {
                 foreach ($dataHome as $key => $dataHome) {
@@ -202,7 +230,6 @@ class HomeController extends Controller
                     $dataHomeRaw['created_at'] = $dataHome->created_at;
                     $dataHomeRaw['kode_bahan_baku'] = $dataHome->kode_bahan_baku;
                     $dataHomeRaw['nama_bahan_baku'] = $dataHome->nama_bahan_baku;
-
                     $dataHomeRaw['netto'] = number_format($dataHome->last_netto, 2);
                     $dataDate = View::make('components.home.raw.date', $dataHomeRaw);
                     $dataProduct = View::make('components.home.raw.bahan-baku', $dataHomeRaw);
@@ -217,16 +244,27 @@ class HomeController extends Controller
                 }
             }
             return json_encode($dataArrayLabelRaw);
-        } else {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_finish_carousel(Request $request)
     {
-        if ($request->ajax()) {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
             $dataArrayCarouselFinish = [];
             $dataArrayCarouselFinish = array_fill_keys(array_keys($dataArrayCarouselFinish), 0);
             $checkFinishCarouselToday = DB::table('share_lines')
@@ -282,16 +320,27 @@ class HomeController extends Controller
                 ]);
             }
             return json_encode($dataArrayCarouselFinish);
-        } else {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_finish(Request $request)
     {
-        if ($request->ajax()) {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
             $dateMin = date('Y-m-d 00:00:00', strtotime($request['date_min']));
             $dateMax = date('Y-m-d 23:53:00', strtotime($request['date_max']));
             $nameProduct = Str::squish($request['product']);
@@ -378,16 +427,27 @@ class HomeController extends Controller
                 }
             }
             return json_encode($dataArrayLabelFinish);
-        } else {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_production(Request $request)
     {
-        if ($request->ajax()) {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
             $dataHome = DB::table('share_lines')
                 ->join('shifts', 'shifts.id', 'share_lines.shift')
                 ->join('productions', 'productions.id', 'share_lines.id_production')
@@ -454,468 +514,485 @@ class HomeController extends Controller
                 ->rawColumns(['label', 'bahan_baku', 'supplier', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'action'])
                 ->escapeColumns([])
                 ->make();
-        } else {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_finish_uv_home(Request $request, $id, $idp, $idl)
     {
-        if ($request->ajax()) {
-            $dataFinishUltraviolet = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
-                ->join('productions', 'productions.id', 'ultraviolets.id_production')
-                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.produk_bahan_baku', 'ultraviolets.total_berat', 'ultraviolets.ketentuan_karung', 'ultraviolets.sisa_hasil_berat', 'ultraviolets.hasil_bagi_karung', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.status', 'ultraviolets.created_at', 'users1.name as created_by')
-                ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('label_details.id_label', $idl)
-                ->where('share_lines.id', $id);
-            return Datatables::of($dataFinishUltraviolet)
-                ->addIndexColumn()
-                ->addColumn('check', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['total_berat'] = $row->total_berat;
-                    $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
-                    return view('components.home.finish.check-button', $dataFinishUltraviolet);
-                })
-                ->addColumn('label_ultraviolet', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
-                    return view('components.home.finish.label-detail', $dataFinishUltraviolet);
-                })
-                ->addColumn('sisa_hasil_berat', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['sisa_hasil_berat'] = $row->sisa_hasil_berat;
-                    return view('components.home.finish.sisa-hasil-berat', $dataFinishUltraviolet);
-                })
-                ->addColumn('status', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['status'] = $row->status;
-                    return view('components.home.finish.status', $dataFinishUltraviolet);
-                })
-                ->rawColumns(['check', 'label_ultraviolet', 'sisa_hasil_berat', 'status'])
-                ->escapeColumns([])
-                ->make();
-        } else {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $dataFinishUltraviolet = DB::table('ultraviolets')
+                    ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                    ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
+                    ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                    ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                    ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.produk_bahan_baku', 'ultraviolets.total_berat', 'ultraviolets.ketentuan_karung', 'ultraviolets.sisa_hasil_berat', 'ultraviolets.hasil_bagi_karung', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.status', 'ultraviolets.created_at', 'users1.name as created_by')
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.id_share_line', $id)
+                    ->where('ultraviolets.id_production', $idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('label_details.id_label', $idl)
+                    ->where('share_lines.id', $id);
+                return Datatables::of($dataFinishUltraviolet)
+                    ->addIndexColumn()
+                    ->addColumn('check', function ($row) {
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataFinishUltraviolet['total_berat'] = $row->total_berat;
+                        $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.home.finish.check-button', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('label_ultraviolet', function ($row) {
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
+                        return view('components.home.finish.label-detail', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('sisa_hasil_berat', function ($row) {
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataFinishUltraviolet['sisa_hasil_berat'] = $row->sisa_hasil_berat;
+                        return view('components.home.finish.sisa-hasil-berat', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('status', function ($row) {
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataFinishUltraviolet['status'] = $row->status;
+                        return view('components.home.finish.status', $dataFinishUltraviolet);
+                    })
+                    ->rawColumns(['check', 'label_ultraviolet', 'sisa_hasil_berat', 'status'])
+                    ->escapeColumns([])
+                    ->make();
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_reject_uv_home(Request $request, $id, $idp, $idl)
     {
-        if ($request->ajax()) {
-            $dataRejectUltraviolet = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
-                ->join('productions', 'productions.id', 'ultraviolets.id_production')
-                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.status', 'ultraviolets.produk_bahan_baku', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.created_at', 'users1.name as created_by')
-                ->where('ultraviolets.status_sorting', 0)
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('label_details.id_label', $idl)
-                ->where('share_lines.id', $id);
-            return Datatables::of($dataRejectUltraviolet)
-                ->addIndexColumn()
-                ->addColumn('check', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['total_berat'] = $row->total_berat;
-                    $dataRejectUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
-                    return view('components.home.reject.check-button', $dataRejectUltraviolet);
-                })
-                ->addColumn('label', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
-                    return view('components.home.reject.label-detail', $dataRejectUltraviolet);
-                })
-                ->addColumn('total_berat', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['total_berat'] = $row->total_berat;
-                    return view('components.home.reject.total-berat', $dataRejectUltraviolet);
-                })
-                ->addColumn('status', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['status'] = $row->status;
-                    return view('components.home.reject.status', $dataRejectUltraviolet);
-                })
-                ->rawColumns(['check', 'label', 'total_berat', 'status'])
-                ->escapeColumns([])
-                ->make();
-        } else {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $dataRejectUltraviolet = DB::table('ultraviolets')
+                    ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                    ->join('label_details', 'label_details.no_bagian', 'ultraviolets.no_bagian')
+                    ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                    ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                    ->select('ultraviolets.id', 'ultraviolets.no_bagian', 'ultraviolets.status', 'ultraviolets.produk_bahan_baku', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.created_at', 'users1.name as created_by')
+                    ->where('ultraviolets.status_sorting', 0)
+                    ->where('ultraviolets.id_share_line', $id)
+                    ->where('ultraviolets.id_production', $idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('label_details.id_label', $idl)
+                    ->where('share_lines.id', $id);
+                return Datatables::of($dataRejectUltraviolet)
+                    ->addIndexColumn()
+                    ->addColumn('check', function ($row) {
+                        $dataRejectUltraviolet['id'] = $row->id;
+                        $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataRejectUltraviolet['total_berat'] = $row->total_berat;
+                        $dataRejectUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.home.reject.check-button', $dataRejectUltraviolet);
+                    })
+                    ->addColumn('label', function ($row) {
+                        $dataRejectUltraviolet['id'] = $row->id;
+                        $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataRejectUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
+                        return view('components.home.reject.label-detail', $dataRejectUltraviolet);
+                    })
+                    ->addColumn('total_berat', function ($row) {
+                        $dataRejectUltraviolet['id'] = $row->id;
+                        $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataRejectUltraviolet['total_berat'] = $row->total_berat;
+                        return view('components.home.reject.total-berat', $dataRejectUltraviolet);
+                    })
+                    ->addColumn('status', function ($row) {
+                        $dataRejectUltraviolet['id'] = $row->id;
+                        $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataRejectUltraviolet['status'] = $row->status;
+                        return view('components.home.reject.status', $dataRejectUltraviolet);
+                    })
+                    ->rawColumns(['check', 'label', 'total_berat', 'status'])
+                    ->escapeColumns([])
+                    ->make();
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_shrink_production(Request $request)
     {
-        if ($request->ajax()) {
-            $dataArrayCarouselShrinkProduction = [];
-            $dataArrayCarouselShrinkProduction = array_fill_keys(array_keys($dataArrayCarouselShrinkProduction), 0);
-            $shrinkProductionCarousel = DB::table('share_lines')
-                ->join('users', 'users.id', 'share_lines.created_by')
-                ->select('share_lines.*', 'users.name')
-                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                ->get();
-            if ($shrinkProductionCarousel) {
-                foreach ($shrinkProductionCarousel as $keys => $shrinkProductionCarousel) {
-                    $labels = DB::table('labels')
-                        ->where('id', $shrinkProductionCarousel->id_label)
-                        ->select('labels.*')
-                        ->first();
-                    $production = DB::table('productions')
-                        ->where('id', $shrinkProductionCarousel->id_production)
-                        ->select('productions.*')
-                        ->first();
-                    $rawMaterials = DB::table('raw_materials')
-                        ->where('id', $labels->id_bahan_baku)
-                        ->select('raw_materials.*')
-                        ->first();
-                    $supplier = DB::table('suppliers')
-                        ->where('id', $labels->id_supplier)
-                        ->select('suppliers.*')
-                        ->first();
-                    $shift = DB::table('shifts')
-                        ->where('id', $shrinkProductionCarousel->shift)
-                        ->select('shifts.*')
-                        ->first();
-                    $supervisor = DB::table('users')
-                        ->where('id', $shrinkProductionCarousel->id_supervisor)
-                        ->select('users.*')
-                        ->first();
-                    $getDate = DB::table('share_lines')
-                        ->where('id_production', $shrinkProductionCarousel->id_production)
-                        ->where('id_label', $shrinkProductionCarousel->id_label)
-                        ->where('id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('shift', $shrinkProductionCarousel->shift)
-                        ->pluck('created_at')
-                        ->first();
-                    $sumCrackingByLabelAndShift = DB::table('crackings')
-                        ->join('productions', 'productions.id', 'crackings.id_production')
-                        ->join('labels', 'labels.id', 'crackings.id_label')
-                        ->join('shifts', 'shifts.id', 'productions.shift')
-                        ->where('crackings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('crackings.id_label', $shrinkProductionCarousel->id_label)
-                        ->where('productions.id', $shrinkProductionCarousel->id_production)
-                        //->where('productions.shift',$shrinkProductionCarousel->shift)
-                        ->where('labels.id', $shrinkProductionCarousel->id_label)
-                        ->where('crackings.created_at', '>=', Carbon::now()->today())
-                        ->pluck('crackings.berat_netto_cracking')
-                        ->sum();
-                    $sumShrinkCrackingByLabelAndShift = DB::table('crackings')
-                        ->join('productions', 'productions.id', 'crackings.id_production')
-                        ->join('labels', 'labels.id', 'crackings.id_label')
-                        ->join('shifts', 'shifts.id', 'productions.shift')
-                        ->where('crackings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('crackings.id_label', $shrinkProductionCarousel->id_label)
-                        ->where('productions.id', $shrinkProductionCarousel->id_production)
-                        //->where('productions.shift',$shrinkProductionCarousel->shift)
-                        ->where('labels.id', $shrinkProductionCarousel->id_label)
-                        ->where('crackings.created_at', '>=', Carbon::now()->today())
-                        ->pluck('crackings.susut_cracking')
-                        ->sum();
-                    $totalSumCrackingByLabelAndShift = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift;
-                    $subTotalSummaryProduct = null;
-                    $summaryProductFromCutting = DB::table('cuttings')
-                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                        //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('cuttings.status_sorting', [1])
-                        ->whereIn('cuttings.status', [1])
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('cuttings.*')
-                        ->groupBy('cuttings.produk_bahan_baku')
-                        ->get();
-                    if ($summaryProductFromCutting) {
-                        foreach ($summaryProductFromCutting as $key => $summaryProductFromCutting) {
-                            $sumTotalNettoCutting = DB::table('cuttings')
-                                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                                //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                                ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
-                                ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
-                                //->where('cuttings.no_bagian', $summaryProductFromCutting->no_bagian)
-                                ->where('cuttings.produk_bahan_baku', $summaryProductFromCutting->produk_bahan_baku)
-                                ->where('cuttings.status_sorting', 1)
-                                ->where('cuttings.status', 1)
-                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ->pluck('cuttings.berat_netto_cutting')
-                                ->sum();
-                            $calcPercentsCutting = number_format(($sumTotalNettoCutting / $totalSumCrackingByLabelAndShift) * 100, 2);
-                            $subTotalSummaryProduct += $sumTotalNettoCutting;
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $dataArrayCarouselShrinkProduction = [];
+                $dataArrayCarouselShrinkProduction = array_fill_keys(array_keys($dataArrayCarouselShrinkProduction), 0);
+                $shrinkProductionCarousel = DB::table('share_lines')
+                    ->join('users', 'users.id', 'share_lines.created_by')
+                    ->select('share_lines.*', 'users.name')
+                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                    ->get();
+                if ($shrinkProductionCarousel) {
+                    foreach ($shrinkProductionCarousel as $keys => $shrinkProductionCarousel) {
+                        $labels = DB::table('labels')
+                            ->where('id', $shrinkProductionCarousel->id_label)
+                            ->select('labels.*')
+                            ->first();
+                        $production = DB::table('productions')
+                            ->where('id', $shrinkProductionCarousel->id_production)
+                            ->select('productions.*')
+                            ->first();
+                        $rawMaterials = DB::table('raw_materials')
+                            ->where('id', $labels->id_bahan_baku)
+                            ->select('raw_materials.*')
+                            ->first();
+                        $supplier = DB::table('suppliers')
+                            ->where('id', $labels->id_supplier)
+                            ->select('suppliers.*')
+                            ->first();
+                        $shift = DB::table('shifts')
+                            ->where('id', $shrinkProductionCarousel->shift)
+                            ->select('shifts.*')
+                            ->first();
+                        $supervisor = DB::table('users')
+                            ->where('id', $shrinkProductionCarousel->id_supervisor)
+                            ->select('users.*')
+                            ->first();
+                        $getDate = DB::table('share_lines')
+                            ->where('id_production', $shrinkProductionCarousel->id_production)
+                            ->where('id_label', $shrinkProductionCarousel->id_label)
+                            ->where('id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('shift', $shrinkProductionCarousel->shift)
+                            ->pluck('created_at')
+                            ->first();
+                        $sumCrackingByLabelAndShift = DB::table('crackings')
+                            ->join('productions', 'productions.id', 'crackings.id_production')
+                            ->join('labels', 'labels.id', 'crackings.id_label')
+                            ->join('shifts', 'shifts.id', 'productions.shift')
+                            ->where('crackings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('crackings.id_label', $shrinkProductionCarousel->id_label)
+                            ->where('productions.id', $shrinkProductionCarousel->id_production)
+                            //->where('productions.shift',$shrinkProductionCarousel->shift)
+                            ->where('labels.id', $shrinkProductionCarousel->id_label)
+                            ->where('crackings.created_at', '>=', Carbon::now()->today())
+                            ->pluck('crackings.berat_netto_cracking')
+                            ->sum();
+                        $sumShrinkCrackingByLabelAndShift = DB::table('crackings')
+                            ->join('productions', 'productions.id', 'crackings.id_production')
+                            ->join('labels', 'labels.id', 'crackings.id_label')
+                            ->join('shifts', 'shifts.id', 'productions.shift')
+                            ->where('crackings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('crackings.id_label', $shrinkProductionCarousel->id_label)
+                            ->where('productions.id', $shrinkProductionCarousel->id_production)
+                            //->where('productions.shift',$shrinkProductionCarousel->shift)
+                            ->where('labels.id', $shrinkProductionCarousel->id_label)
+                            ->where('crackings.created_at', '>=', Carbon::now()->today())
+                            ->pluck('crackings.susut_cracking')
+                            ->sum();
+                        $totalSumCrackingByLabelAndShift = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift;
+                        $subTotalSummaryProduct = null;
+                        $summaryProductFromCutting = DB::table('cuttings')
+                            ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                            //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('cuttings.status_sorting', [1])
+                            ->whereIn('cuttings.status', [1])
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('cuttings.*')
+                            ->groupBy('cuttings.produk_bahan_baku')
+                            ->get();
+                        if ($summaryProductFromCutting) {
+                            foreach ($summaryProductFromCutting as $key => $summaryProductFromCutting) {
+                                $sumTotalNettoCutting = DB::table('cuttings')
+                                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                                    //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                    ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
+                                    ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
+                                    //->where('cuttings.no_bagian', $summaryProductFromCutting->no_bagian)
+                                    ->where('cuttings.produk_bahan_baku', $summaryProductFromCutting->produk_bahan_baku)
+                                    ->where('cuttings.status_sorting', 1)
+                                    ->where('cuttings.status', 1)
+                                    ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                    ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                    ->pluck('cuttings.berat_netto_cutting')
+                                    ->sum();
+                                $calcPercentsCutting = number_format(($sumTotalNettoCutting / $totalSumCrackingByLabelAndShift) * 100, 2);
+                                $subTotalSummaryProduct += $sumTotalNettoCutting;
+                            }
                         }
-                    }
-                    $summaryProductFromUltraviolet = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('ultraviolets.status_sorting', [1])
-                        //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('ultraviolets.*')
-                        ->groupBy('ultraviolets.produk_bahan_baku')
-                        ->get();
-                    if ($summaryProductFromUltraviolet) {
-                        foreach ($summaryProductFromUltraviolet as $key => $summaryProductFromUltraviolet) {
-                            $sumTotalNettoUltraviolet = DB::table('ultraviolets')
-                                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                                //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                                ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                                ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                                //->where('ultraviolets.no_bagian', $summaryProductFromUltraviolet->no_bagian)
-                                ->where('ultraviolets.produk_bahan_baku', $summaryProductFromUltraviolet->produk_bahan_baku)
-                                ->where('ultraviolets.status_sorting', 1)
-                                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
-                                ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
-                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ->pluck('ultraviolets.berat_netto_ultraviolet')
-                                ->sum();
-                            $calcPercentsUltraviolet = number_format(($sumTotalNettoUltraviolet / $totalSumCrackingByLabelAndShift) * 100, 2);
-                            $subTotalSummaryProduct += $sumTotalNettoUltraviolet;
+                        $summaryProductFromUltraviolet = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('ultraviolets.status_sorting', [1])
+                            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('ultraviolets.*')
+                            ->groupBy('ultraviolets.produk_bahan_baku')
+                            ->get();
+                        if ($summaryProductFromUltraviolet) {
+                            foreach ($summaryProductFromUltraviolet as $key => $summaryProductFromUltraviolet) {
+                                $sumTotalNettoUltraviolet = DB::table('ultraviolets')
+                                    ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                                    //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                    ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                                    ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                                    //->where('ultraviolets.no_bagian', $summaryProductFromUltraviolet->no_bagian)
+                                    ->where('ultraviolets.produk_bahan_baku', $summaryProductFromUltraviolet->produk_bahan_baku)
+                                    ->where('ultraviolets.status_sorting', 1)
+                                    //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                                    ->whereNotIn('ultraviolets.status_ultraviolet', [96, 97, 98, 99])
+                                    ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                    ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                    ->pluck('ultraviolets.berat_netto_ultraviolet')
+                                    ->sum();
+                                $calcPercentsUltraviolet = number_format(($sumTotalNettoUltraviolet / $totalSumCrackingByLabelAndShift) * 100, 2);
+                                $subTotalSummaryProduct += $sumTotalNettoUltraviolet;
+                            }
                         }
-                    }
-                    $summaryProductFromSortingShell = DB::table('sortings')
-                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                        //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('sortings.status_sorting', [1])
-                        ->where('sortings.status', 0)
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('sortings.*')
-                        ->groupBy('sortings.produk_bahan_baku')
-                        ->get();
-                    if ($summaryProductFromSortingShell) {
-                        foreach ($summaryProductFromSortingShell as $key => $summaryProductFromSortingShell) {
-                            $sumTotalNettoSortingShell = DB::table('sortings')
-                                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                                //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                                ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
-                                ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
-                                //->where('sortings.no_bagian', $summaryProductFromSortingShell->no_bagian)
-                                //->where('sortings.no_urut', $summaryProductFromSortingShell->no_urut)
-                                ->where('sortings.produk_bahan_baku', $summaryProductFromSortingShell->produk_bahan_baku)
-                                ->where('sortings.status_sorting', 1)
-                                ->where('sortings.status', 0)
-                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ->pluck('sortings.berat_netto_sorting')
-                                ->sum();
-                            $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
-                            $subTotalSummaryProduct += $sumTotalNettoSortingShell;
-                        }
-                    }
-                    $summaryProductFromUltravioletShell = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('ultraviolets.status_sorting', [1])
-                        ->where('ultraviolets.status', 95)
-                        ->where('ultraviolets.status_ultraviolet', 95)
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('ultraviolets.*')
-                        ->groupBy('ultraviolets.produk_bahan_baku')
-                        ->get();
-                    if ($summaryProductFromUltravioletShell) {
-                        foreach ($summaryProductFromUltravioletShell as $key => $summaryProductFromUltravioletShell) {
-                            $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
-                                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                                //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                                ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                                ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                                //->where('ultraviolets.no_bagian', $summaryProductFromUltravioletShell->no_bagian)
-                                ->where('ultraviolets.produk_bahan_baku', $summaryProductFromUltravioletShell->produk_bahan_baku)
-                                ->where('ultraviolets.status_sorting', 1)
-                                ->where('ultraviolets.status_ultraviolet', 95)
-                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ->pluck('ultraviolets.berat_netto_ultraviolet')
-                                ->sum();
-                            $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
-                            $subTotalSummaryProduct += $sumTotalNettoUltravioletShell;
-                        }
-                    }
-                    $summaryProductFromCuttingDust = DB::table('cuttings')
-                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                        //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('cuttings.status_sorting', [0])
-                        ->where('cuttings.status', 5)
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('cuttings.*')
-                        ->groupBy('cuttings.produk_bahan_baku')
-                        ->get();
-                    if ($summaryProductFromCuttingDust) {
-                        foreach ($summaryProductFromCuttingDust as $key => $summaryProductFromCuttingDust) {
-                            $sumTotalNettoSortingShell = DB::table('cuttings')
-                                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                                //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                                ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
-                                ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
-                                //->where('cuttings.no_bagian', $summaryProductFromCuttingDust->no_bagian)
-                                //->where('cuttings.no_urut', $summaryProductFromCuttingDust->no_urut)
-                                ->where('cuttings.produk_bahan_baku', $summaryProductFromCuttingDust->produk_bahan_baku)
-                                ->where('cuttings.status_sorting', 0)
-                                ->where('cuttings.status', 5)
-                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ->pluck('cuttings.berat_netto_cutting')
-                                ->sum();
-                            $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
-                            $subTotalSummaryProduct += $sumTotalNettoSortingShell;
-                        }
-                    }
-                    $subTotalPercentsSummaryProduct = number_format(($subTotalSummaryProduct / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    $summaryByProductFromCuttingReject = DB::table('cuttings')
-                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                        //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('cuttings.status_sorting', [0])
-                        //->whereNotIn('cuttings.status',[92,93,94,95,96,97,98,99])
-                        ->whereIn('cuttings.status', [6])
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->pluck('cuttings.berat_netto_cutting')
-                        ->sum();
-                    $summaryByProductFromUltravioletReject = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('ultraviolets.status_sorting', [0])
-                        //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [/* 95, */ 96, 97, 98, 99])
-                        ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->pluck('ultraviolets.berat_netto_ultraviolet')
-                        ->sum();
-                    if ($summaryByProductFromUltravioletReject) {
-                        $nettoSummaryByProduct = $summaryByProductFromUltravioletReject;
-                        $calcPercentsSummaryByProduct = number_format(($summaryByProductFromUltravioletReject / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    } else {
-                        $nettoSummaryByProduct = $summaryByProductFromCuttingReject;
-                        $calcPercentsSummaryByProduct = number_format(($summaryByProductFromCuttingReject / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    }
-                    $summaryByProductFromSorting = DB::table('sortings')
-                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                        //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('sortings.status_sorting', [0])
-                        ->where('sortings.status', 0)
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        // ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('sortings.*')
-                        ->groupBy('sortings.produk_bahan_baku')
-                        ->get();
-                    $sumSummaryByProductFromSorting = DB::table('sortings')
-                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                        //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
-                        ->whereIn('sortings.status_sorting', [0])
-                        ->where('sortings.status', 0)
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->sum();
-                    foreach ($summaryByProductFromSorting as $key => $summaryByProductFromSorting) {
-                        $sumTotalNettoSorting = DB::table('sortings')
+                        $summaryProductFromSortingShell = DB::table('sortings')
                             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                             //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
                             ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
                             ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
-                            //->where('sortings.no_bagian', $summaryByProductFromSorting->no_bagian)
-                            //->where('sortings.no_urut', $summaryByProductFromSorting->no_urut)
-                            ->where('sortings.produk_bahan_baku', $summaryByProductFromSorting->produk_bahan_baku)
-                            ->where('sortings.status_sorting', 0)
+                            ->whereIn('sortings.status_sorting', [1])
+                            ->where('sortings.status', 0)
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('sortings.*')
+                            ->groupBy('sortings.produk_bahan_baku')
+                            ->get();
+                        if ($summaryProductFromSortingShell) {
+                            foreach ($summaryProductFromSortingShell as $key => $summaryProductFromSortingShell) {
+                                $sumTotalNettoSortingShell = DB::table('sortings')
+                                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                                    //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                    ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
+                                    ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
+                                    //->where('sortings.no_bagian', $summaryProductFromSortingShell->no_bagian)
+                                    //->where('sortings.no_urut', $summaryProductFromSortingShell->no_urut)
+                                    ->where('sortings.produk_bahan_baku', $summaryProductFromSortingShell->produk_bahan_baku)
+                                    ->where('sortings.status_sorting', 1)
+                                    ->where('sortings.status', 0)
+                                    ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                    ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                    ->pluck('sortings.berat_netto_sorting')
+                                    ->sum();
+                                $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
+                                $subTotalSummaryProduct += $sumTotalNettoSortingShell;
+                            }
+                        }
+                        $summaryProductFromUltravioletShell = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('ultraviolets.status_sorting', [1])
+                            ->where('ultraviolets.status', 95)
+                            ->where('ultraviolets.status_ultraviolet', 95)
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('ultraviolets.*')
+                            ->groupBy('ultraviolets.produk_bahan_baku')
+                            ->get();
+                        if ($summaryProductFromUltravioletShell) {
+                            foreach ($summaryProductFromUltravioletShell as $key => $summaryProductFromUltravioletShell) {
+                                $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
+                                    ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                                    //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                    ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                                    ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                                    //->where('ultraviolets.no_bagian', $summaryProductFromUltravioletShell->no_bagian)
+                                    ->where('ultraviolets.produk_bahan_baku', $summaryProductFromUltravioletShell->produk_bahan_baku)
+                                    ->where('ultraviolets.status_sorting', 1)
+                                    ->where('ultraviolets.status_ultraviolet', 95)
+                                    ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                    ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                    ->pluck('ultraviolets.berat_netto_ultraviolet')
+                                    ->sum();
+                                $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
+                                $subTotalSummaryProduct += $sumTotalNettoUltravioletShell;
+                            }
+                        }
+                        $summaryProductFromCuttingDust = DB::table('cuttings')
+                            ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                            //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('cuttings.status_sorting', [0])
+                            ->where('cuttings.status', 5)
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('cuttings.*')
+                            ->groupBy('cuttings.produk_bahan_baku')
+                            ->get();
+                        if ($summaryProductFromCuttingDust) {
+                            foreach ($summaryProductFromCuttingDust as $key => $summaryProductFromCuttingDust) {
+                                $sumTotalNettoSortingShell = DB::table('cuttings')
+                                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                                    //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                    ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
+                                    ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
+                                    //->where('cuttings.no_bagian', $summaryProductFromCuttingDust->no_bagian)
+                                    //->where('cuttings.no_urut', $summaryProductFromCuttingDust->no_urut)
+                                    ->where('cuttings.produk_bahan_baku', $summaryProductFromCuttingDust->produk_bahan_baku)
+                                    ->where('cuttings.status_sorting', 0)
+                                    ->where('cuttings.status', 5)
+                                    ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                    ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                    ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                    ->pluck('cuttings.berat_netto_cutting')
+                                    ->sum();
+                                $calcPercentsSortingShell = number_format(($sumTotalNettoSortingShell / $totalSumCrackingByLabelAndShift) * 100, 2);
+                                $subTotalSummaryProduct += $sumTotalNettoSortingShell;
+                            }
+                        }
+                        $subTotalPercentsSummaryProduct = number_format(($subTotalSummaryProduct / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        $summaryByProductFromCuttingReject = DB::table('cuttings')
+                            ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                            //->where('cuttings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('cuttings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('cuttings.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('cuttings.status_sorting', [0])
+                            //->whereNotIn('cuttings.status',[92,93,94,95,96,97,98,99])
+                            ->whereIn('cuttings.status', [6])
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->pluck('cuttings.berat_netto_cutting')
+                            ->sum();
+                        $summaryByProductFromUltravioletReject = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('ultraviolets.status_sorting', [0])
+                            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [/* 95, */ 96, 97, 98, 99])
+                            ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->pluck('ultraviolets.berat_netto_ultraviolet')
+                            ->sum();
+                        if ($summaryByProductFromUltravioletReject) {
+                            $nettoSummaryByProduct = $summaryByProductFromUltravioletReject;
+                            $calcPercentsSummaryByProduct = number_format(($summaryByProductFromUltravioletReject / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        } else {
+                            $nettoSummaryByProduct = $summaryByProductFromCuttingReject;
+                            $calcPercentsSummaryByProduct = number_format(($summaryByProductFromCuttingReject / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        }
+                        $summaryByProductFromSorting = DB::table('sortings')
+                            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                            //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('sortings.status_sorting', [0])
+                            ->where('sortings.status', 0)
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            // ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('sortings.*')
+                            ->groupBy('sortings.produk_bahan_baku')
+                            ->get();
+                        $sumSummaryByProductFromSorting = DB::table('sortings')
+                            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                            //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
+                            ->whereIn('sortings.status_sorting', [0])
                             ->where('sortings.status', 0)
                             ->where('share_lines.shift', $shrinkProductionCarousel->shift)
                             ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
                             ->where('share_lines.created_at', '>=', Carbon::now()->today())
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
-                        $calcPercentsSorting = number_format(($sumTotalNettoSorting / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    }
-                    $summaryByProductFromUltravioletShell = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                        ->where('ultraviolets.status_sorting', 0)
-                        ->where('ultraviolets.status_ultraviolet', 95)
-                        ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->select('ultraviolets.*')
-                        ->groupBy('ultraviolets.produk_bahan_baku')
-                        ->get();
-                    $sumSummaryByProductFromUltravioletShell = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
-                        ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
-                        ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                        ->where('ultraviolets.status_sorting', 0)
-                        ->where('ultraviolets.status_ultraviolet', 95)
-                        ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
-                        ->where('share_lines.shift', $shrinkProductionCarousel->shift)
-                        ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
-                        ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                        ->pluck('ultraviolets.berat_netto_ultraviolet')
-                        ->sum();
-                    foreach ($summaryByProductFromUltravioletShell as $key => $summaryByProductFromUltravioletShell) {
-                        $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
+                        foreach ($summaryByProductFromSorting as $key => $summaryByProductFromSorting) {
+                            $sumTotalNettoSorting = DB::table('sortings')
+                                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                                //->where('sortings.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                ->where('sortings.id_production', $shrinkProductionCarousel->id_production)
+                                ->where('sortings.id_label', $shrinkProductionCarousel->id_label)
+                                //->where('sortings.no_bagian', $summaryByProductFromSorting->no_bagian)
+                                //->where('sortings.no_urut', $summaryByProductFromSorting->no_urut)
+                                ->where('sortings.produk_bahan_baku', $summaryByProductFromSorting->produk_bahan_baku)
+                                ->where('sortings.status_sorting', 0)
+                                ->where('sortings.status', 0)
+                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->sum();
+                            $calcPercentsSorting = number_format(($sumTotalNettoSorting / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        }
+                        $summaryByProductFromUltravioletShell = DB::table('ultraviolets')
                             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                             //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
                             ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
                             ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
-                            //->where('ultraviolets.no_bagian', $summaryByProductFromUltravioletShell->no_bagian)
-                            ->where('ultraviolets.produk_bahan_baku', $summaryByProductFromUltravioletShell->produk_bahan_baku)
+                            ->where('ultraviolets.status_sorting', 0)
+                            ->where('ultraviolets.status_ultraviolet', 95)
+                            ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
+                            ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                            ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                            ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                            ->select('ultraviolets.*')
+                            ->groupBy('ultraviolets.produk_bahan_baku')
+                            ->get();
+                        $sumSummaryByProductFromUltravioletShell = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                            ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                            ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.status_ultraviolet', 95)
                             ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
@@ -924,53 +1001,79 @@ class HomeController extends Controller
                             ->where('share_lines.created_at', '>=', Carbon::now()->today())
                             ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->sum();
-                        $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        foreach ($summaryByProductFromUltravioletShell as $key => $summaryByProductFromUltravioletShell) {
+                            $sumTotalNettoUltravioletShell = DB::table('ultraviolets')
+                                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                                //->where('ultraviolets.id_share_line', $shrinkProductionCarousel->id_share_line)
+                                ->where('ultraviolets.id_production', $shrinkProductionCarousel->id_production)
+                                ->where('ultraviolets.id_label', $shrinkProductionCarousel->id_label)
+                                //->where('ultraviolets.no_bagian', $summaryByProductFromUltravioletShell->no_bagian)
+                                ->where('ultraviolets.produk_bahan_baku', $summaryByProductFromUltravioletShell->produk_bahan_baku)
+                                ->where('ultraviolets.status_sorting', 0)
+                                ->where('ultraviolets.status_ultraviolet', 95)
+                                ->whereNot('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
+                                ->where('share_lines.shift', $shrinkProductionCarousel->shift)
+                                ->where('share_lines.id_supervisor', $shrinkProductionCarousel->id_supervisor)
+                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                                ->sum();
+                            $calcPercentsUltravioletShell = number_format(($sumTotalNettoUltravioletShell / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        }
+                        $subTotalSummaryByProduct = $summaryByProductFromUltravioletReject + $sumSummaryByProductFromSorting + $sumSummaryByProductFromUltravioletShell;
+                        $subTotalPercentsSummaryByProduct = number_format(($subTotalSummaryByProduct / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        $getSummaryShrinkAll = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift - $subTotalSummaryProduct - $subTotalSummaryByProduct;
+                        $subTotalPercentsSummaryShrinkAll = number_format(($getSummaryShrinkAll / $totalSumCrackingByLabelAndShift) * 100, 2);
+                        if ($subTotalPercentsSummaryShrinkAll >= 1.0) {
+                            array_push($dataArrayCarouselShrinkProduction, [
+                                'count' => $keys + 1,
+                                'index' => $keys + 1,
+                                'code_raw' => $labels->label,
+                                'name_raw' => $rawMaterials->nama_bahan_baku,
+                                'created_by' => $shrinkProductionCarousel->name,
+                                'shift' => $shift->shift,
+                                'created_at' => $getDate,
+                                'percent' => $subTotalPercentsSummaryShrinkAll,
+                                'id_label' => $shrinkProductionCarousel->id_label,
+                                'id_production' => $shrinkProductionCarousel->id_production,
+                                'id_shift' => $shrinkProductionCarousel->shift,
+                                'id_supervisor' => $shrinkProductionCarousel->id_supervisor,
+                                'code' => 1,
+                            ]);
+                        }
                     }
-                    $subTotalSummaryByProduct = $summaryByProductFromUltravioletReject + $sumSummaryByProductFromSorting + $sumSummaryByProductFromUltravioletShell;
-                    $subTotalPercentsSummaryByProduct = number_format(($subTotalSummaryByProduct / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    $getSummaryShrinkAll = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift - $subTotalSummaryProduct - $subTotalSummaryByProduct;
-                    $subTotalPercentsSummaryShrinkAll = number_format(($getSummaryShrinkAll / $totalSumCrackingByLabelAndShift) * 100, 2);
-                    if ($subTotalPercentsSummaryShrinkAll >= 1.0) {
-                        array_push($dataArrayCarouselShrinkProduction, [
-                            'count' => $keys + 1,
-                            'index' => $keys + 1,
-                            'code_raw' => $labels->label,
-                            'name_raw' => $rawMaterials->nama_bahan_baku,
-                            'created_by' => $shrinkProductionCarousel->name,
-                            'shift' => $shift->shift,
-                            'created_at' => $getDate,
-                            'percent' => $subTotalPercentsSummaryShrinkAll,
-                            'id_label' => $shrinkProductionCarousel->id_label,
-                            'id_production' => $shrinkProductionCarousel->id_production,
-                            'id_shift' => $shrinkProductionCarousel->shift,
-                            'id_supervisor' => $shrinkProductionCarousel->id_supervisor,
-                            'code' => 1,
-                        ]);
-                    }
+                } else {
+                    array_push($dataArrayCarouselShrinkProduction, [
+                        'code' => null,
+                        'count' => null,
+                        'index' => null,
+                        'code_raw' => null,
+                        'name_raw' => null,
+                        'created_by' => null,
+                        'shift' => null,
+                        'created_at' => null,
+                        'percent' => null,
+                        'id_label' => null,
+                        'id_production' => null,
+                        'id_shift' => null,
+                        'id_supervisor' => null,
+                        'code' => 0,
+                    ]);
                 }
+                return json_encode($dataArrayCarouselShrinkProduction);
             } else {
-                array_push($dataArrayCarouselShrinkProduction, [
-                    'code' => null,
-                    'count' => null,
-                    'index' => null,
-                    'code_raw' => null,
-                    'name_raw' => null,
-                    'created_by' => null,
-                    'shift' => null,
-                    'created_at' => null,
-                    'percent' => null,
-                    'id_label' => null,
-                    'id_production' => null,
-                    'id_shift' => null,
-                    'id_supervisor' => null,
-                    'code' => 0,
-                ]);
-            }
-            return json_encode($dataArrayCarouselShrinkProduction);
-        } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            } 
+        } elseif($this->role() == 'redirect') {
             return redirect()
                 ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 }
