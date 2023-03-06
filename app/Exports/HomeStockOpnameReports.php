@@ -63,7 +63,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->count();
         // Formula Raw Material
         for ($c = 8; $c <= $dataIncoming + 7; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'C' . $c . '-' . 'D' . $c . '-' . 'E' . $c . '-' . 'F' . $c . '');
+            $sheet->setCellValue('N' . $c, '=C' . $c . '+' . 'D' . $c . '-' . 'E' . $c .'');
         }
         $sheet->setCellValue('B' . $dataIncoming + 8, '=SUM(B8:B' . $dataIncoming + 7 . ')');
         $sheet->setCellValue('C' . $dataIncoming + 8, '=SUM(C8:C' . $dataIncoming + 7 . ')');
