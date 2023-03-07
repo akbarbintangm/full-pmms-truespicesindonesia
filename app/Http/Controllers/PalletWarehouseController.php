@@ -18,120 +18,175 @@ use Kbs1\Abbreviations\HasAbbreviation;
 
 class PalletWarehouseController extends Controller
 {
+    public function role()
+    {
+        if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP') {
+            return 'grant';
+        } elseif (Auth::user()->role == 'AP') {
+            return 'redirect';
+        } elseif (Auth::user()->role == 'KB' || Auth::user()->role == '' || Auth::user()->role == ' ' || Auth::user()->role == null) {
+            return 'logout';
+        }
+    }
+
     public function get_count_pallet_warehouse(Request $request)
     {
-        if ($request->ajax()) {
-            $countTotalRack = DB::table('pallet_warehouses')->count();
-            if ($countTotalRack) {
-                return json_encode(['code' => 1, 'count' => $countTotalRack]);
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $countTotalRack = DB::table('pallet_warehouses')->count();
+                if ($countTotalRack) {
+                    return json_encode(['code' => 1, 'count' => $countTotalRack]);
+                } else {
+                    return json_encode(['code' => 0, 'count' => '0']);
+                }
             } else {
-                return json_encode(['code' => 0, 'count' => '0']);
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
             }
-        } else {
+        } elseif ($this->role() == 'redirect') {
             return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->route('transfer-produksi')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function get_all_pallet_warehouse(Request $request)
     {
-        if ($request->ajax()) {
-            $dataRack = DB::table('pallet_warehouses')
-                ->join('users as users1', 'users1.id', 'pallet_warehouses.created_by')
-                ->select('pallet_warehouses.id', 'pallet_warehouses.pallet_code', 'pallet_warehouses.pallet_content', 'pallet_warehouses.created_at', 'users1.name as created_by');
-            return Datatables::of($dataRack)
-                ->addIndexColumn()
-                ->addColumn('pallet_code', function ($row) {
-                    $dataRack['pallet_code'] = $row->pallet_code;
-                    return view('components.master.rack.code', $dataRack);
-                })
-                ->addColumn('keterangan', function ($row) {
-                    $dataRack['created_by'] = $row->created_by;
-                    $dataRack['created_at'] = $row->created_at;
-                    return view('components.master.rack.date', $dataRack);
-                })
-                ->addColumn('action', function ($row) {
-                    $dataRack['id'] = $row->id;
-                    $dataRack['pallet_code'] = $row->pallet_code;
-                    $dataRack['pallet_content'] = $row->pallet_content;
-                    return view('components.master.rack.button-action', $dataRack);
-                })
-                ->rawColumns(['pallet_code', 'keterangan', 'action'])
-                ->escapeColumns([])
-                ->make();
-        } else {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $dataRack = DB::table('pallet_warehouses')
+                    ->join('users as users1', 'users1.id', 'pallet_warehouses.created_by')
+                    ->select('pallet_warehouses.id', 'pallet_warehouses.pallet_code', 'pallet_warehouses.pallet_content', 'pallet_warehouses.created_at', 'users1.name as created_by');
+                return Datatables::of($dataRack)
+                    ->addIndexColumn()
+                    ->addColumn('pallet_code', function ($row) {
+                        $dataRack['pallet_code'] = $row->pallet_code;
+                        return view('components.master.rack.code', $dataRack);
+                    })
+                    ->addColumn('keterangan', function ($row) {
+                        $dataRack['created_by'] = $row->created_by;
+                        $dataRack['created_at'] = $row->created_at;
+                        return view('components.master.rack.date', $dataRack);
+                    })
+                    ->addColumn('action', function ($row) {
+                        $dataRack['id'] = $row->id;
+                        $dataRack['pallet_code'] = $row->pallet_code;
+                        $dataRack['pallet_content'] = $row->pallet_content;
+                        return view('components.master.rack.button-action', $dataRack);
+                    })
+                    ->rawColumns(['pallet_code', 'keterangan', 'action'])
+                    ->escapeColumns([])
+                    ->make();
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
             return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->route('transfer-produksi')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function create(Request $request)
     {
-        if ($request->ajax()) {
-            $lastID = DB::table('pallet_warehouses')
-                ->latest('id')
-                ->pluck('pallet_code')
-                ->first();
-            $palletNumber = Str::upper(Str::squish($request['pallet_code']));
-            $palletNumberBarcode = str_replace('-', '', $palletNumber);
-            if ($palletNumber != null) {
-                $checkData = DB::table('pallet_warehouses')
-                    ->where('pallet_code', $palletNumber)
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $lastID = DB::table('pallet_warehouses')
+                    ->latest('id')
+                    ->pluck('pallet_code')
                     ->first();
-                if (!$checkData) {
-                    $addRack = DB::table('pallet_warehouses')->insert([
-                        'pallet_code' => $palletNumber,
-                        'pallet_code_barcode' => $palletNumberBarcode,
-                        'pallet_content' => 0,
-                        'status' => 1,
-                        'status_sample' => 1,
-                        'status_metal_detector' => 1,
-                        'status_rapid_test' => 1,
-                        'status_racking' => 1,
-                        'status_authority_product' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    DB::table('histories')->insert([
-                        'name_history' => 'Add Rack Warehouse',
-                        'content_history' => 'Tambah Rack pada ' . $palletNumber,
-                        'alert_history' => 'success',
-                        'action_history' => 'plus',
-                        'status' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    if ($addRack) {
-                        return json_encode(['code' => 1, 'message' => 'Tambah Rack di ' . $palletNumber . ' berhasil']);
+                $palletNumber = Str::upper(Str::squish($request['pallet_code']));
+                $palletNumberBarcode = str_replace('-', '', $palletNumber);
+                if ($palletNumber != null) {
+                    $checkData = DB::table('pallet_warehouses')
+                        ->where('pallet_code', $palletNumber)
+                        ->first();
+                    if (!$checkData) {
+                        $addRack = DB::table('pallet_warehouses')->insert([
+                            'pallet_code' => $palletNumber,
+                            'pallet_code_barcode' => $palletNumberBarcode,
+                            'pallet_content' => 0,
+                            'status' => 1,
+                            'status_sample' => 1,
+                            'status_metal_detector' => 1,
+                            'status_rapid_test' => 1,
+                            'status_racking' => 1,
+                            'status_authority_product' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        DB::table('histories')->insert([
+                            'name_history' => 'Add Rack Warehouse',
+                            'content_history' => 'Tambah Rack pada ' . $palletNumber,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        if ($addRack) {
+                            return json_encode(['code' => 1, 'message' => 'Tambah Rack di ' . $palletNumber . ' berhasil']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                        }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code' => 2, 'message' => 'Data Rack ' . $palletNumber . ' sudah ada di Database.']);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Data Rack ' . $palletNumber . ' sudah ada di Database.']);
+                    return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                 }
             } else {
-                return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
             }
-        } else {
+        } elseif ($this->role() == 'redirect') {
             return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->route('transfer-produksi')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
     public function update(Request $request, $id)
     {
-        if ($request->ajax()) {
-        } else {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
             return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->route('transfer-produksi')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 
@@ -161,58 +216,69 @@ class PalletWarehouseController extends Controller
 
     public function destroy(Request $request, $id)
     {
-        if ($request->ajax()) {
-            $pluckDataCode = DB::table('pallet_warehouses')
-                ->where('id', $id)
-                ->pluck('pallet_code')
-                ->first();
-            $pluckDataID = DB::table('pallet_warehouses')
-                ->where('id', $id)
-                ->pluck('id')
-                ->first();
-            $checkDataMetalDetector = DB::table('metal_detectors')
-                ->where('id_pallet_production', $id)
-                ->select('*')
-                ->first();
-            $checkDataRapidTest = DB::table('rapid_tests')
-                ->where('id_pallet_production', $id)
-                ->select('*')
-                ->first();
-            $checkDataRacking = DB::table('rackings')
-                ->where('id_pallet_production', $id)
-                ->select('*')
-                ->first();
-            $checkDataAuthrorityProduct = DB::table('authority_products')
-                ->where('id_pallet_production', $id)
-                ->select('*')
-                ->first();
-            if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
-                $deleteRack = DB::table('pallet_warehouses')
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $pluckDataCode = DB::table('pallet_warehouses')
                     ->where('id', $id)
-                    ->delete();
-                DB::table('histories')->insert([
-                    'name_history' => 'Delete Rack Warehouse',
-                    'content_history' => 'Hapus Rack ' . $pluckDataCode,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now(),
-                ]);
-                if ($deleteRack) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Rack ' . $pluckDataCode . ' berhasil']);
+                    ->pluck('pallet_code')
+                    ->first();
+                $pluckDataID = DB::table('pallet_warehouses')
+                    ->where('id', $id)
+                    ->pluck('id')
+                    ->first();
+                $checkDataMetalDetector = DB::table('metal_detectors')
+                    ->where('id_pallet_production', $id)
+                    ->select('*')
+                    ->first();
+                $checkDataRapidTest = DB::table('rapid_tests')
+                    ->where('id_pallet_production', $id)
+                    ->select('*')
+                    ->first();
+                $checkDataRacking = DB::table('rackings')
+                    ->where('id_pallet_production', $id)
+                    ->select('*')
+                    ->first();
+                $checkDataAuthrorityProduct = DB::table('authority_products')
+                    ->where('id_pallet_production', $id)
+                    ->select('*')
+                    ->first();
+                if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
+                    $deleteRack = DB::table('pallet_warehouses')
+                        ->where('id', $id)
+                        ->delete();
+                    DB::table('histories')->insert([
+                        'name_history' => 'Delete Rack Warehouse',
+                        'content_history' => 'Hapus Rack ' . $pluckDataCode,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                    if ($deleteRack) {
+                        return json_encode(['code' => 1, 'message' => 'Hapus Rack ' . $pluckDataCode . ' berhasil']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Rack ' . $pluckDataCode . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Rack ' . $pluckDataCode . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code' => 2, 'message' => 'Data Rack ' . $pluckDataCode . ' sedang digunakan di Data Lain.']);
                 }
             } else {
-                return json_encode(['code' => 2, 'message' => 'Data Rack ' . $pluckDataCode . ' sedang digunakan di Data Lain.']);
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
             }
-        } else {
+        } elseif ($this->role() == 'redirect') {
             return redirect()
-                ->back()
-                ->with('danger', 'Akses tidak diijinkan!');
+                ->route('transfer-produksi')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
+        } else {
+            Auth::Logout();
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
 }
