@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class LabelController extends Controller
 {
@@ -36,6 +29,7 @@ class LabelController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('label/label-print', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -43,6 +37,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -62,6 +57,7 @@ class LabelController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('productions')
@@ -72,6 +68,7 @@ class LabelController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -84,6 +81,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -113,6 +111,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -131,8 +130,9 @@ class LabelController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku . ' - ' . $tag->nama_bahan_baku];
+                        $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku.' - '.$tag->nama_bahan_baku];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('raw_materials')
@@ -143,8 +143,9 @@ class LabelController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku . ' - ' . $tag->nama_bahan_baku];
+                    $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku.' - '.$tag->nama_bahan_baku];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -157,6 +158,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -175,8 +177,9 @@ class LabelController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier . ' - ' . $tag->nama_supplier];
+                        $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier.' - '.$tag->nama_supplier];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('suppliers')
@@ -187,8 +190,9 @@ class LabelController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier . ' - ' . $tag->nama_supplier];
+                    $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier.' - '.$tag->nama_supplier];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -201,6 +205,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -217,19 +222,23 @@ class LabelController extends Controller
                     ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
                     ->select('labels.id', 'labels.label', 'labels.label_barcode', 'labels.berat_estimasi', 'labels.no_po', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', 'labels.created_at', 'users1.name as created_by')
                     ->where('labels.status', 1);
+
                 return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataLabel['label'] = $row->label;
+
                         return view('components.label.label', $dataLabel);
                     })
                     ->addColumn('berat_estimasi', function ($row) {
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+
                         return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataLabel['created_by'] = $row->created_by;
                         $dataLabel['created_at'] = $row->created_at;
+
                         return view('components.label.date', $dataLabel);
                     })
                     ->addColumn('action', function ($row) {
@@ -242,6 +251,7 @@ class LabelController extends Controller
                         $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataLabel['nama_supplier'] = $row->nama_supplier;
                         $dataLabel['kode_supplier'] = $row->kode_supplier;
+
                         return view('components.label.button-action', $dataLabel);
                     })
                     ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
@@ -258,6 +268,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -275,19 +286,23 @@ class LabelController extends Controller
                     ->select('labels.id', 'labels.label', 'labels.label_barcode', 'labels.berat_estimasi', 'labels.no_po', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', 'labels.created_at', 'users1.name as created_by')
                     ->where('labels.status', 1)
                     ->where('labels.created_at', '>=', Carbon::now()->today());
+
                 return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataLabel['label'] = $row->label;
+
                         return view('components.label.label', $dataLabel);
                     })
                     ->addColumn('berat_estimasi', function ($row) {
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+
                         return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataLabel['created_by'] = $row->created_by;
                         $dataLabel['created_at'] = $row->created_at;
+
                         return view('components.label.date', $dataLabel);
                     })
                     ->addColumn('action', function ($row) {
@@ -300,6 +315,7 @@ class LabelController extends Controller
                         $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataLabel['nama_supplier'] = $row->nama_supplier;
                         $dataLabel['kode_supplier'] = $row->kode_supplier;
+
                         return view('components.label.button-action', $dataLabel);
                     })
                     ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
@@ -316,6 +332,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -333,19 +350,23 @@ class LabelController extends Controller
                     ->select('labels.id', 'labels.label', 'labels.label_barcode', 'labels.berat_estimasi', 'labels.no_po', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', 'labels.created_at', 'users1.name as created_by')
                     ->where('labels.status', 1)
                     ->whereBetween('labels.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+
                 return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataLabel['label'] = $row->label;
+
                         return view('components.label.label', $dataLabel);
                     })
                     ->addColumn('berat_estimasi', function ($row) {
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+
                         return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataLabel['created_by'] = $row->created_by;
                         $dataLabel['created_at'] = $row->created_at;
+
                         return view('components.label.date', $dataLabel);
                     })
                     ->addColumn('action', function ($row) {
@@ -358,6 +379,7 @@ class LabelController extends Controller
                         $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataLabel['nama_supplier'] = $row->nama_supplier;
                         $dataLabel['kode_supplier'] = $row->kode_supplier;
+
                         return view('components.label.button-action', $dataLabel);
                     })
                     ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
@@ -374,11 +396,13 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
     }
+
     public function get_monthly_label_print(Request $request)
     {
         if ($this->role() == 'grant') {
@@ -390,19 +414,23 @@ class LabelController extends Controller
                     ->select('labels.id', 'labels.label', 'labels.label_barcode', 'labels.berat_estimasi', 'labels.no_po', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', 'labels.created_at', 'users1.name as created_by')
                     ->where('labels.status', 1)
                     ->whereBetween('labels.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+
                 return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataLabel['label'] = $row->label;
+
                         return view('components.label.label', $dataLabel);
                     })
                     ->addColumn('berat_estimasi', function ($row) {
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+
                         return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataLabel['created_by'] = $row->created_by;
                         $dataLabel['created_at'] = $row->created_at;
+
                         return view('components.label.date', $dataLabel);
                     })
                     ->addColumn('action', function ($row) {
@@ -415,6 +443,7 @@ class LabelController extends Controller
                         $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataLabel['nama_supplier'] = $row->nama_supplier;
                         $dataLabel['kode_supplier'] = $row->kode_supplier;
+
                         return view('components.label.button-action', $dataLabel);
                     })
                     ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
@@ -431,6 +460,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -448,19 +478,23 @@ class LabelController extends Controller
                     ->select('labels.id', 'labels.label', 'labels.label_barcode', 'labels.berat_estimasi', 'labels.no_po', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', 'suppliers.nama_supplier', 'suppliers.kode_supplier', 'labels.created_at', 'users1.name as created_by')
                     ->where('labels.status', 1)
                     ->where('labels.created_at', '>=', Carbon::now()->yesterday());
+
                 return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataLabel['label'] = $row->label;
+
                         return view('components.label.label', $dataLabel);
                     })
                     ->addColumn('berat_estimasi', function ($row) {
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+
                         return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataLabel['created_by'] = $row->created_by;
                         $dataLabel['created_at'] = $row->created_at;
+
                         return view('components.label.date', $dataLabel);
                     })
                     ->addColumn('action', function ($row) {
@@ -473,6 +507,7 @@ class LabelController extends Controller
                         $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataLabel['nama_supplier'] = $row->nama_supplier;
                         $dataLabel['kode_supplier'] = $row->kode_supplier;
+
                         return view('components.label.button-action', $dataLabel);
                     })
                     ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
@@ -489,6 +524,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -504,9 +540,9 @@ class LabelController extends Controller
                 $supplier = Str::squish($request['supplier']);
                 $rawMaterial = Str::squish($request['bahan_baku']);
                 if ($PO != null || $weightEstimation != null || $supplier != null || $rawMaterial != null) {
-                    if (!str_contains($PO, ' ') && !str_contains($weightEstimation, ' ')) {
-                        $label = 'X' . '.' . $rawMaterial . '.' . $supplier . '.' . $PO;
-                        $label_barcode = 'X' . $rawMaterial . $supplier . $PO;
+                    if (! str_contains($PO, ' ') && ! str_contains($weightEstimation, ' ')) {
+                        $label = 'X'.'.'.$rawMaterial.'.'.$supplier.'.'.$PO;
+                        $label_barcode = 'X'.$rawMaterial.$supplier.$PO;
                         $raw_material = DB::table('raw_materials')
                             ->where('kode_bahan_baku', $rawMaterial)
                             ->pluck('id')
@@ -520,7 +556,7 @@ class LabelController extends Controller
                             ->where('labels.label', $label)
                             ->orWhere('labels.label_barcode', $label_barcode)
                             ->first();
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $addLabel = DB::table('labels')->insert([
                                 'label' => $label,
                                 'label_barcode' => $label_barcode,
@@ -537,7 +573,7 @@ class LabelController extends Controller
                             ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Label',
-                                'content_history' => 'Tambah Label Berhasil - ' . $label,
+                                'content_history' => 'Tambah Label Berhasil - '.$label,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -547,12 +583,12 @@ class LabelController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($addLabel) {
-                                return json_encode(['code' => 1, 'message' => 'Label berhasil ditambahkan. Label: ' . $label]);
+                                return json_encode(['code' => 1, 'message' => 'Label berhasil ditambahkan. Label: '.$label]);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Label ' . $label . ' gagal ditambahkan. Mohon coba lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Label '.$label.' gagal ditambahkan. Mohon coba lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Label sudah ada di Database. <br>' . $label]);
+                            return json_encode(['code' => 2, 'message' => 'Data Label sudah ada di Database. <br>'.$label]);
                         }
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Label gagal ditambahkan. Mohon coba lagi. Error: Tidak diijinkan angka dengan spasi.']);
@@ -571,6 +607,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -586,9 +623,9 @@ class LabelController extends Controller
                 $supplier = Str::squish($request['supplier']);
                 $rawMaterial = Str::squish($request['bahan_baku']);
                 if ($PO != null || $weightEstimation != null || $supplier != null || $rawMaterial != null) {
-                    if (!str_contains($PO, ' ') && !str_contains($weightEstimation, ' ')) {
-                        $label = 'X' . '.' . $request['bahan_baku'] . '.' . $request['supplier'] . '.' . $PO;
-                        $label_barcode = 'X' . $request['bahan_baku'] . $request['supplier'] . $PO;
+                    if (! str_contains($PO, ' ') && ! str_contains($weightEstimation, ' ')) {
+                        $label = 'X'.'.'.$request['bahan_baku'].'.'.$request['supplier'].'.'.$PO;
+                        $label_barcode = 'X'.$request['bahan_baku'].$request['supplier'].$PO;
                         $raw_material = DB::table('raw_materials')
                             ->where('kode_bahan_baku', $request['bahan_baku'])
                             ->pluck('id')
@@ -602,7 +639,7 @@ class LabelController extends Controller
                             ->whereNot('labels.id', $id)
                             ->where('labels.label', $label)
                             ->first();
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $editLabel = DB::table('labels')
                                 ->where('id', $id)
                                 ->update([
@@ -624,8 +661,8 @@ class LabelController extends Controller
                                 ->get();
                             foreach ($noLabel as $key => $newNoLabel) {
                                 if ($noLabel) {
-                                    $label_detail = $label . '/' . $newNoLabel->no_bagian;
-                                    $label_detail_barcode = $label_barcode . $newNoLabel->no_bagian;
+                                    $label_detail = $label.'/'.$newNoLabel->no_bagian;
+                                    $label_detail_barcode = $label_barcode.$newNoLabel->no_bagian;
                                     $label_detail_save = DB::table('label_details')
                                         ->where('id_label', $id)
                                         ->where('no_bagian', $newNoLabel->no_bagian)
@@ -640,7 +677,7 @@ class LabelController extends Controller
                             }
                             DB::table('histories')->insert([
                                 'name_history' => 'Edit Label',
-                                'content_history' => 'Update Label Berhasil - ' . $label,
+                                'content_history' => 'Update Label Berhasil - '.$label,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -650,12 +687,12 @@ class LabelController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($editLabel) {
-                                return json_encode(['code' => 1, 'message' => 'Label berhasil diupdate. Label: ' . $label]);
+                                return json_encode(['code' => 1, 'message' => 'Label berhasil diupdate. Label: '.$label]);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Label ' . $label . ' gagal diupdate. Mohon coba ulang.']);
+                                return json_encode(['code' => 0, 'message' => 'Label '.$label.' gagal diupdate. Mohon coba ulang.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Label sudah ada di Database. <br>' . $label]);
+                            return json_encode(['code' => 2, 'message' => 'Data Label sudah ada di Database. <br>'.$label]);
                         }
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Label gagal diupdate. Mohon coba lagi. Error: Tidak diijinkan angka dengan spasi.']);
@@ -674,6 +711,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -718,10 +756,10 @@ class LabelController extends Controller
                 $checkDataUV = DB::table('ultraviolets')
                     ->where('id_label', $id)
                     ->first();
-                if (!$checkDataDetailLabel && !$checkDataProduction && !$checkDataDetailProduction && !$checkDataPreCracking && !$checkDataCracking && !$checkDataShareLine && !$checkDataSorting && !$checkDataCutting && !$checkDataReprocess && !$checkDataUV) {
+                if (! $checkDataDetailLabel && ! $checkDataProduction && ! $checkDataDetailProduction && ! $checkDataPreCracking && ! $checkDataCracking && ! $checkDataShareLine && ! $checkDataSorting && ! $checkDataCutting && ! $checkDataReprocess && ! $checkDataUV) {
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Label',
-                        'content_history' => 'Hapus Label ' . $newDataLabel,
+                        'content_history' => 'Hapus Label '.$newDataLabel,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -734,32 +772,32 @@ class LabelController extends Controller
                         ->where('labels.id', $id)
                         ->delete();
                     if ($deleteLabel) {
-                        return json_encode(['code' => 1, 'message' => 'Data Label berhasil dihapus. Label: ' . $newDataLabel]);
+                        return json_encode(['code' => 1, 'message' => 'Data Label berhasil dihapus. Label: '.$newDataLabel]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Data Label ' . $newDataLabel . ' gagal dihapus, mohon coba lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Data Label '.$newDataLabel.' gagal dihapus, mohon coba lagi.']);
                     }
                 } elseif ($checkDataDetailLabel) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Detail Label.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Detail Label.']);
                 } elseif ($checkDataProduction) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Produksi.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Produksi.']);
                 } elseif ($checkDataDetailProduction) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Detail Produksi.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Detail Produksi.']);
                 } elseif ($checkDataPreCracking) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Pre Cracking.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Pre Cracking.']);
                 } elseif ($checkDataCracking) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Cracking.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Cracking.']);
                 } elseif ($checkDataShareLine) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Share Line.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Share Line.']);
                 } elseif ($checkDataSorting) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Sortir.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Sortir.']);
                 } elseif ($checkDataCutting) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Cutting.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Cutting.']);
                 } elseif ($checkDataReprocess) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Reproses.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Reproses.']);
                 } elseif ($checkDataUV) {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Ultraviolet.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Ultraviolet.']);
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Label ' . $newDataLabel . ' <br> Terhubung di Data Lain.']);
+                    return json_encode(['code' => 2, 'message' => 'Label '.$newDataLabel.' <br> Terhubung di Data Lain.']);
                 }
             } else {
                 return redirect()
@@ -772,6 +810,7 @@ class LabelController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

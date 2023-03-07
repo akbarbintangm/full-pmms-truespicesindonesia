@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
-use Response;
 
 class MetalDetectorController extends Controller
 {
@@ -34,6 +32,7 @@ class MetalDetectorController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('warehouse/metal-detector', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -41,6 +40,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -71,6 +71,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -91,6 +92,7 @@ class MetalDetectorController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('users')
@@ -102,6 +104,7 @@ class MetalDetectorController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -114,6 +117,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -131,8 +135,9 @@ class MetalDetectorController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('shifts')
@@ -144,8 +149,9 @@ class MetalDetectorController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -158,6 +164,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -178,6 +185,7 @@ class MetalDetectorController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('pallet_productions')
@@ -190,6 +198,7 @@ class MetalDetectorController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -202,6 +211,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -219,21 +229,25 @@ class MetalDetectorController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.status', 1);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -242,17 +256,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -261,6 +278,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -277,6 +295,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -294,21 +313,25 @@ class MetalDetectorController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.status', 0);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -317,17 +340,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -336,6 +362,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -352,6 +379,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -370,21 +398,25 @@ class MetalDetectorController extends Controller
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.created_at', '>=', Carbon::now()->today())
                     ->where('metal_detectors.status', 0);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -393,17 +425,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -412,6 +447,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -428,6 +464,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -446,21 +483,25 @@ class MetalDetectorController extends Controller
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.created_at', '>=', Carbon::now()->yesterday())
                     ->where('metal_detectors.status', 0);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -469,17 +510,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -488,6 +532,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -504,6 +549,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -522,21 +568,25 @@ class MetalDetectorController extends Controller
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                     ->where('metal_detectors.status', 0);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -545,17 +595,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -564,6 +617,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -580,6 +634,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -598,21 +653,25 @@ class MetalDetectorController extends Controller
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
                     ->where('metal_detectors.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                     ->where('metal_detectors.status', 0);
+
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('pallet', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.metal-detector.pallet', $dataMetalDetector);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['shift'] = $row->shift;
+
                         return view('components.warehouse.metal-detector.shift', $dataMetalDetector);
                     })
                     ->addColumn('date', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
+
                         return view('components.warehouse.metal-detector.date', $dataMetalDetector);
                     })
                     ->addColumn('total', function ($row) {
@@ -621,17 +680,20 @@ class MetalDetectorController extends Controller
                             ->select('metal_detector_details.*')
                             ->where('metal_detector_details.id_metal_detector', $row->id)
                             ->count();
+
                         return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.supervisor', $dataMetalDetector);
                     })
                     ->addColumn('created', function ($row) {
                         $dataMetalDetector['id'] = $row->id;
                         $dataMetalDetector['created_at'] = $row->created_at;
                         $dataMetalDetector['created_by'] = $row->created_by;
+
                         return view('components.warehouse.metal-detector.created', $dataMetalDetector);
                     })
                     ->addColumn('action', function ($row) {
@@ -640,6 +702,7 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })
                     ->rawColumns(['pallet', 'shift', 'date', 'total', 'supervisor', 'created', 'action'])
@@ -656,6 +719,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -707,7 +771,7 @@ class MetalDetectorController extends Controller
                             ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Save Metal Detector',
-                            'content_history' => 'Simpan Metal Detector Berhasil - ' . $date . ' - ' . $getShiftCode->shift . ' - ' . $getPalletCode->pallet_code . ' - ' . $getSupervisorName->name,
+                            'content_history' => 'Simpan Metal Detector Berhasil - '.$date.' - '.$getShiftCode->shift.' - '.$getPalletCode->pallet_code.' - '.$getSupervisorName->name,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -716,6 +780,7 @@ class MetalDetectorController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Simpan Metal Detector Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Metal Detector gagal.']);
@@ -734,6 +799,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -795,7 +861,7 @@ class MetalDetectorController extends Controller
                     if ($updateMetalDetector) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Metal Detector',
-                            'content_history' => 'Update Metal Detector Berhasil - ' . $date . ' - ' . $getShiftCode->shift . ' - ' . $getPalletCode->pallet_code . ' - ' . $getSupervisorName->name,
+                            'content_history' => 'Update Metal Detector Berhasil - '.$date.' - '.$getShiftCode->shift.' - '.$getPalletCode->pallet_code.' - '.$getSupervisorName->name,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -804,6 +870,7 @@ class MetalDetectorController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Update Metal Detector Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Metal Detector gagal.']);
@@ -822,6 +889,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -844,12 +912,12 @@ class MetalDetectorController extends Controller
                     ->where('id_metal_detector', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
+                if (! $checkDataRapidTest || ! $checkDataRacking || ! $checkDataAuthrorityProduct) {
                     $checkDataDetail = DB::table('metal_detector_details')
                         ->where('id_metal_detector', $id)
                         ->select('*')
                         ->first();
-                    if (!$checkDataDetail) {
+                    if (! $checkDataDetail) {
                         $getDataMetalDetector = DB::table('metal_detectors')
                             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
                             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
@@ -887,7 +955,7 @@ class MetalDetectorController extends Controller
                         if ($deleteMetalDetector || $deleteMetalDetectorDetail) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Metal Detector',
-                                'content_history' => 'Hapus Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
+                                'content_history' => 'Hapus Metal Detector Berhasil - '.$getDataMetalDetector->shift.' - '.$getDataMetalDetector->pallet_code,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -896,6 +964,7 @@ class MetalDetectorController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+
                             return json_encode(['code' => 1, 'message' => 'Hapus Metal Detector Berhasil']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector Gagal.']);
@@ -921,6 +990,7 @@ class MetalDetectorController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

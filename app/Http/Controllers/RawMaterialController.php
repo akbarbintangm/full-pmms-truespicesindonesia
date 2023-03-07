@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class RawMaterialController extends Controller
 {
@@ -36,6 +29,7 @@ class RawMaterialController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('master/bahan-baku', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -43,6 +37,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -70,6 +65,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -99,6 +95,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -114,23 +111,28 @@ class RawMaterialController extends Controller
                     ->select('raw_materials.*', 'users1.name as created_by')
                     ->select('raw_materials.id', 'raw_materials.no_kode_bahan_baku', 'raw_materials.kode_bahan_baku', 'raw_materials.nama_bahan_baku', 'raw_materials.produk_bahan_baku', 'raw_materials.status', 'raw_materials.created_at', 'users1.name as created_by')
                     ->where('raw_materials.status', 1);
+
                 return Datatables::of($dataRawMaterials)
                     ->addIndexColumn()
                     ->addColumn('kode_bahan_baku', function ($row) {
                         $dataRawMaterials['kode_bahan_baku'] = $row->kode_bahan_baku;
+
                         return view('components.master.raw-material.kode-bahan-baku', $dataRawMaterials);
                     })
                     ->addColumn('nama_bahan_baku', function ($row) {
                         $dataRawMaterials['nama_bahan_baku'] = $row->nama_bahan_baku;
+
                         return view('components.master.raw-material.nama-bahan-baku', $dataRawMaterials);
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $dataRawMaterials['produk_bahan_baku'] = $row->produk_bahan_baku;
+
                         return view('components.master.raw-material.produk-bahan-baku', $dataRawMaterials);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataRawMaterials['created_by'] = $row->created_by;
                         $dataRawMaterials['created_at'] = $row->created_at;
+
                         return view('components.master.raw-material.date', $dataRawMaterials);
                     })
                     ->addColumn('action', function ($row) {
@@ -140,6 +142,7 @@ class RawMaterialController extends Controller
                         $dataRawMaterials['nama_bahan_baku'] = $row->nama_bahan_baku;
                         $dataRawMaterials['produk_bahan_baku'] = $row->produk_bahan_baku;
                         $dataRawMaterials['status'] = $row->status;
+
                         return view('components.master.raw-material.button-action', $dataRawMaterials);
                     })
                     ->rawColumns(['kode_bahan_baku', 'nama_bahan_baku', 'produk_bahan_baku', 'keterangan', 'action'])
@@ -156,6 +159,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -166,9 +170,9 @@ class RawMaterialController extends Controller
     {
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
-                $newName = Str::squish(/* Str::title( */ $request['nama_bahan_baku'] /* ) */);
+                $newName = Str::squish( /* Str::title( */$request['nama_bahan_baku']/* ) */);
                 $newCode = Str::squish(Str::upper($request['kode_bahan_baku']));
-                if (!str_contains($newCode, ' ')) {
+                if (! str_contains($newCode, ' ')) {
                     $oldProduct = $request['produk_bahan_baku'];
                     $explodedProduct = explode(',', $oldProduct);
                     $implodedProduct = implode(',', $explodedProduct);
@@ -176,7 +180,7 @@ class RawMaterialController extends Controller
                         if (str_contains($explodedProducts, ' ')) {
                             $newProductTitle[$key] = Str::squish(Str::title($explodedProducts));
                             $newProductUpper[$key] = null;
-                        } elseif (!str_contains($explodedProducts, ' ')) {
+                        } elseif (! str_contains($explodedProducts, ' ')) {
                             $newProductTitle[$key] = null;
                             $newProductUpper[$key] = Str::squish(Str::upper($explodedProducts));
                         } else {
@@ -197,11 +201,11 @@ class RawMaterialController extends Controller
                     if ($newProductTitle) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $addRawMaterial = DB::table('raw_materials')->insert([
                                 'nama_bahan_baku' => $newName,
                                 'kode_bahan_baku' => $newCode,
@@ -215,7 +219,7 @@ class RawMaterialController extends Controller
                             ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Raw Materials',
-                                'content_history' => 'Tambah Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Tambah Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -225,21 +229,21 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($addRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
                     } elseif ($newProductUpper) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $addRawMaterial = DB::table('raw_materials')->insert([
                                 'nama_bahan_baku' => $newName,
                                 'kode_bahan_baku' => $newCode,
@@ -253,7 +257,7 @@ class RawMaterialController extends Controller
                             ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Raw Materials',
-                                'content_history' => 'Tambah Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Tambah Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -263,21 +267,21 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($addRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
                     } elseif ($newProductTitle && $newProductUpper) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $addRawMaterial = DB::table('raw_materials')->insert([
                                 'nama_bahan_baku' => $newName,
                                 'kode_bahan_baku' => $newCode,
@@ -291,7 +295,7 @@ class RawMaterialController extends Controller
                             ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Raw Materials',
-                                'content_history' => 'Tambah Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Tambah Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -301,18 +305,18 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($addRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
-                    } elseif (!$newProductTitle && !$implodedProductUpper) {
-                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    } elseif (! $newProductTitle && ! $implodedProductUpper) {
+                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan benar. Error: Kode tidak diijinkan dengan spasi.']);
+                    return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan benar. Error: Kode tidak diijinkan dengan spasi.']);
                 }
             } else {
                 return redirect()
@@ -325,6 +329,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -335,9 +340,9 @@ class RawMaterialController extends Controller
     {
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
-                $newName = Str::squish(/* Str::title( */ $request['nama_bahan_baku']) /* ) */;
+                $newName = Str::squish( /* Str::title( */$request['nama_bahan_baku']) /* ) */;
                 $newCode = Str::squish(Str::upper($request['kode_bahan_baku']));
-                if (!str_contains($newCode, ' ')) {
+                if (! str_contains($newCode, ' ')) {
                     $oldProduct = $request['produk_bahan_baku'];
                     $explodedProduct = explode(',', $oldProduct);
                     $implodedProduct = implode(',', $explodedProduct);
@@ -345,7 +350,7 @@ class RawMaterialController extends Controller
                         if (str_contains($explodedProducts, ' ')) {
                             $newProductTitle[$key] = Str::squish(Str::title($explodedProducts));
                             $newProductUpper[$key] = null;
-                        } elseif (!str_contains($explodedProducts, ' ')) {
+                        } elseif (! str_contains($explodedProducts, ' ')) {
                             $newProductTitle[$key] = null;
                             $newProductUpper[$key] = Str::squish(Str::upper($explodedProducts));
                         } else {
@@ -367,11 +372,11 @@ class RawMaterialController extends Controller
                     if ($newProductTitle) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $editRawMaterial = DB::table('raw_materials')
                                 ->where('id', $id)
                                 ->orWhere('id', $request['id'])
@@ -389,8 +394,8 @@ class RawMaterialController extends Controller
                             if ($getLabel) {
                                 foreach ($getLabel as $key => $newLabels) {
                                     $explodedLabel = explode('.', $newLabels->label);
-                                    $newLabel = $explodedLabel[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3];
-                                    $newLabelBarcode = $explodedLabel[0] . $request['kode_bahan_baku'] . $explodedLabel[2] . $explodedLabel[3];
+                                    $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
+                                    $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
                                     $searchOldLabel = DB::table('labels')
                                         ->select('labels.*')
                                         ->where('id_bahan_baku', $id)
@@ -407,7 +412,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - ' . $newLabel,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -428,8 +433,8 @@ class RawMaterialController extends Controller
                                 foreach ($getLabelDetail as $key => $newLabelDetails) {
                                     $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
                                     $explodedLabelDetail = explode('.', $replaceLabelDetail);
-                                    $newLabelDetail = $explodedLabelDetail[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabelDetail[2] . '.' . $explodedLabelDetail[3] . '/' . $newLabelDetails->no_bagian;
-                                    $newLabelDetailBarcode = $explodedLabelDetail[0] . $request['kode_bahan_baku'] . $explodedLabelDetail[2] . $explodedLabelDetail[3] . $newLabelDetails->no_bagian;
+                                    $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
+                                    $newLabelDetailBarcode = $explodedLabelDetail[0].$request['kode_bahan_baku'].$explodedLabelDetail[2].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
                                     $searchOldLabelDetail = DB::table('label_details')
                                         ->join('labels', 'labels.id', 'label_details.id_label')
                                         ->where('label_details.id', $newLabelDetails->id)
@@ -459,7 +464,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - ' . $newLabelDetail,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -473,7 +478,7 @@ class RawMaterialController extends Controller
                             }
                             DB::table('histories')->insert([
                                 'name_history' => 'Edit Raw Material',
-                                'content_history' => 'Edit Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Edit Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -483,21 +488,21 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($editRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName . '<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal diedit, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
                     } elseif ($newProductUpper) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $editRawMaterial = DB::table('raw_materials')
                                 ->where('id', $id)
                                 ->orWhere('id', $request['id'])
@@ -515,8 +520,8 @@ class RawMaterialController extends Controller
                             if ($getLabel) {
                                 foreach ($getLabel as $key => $newLabels) {
                                     $explodedLabel = explode('.', $newLabels->label);
-                                    $newLabel = $explodedLabel[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3];
-                                    $newLabelBarcode = $explodedLabel[0] . $request['kode_bahan_baku'] . $explodedLabel[2] . $explodedLabel[3];
+                                    $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
+                                    $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
                                     $searchOldLabel = DB::table('labels')
                                         ->select('labels.*')
                                         ->where('id_bahan_baku', $id)
@@ -533,7 +538,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - ' . $newLabel,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -554,8 +559,8 @@ class RawMaterialController extends Controller
                                 foreach ($getLabelDetail as $key => $newLabelDetails) {
                                     $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
                                     $explodedLabelDetail = explode('.', $replaceLabelDetail);
-                                    $newLabelDetail = $explodedLabelDetail[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabelDetail[2] . '.' . $explodedLabelDetail[3] . '/' . $newLabelDetails->no_bagian;
-                                    $newLabelDetailBarcode = $explodedLabelDetail[0] . $request['kode_bahan_baku'] . $explodedLabelDetail[2] . $explodedLabelDetail[3] . $newLabelDetails->no_bagian;
+                                    $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
+                                    $newLabelDetailBarcode = $explodedLabelDetail[0].$request['kode_bahan_baku'].$explodedLabelDetail[2].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
                                     $searchOldLabelDetail = DB::table('label_details')
                                         ->join('labels', 'labels.id', 'label_details.id_label')
                                         ->where('label_details.id', $newLabelDetails->id)
@@ -585,7 +590,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - ' . $newLabelDetail,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -599,7 +604,7 @@ class RawMaterialController extends Controller
                             }
                             DB::table('histories')->insert([
                                 'name_history' => 'Edit Raw Material',
-                                'content_history' => 'Edit Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Edit Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -609,21 +614,21 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($editRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName . '<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal diedit, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
                     } elseif ($newProductTitle && $newProductUpper) {
                         $implodedProductTitle = implode(',', $newProductTitle);
                         $implodedProductUpper = implode(',', $newProductUpper);
-                        $returnProduct = $implodedProductTitle . ',' . $implodedProductUpper;
+                        $returnProduct = $implodedProductTitle.','.$implodedProductUpper;
                         $arrayProducts = explode(',', $returnProduct);
                         $filterNullProducts = array_filter($arrayProducts);
                         $lastReturnProduct = implode(',', $filterNullProducts);
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $editRawMaterial = DB::table('raw_materials')
                                 ->where('id', $id)
                                 ->orWhere('id', $request['id'])
@@ -641,8 +646,8 @@ class RawMaterialController extends Controller
                             if ($getLabel) {
                                 foreach ($getLabel as $key => $newLabels) {
                                     $explodedLabel = explode('.', $newLabels->label);
-                                    $newLabel = $explodedLabel[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3];
-                                    $newLabelBarcode = $explodedLabel[0] . $request['kode_bahan_baku'] . $explodedLabel[2] . $explodedLabel[3];
+                                    $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
+                                    $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
                                     $searchOldLabel = DB::table('labels')
                                         ->select('labels.*')
                                         ->where('id_bahan_baku', $id)
@@ -659,7 +664,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - ' . $newLabel,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -680,8 +685,8 @@ class RawMaterialController extends Controller
                                 foreach ($getLabelDetail as $key => $newLabelDetails) {
                                     $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
                                     $explodedLabelDetail = explode('.', $replaceLabelDetail);
-                                    $newLabelDetail = $explodedLabelDetail[0] . '.' . $request['kode_bahan_baku'] . '.' . $explodedLabelDetail[2] . '.' . $explodedLabelDetail[3] . '/' . $newLabelDetails->no_bagian;
-                                    $newLabelDetailBarcode = $explodedLabelDetail[0] . $request['kode_bahan_baku'] . $explodedLabelDetail[2] . $explodedLabelDetail[3] . $newLabelDetails->no_bagian;
+                                    $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
+                                    $newLabelDetailBarcode = $explodedLabelDetail[0].$request['kode_bahan_baku'].$explodedLabelDetail[2].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
                                     $searchOldLabelDetail = DB::table('label_details')
                                         ->join('labels', 'labels.id', 'label_details.id_label')
                                         ->where('label_details.id', $newLabelDetails->id)
@@ -711,7 +716,7 @@ class RawMaterialController extends Controller
                                             ]);
                                         DB::table('histories')->insert([
                                             'name_history' => 'Edit Code Raw Material',
-                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - ' . $newLabelDetail,
+                                            'content_history' => 'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
                                             'alert_history' => 'success',
                                             'action_history' => 'edit',
                                             'status' => 1,
@@ -725,7 +730,7 @@ class RawMaterialController extends Controller
                             }
                             DB::table('histories')->insert([
                                 'name_history' => 'Edit Raw Material',
-                                'content_history' => 'Edit Bahan Baku: ' . $newCode . ' - ' . $newName,
+                                'content_history' => 'Edit Bahan Baku: '.$newCode.' - '.$newName,
                                 'alert_history' => 'success',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -735,18 +740,18 @@ class RawMaterialController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($editRawMaterial) {
-                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName . '<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+                                return json_encode(['code' => 1, 'message' => 'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal diedit, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>' . $newCode . ' - ' . $newName]);
+                            return json_encode(['code' => 2, 'message' => 'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
                         }
-                    } elseif (!$newProductTitle && !$implodedProductUpper) {
-                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    } elseif (! $newProductTitle && ! $implodedProductUpper) {
+                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal diupdate, mohon isikan dengan benar. Error: Kode tidak diijinkan dengan spasi.']);
+                    return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diupdate, mohon isikan dengan benar. Error: Kode tidak diijinkan dengan spasi.']);
                 }
             } else {
                 return redirect()
@@ -759,6 +764,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -780,10 +786,10 @@ class RawMaterialController extends Controller
                 $checkDataLabel = DB::table('labels')
                     ->where('id_bahan_baku', $id)
                     ->first();
-                if (!$checkDataLabel) {
+                if (! $checkDataLabel) {
                     DB::table('histories')->insert([
                         'name_history' => 'Deactivate Raw Material',
-                        'content_history' => 'Nonaktif Bahan Baku: ' . $newCode . ' - ' . $newName,
+                        'content_history' => 'Nonaktif Bahan Baku: '.$newCode.' - '.$newName,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -799,17 +805,17 @@ class RawMaterialController extends Controller
                     ->where('id', $id)
                     ->orWhere('id', $request['id'])
                     ->update(array(
-                        'status'=>0,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
+                    'status'=>0,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                     )); */
                     if ($deleteRawMaterial) {
-                        return json_encode(['code' => 1, 'message' => 'Hapus Bahan Baku berhasil.<br>' . $newCode . ' - ' . $newName]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku ' . $newCode . ' - ' . $newName . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Data Terhubung dalam Label Incoming. <br>' . $newCode . ' - ' . $newName]);
+                    return json_encode(['code' => 2, 'message' => 'Data Terhubung dalam Label Incoming. <br>'.$newCode.' - '.$newName]);
                 }
             } else {
                 return redirect()
@@ -822,6 +828,7 @@ class RawMaterialController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

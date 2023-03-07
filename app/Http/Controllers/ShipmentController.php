@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Response;
 
 class ShipmentController extends Controller
 {
@@ -35,6 +33,7 @@ class ShipmentController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('warehouse/shipment', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -42,6 +41,7 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -72,11 +72,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_goods_name_shipment(Request $request)
@@ -107,6 +107,7 @@ class ShipmentController extends Controller
                     foreach ($tags2 as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_sample_shipment];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('racking_details')
@@ -133,6 +134,7 @@ class ShipmentController extends Controller
                 foreach ($tags2 as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_sample_shipment];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -145,11 +147,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_all_shipment(Request $request)
@@ -160,32 +162,38 @@ class ShipmentController extends Controller
                     ->join('users as users1', 'users1.id', 'shipments.created_by')
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.status', 0);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -194,6 +202,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -210,11 +219,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_history_shipment(Request $request)
@@ -225,32 +234,38 @@ class ShipmentController extends Controller
                     ->join('users as users1', 'users1.id', 'shipments.created_by')
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.status', 1);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -259,6 +274,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -275,11 +291,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_today_shipment(Request $request)
@@ -291,32 +307,38 @@ class ShipmentController extends Controller
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.created_at', '>=', Carbon::now()->today())
                     ->where('shipments.status', 0);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -325,6 +347,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -341,11 +364,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_yesterday_shipment(Request $request)
@@ -357,32 +380,38 @@ class ShipmentController extends Controller
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.created_at', '>=', Carbon::now()->yesterday())
                     ->where('shipments.status', 0);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -391,6 +420,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -407,11 +437,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_weekly_shipment(Request $request)
@@ -423,32 +453,38 @@ class ShipmentController extends Controller
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                     ->where('shipments.status', 0);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -457,6 +493,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -473,11 +510,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function get_monthly_shipment(Request $request)
@@ -489,32 +526,38 @@ class ShipmentController extends Controller
                     ->select('shipments.id', 'shipments.row_excel', 'shipments.date_shipment', 'shipments.reference_number', 'shipments.passport_number', 'shipments.status', 'shipments.created_at', 'users1.name as created_by')
                     ->where('shipments.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                     ->where('shipments.status', 0);
+
                 return Datatables::of($dataShipment)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['date_shipment'] = $row->date_shipment;
+
                         return view('components.warehouse.shipment.date', $dataShipment);
                     })
                     ->addColumn('reference_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['reference_number'] = $row->reference_number;
+
                         return view('components.warehouse.shipment.reference-number', $dataShipment);
                     })
                     ->addColumn('passport_number', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.passport-number', $dataShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.status', $dataShipment);
                     })
                     ->addColumn('created', function ($row) {
                         $dataShipment['id'] = $row->id;
                         $dataShipment['created_at'] = $row->created_at;
                         $dataShipment['created_by'] = $row->created_by;
+
                         return view('components.warehouse.shipment.created', $dataShipment);
                     })
                     ->addColumn('action', function ($row) {
@@ -523,6 +566,7 @@ class ShipmentController extends Controller
                         $dataShipment['date_shipment'] = $row->date_shipment;
                         $dataShipment['reference_number'] = $row->reference_number;
                         $dataShipment['passport_number'] = $row->passport_number;
+
                         return view('components.warehouse.shipment.action', $dataShipment);
                     })
                     ->rawColumns(['date', 'reference_number', 'passport_number', 'status', 'created', 'action'])
@@ -539,11 +583,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function add_shipment(Request $request)
@@ -735,7 +779,7 @@ class ShipmentController extends Controller
                     if ($addShipment) {
                         DB::table('histories')->insert([
                             'name_history' => 'Save Shipment',
-                            'content_history' => 'Simpan Shipment Berhasil - ' . $date . ' - ' . $reference . ' - ' . $passport,
+                            'content_history' => 'Simpan Shipment Berhasil - '.$date.' - '.$reference.' - '.$passport,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -744,6 +788,7 @@ class ShipmentController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Simpan Shipment Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Shipment gagal.']);
@@ -762,11 +807,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function update_shipment(Request $request, $id)
@@ -793,7 +838,7 @@ class ShipmentController extends Controller
                             ->first();
                         DB::table('histories')->insert([
                             'name_history' => 'Update Shipment',
-                            'content_history' => 'Update Shipment Berhasil - ' . $getDataShipment->date_shipment . ' - ' . $getDataShipment->reference_number . ' - ' . $getDataShipment->passport_number,
+                            'content_history' => 'Update Shipment Berhasil - '.$getDataShipment->date_shipment.' - '.$getDataShipment->reference_number.' - '.$getDataShipment->passport_number,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -802,6 +847,7 @@ class ShipmentController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Update Shipment Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Shipment gagal.']);
@@ -820,11 +866,11 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 
     public function destroy_shipment(Request $request, $id)
@@ -835,7 +881,7 @@ class ShipmentController extends Controller
                     ->where('id_shipment', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataDetail) {
+                if (! $checkDataDetail) {
                     $getDataShipment = DB::table('shipments')
                         ->select('*')
                         ->where('id', $id)
@@ -874,7 +920,7 @@ class ShipmentController extends Controller
                     if ($deleteShipment || $deleteShipmentDetail) {
                         DB::table('histories')->insert([
                             'name_history' => 'Delete Shipment',
-                            'content_history' => 'Hapus Shipment Berhasil  - ' . $getDataShipment->date_shipment . ' - ' . $getDataShipment->reference_number . ' - ' . $getDataShipment->passport_number,
+                            'content_history' => 'Hapus Shipment Berhasil  - '.$getDataShipment->date_shipment.' - '.$getDataShipment->reference_number.' - '.$getDataShipment->passport_number,
                             'alert_history' => 'danger',
                             'action_history' => 'trash',
                             'status' => 1,
@@ -883,6 +929,7 @@ class ShipmentController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Hapus Shipment Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Hapus Shipment gagal.']);
@@ -901,10 +948,10 @@ class ShipmentController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
         }
-
     }
 }

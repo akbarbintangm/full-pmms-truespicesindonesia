@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 
 class PlugSampleDetailController extends Controller
@@ -58,6 +57,7 @@ class PlugSampleDetailController extends Controller
                 ->select('*')
                 ->where('id_plug_sample', $id)
                 ->get();
+
             return view('warehouse/detail-plug-sample', compact('firstName', 'lastName', 'countDataDetailSample', 'dataSample', 'dataDetailSample'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -65,6 +65,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -95,6 +96,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -109,12 +111,14 @@ class PlugSampleDetailController extends Controller
                     ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
                     ->select('ultraviolets.label_ultraviolet', 'plug_sample_details.id', 'plug_sample_details.id_plug_sample', 'plug_sample_details.id_ultraviolet', 'plug_sample_details.label_sample', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status')
                     ->where('plug_sample_details.id_plug_sample', $id);
+
                 return Datatables::of($dataDetailSample)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['id_ultraviolet'] = $row->id_ultraviolet;
                         $dataDetailSample['status'] = $row->status;
+
                         return view('components.warehouse.plug-sample.detail.check', $dataDetailSample);
                     })
                     ->addColumn('label', function ($row) {
@@ -122,26 +126,31 @@ class PlugSampleDetailController extends Controller
                         $dataDetailSample['label_sample'] = $row->label_sample;
                         $dataDetailSample['label_ultraviolet'] = $row->label_ultraviolet;
                         $dataDetailSample['no_bagian'] = $row->no_bagian;
+
                         return view('components.warehouse.plug-sample.detail.label', $dataDetailSample);
                     })
                     ->addColumn('sack_weight', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['berat_sampel'] = $row->berat_sampel;
+
                         return view('components.warehouse.plug-sample.detail.sack-weight', $dataDetailSample);
                     })
                     ->addColumn('status_sample', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['sampel'] = $row->sampel;
+
                         return view('components.warehouse.plug-sample.detail.status-sample', $dataDetailSample);
                     })
                     ->addColumn('sample_result', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
+
                         return view('components.warehouse.plug-sample.detail.sample-result', $dataDetailSample);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['status'] = $row->status;
+
                         return view('components.warehouse.plug-sample.detail.status', $dataDetailSample);
                     })
                     ->addColumn('save', function ($row) {
@@ -149,6 +158,7 @@ class PlugSampleDetailController extends Controller
                         $dataDetailSample['sampel'] = $row->sampel;
                         $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
                         $dataDetailSample['status'] = $row->status;
+
                         return view('components.warehouse.plug-sample.detail.button-save', $dataDetailSample);
                     })
                     ->addColumn('reset', function ($row) {
@@ -156,6 +166,7 @@ class PlugSampleDetailController extends Controller
                         $dataDetailSample['sampel'] = $row->sampel;
                         $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
                         $dataDetailSample['status'] = $row->status;
+
                         return view('components.warehouse.plug-sample.detail.button-delete', $dataDetailSample);
                     })
                     ->rawColumns(['check', 'label', 'sack_weight', 'status_sample', 'sample_result', 'status', 'save', 'reset'])
@@ -172,6 +183,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -255,7 +267,7 @@ class PlugSampleDetailController extends Controller
                                 ->count();
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Detail Sample',
-                                'content_history' => 'Tambah Detail Sample Berhasil - ' . $barcodeSample . ' - ' . $countDataDetailSample . ' Karung',
+                                'content_history' => 'Tambah Detail Sample Berhasil - '.$barcodeSample.' - '.$countDataDetailSample.' Karung',
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -264,7 +276,8 @@ class PlugSampleDetailController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Barcode Sampel ' . $barcodeSample . ' berhasil disimpan']);
+
+                            return json_encode(['code' => 1, 'message' => 'Barcode Sampel '.$barcodeSample.' berhasil disimpan']);
                         }
                     } elseif ($checkIfBarcodeInUVExists) {
                         return json_encode(['code' => 0, 'message' => 'Barcode Sampel sudah ada di Detail Sampel!']);
@@ -285,6 +298,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -315,7 +329,7 @@ class PlugSampleDetailController extends Controller
                     if ($updateDetailSample) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Detail Sample',
-                            'content_history' => 'Update Detail Sample Berhasil - ' . $getDataDetailSample->label_ultraviolet . '/ ' . $getDataDetailSample->no_bagian,
+                            'content_history' => 'Update Detail Sample Berhasil - '.$getDataDetailSample->label_ultraviolet.'/ '.$getDataDetailSample->no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -324,7 +338,8 @@ class PlugSampleDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Input Sampel ' . $getDataDetailSample->label_ultraviolet . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
+
+                        return json_encode(['code' => 1, 'message' => 'Input Sampel '.$getDataDetailSample->label_ultraviolet.'/'.$getDataDetailSample->no_bagian.' berhasil!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Input Sampel gagal disimpan!']);
                     }
@@ -342,6 +357,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -370,7 +386,7 @@ class PlugSampleDetailController extends Controller
                     if ($updateDetailSample) {
                         DB::table('histories')->insert([
                             'name_history' => 'Reset Detail Sample',
-                            'content_history' => 'Reset Detail Sample Berhasil - ' . $getDataDetailSample->label_ultraviolet . '/ ' . $getDataDetailSample->no_bagian,
+                            'content_history' => 'Reset Detail Sample Berhasil - '.$getDataDetailSample->label_ultraviolet.'/ '.$getDataDetailSample->no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -379,7 +395,8 @@ class PlugSampleDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Reset Sampel ' . $getDataDetailSample->label_ultraviolet . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
+
+                        return json_encode(['code' => 1, 'message' => 'Reset Sampel '.$getDataDetailSample->label_ultraviolet.'/'.$getDataDetailSample->no_bagian.' berhasil!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Reset Sampel gagal disimpan!']);
                     }
@@ -397,6 +414,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -433,7 +451,7 @@ class PlugSampleDetailController extends Controller
                         if ($updateSampleInUV) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Detail Sample',
-                                'content_history' => 'Hapus Detail Sample Berhasil - ' . $getDataDetailSample . ' - ' . $getNumberDataDetailSample . ' Karung',
+                                'content_history' => 'Hapus Detail Sample Berhasil - '.$getDataDetailSample.' - '.$getNumberDataDetailSample.' Karung',
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -447,6 +465,7 @@ class PlugSampleDetailController extends Controller
                                 ->delete();
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Hapus Sampel berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus Sampel gagal!']);
@@ -462,6 +481,7 @@ class PlugSampleDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

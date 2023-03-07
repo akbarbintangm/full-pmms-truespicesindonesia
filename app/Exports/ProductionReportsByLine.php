@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class ProductionReportsByLine implements FromView, WithStyles
@@ -30,36 +16,42 @@ class ProductionReportsByLine implements FromView, WithStyles
     public function share_line(int $share_line)
     {
         $this->share_line = $share_line;
+
         return $this;
     }
 
     public function label(string $label)
     {
         $this->label = $label;
+
         return $this;
     }
 
     public function production(string $production)
     {
         $this->production = $production;
+
         return $this;
     }
 
     public function shift(string $shift)
     {
         $this->shift = $shift;
+
         return $this;
     }
 
     public function supervisor(string $supervisor)
     {
         $this->supervisor = $supervisor;
+
         return $this;
     }
 
     public function line(string $line)
     {
         $this->line = $line;
+
         return $this;
     }
 
@@ -115,7 +107,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
 
-        $sheet->setTitle('PROD. NMSA - 1 | ' . date('d-m-Y'));
+        $sheet->setTitle('PROD. NMSA - 1 | '.date('d-m-Y'));
 
         return $sheet;
     }
@@ -1714,6 +1706,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->select('users.name')
             ->whereIn('users.id', $explodedUserLine)
             ->get();
+
         return view('report.production-by-line', [
             'lines' => $getLineIDName,
             'labels' => $labels,

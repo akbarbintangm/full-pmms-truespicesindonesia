@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class SortingReportsGlobal implements FromView, WithStyles
@@ -30,18 +16,21 @@ class SortingReportsGlobal implements FromView, WithStyles
     public function label(int $label)
     {
         $this->label = $label;
+
         return $this;
     }
 
     public function production(int $production)
     {
         $this->production = $production;
+
         return $this;
     }
 
     public function share_line(int $share_line)
     {
         $this->share_line = $share_line;
+
         return $this;
     }
 
@@ -194,7 +183,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'L') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Sortir | ' . $fetchLabel);
+        $sheet->setTitle('Sortir | '.$fetchLabel);
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -365,6 +354,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->mergeCells('G4:H11');
         $sheet->mergeCells('D5:D11');
+
         return $sheet;
     }
 
@@ -469,7 +459,7 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->get();
         }
         foreach ($fetchSortings as $key => $fetchSortings) {
-            if (!property_exists($fetchSortings, 'no_urut')) {
+            if (! property_exists($fetchSortings, 'no_urut')) {
                 $labelSorting = DB::table('sortings')
                     ->join('label_details', 'label_details.id_label', 'sortings.id_label')
                     ->where('sortings.id_share_line', $this->share_line)
@@ -552,11 +542,11 @@ class SortingReportsGlobal implements FromView, WithStyles
                         ->sum();
                     $shrinkFinishPercents = $shrinkSorting / $sumNettoProduct;
                     $sumFinishPercents = (($getNettoFinish + $shrinkFinishPercents) / $sumNettoProduct) * 100 + $shrinkFinishPercents;
-                    $calcFinishPercents = number_format($sumFinishPercents, 2) . '%';
+                    $calcFinishPercents = number_format($sumFinishPercents, 2).'%';
                     $shrinkRejectPercents = $shrinkSorting / $sumNettoProduct;
                     $sumRejectPercents = (($getNettoReject + $shrinkRejectPercents) / $sumNettoProduct) * 100 + $shrinkRejectPercents;
-                    $calcRejectPercents = number_format($sumRejectPercents, 2) . '%';
-                    $calcShrinkPercents = number_format(($shrinkSorting / $sumNettoProduct) * 100, 2) . '%';
+                    $calcRejectPercents = number_format($sumRejectPercents, 2).'%';
+                    $calcShrinkPercents = number_format(($shrinkSorting / $sumNettoProduct) * 100, 2).'%';
                 } else {
                     $crackingNettoShrink = DB::table('crackings')
                         ->where('crackings.id_production', $this->production)
@@ -564,9 +554,9 @@ class SortingReportsGlobal implements FromView, WithStyles
                         ->where('crackings.no_bagian', $fetchSortings->no_bagian)
                         ->pluck('crackings.berat_netto_cracking')
                         ->first();
-                    $calcFinishPercents = number_format(($getNettoFinish / $crackingNettoShrink) * 100, 2) . '%';
-                    $calcRejectPercents = number_format(($getNettoReject / $crackingNettoShrink) * 100, 2) . '%';
-                    $calcShrinkPercents = number_format(($shrinkSorting / $crackingNettoShrink) * 100, 2) . '%';
+                    $calcFinishPercents = number_format(($getNettoFinish / $crackingNettoShrink) * 100, 2).'%';
+                    $calcRejectPercents = number_format(($getNettoReject / $crackingNettoShrink) * 100, 2).'%';
+                    $calcShrinkPercents = number_format(($shrinkSorting / $crackingNettoShrink) * 100, 2).'%';
                 }
             } else {
                 $labelSorting = DB::table('sortings')
@@ -651,11 +641,11 @@ class SortingReportsGlobal implements FromView, WithStyles
                         ->sum();
                     $shrinkFinishPercents = $shrinkSorting / $sumNettoProduct;
                     $sumFinishPercents = (($getNettoFinish + $shrinkFinishPercents) / $sumNettoProduct) * 100 + $shrinkFinishPercents;
-                    $calcFinishPercents = number_format($sumFinishPercents, 2) . '%';
+                    $calcFinishPercents = number_format($sumFinishPercents, 2).'%';
                     $shrinkRejectPercents = $shrinkSorting / $sumNettoProduct;
                     $sumRejectPercents = (($getNettoReject + $shrinkRejectPercents) / $sumNettoProduct) * 100 + $shrinkRejectPercents;
-                    $calcRejectPercents = number_format($sumRejectPercents, 2) . '%';
-                    $calcShrinkPercents = number_format(($shrinkSorting / $sumNettoProduct) * 100, 2) . '%';
+                    $calcRejectPercents = number_format($sumRejectPercents, 2).'%';
+                    $calcShrinkPercents = number_format(($shrinkSorting / $sumNettoProduct) * 100, 2).'%';
                 } else {
                     $crackingNettoShrink = DB::table('crackings')
                         ->where('crackings.id_production', $this->production)
@@ -663,9 +653,9 @@ class SortingReportsGlobal implements FromView, WithStyles
                         ->where('crackings.no_bagian', $fetchSortings->no_bagian)
                         ->pluck('crackings.berat_netto_cracking')
                         ->first();
-                    $calcFinishPercents = number_format(($getNettoFinish / $crackingNettoShrink) * 100, 2) . '%';
-                    $calcRejectPercents = number_format(($getNettoReject / $crackingNettoShrink) * 100, 2) . '%';
-                    $calcShrinkPercents = number_format(($shrinkSorting / $crackingNettoShrink) * 100, 2) . '%';
+                    $calcFinishPercents = number_format(($getNettoFinish / $crackingNettoShrink) * 100, 2).'%';
+                    $calcRejectPercents = number_format(($getNettoReject / $crackingNettoShrink) * 100, 2).'%';
+                    $calcShrinkPercents = number_format(($shrinkSorting / $crackingNettoShrink) * 100, 2).'%';
                 }
             }
             array_push($dataSortingArray, [
@@ -708,6 +698,7 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->select('users.name')
             ->whereIn('users.id', $explodedUserLine)
             ->get();
+
         return view('report.sortir-global', [
             'dataSorting' => $dataSorting,
             'getLabels' => $getLabels,

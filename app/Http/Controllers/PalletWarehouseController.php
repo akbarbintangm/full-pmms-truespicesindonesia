@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PalletWarehouseController extends Controller
 {
@@ -50,6 +43,7 @@ class PalletWarehouseController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -63,21 +57,25 @@ class PalletWarehouseController extends Controller
                 $dataRack = DB::table('pallet_warehouses')
                     ->join('users as users1', 'users1.id', 'pallet_warehouses.created_by')
                     ->select('pallet_warehouses.id', 'pallet_warehouses.pallet_code', 'pallet_warehouses.pallet_content', 'pallet_warehouses.created_at', 'users1.name as created_by');
+
                 return Datatables::of($dataRack)
                     ->addIndexColumn()
                     ->addColumn('pallet_code', function ($row) {
                         $dataRack['pallet_code'] = $row->pallet_code;
+
                         return view('components.master.rack.code', $dataRack);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataRack['created_by'] = $row->created_by;
                         $dataRack['created_at'] = $row->created_at;
+
                         return view('components.master.rack.date', $dataRack);
                     })
                     ->addColumn('action', function ($row) {
                         $dataRack['id'] = $row->id;
                         $dataRack['pallet_code'] = $row->pallet_code;
                         $dataRack['pallet_content'] = $row->pallet_content;
+
                         return view('components.master.rack.button-action', $dataRack);
                     })
                     ->rawColumns(['pallet_code', 'keterangan', 'action'])
@@ -94,6 +92,7 @@ class PalletWarehouseController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -114,7 +113,7 @@ class PalletWarehouseController extends Controller
                     $checkData = DB::table('pallet_warehouses')
                         ->where('pallet_code', $palletNumber)
                         ->first();
-                    if (!$checkData) {
+                    if (! $checkData) {
                         $addRack = DB::table('pallet_warehouses')->insert([
                             'pallet_code' => $palletNumber,
                             'pallet_code_barcode' => $palletNumberBarcode,
@@ -132,7 +131,7 @@ class PalletWarehouseController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Add Rack Warehouse',
-                            'content_history' => 'Tambah Rack pada ' . $palletNumber,
+                            'content_history' => 'Tambah Rack pada '.$palletNumber,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -142,15 +141,15 @@ class PalletWarehouseController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         if ($addRack) {
-                            return json_encode(['code' => 1, 'message' => 'Tambah Rack di ' . $palletNumber . ' berhasil']);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Rack di '.$palletNumber.' berhasil']);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                            return json_encode(['code' => 0, 'message' => 'Rack '.$palletNumber.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                         }
                     } else {
-                        return json_encode(['code' => 2, 'message' => 'Data Rack ' . $palletNumber . ' sudah ada di Database.']);
+                        return json_encode(['code' => 2, 'message' => 'Data Rack '.$palletNumber.' sudah ada di Database.']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Rack ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Rack '.$palletNumber.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -163,6 +162,7 @@ class PalletWarehouseController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -184,6 +184,7 @@ class PalletWarehouseController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -202,7 +203,7 @@ class PalletWarehouseController extends Controller
             ->get();
         DB::table('histories')->insert([
             'name_history' => 'Print Rack Label',
-            'content_history' => 'Print Rack Label - ' . $pluckLabelRack,
+            'content_history' => 'Print Rack Label - '.$pluckLabelRack,
             'alert_history' => 'info',
             'action_history' => 'printer-fill',
             'status' => 1,
@@ -211,6 +212,7 @@ class PalletWarehouseController extends Controller
             'updated_by' => Auth::user()->id,
             'updated_at' => Carbon::now(),
         ]);
+
         return view('master/print-pallet', compact('printPallet'));
     }
 
@@ -242,13 +244,13 @@ class PalletWarehouseController extends Controller
                     ->where('id_pallet_production', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
+                if (! $checkDataMetalDetector || ! $checkDataRapidTest || ! $checkDataRacking || ! $checkDataAuthrorityProduct) {
                     $deleteRack = DB::table('pallet_warehouses')
                         ->where('id', $id)
                         ->delete();
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Rack Warehouse',
-                        'content_history' => 'Hapus Rack ' . $pluckDataCode,
+                        'content_history' => 'Hapus Rack '.$pluckDataCode,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -258,12 +260,12 @@ class PalletWarehouseController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($deleteRack) {
-                        return json_encode(['code' => 1, 'message' => 'Hapus Rack ' . $pluckDataCode . ' berhasil']);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Rack '.$pluckDataCode.' berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Rack ' . $pluckDataCode . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Rack '.$pluckDataCode.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Data Rack ' . $pluckDataCode . ' sedang digunakan di Data Lain.']);
+                    return json_encode(['code' => 2, 'message' => 'Data Rack '.$pluckDataCode.' sedang digunakan di Data Lain.']);
                 }
             } else {
                 return redirect()
@@ -276,6 +278,7 @@ class PalletWarehouseController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

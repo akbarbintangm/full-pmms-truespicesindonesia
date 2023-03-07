@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 
 class AuthorityProductController extends Controller
@@ -34,6 +33,7 @@ class AuthorityProductController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('warehouse/authority-product', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -41,6 +41,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -71,6 +72,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -85,11 +87,13 @@ class AuthorityProductController extends Controller
                     ->join('users as users1', 'users1.id', 'authority_products.created_by')
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.status', 0);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -97,6 +101,7 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
@@ -105,18 +110,21 @@ class AuthorityProductController extends Controller
                             ->where('id_authority_product', $row->id)
                             ->pluck('status_sack')
                             ->first();
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -133,6 +141,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -147,11 +156,13 @@ class AuthorityProductController extends Controller
                     ->join('users as users1', 'users1.id', 'authority_products.created_by')
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.status', 1);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -159,23 +170,27 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -192,6 +207,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -207,11 +223,13 @@ class AuthorityProductController extends Controller
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.created_at', '>=', Carbon::now()->today())
                     ->where('authority_products.status', 0);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -219,23 +237,27 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -252,6 +274,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -267,11 +290,13 @@ class AuthorityProductController extends Controller
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.created_at', '>=', Carbon::now()->yesterday())
                     ->where('authority_products.status', 0);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -279,23 +304,27 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -312,6 +341,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -327,11 +357,13 @@ class AuthorityProductController extends Controller
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                     ->where('authority_products.status', 0);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -339,23 +371,27 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -372,6 +408,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -387,11 +424,13 @@ class AuthorityProductController extends Controller
                     ->select('authority_products.id', 'authority_products.row_excel', 'authority_products.date_authority_product', 'authority_products.status', 'authority_products.created_at', 'users1.name as created_by')
                     ->where('authority_products.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                     ->where('authority_products.status', 0);
+
                 return Datatables::of($dataAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('date', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.date', $dataAuthorityProduct);
                     })
                     ->addColumn('total', function ($row) {
@@ -399,23 +438,27 @@ class AuthorityProductController extends Controller
                         $dataAuthorityProduct['total'] = DB::table('authority_product_details')
                             ->where('id_authority_product', $row->id)
                             ->count();
+
                         return view('components.warehouse.authority-product.total', $dataAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
                     ->addColumn('created', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['created_at'] = $row->created_at;
                         $dataAuthorityProduct['created_by'] = $row->created_by;
+
                         return view('components.warehouse.authority-product.created', $dataAuthorityProduct);
                     })
                     ->addColumn('action', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
                         $dataAuthorityProduct['row_excel'] = $row->row_excel;
                         $dataAuthorityProduct['date_authority_product'] = $row->date_authority_product;
+
                         return view('components.warehouse.authority-product.action', $dataAuthorityProduct);
                     })
                     ->rawColumns(['date', 'total', 'status', 'created', 'action'])
@@ -432,6 +475,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -457,7 +501,7 @@ class AuthorityProductController extends Controller
                     if ($addAuthorityProduct) {
                         DB::table('histories')->insert([
                             'name_history' => 'Save Authority Product',
-                            'content_history' => 'Simpan Authority Product Berhasil - ' . $date,
+                            'content_history' => 'Simpan Authority Product Berhasil - '.$date,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -466,6 +510,7 @@ class AuthorityProductController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Simpan Authority Product Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Authority Product gagal.']);
@@ -484,6 +529,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -512,7 +558,7 @@ class AuthorityProductController extends Controller
                             ->first();
                         DB::table('histories')->insert([
                             'name_history' => 'Update Authority Product',
-                            'content_history' => 'Update Authority Product Berhasil - ' . $getDataAuthorityProduct->date_authority_product,
+                            'content_history' => 'Update Authority Product Berhasil - '.$getDataAuthorityProduct->date_authority_product,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -521,6 +567,7 @@ class AuthorityProductController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Update Authority Product Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Authority Product gagal.']);
@@ -539,6 +586,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -553,12 +601,12 @@ class AuthorityProductController extends Controller
                     ->where('id_authority_product', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataAuthrorityProduct) {
+                if (! $checkDataAuthrorityProduct) {
                     $checkDataDetail = DB::table('authority_product_details')
                         ->where('id_authority_product', $id)
                         ->select('*')
                         ->first();
-                    if (!$checkDataDetail) {
+                    if (! $checkDataDetail) {
                         $getDataAuthorityProduct = DB::table('authority_products')
                             ->select('*')
                             ->where('id', $id)
@@ -588,7 +636,7 @@ class AuthorityProductController extends Controller
                         if ($deleteAuthorityProduct || $deleteAuthorityProductDetail) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Authority Product',
-                                'content_history' => 'Hapus Authority Product Berhasil  - ' . $getDataAuthorityProduct->date_authority_product,
+                                'content_history' => 'Hapus Authority Product Berhasil  - '.$getDataAuthorityProduct->date_authority_product,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -597,6 +645,7 @@ class AuthorityProductController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+
                             return json_encode(['code' => 1, 'message' => 'Hapus Authority Product Berhasil']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Hapus Authority Product gagal.']);
@@ -618,6 +667,7 @@ class AuthorityProductController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

@@ -87,12 +87,12 @@ class CuttingController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->first();
-            if (!$checkDataSorting) {
+            if (! $checkDataSorting) {
                 return redirect()->route('sortir', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger', 'Data Sortir belum terisi. Mohon isi data terlebih dahulu.');
             } else {
-                if (!$dataCutting) {
+                if (! $dataCutting) {
                     return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-                } else if (!$dataShareLine) {
+                } elseif (! $dataShareLine) {
                     return redirect()->route('share-line')->with('danger', 'Data Share Line belum terisi.');
                 } else {
                     return view('produksi/share-line/cutting', compact(
@@ -111,6 +111,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -141,6 +142,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -177,6 +179,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -210,6 +213,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -264,6 +268,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -308,6 +313,7 @@ class CuttingController extends Controller
                     ->where('cuttings.finish_tracing', null)
                     ->where('cuttings.reject_tracing', null)
                     ->whereNotIn('cuttings.status', [4, 5, 6]);
+
                 return Datatables::of($dataFinishCutting)
                     ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -329,7 +335,7 @@ class CuttingController extends Controller
                     $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                     return $data;
                     } */
-                        return $row->produk_bahan_baku . ' (Cutting)';
+                        return $row->produk_bahan_baku.' (Cutting)';
                     })
                     ->addColumn('sorting_netto', function ($row) {
                         $sortingNetto = DB::table('sortings')
@@ -345,10 +351,12 @@ class CuttingController extends Controller
                             ->sum();
                         if ($sortingNetto) {
                             $data = '';
-                            $data .= '<b id="finish-netto-sorting-' . $row->id . '">' . $sortingNetto . '</b> <b>Kg</b>';
+                            $data .= '<b id="finish-netto-sorting-'.$row->id.'">'.$sortingNetto.'</b> <b>Kg</b>';
+
                             return $data;
                         } else {
                             $data = '0 Kg';
+
                             return $data;
                         }
                     })
@@ -356,18 +364,21 @@ class CuttingController extends Controller
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['berat_bruto_cutting'] = $row->berat_bruto_cutting;
+
                         return view('components.production.cutting.finish.berat-bruto-cutting', $dataFinishCutting);
                     })
                     ->addColumn('berat_keranjang_cutting', function ($row) {
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['berat_keranjang_cutting'] = $row->berat_keranjang_cutting;
+
                         return view('components.production.cutting.finish.berat-keranjang-cutting', $dataFinishCutting);
                     })
                     ->addColumn('berat_netto_cutting', function ($row) {
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['berat_netto_cutting'] = $row->berat_netto_cutting;
+
                         return view('components.production.cutting.finish.berat-netto-cutting', $dataFinishCutting);
                     })
                     ->addColumn('percents', function ($row) {
@@ -418,7 +429,8 @@ class CuttingController extends Controller
                             ->sum();
                         $calcForPercent = $sumNettoProduct - $finalSumCutting;
                         if ($sumNettoProduct) {
-                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2) . '%';
+                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2).'%';
+
                             return $calcPercents;
                         } else {
                             return '0%';
@@ -428,12 +440,14 @@ class CuttingController extends Controller
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['susut_cutting'] = $row->susut_cutting;
+
                         return view('components.production.cutting.finish.susut-cutting', $dataFinishCutting);
                     })
                     ->addColumn('status', function ($row) {
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['status'] = $row->status;
+
                         return view('components.production.cutting.finish.status', $dataFinishCutting);
                     })
                     ->addColumn('save', function ($row) {
@@ -441,12 +455,14 @@ class CuttingController extends Controller
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['status'] = $row->status;
                         $dataFinishCutting['berat_bruto_cutting'] = $row->berat_bruto_cutting;
+
                         return view('components.production.cutting.finish.button-save', $dataFinishCutting);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataFinishCutting['id'] = $row->id;
                         $dataFinishCutting['no_bagian'] = $row->no_bagian;
                         $dataFinishCutting['status'] = $row->status;
+
                         return view('components.production.cutting.finish.button-reset', $dataFinishCutting);
                     })
                     ->rawColumns([
@@ -474,6 +490,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -518,6 +535,7 @@ class CuttingController extends Controller
                     ->where('cuttings.finish_tracing', null)
                     ->where('cuttings.reject_tracing', null)
                     ->whereNotIn('cuttings.status', [4, 5]);
+
                 return Datatables::of($dataRejectCutting)
                     ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -539,7 +557,7 @@ class CuttingController extends Controller
                     $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                     return $data;
                     } */
-                        return $row->produk_bahan_baku . ' (Cutting)';
+                        return $row->produk_bahan_baku.' (Cutting)';
                     })
                     ->addColumn('sorting_netto', function ($row) {
                         $pluckFinishCutting = DB::table('cuttings')
@@ -561,13 +579,15 @@ class CuttingController extends Controller
                                 ->first();
                             if ($totalShrinkNetto) {
                                 $data = '';
-                                $data .= '<b id="reject-netto-sorting-' . $row->id . '">' . $totalShrinkNetto . '</b> <b>Kg</b>';
+                                $data .= '<b id="reject-netto-sorting-'.$row->id.'">'.$totalShrinkNetto.'</b> <b>Kg</b>';
+
                                 return $data;
                             } else {
                                 $data = '0 Kg';
+
                                 return $data;
                             }
-                        } else if (($row->status == 1) || ($row->status == 3)) {
+                        } elseif (($row->status == 1) || ($row->status == 3)) {
                             $sortingNetto = DB::table('sortings')
                                 ->select('sortings.*')
                                 ->where('sortings.id_share_line', $row->id_share_line)
@@ -582,10 +602,12 @@ class CuttingController extends Controller
                                 ->sum();
                             if ($sortingNetto) {
                                 $data = '';
-                                $data .= '<b id="reject-netto-sorting-' . $row->id . '">' . $sortingNetto . '</b> <b>Kg</b>';
+                                $data .= '<b id="reject-netto-sorting-'.$row->id.'">'.$sortingNetto.'</b> <b>Kg</b>';
+
                                 return $data;
                             } else {
                                 $data = '0 Kg';
+
                                 return $data;
                             }
                         }
@@ -594,18 +616,21 @@ class CuttingController extends Controller
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['berat_bruto_cutting'] = $row->berat_bruto_cutting;
+
                         return view('components.production.cutting.reject.berat-bruto-cutting', $dataRejectCutting);
                     })
                     ->addColumn('berat_keranjang_cutting', function ($row) {
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['berat_keranjang_cutting'] = $row->berat_keranjang_cutting;
+
                         return view('components.production.cutting.reject.berat-keranjang-cutting', $dataRejectCutting);
                     })
                     ->addColumn('berat_netto_cutting', function ($row) {
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['berat_netto_cutting'] = $row->berat_netto_cutting;
+
                         return view('components.production.cutting.reject.berat-netto-cutting', $dataRejectCutting);
                     })
                     ->addColumn('percents', function ($row) {
@@ -656,7 +681,8 @@ class CuttingController extends Controller
                             ->sum();
                         $calcForPercent = $sumNettoProduct - $finalSumCutting;
                         if ($sumNettoProduct) {
-                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2) . '%';
+                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2).'%';
+
                             return $calcPercents;
                         } else {
                             return '0%';
@@ -666,12 +692,14 @@ class CuttingController extends Controller
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+
                         return view('components.production.cutting.reject.susut-cutting', $dataRejectCutting);
                     })
                     ->addColumn('status', function ($row) {
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['status'] = $row->status;
+
                         return view('components.production.cutting.reject.status', $dataRejectCutting);
                     })
                     ->addColumn('save', function ($row) {
@@ -679,12 +707,14 @@ class CuttingController extends Controller
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['status'] = $row->status;
                         $dataRejectCutting['berat_bruto_cutting'] = $row->berat_bruto_cutting;
+
                         return view('components.production.cutting.reject.button-save', $dataRejectCutting);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataRejectCutting['id'] = $row->id;
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['status'] = $row->status;
+
                         return view('components.production.cutting.reject.button-reset', $dataRejectCutting);
                     })
                     ->rawColumns([
@@ -712,6 +742,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -757,6 +788,7 @@ class CuttingController extends Controller
                     ->where('cuttings.reject_tracing', null)
                     ->where('cuttings.produk_bahan_baku', 'LIKE', '%Debu Ayakan%')
                     ->whereNotIn('cuttings.status', [1, 4, 6]);
+
                 return Datatables::of($dataRejectCutting)
                     ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -783,10 +815,10 @@ class CuttingController extends Controller
                     } else if($row->status == 5) {
                     return 'Debu Ayakan ' . $row->produk_bahan_baku . ' (Cutting)';
                     } */
-                        return $row->produk_bahan_baku . ' (Cutting)';
+                        return $row->produk_bahan_baku.' (Cutting)';
                     })
                     ->addColumn('shrink_before', function ($row) {
-                        return $row->susut_cutting . ' Kg';
+                        return $row->susut_cutting.' Kg';
                     })
                     ->addColumn('susut_cutting', function ($row) {
                         // return $row->susut_cutting . ' Kg';
@@ -794,6 +826,7 @@ class CuttingController extends Controller
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['status'] = $row->status;
                         $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+
                         return view('components.production.cutting.reject-view.susut-cutting', $dataRejectCutting);
                     })
                     ->addColumn('percents', function ($row) {
@@ -844,7 +877,8 @@ class CuttingController extends Controller
                             ->sum();
                         $calcForPercent = $sumNettoProduct - $finalSumCutting;
                         if ($sumNettoProduct) {
-                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2) . '%';
+                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2).'%';
+
                             return $calcPercents;
                         } else {
                             return '0%';
@@ -856,6 +890,7 @@ class CuttingController extends Controller
                         $dataRejectCutting['no_bagian'] = $row->no_bagian;
                         $dataRejectCutting['status'] = $row->status;
                         $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+
                         return view('components.production.cutting.reject-view.button-save', $dataRejectCutting);
                     })
                     ->rawColumns([
@@ -878,6 +913,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -922,6 +958,7 @@ class CuttingController extends Controller
                     ->where('cuttings.finish_tracing', null)
                     ->where('cuttings.reject_tracing', null)
                     ->orderBy('cuttings.no_urut', 'asc');
+
                 return Datatables::of($dataShrinkCutting)
                     ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -937,10 +974,12 @@ class CuttingController extends Controller
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
-                            $data .= $row->produk_bahan_baku . ' (Cutting)';
+                            $data .= $row->produk_bahan_baku.' (Cutting)';
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ') (Cutting)';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.') (Cutting)';
+
                             return $data;
                         }
                     })
@@ -958,17 +997,20 @@ class CuttingController extends Controller
                             ->first();
                         if ($finishShrink) {
                             $data = '';
-                            $data .= $finishShrink . ' Kg';
+                            $data .= $finishShrink.' Kg';
+
                             return $data;
                         } else {
                             $data = '0 Kg';
+
                             return $data;
                         }
                     })
                     ->addColumn('reject_netto', function ($row) {
                         if (strpos($row->produk_bahan_baku, 'Debu Ayakan') !== false) {
                             $data = '';
-                            $data .= $row->susut_cutting . ' Kg';
+                            $data .= $row->susut_cutting.' Kg';
+
                             return $data;
                         } else {
                             $rejectShrink = DB::table('cuttings')
@@ -984,10 +1026,12 @@ class CuttingController extends Controller
                                 ->first();
                             if ($rejectShrink) {
                                 $data = '';
-                                $data .= $rejectShrink . ' Kg';
+                                $data .= $rejectShrink.' Kg';
+
                                 return $data;
                             } else {
                                 $data = '0 Kg';
+
                                 return $data;
                             }
                         }
@@ -1005,7 +1049,8 @@ class CuttingController extends Controller
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
                         $data = '';
-                        $data .= $sortingNettoShrink . ' Kg';
+                        $data .= $sortingNettoShrink.' Kg';
+
                         return $data;
                     })
                     ->addColumn('percents', function ($row) {
@@ -1056,7 +1101,8 @@ class CuttingController extends Controller
                             ->sum();
                         $calcForPercent = $sumNettoProduct - $finalSumCutting;
                         if ($sumNettoProduct) {
-                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2) . '%';
+                            $calcPercents = number_format($row->berat_netto_cutting / $sumNettoProduct * 100, 2).'%';
+
                             return $calcPercents;
                         } else {
                             return '0%';
@@ -1078,7 +1124,7 @@ class CuttingController extends Controller
                         $finalShrink = $row->susut_cutting - $cuttingShrinkSieveDust;
                         /* $data = '';
                     $data .= $row->susut_cutting.' Kg'; */
-                        return $finalShrink . ' Kg';
+                        return $finalShrink.' Kg';
                     })
                     ->addColumn('total_susut', function ($row) {
                         $sumTotalShrinkCutting = DB::table('cuttings')
@@ -1121,11 +1167,12 @@ class CuttingController extends Controller
                             ->sum();
                         if ($sumNettoProduct) {
                             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                            $finalSum = number_format($finalSumCutting, 2) . ' Kg ';
-                            $calcPercents = number_format($finalSumCutting / $sumNettoProduct * 100, 2) . '%';
-                            return $finalSum . '<br>' . $calcPercents;
+                            $finalSum = number_format($finalSumCutting, 2).' Kg ';
+                            $calcPercents = number_format($finalSumCutting / $sumNettoProduct * 100, 2).'%';
+
+                            return $finalSum.'<br>'.$calcPercents;
                         } else {
-                            return null;
+                            return;
                         }
                     })
                     ->rawColumns([
@@ -1150,6 +1197,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1205,7 +1253,7 @@ class CuttingController extends Controller
                             'number' => $dataTracing->no_bagian,
                             'label' => $dataTracing->label_detail,
                             'product' => $dataTracing->produk_bahan_baku,
-                            'total_weight' => $dataTracing->berat_netto_cutting . ' Kg',
+                            'total_weight' => $dataTracing->berat_netto_cutting.' Kg',
                             'finish_tracing' => $dataTracing->finish_tracing,
                             'reject_tracing' => $rejectedTracing,
                             'status' => "$statusTracing",
@@ -1301,6 +1349,7 @@ class CuttingController extends Controller
                         ]);
                     }
                 }
+
                 return json_encode($arrayDataTracing);
             } else {
                 return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
@@ -1311,6 +1360,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1356,11 +1406,13 @@ class CuttingController extends Controller
                     ->whereNot('sortings.berat_netto_sorting', 0)
                     ->whereNotIn('sortings.status', [1, 2, 3])
                     ->groupBy('sortings.produk_bahan_baku');
+
                 return Datatables::of($dataFinishSorting)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
+
                         return view('components.production.cutting.finish-sorting.check-button', $dataFinishSorting);
                     })
                 /* ->addColumn('no_bagian', function ($row) {
@@ -1390,6 +1442,7 @@ class CuttingController extends Controller
                         $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
                         $totalBruto = DB::table('sortings')->where('sortings.id_share_line', $row->id_share_line)->where('sortings.id_production', $row->id_production)->where('sortings.id_label', $row->id_label)->where('sortings.status_sorting', 1)->where('sortings.produk_bahan_baku', $row->produk_bahan_baku)->pluck('sortings.berat_bruto_sorting')->sum();
                         $dataFinishSorting['berat_bruto_sorting'] = $totalBruto;
+
                         return view('components.production.cutting.finish-sorting.berat-bruto-sortir', $dataFinishSorting);
                     })
                 /* ->addColumn('berat_keranjang_sorting', function ($row) {
@@ -1406,12 +1459,14 @@ class CuttingController extends Controller
                         $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
                         $totalNetto = DB::table('sortings')->where('sortings.id_share_line', $row->id_share_line)->where('sortings.id_production', $row->id_production)->where('sortings.id_label', $row->id_label)->where('sortings.status_sorting', 1)->where('sortings.produk_bahan_baku', $row->produk_bahan_baku)->pluck('sortings.berat_netto_sorting')->sum();
                         $dataFinishSorting['berat_netto_sorting'] = $totalNetto;
+
                         return view('components.production.cutting.finish-sorting.berat-netto-sortir', $dataFinishSorting);
                     })
                     ->addColumn('status', function ($row) {
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['status'] = $row->status;
+
                         return view('components.production.cutting.finish-sorting.status', $dataFinishSorting);
                     })
                     ->rawColumns([
@@ -1435,6 +1490,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1480,11 +1536,13 @@ class CuttingController extends Controller
                     ->whereNot('sortings.berat_netto_sorting', 0)
                     ->whereNotIn('sortings.status', [1, 2, 3])
                     ->groupBy('sortings.produk_bahan_baku');
+
                 return Datatables::of($dataRejectSorting)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
+
                         return view('components.production.cutting.reject-sorting.check-button', $dataRejectSorting);
                     })
                 /* ->addColumn('no_bagian', function ($row) {
@@ -1513,6 +1571,7 @@ class CuttingController extends Controller
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $totalBruto = DB::table('sortings')->where('sortings.id_share_line', $row->id_share_line)->where('sortings.id_production', $row->id_production)->where('sortings.id_label', $row->id_label)->where('sortings.status_sorting', 0)->where('sortings.produk_bahan_baku', $row->produk_bahan_baku)->pluck('sortings.berat_bruto_sorting')->sum();
                         $dataRejectSorting['berat_bruto_sorting'] = $totalBruto;
+
                         return view('components.production.cutting.reject-sorting.berat-bruto-sortir', $dataRejectSorting);
                     })
                 /* ->addColumn('berat_keranjang_sorting', function ($row) {
@@ -1527,12 +1586,14 @@ class CuttingController extends Controller
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $totalNetto = DB::table('sortings')->where('sortings.id_share_line', $row->id_share_line)->where('sortings.id_production', $row->id_production)->where('sortings.id_label', $row->id_label)->where('sortings.status_sorting', 0)->where('sortings.produk_bahan_baku', $row->produk_bahan_baku)->pluck('sortings.berat_netto_sorting')->sum();
                         $dataRejectSorting['berat_netto_sorting'] = $totalNetto;
+
                         return view('components.production.cutting.reject-sorting.berat-netto-sortir', $dataRejectSorting);
                     })
                     ->addColumn('status', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['status'] = $row->status;
+
                         return view('components.production.cutting.reject-sorting.status', $dataRejectSorting);
                     })
                     ->rawColumns([
@@ -1556,6 +1617,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1636,7 +1698,7 @@ class CuttingController extends Controller
                     ];
                     $historyDataCutting[] = [
                         'name_history' => 'Add Cutting Finish',
-                        'content_history' => 'Tambah Cutting Finish - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key]/* $newKey */ . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Tambah Cutting Finish - '.$pluck_label.' - '.$pluck_no_bagian[$key]/* $newKey */.' - '.$pluck_product[$key],
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -1647,7 +1709,7 @@ class CuttingController extends Controller
                     ];
                     $historyDataUpdateSorting[] = [
                         'name_history' => 'Update Sorting Finish',
-                        'content_history' => 'Update Sortir Finish - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key]/* $newKey */ . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Update Sortir Finish - '.$pluck_label.' - '.$pluck_no_bagian[$key]/* $newKey */.' - '.$pluck_product[$key],
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -1687,15 +1749,16 @@ class CuttingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.status_sorting', 1)
                             ->where('sortings.produk_bahan_baku', $pluck_product[$key])
-                            ->update(array(
+                            ->update([
                                 'status' => 1,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                     }
                     if ($updateSorting) {
                         $historySorting[] = DB::table('histories')->insert($historyDataUpdateSorting);
-                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. ' . $pluck_label . ' - ' . $noBagianArray . ' - ' . $productArray]);
+
+                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. '.$pluck_label.' - '.$noBagianArray.' - '.$productArray]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Data Gagal Update']);
                     }
@@ -1711,6 +1774,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1791,7 +1855,7 @@ class CuttingController extends Controller
                     ];
                     $historyDataCutting[] = [
                         'name_history' => 'Add Cutting Reject',
-                        'content_history' => 'Tambah Cutting Reject - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key]/* $newKey */ . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Tambah Cutting Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key]/* $newKey */.' - '.$pluck_product[$key],
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -1802,7 +1866,7 @@ class CuttingController extends Controller
                     ];
                     $historyDataUpdateSorting[] = [
                         'name_history' => 'Update Sorting Reject',
-                        'content_history' => 'Update Sortir Reject - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key]/* $newKey */ . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Update Sortir Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key]/* $newKey */.' - '.$pluck_product[$key],
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -1842,15 +1906,16 @@ class CuttingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.status_sorting', 0)
                             ->where('sortings.produk_bahan_baku', $pluck_product[$key])
-                            ->update(array(
+                            ->update([
                                 'status' => 1,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                     }
                     if ($updateSorting) {
                         $historySorting[] = DB::table('histories')->insert($historyDataUpdateSorting);
-                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. ' . $pluck_label . ' - ' . $noBagianArray . ' - ' . $productArray]);
+
+                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. '.$pluck_label.' - '.$noBagianArray.' - '.$productArray]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Data Gagal Update']);
                     }
@@ -1866,6 +1931,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1900,7 +1966,7 @@ class CuttingController extends Controller
                 ->where('no_bagian', $sid)
                 ->pluck('total_reproses')
                 ->first(); */
-                if (!$cutting_data) {
+                if (! $cutting_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah data Cutting gagal']);
                 } else {
                     $cutting_update = DB::table('cuttings')
@@ -1910,13 +1976,13 @@ class CuttingController extends Controller
                         ->where('id_label', $idl)
                         ->where('no_bagian', $sid)
                     //->where('total_reproses',$pluck_reprocess)
-                        ->update(array(
+                        ->update([
                             'berat_bruto_cutting' => $request['berat_bruto_cutting'],
                             'berat_keranjang_cutting' => $request['berat_keranjang_cutting'],
                             'berat_netto_cutting' => $request['berat_netto_cutting'],
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($cutting_update) {
                         $get_netto_sorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
@@ -1936,11 +2002,11 @@ class CuttingController extends Controller
                             ->where('no_bagian', $sid)
                         //->where('total_reproses',$pluck_reprocess)
                             ->whereNotIn('status', [4, 5, 6])
-                            ->update(array(
+                            ->update([
                                 'susut_cutting' => $shrinkCutting,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         $totalShrinkNetto = DB::table('cuttings')
                             ->where('cuttings.id_share_line', $id)
                             ->where('cuttings.id_production', $idp)
@@ -1958,13 +2024,13 @@ class CuttingController extends Controller
                             ->where('no_bagian', $sid)
                         //->where('total_reproses',$pluck_reprocess)
                             ->where('status', 6)
-                            ->update(array(
+                            ->update([
                                 /* 'berat_bruto_cutting' => $shrinkMushroomCutting,
                             'berat_netto_cutting' => $shrinkMushroomCutting, */
                                 'susut_cutting' => $shrinkMushroomCutting,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         //if ($calcShrinkCutting) {
                         $dataSelectedCutting = DB::table('cuttings')
                             ->where('id', $zid)
@@ -1991,7 +2057,7 @@ class CuttingController extends Controller
                                 'id_label' => $idl,
                                 'no_bagian' => $sid,
                                 'no_urut' => $pluckDataCutting->no_urut,
-                                'produk_bahan_baku' => 'Debu Ayakan ' . $pluckDataCutting->produk_bahan_baku,
+                                'produk_bahan_baku' => 'Debu Ayakan '.$pluckDataCutting->produk_bahan_baku,
                                 'berat_bruto_cutting' => 0,
                                 'berat_keranjang_cutting' => 0,
                                 'berat_netto_cutting' => 0,
@@ -2010,7 +2076,7 @@ class CuttingController extends Controller
                                 'id_label' => $idl,
                                 'no_bagian' => $sid,
                                 'no_urut' => $pluckDataCutting->no_urut,
-                                'produk_bahan_baku' => 'Jamur ' . $pluckDataCutting->produk_bahan_baku,
+                                'produk_bahan_baku' => 'Jamur '.$pluckDataCutting->produk_bahan_baku,
                                 'berat_bruto_cutting' => 0,
                                 'berat_keranjang_cutting' => 0,
                                 'berat_netto_cutting' => 0,
@@ -2026,7 +2092,7 @@ class CuttingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Cutting Finish',
-                                    'content_history' => 'Simpan Cutting Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Simpan Cutting Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -2035,12 +2101,13 @@ class CuttingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Cutting Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
-                        } else if ($dataSelectedCutting == 0) {
+
+                            return json_encode(['code' => 1, 'message' => 'Simpan Cutting Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                        } elseif ($dataSelectedCutting == 0) {
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Cutting Reject',
-                                    'content_history' => 'Simpan Cutting Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -2049,7 +2116,8 @@ class CuttingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Cutting Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                         }
                         /* } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal']);
@@ -2067,6 +2135,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2101,7 +2170,7 @@ class CuttingController extends Controller
                 ->where('no_bagian', $sid)
                 ->pluck('total_reproses')
                 ->first(); */
-                if (!$cutting_data) {
+                if (! $cutting_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah data Cutting gagal']);
                 } else {
                     $cutting_update = DB::table('cuttings')
@@ -2111,18 +2180,18 @@ class CuttingController extends Controller
                         ->where('id_label', $idl)
                         ->where('no_bagian', $sid)
                     //->where('total_reproses',$pluck_reprocess)
-                        ->update(array(
+                        ->update([
                             'berat_bruto_cutting' => $request['susut_cutting'],
                             'berat_netto_cutting' => $request['susut_cutting'],
                             'susut_cutting' => $request['susut_cutting'],
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($cutting_update) {
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Save Cutting Jamur',
-                                'content_history' => 'Simpan Cutting Jamur Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Simpan Cutting Jamur Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -2131,7 +2200,8 @@ class CuttingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Simpan Cutting Jamur Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Simpan Cutting Jamur Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Cutting Jamur gagal']);
                     }
@@ -2145,6 +2215,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2160,7 +2231,7 @@ class CuttingController extends Controller
                 if (str_contains($newProduct, ' ')) {
                     $newProductTitle = Str::squish(Str::title($newProduct));
                     $newProductUpper = null;
-                } else if (!str_contains($newProduct, ' ')) {
+                } elseif (! str_contains($newProduct, ' ')) {
                     $newProductTitle = null;
                     $newProductUpper = Str::squish(Str::upper($newProduct));
                 } else {
@@ -2171,7 +2242,7 @@ class CuttingController extends Controller
                 $rejectProduct = $request['reject_product'];
                 if ($finishProduct == null) {
                     $finishProduct = '';
-                } else if ($rejectProduct == null) {
+                } elseif ($rejectProduct == null) {
                     $rejectProduct = '';
                 }
                 $newNumber = DB::table('cuttings')
@@ -2311,7 +2382,7 @@ class CuttingController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ];
-                } else if ($newProductUpper) {
+                } elseif ($newProductUpper) {
                     $dataTracingCutting = [
                         'id_share_line' => $id,
                         'id_production' => $idp,
@@ -2339,7 +2410,7 @@ class CuttingController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Save Cutting Tracing',
-                            'content_history' => 'Simpan Cutting Produk Baru Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $newProduct,
+                            'content_history' => 'Simpan Cutting Produk Baru Berhasil - '.$pluck_label.' - '.$sid.' - '.$newProduct,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -2356,11 +2427,11 @@ class CuttingController extends Controller
                         ->where('status_sorting', 1)
                         ->whereNot('status', 5)
                         ->where('produk_bahan_baku', $finishProduct)
-                        ->update(array(
+                        ->update([
                             'status' => 99,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     $updateRejectCutting = DB::table('cuttings')
                         ->where('id_share_line', $id)
                         ->where('id_production', $idp)
@@ -2369,16 +2440,16 @@ class CuttingController extends Controller
                         ->where('status_sorting', 0)
                         ->whereNot('status', 5)
                         ->where('produk_bahan_baku', $rejectProduct)
-                        ->update(array(
+                        ->update([
                             'status' => 99,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($updateFinishCutting || $updateRejectCutting) {
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Update Cutting Old Finish Product',
-                                'content_history' => 'Update Cutting Produk Finish Lama Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $finishProduct,
+                                'content_history' => 'Update Cutting Produk Finish Lama Berhasil - '.$pluck_label.' - '.$sid.' - '.$finishProduct,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -2390,7 +2461,7 @@ class CuttingController extends Controller
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Update Cutting Old Reject Product',
-                                'content_history' => 'Update Cutting Produk Reject Lama Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $rejectProduct,
+                                'content_history' => 'Update Cutting Produk Reject Lama Berhasil - '.$pluck_label.' - '.$sid.' - '.$rejectProduct,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -2399,7 +2470,8 @@ class CuttingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Simpan Cutting Produk Baru Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $newProduct]);
+
+                        return json_encode(['code' => 1, 'message' => 'Simpan Cutting Produk Baru Berhasil - '.$pluck_label.' - '.$sid.' - '.$newProduct]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Cutting produk Lama gagal']);
                     }
@@ -2415,6 +2487,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2475,7 +2548,7 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->where('no_bagian', $sid)
                     ->where('status', 5)
-                    ->where('produk_bahan_baku', 'Debu Ayakan ' . $pluck_product)
+                    ->where('produk_bahan_baku', 'Debu Ayakan '.$pluck_product)
                     ->delete();
                 $deleteMushroomCutting = DB::table('cuttings')
                     ->where('id_share_line', $id)
@@ -2483,7 +2556,7 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->where('no_bagian', $sid)
                     ->where('status', 6)
-                    ->where('produk_bahan_baku', 'Jamur ' . $pluck_product)
+                    ->where('produk_bahan_baku', 'Jamur '.$pluck_product)
                     ->delete();
                 $dataCuttingForDelete = DB::table('cuttings')
                     ->where('id_share_line', $id)
@@ -2503,11 +2576,11 @@ class CuttingController extends Controller
                         ->where('produk_bahan_baku', $pluckFinishProductTracing)
                         ->where('status_sorting', 1)
                         ->whereNot('status', 5)
-                        ->update(array(
+                        ->update([
                             'status' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     $updateRejectCutting = DB::table('cuttings')
                         ->where('id_share_line', $id)
                         ->where('id_production', $idp)
@@ -2516,15 +2589,15 @@ class CuttingController extends Controller
                         ->where('produk_bahan_baku', $pluckRejectProductTracing)
                         ->where('status_sorting', 0)
                         ->whereNot('status', 5)
-                        ->update(array(
+                        ->update([
                             'status' => 1,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Update Cutting',
-                            'content_history' => 'Update Cutting - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                            'content_history' => 'Update Cutting - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -2533,8 +2606,9 @@ class CuttingController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Cutting Produk Bary berhasil. Cutting. - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
-                } else if (!$dataCuttingForDelete) {
+
+                    return json_encode(['code' => 1, 'message' => 'Hapus Cutting Produk Bary berhasil. Cutting. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                } elseif (! $dataCuttingForDelete) {
                     DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
@@ -2542,15 +2616,15 @@ class CuttingController extends Controller
                     //->where('sortings.no_bagian', $sid)
                         ->where('sortings.produk_bahan_baku', $pluck_product)
                     //->where('sortings.total_reproses',$pluck_reprocess)
-                        ->update(array(
+                        ->update([
                             'status' => 0,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Update Sorting',
-                            'content_history' => 'Update Sortir - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                            'content_history' => 'Update Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -2563,7 +2637,7 @@ class CuttingController extends Controller
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Delete Cutting',
-                                'content_history' => 'Delete Cutting - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Delete Cutting - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -2572,7 +2646,8 @@ class CuttingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Cutting berhasil. Cutting. - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Cutting berhasil. Cutting. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Cutting gagal dihapus, mohon coba sekali lagi.']);
                     }
@@ -2581,7 +2656,7 @@ class CuttingController extends Controller
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Delete Cutting',
-                                'content_history' => 'Delete Cutting - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Delete Cutting - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -2590,7 +2665,8 @@ class CuttingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Cutting berhasil. Cutting. - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Cutting berhasil. Cutting. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Cutting gagal dihapus, mohon coba sekali lagi.']);
                     }
@@ -2604,6 +2680,7 @@ class CuttingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

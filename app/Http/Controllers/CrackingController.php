@@ -2,18 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 
 class CrackingController extends Controller
 {
@@ -62,16 +56,16 @@ class CrackingController extends Controller
                 ->select('label_details.*', 'labels.*', 'productions.*')
                 ->where('productions.id', $id)
                 ->first();
-            if (!$checkDataDetailProduction) {
+            if (! $checkDataDetailProduction) {
                 return redirect()
                     ->route('detail-transfer-produksi', ['id' => $id, 'sid' => $sid])
                     ->with('danger', 'Data Detail Produksi belum terisi. Mohon isi data terlebih dahulu.');
             } else {
-                if (!$dataCracking) {
+                if (! $dataCracking) {
                     return redirect()
                         ->route('transfer-produksi')
                         ->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-                } elseif (!$countTotalSackWeight) {
+                } elseif (! $countTotalSackWeight) {
                     return redirect()
                         ->route('label-print')
                         ->with('danger', 'Data Detail Incoming belum terisi.');
@@ -85,6 +79,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -104,20 +99,22 @@ class CrackingController extends Controller
                     ->where('productions.id', $id)
                     ->where('crackings.id_label', $sid)
                     ->where('label_details.id_label', $sid);
-                /* ->whereNotIn('crackings.berat_kusam_cracking',[0]) */ return Datatables::of($dataCracking)
+                /* ->whereNotIn('crackings.berat_kusam_cracking',[0]) */return Datatables::of($dataCracking)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $dataCracking['id'] = $row->id;
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['id_label'] = $row->id_label;
+
                         return view('components.production.cracking.no-bagian', $dataCracking);
                     })
                     ->addColumn('label_cracking', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         /* $dataCracking['label_cracking'] = $row->label_cracking;
-                         $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode; */
+                    $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode; */
                         $dataCracking['label_detail'] = $row->label_detail;
                         $dataCracking['label_detail_barcode'] = $row->label_detail_barcode;
+
                         return view('components.production.cracking.label-cracking', $dataCracking);
                     })
                     ->addColumn('berat_bruto_tf_cracking', function ($row) {
@@ -134,6 +131,7 @@ class CrackingController extends Controller
                             ->where('production_details.no_bagian', $row->no_bagian)
                             ->pluck('production_details.berat_bersih')
                             ->first();
+
                         return view('components.production.cracking.berat-bruto-tf', $dataCracking);
                     })
                     ->addColumn('berat_sak_tf_cracking', function ($row) {
@@ -141,48 +139,55 @@ class CrackingController extends Controller
                         $dataCracking['status'] = $row->status;
                         $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
                         $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
+
                         return view('components.production.cracking.berat-sak-tf', $dataCracking);
                     })
                     ->addColumn('berat_bruto_cracking', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+
                         return view('components.production.cracking.berat-bruto-cracking', $dataCracking);
                     })
                     ->addColumn('berat_netto_cracking', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
+
                         return view('components.production.cracking.berat-netto-cracking', $dataCracking);
                     })
                     ->addColumn('susut_cracking', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['susut_cracking'] = $row->susut_cracking;
+
                         return view('components.production.cracking.susut-cracking', $dataCracking);
                     })
                     ->addColumn('status', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['status'] = $row->status;
+
                         return view('components.production.cracking.status', $dataCracking);
                     })
                     ->addColumn('save', function ($row) {
                         $dataCracking['no_bagian'] = $row->no_bagian;
                         $dataCracking['status'] = $row->status;
                         $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+
                         return view('components.production.cracking.button-save', $dataCracking);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataCracking['status'] = $row->status;
                         $dataCracking['no_bagian'] = $row->no_bagian;
+
                         return view('components.production.cracking.button-reset', $dataCracking);
                     })
-                    /* ->addColumn('keterangan', function($row){
-                        $dataCracking['created_by'] = $row->created_by;
-                        $dataCracking['created_at'] = $row->created_at;
-                        return view('components.production.cracking.date', $dataCracking);
-                    }) */
-                    /* ->addColumn('action', function($row){
-                        $dataCracking['id'] = $row->id;
-                        return view('components.production.cracking.button-action', $dataCracking);
-                    }) */
+                /* ->addColumn('keterangan', function($row){
+                $dataCracking['created_by'] = $row->created_by;
+                $dataCracking['created_at'] = $row->created_at;
+                return view('components.production.cracking.date', $dataCracking);
+                }) */
+                /* ->addColumn('action', function($row){
+                $dataCracking['id'] = $row->id;
+                return view('components.production.cracking.button-action', $dataCracking);
+                }) */
                     ->rawColumns([
                         'no_bagian',
                         'label_cracking',
@@ -195,7 +200,7 @@ class CrackingController extends Controller
                         'save',
                         'reset',
                         /* ,'keterangan',
-                         'action' */
+                'action' */
                     ])
                     ->escapeColumns([])
                     ->make();
@@ -210,6 +215,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -241,6 +247,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -274,6 +281,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -294,7 +302,7 @@ class CrackingController extends Controller
                     ->where('no_bagian', $tid)
                     ->where('id', $fid)
                     ->first();
-                if (!$crackings_data) {
+                if (! $crackings_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah data Cracking gagal']);
                 } else {
                     $crackings_update = DB::table('crackings')
@@ -313,7 +321,7 @@ class CrackingController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Cracking',
-                        'content_history' => 'Simpan Cracking Berhasil - ' . $pluck_label . ' - ' . $tid,
+                        'content_history' => 'Simpan Cracking Berhasil - '.$pluck_label.' - '.$tid,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -323,7 +331,7 @@ class CrackingController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($crackings_update) {
-                        return json_encode(['code' => 1, 'message' => 'Simpan Cracking Berhasil ' . $pluck_label . '-' . $tid]);
+                        return json_encode(['code' => 1, 'message' => 'Simpan Cracking Berhasil '.$pluck_label.'-'.$tid]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                     }
@@ -339,6 +347,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -384,7 +393,7 @@ class CrackingController extends Controller
         }
         DB::table('histories')->insert([
             'name_history' => 'Update Cracking Without Save',
-            'content_history' => 'Update Tanpa Cracking - ' . $pluck_label,
+            'content_history' => 'Update Tanpa Cracking - '.$pluck_label,
             'alert_history' => 'danger',
             'action_history' => 'trash',
             'status' => 1,
@@ -393,6 +402,7 @@ class CrackingController extends Controller
             'updated_by' => Auth::user()->id,
             'updated_at' => Carbon::now(),
         ]);
+
         return redirect()
             ->route('share-line')
             ->with('success', 'Simpan Transfer tanpa Cracking berhasil. Mohon isi data Share Line.');
@@ -412,14 +422,14 @@ class CrackingController extends Controller
                     ->where('crackings.no_bagian', $tid)
                     ->delete();
                 /* $delete_pre_cracking = DB::table('pre_crackings')
-            ->where('pre_crackings.id_production', $id)
-            ->where('pre_crackings.id_label', $sid)
-            ->where('pre_crackings.no_bagian', $tid)
-            ->update(array(
+                ->where('pre_crackings.id_production', $id)
+                ->where('pre_crackings.id_label', $sid)
+                ->where('pre_crackings.no_bagian', $tid)
+                ->update(array(
                 'status'=>0,
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
-            )); */
+                )); */
                 $delete_detail_production = DB::table('production_details')
                     ->where('production_details.id_production', $id)
                     ->where('production_details.id_label', $sid)
@@ -431,7 +441,7 @@ class CrackingController extends Controller
                     ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Cracking',
-                    'content_history' => 'Delete Cracking - ' . $pluck_label . ' - ' . $tid,
+                    'content_history' => 'Delete Cracking - '.$pluck_label.' - '.$tid,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -442,7 +452,7 @@ class CrackingController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Update Production Detail Cracking',
-                    'content_history' => 'Update Detail Produksi - ' . $pluck_label . ' - ' . $tid,
+                    'content_history' => 'Update Detail Produksi - '.$pluck_label.' - '.$tid,
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -453,20 +463,20 @@ class CrackingController extends Controller
                 ]);
                 /* DB::table('histories')
                 ->insert([
-                    'name_history' => 'Update Pre Cracking',
-                    'content_history' => 'Update Pre Cracking - ' . $pluck_label,
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                'name_history' => 'Update Pre Cracking',
+                'content_history' => 'Update Pre Cracking - ' . $pluck_label,
+                'alert_history' => 'success',
+                'action_history' => 'plus',
+                'status' => 1,
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
                 ]); */
                 if ($delete_cracking) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. Cracking. : ' . $pluck_label . ' - ' . $tid]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. Cracking. : '.$pluck_label.' - '.$tid]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Cracking ' . $pluck_label . ' - ' . $tid . ' gagal dihapus, mohon coba ulang.']);
+                    return json_encode(['code' => 0, 'message' => 'Cracking '.$pluck_label.' - '.$tid.' gagal dihapus, mohon coba ulang.']);
                 }
             } else {
                 return redirect()
@@ -479,6 +489,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -510,13 +521,13 @@ class CrackingController extends Controller
                 ->where('pre_crackings.id_label', $sid)
                 ->where('pre_crackings.no_bagian', $tid)
                 ->update(array(
-                    'status' => 0,
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                'status' => 0,
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
                 )); */
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Cracking',
-                    'content_history' => 'Delete Cracking - ' . $pluck_label,
+                    'content_history' => 'Delete Cracking - '.$pluck_label,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -527,7 +538,7 @@ class CrackingController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Update Production Detail Cracking',
-                    'content_history' => 'Update Detail Produksi - ' . $pluck_label,
+                    'content_history' => 'Update Detail Produksi - '.$pluck_label,
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -538,20 +549,20 @@ class CrackingController extends Controller
                 ]);
                 /* DB::table('histories')
                 ->insert([
-                    'name_history' => 'Update Pre Cracking',
-                    'content_history' => 'Update Pre Cracking - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                'name_history' => 'Update Pre Cracking',
+                'content_history' => 'Update Pre Cracking - ' . $sid,
+                'alert_history' => 'success',
+                'action_history' => 'plus',
+                'status' => 1,
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
                 ]); */
                 if ($delete_all_pre_cracking) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : ' . $pluck_label]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : '.$pluck_label]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Cracking ' . $pluck_label . ' gagal dihapus, mohon coba sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Cracking '.$pluck_label.' gagal dihapus, mohon coba sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -564,6 +575,7 @@ class CrackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi Cracking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

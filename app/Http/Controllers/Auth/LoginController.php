@@ -3,21 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-use DataTables;
-use Response;
-use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -104,13 +97,14 @@ class LoginController extends Controller
                         if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP') {
                             return redirect()
                                 ->route('dashboard')
-                                ->with('success', 'Selamat Datang! ' . Auth::user()->name);
+                                ->with('success', 'Selamat Datang! '.Auth::user()->name);
                         } elseif (Auth::user()->role == 'AP') {
                             return redirect()
                                 ->route('transfer-produksi')
-                                ->with('success', 'Selamat Datang! ' . Auth::user()->name);
+                                ->with('success', 'Selamat Datang! '.Auth::user()->name);
                         } elseif (Auth::user()->role == 'KB') {
                             Auth::Logout();
+
                             return redirect()
                                 ->route('auth-login')
                                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -132,13 +126,14 @@ class LoginController extends Controller
                         if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP') {
                             return redirect()
                                 ->route('dashboard')
-                                ->with('success', 'Selamat Datang! ' . Auth::user()->name);
+                                ->with('success', 'Selamat Datang! '.Auth::user()->name);
                         } elseif (Auth::user()->role == 'AP') {
                             return redirect()
                                 ->route('transfer-produksi')
-                                ->with('success', 'Selamat Datang! ' . Auth::user()->name);
+                                ->with('success', 'Selamat Datang! '.Auth::user()->name);
                         } elseif (Auth::user()->role == 'KB') {
                             Auth::Logout();
+
                             return redirect()
                                 ->route('auth-login')
                                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -159,7 +154,7 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
-        if (!Auth::user()) {
+        if (! Auth::user()) {
             return redirect()
                 ->route('auth-login')
                 ->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
@@ -177,11 +172,13 @@ class LoginController extends Controller
             ]);
             if ($request->ajax()) {
                 Auth::Logout();
+
                 return redirect()
                     ->route('auth-login')
                     ->with('success', 'Mohon Login dengan password baru Anda.');
             } else {
                 Auth::Logout();
+
                 return redirect()
                     ->route('auth-login')
                     ->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
@@ -193,11 +190,13 @@ class LoginController extends Controller
     {
         if ($request->ajax()) {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('success', 'Mohon Login dengan password baru Anda.');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('success', 'Mohon Login dengan password baru Anda.');

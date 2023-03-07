@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class LabelZ implements FromView, WithStyles
@@ -30,30 +16,35 @@ class LabelZ implements FromView, WithStyles
     public function share_line(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
     public function production(int $idp)
     {
         $this->idp = $idp;
+
         return $this;
     }
 
     public function label(int $idl)
     {
         $this->idl = $idl;
+
         return $this;
     }
 
     public function number($number)
     {
         $this->number = $number;
+
         return $this;
     }
 
     public function status(string $status)
     {
         $this->status = $status;
+
         return $this;
     }
 
@@ -64,10 +55,12 @@ class LabelZ implements FromView, WithStyles
         }
         if ($this->status == 'ultraviolet') {
             $sheet->setTitle('Label Z - Reject UV');
+
             return $sheet;
         }
         if ($this->status == 'sorting') {
             $sheet->setTitle('Label Z - Reject Sortir');
+
             return $sheet;
         }
     }
@@ -84,6 +77,7 @@ class LabelZ implements FromView, WithStyles
             ->where('ultraviolets.status_sorting', 0)
             ->whereIn('ultraviolets.id', $this->number)
             ->get();
+
         return view('report.label-z', [
             'printAllRejectLabel' => $printAllRejectLabel,
         ]);

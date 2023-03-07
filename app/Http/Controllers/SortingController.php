@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Response;
 
 class SortingController extends Controller
 {
@@ -78,9 +77,9 @@ class SortingController extends Controller
                 ->where('productions.id', $idp)
                 ->where('productions.id_label', $idl)
                 ->first();
-            if (!$dataSorting) {
+            if (! $dataSorting) {
                 return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-            } else if (!$dataShareLine) {
+            } elseif (! $dataShareLine) {
                 return redirect()->route('share-line')->with('danger', 'Data Share Line belum terisi.');
             } else {
                 return view('produksi/share-line/sortir', compact(
@@ -98,6 +97,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -128,6 +128,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -163,19 +164,19 @@ class SortingController extends Controller
                             ->where('status_sorting', 0)
                             ->where('produk_bahan_baku', $tag)
                             ->first();
-                        if ((!$check_last_db) || ($check_last_db === null)) {
+                        if ((! $check_last_db) || ($check_last_db === null)) {
                             $formatted_all_tags[] = ['id' => $tag, 'text' => $tag];
-                        } else if (($check_last_db) && (strpos($check_db, $tag) !== false)) {
+                        } elseif (($check_last_db) && (strpos($check_db, $tag) !== false)) {
                             unset($check_db[$key]);
                             $formatted_tags[] = ['id' => $tag, 'text' => $tag];
                         }
                     }
                     if ($formatted_all_tags) {
                         return response()->json($formatted_all_tags);
-                    } else if ($formatted_tags) {
+                    } elseif ($formatted_tags) {
                         return response()->json($formatted_tags);
                     }
-                } else if ($position == 'Reject' || $position == 'reject') {
+                } elseif ($position == 'Reject' || $position == 'reject') {
                     $fetch_db = DB::table('labels')
                         ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                         ->select('labels.id', 'raw_materials.*')
@@ -199,18 +200,19 @@ class SortingController extends Controller
                             ->where('status_sorting', 1)
                             ->where('produk_bahan_baku', $tag)
                             ->first();
-                        if ((!$check_last_db) || ($check_last_db === null)) {
+                        if ((! $check_last_db) || ($check_last_db === null)) {
                             $formatted_all_tags[] = ['id' => $tag, 'text' => $tag];
-                        } else if (($check_last_db) && (strpos($check_db, $tag) !== false)) {
+                        } elseif (($check_last_db) && (strpos($check_db, $tag) !== false)) {
                             unset($check_db[$key]);
                             $formatted_tags[] = ['id' => $tag, 'text' => $tag];
                         }
                     }
                     if ($formatted_all_tags) {
                         return response()->json($formatted_all_tags);
-                    } else if ($formatted_tags) {
+                    } elseif ($formatted_tags) {
                         return response()->json($formatted_tags);
                     }
+
                     return response()->json($formatted_tags);
                 }
             } else {
@@ -222,6 +224,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -262,6 +265,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -293,6 +297,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -325,6 +330,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -358,6 +364,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -399,25 +406,30 @@ class SortingController extends Controller
                     ->where('label_details.id_label', $idl)
                     ->where('productions.id', $idp)
                     ->where('share_lines.id', $id);
+
                 return Datatables::of($dataFinishSorting)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $data = '';
                         $data .= $row->no_bagian;
+
                         return $data;
                     })
                     ->addColumn('label_detail', function ($row) {
                         $data = '';
                         $data .= $row->label_detail;
+
                         return $data;
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
                             $data .= $row->produk_bahan_baku;
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ')';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.')';
+
                             return $data;
                         }
                     })
@@ -425,18 +437,21 @@ class SortingController extends Controller
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+
                         return view('components.production.sorting.finish.berat-bruto-sortir', $dataFinishSorting);
                     })
                     ->addColumn('berat_keranjang_sorting', function ($row) {
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
+
                         return view('components.production.sorting.finish.berat-keranjang-sortir', $dataFinishSorting);
                     })
                     ->addColumn('berat_netto_sorting', function ($row) {
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
+
                         return view('components.production.sorting.finish.berat-netto-sortir', $dataFinishSorting);
                     })
                     ->addColumn('percents', function ($row) {
@@ -450,7 +465,8 @@ class SortingController extends Controller
                                 ->sum();
                             $shrinkPercents = ($row->susut_sorting / $sumNettoProduct);
                             $sumPercents = ((($row->berat_netto_sorting + $shrinkPercents) / $sumNettoProduct) * 100) + $shrinkPercents;
-                            $calcPercents = number_format($sumPercents, 2) . '%';
+                            $calcPercents = number_format($sumPercents, 2).'%';
+
                             return $calcPercents;
                         } else {
                             $crackingNettoShrink = DB::table('crackings')
@@ -460,7 +476,8 @@ class SortingController extends Controller
                                 ->where('crackings.no_bagian', $row->no_bagian)
                                 ->pluck('crackings.berat_netto_cracking')
                                 ->first();
-                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2) . '%';
+                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2).'%';
+
                             return $calcPercents;
                         }
                     })
@@ -468,6 +485,7 @@ class SortingController extends Controller
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['status'] = $row->status;
+
                         return view('components.production.sorting.finish.status', $dataFinishSorting);
                     })
                     ->addColumn('save', function ($row) {
@@ -475,12 +493,14 @@ class SortingController extends Controller
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['status'] = $row->status;
                         $dataFinishSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+
                         return view('components.production.sorting.finish.button-save', $dataFinishSorting);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataFinishSorting['id'] = $row->id;
                         $dataFinishSorting['no_bagian'] = $row->no_bagian;
                         $dataFinishSorting['status'] = $row->status;
+
                         return view('components.production.sorting.finish.button-reset', $dataFinishSorting);
                     })
                     ->rawColumns([
@@ -506,6 +526,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -547,25 +568,30 @@ class SortingController extends Controller
                     ->where('label_details.id_label', $idl)
                     ->where('productions.id', $idp)
                     ->where('share_lines.id', $id);
+
                 return Datatables::of($dataRejectSorting)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $data = '';
                         $data .= $row->no_bagian;
+
                         return $data;
                     })
                     ->addColumn('label_detail', function ($row) {
                         $data = '';
                         $data .= $row->label_detail;
+
                         return $data;
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
                             $data .= $row->produk_bahan_baku;
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ')';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.')';
+
                             return $data;
                         }
                     })
@@ -573,18 +599,21 @@ class SortingController extends Controller
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+
                         return view('components.production.sorting.reject.berat-bruto-sortir', $dataRejectSorting);
                     })
                     ->addColumn('berat_keranjang_sorting', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
+
                         return view('components.production.sorting.reject.berat-keranjang-sortir', $dataRejectSorting);
                     })
                     ->addColumn('berat_netto_sorting', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
+
                         return view('components.production.sorting.reject.berat-netto-sortir', $dataRejectSorting);
                     })
                     ->addColumn('percents', function ($row) {
@@ -598,7 +627,8 @@ class SortingController extends Controller
                                 ->sum();
                             $shrinkPercents = ($row->susut_sorting / $sumNettoProduct);
                             $sumPercents = ((($row->berat_netto_sorting + $shrinkPercents) / $sumNettoProduct) * 100) + $shrinkPercents;
-                            $calcPercents = number_format($sumPercents, 2) . '%';
+                            $calcPercents = number_format($sumPercents, 2).'%';
+
                             return $calcPercents;
                         } else {
                             $crackingNettoShrink = DB::table('crackings')
@@ -608,7 +638,8 @@ class SortingController extends Controller
                                 ->where('crackings.no_bagian', $row->no_bagian)
                                 ->pluck('crackings.berat_netto_cracking')
                                 ->first();
-                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2) . '%';
+                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2).'%';
+
                             return $calcPercents;
                         }
                     })
@@ -616,6 +647,7 @@ class SortingController extends Controller
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['status'] = $row->status;
+
                         return view('components.production.sorting.reject.status', $dataRejectSorting);
                     })
                     ->addColumn('save', function ($row) {
@@ -623,12 +655,14 @@ class SortingController extends Controller
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['status'] = $row->status;
                         $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+
                         return view('components.production.sorting.reject.button-save', $dataRejectSorting);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['status'] = $row->status;
+
                         return view('components.production.sorting.reject.button-reset', $dataRejectSorting);
                     })
                     ->rawColumns([
@@ -654,6 +688,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -696,25 +731,30 @@ class SortingController extends Controller
                     ->where('share_lines.id', $id)
                 //->whereNotIn('sortings.status',[2])
                 /* ->groupBy('label_details.label_detail') */;
+
                 return Datatables::of($dataShrinkSorting)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $data = '';
                         $data .= $row->no_bagian;
+
                         return $data;
                     })
                     ->addColumn('label_detail', function ($row) {
                         $data = '';
                         $data .= $row->label_detail;
+
                         return $data;
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
                             $data .= $row->produk_bahan_baku;
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ')';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.')';
+
                             return $data;
                         }
                     })
@@ -732,10 +772,12 @@ class SortingController extends Controller
                             ->first();
                         if ($finishShrink) {
                             $data = '';
-                            $data .= $finishShrink . ' Kg';
+                            $data .= $finishShrink.' Kg';
+
                             return $data;
                         } else {
                             $data = '0 Kg';
+
                             return $data;
                         }
                     })
@@ -753,10 +795,12 @@ class SortingController extends Controller
                             ->first();
                         if ($rejectShrink) {
                             $data = '';
-                            $data .= $rejectShrink . ' Kg';
+                            $data .= $rejectShrink.' Kg';
+
                             return $data;
                         } else {
                             $data = '0 Kg';
+
                             return $data;
                         }
                     })
@@ -769,7 +813,8 @@ class SortingController extends Controller
                             ->pluck('crackings.berat_netto_cracking')
                             ->first();
                         $data = '';
-                        $data .= $crackingNettoShrink . ' Kg';
+                        $data .= $crackingNettoShrink.' Kg';
+
                         return $data;
                     })
                     ->addColumn('percents', function ($row) {
@@ -783,7 +828,8 @@ class SortingController extends Controller
                                 ->sum();
                             $shrinkPercents = ($row->susut_sorting / $sumNettoProduct);
                             $sumPercents = ((($row->berat_netto_sorting + $shrinkPercents) / $sumNettoProduct) * 100) + $shrinkPercents;
-                            $calcPercents = number_format($sumPercents, 2) . '%';
+                            $calcPercents = number_format($sumPercents, 2).'%';
+
                             return $calcPercents;
                         } else {
                             $crackingNettoShrink = DB::table('crackings')
@@ -793,7 +839,8 @@ class SortingController extends Controller
                                 ->where('crackings.no_bagian', $row->no_bagian)
                                 ->pluck('crackings.berat_netto_cracking')
                                 ->first();
-                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2) . '%';
+                            $calcPercents = number_format(($row->berat_netto_sorting / $crackingNettoShrink) * 100, 2).'%';
+
                             return $calcPercents;
                         }
                     })
@@ -806,8 +853,9 @@ class SortingController extends Controller
                                 ->where('sortings.id_label', $row->id_label)
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
-                            $calcPercents = number_format(($row->susut_sorting / $sumNettoProduct) * 100, 2) . '%';
-                            return $row->susut_sorting . ' Kg (' . $calcPercents . ')';
+                            $calcPercents = number_format(($row->susut_sorting / $sumNettoProduct) * 100, 2).'%';
+
+                            return $row->susut_sorting.' Kg ('.$calcPercents.')';
                         } else {
                             $crackingNettoShrink = DB::table('crackings')
                                 ->select('crackings.*')
@@ -816,8 +864,9 @@ class SortingController extends Controller
                                 ->where('crackings.no_bagian', $row->no_bagian)
                                 ->pluck('crackings.berat_netto_cracking')
                                 ->first();
-                            $calcPercents = number_format(($row->susut_sorting / $crackingNettoShrink) * 100, 2) . '%';
-                            return $row->susut_sorting . ' Kg (' . $calcPercents . ')';
+                            $calcPercents = number_format(($row->susut_sorting / $crackingNettoShrink) * 100, 2).'%';
+
+                            return $row->susut_sorting.' Kg ('.$calcPercents.')';
                         }
                     })
                     ->rawColumns([
@@ -841,6 +890,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -928,7 +978,7 @@ class SortingController extends Controller
                     $pluck_total_reprocess = 0;
                 }
                 if ($check_data) {
-                    if (!$get_id_sorting && !$check_lines || !$transfer_reprocess) {
+                    if (! $get_id_sorting && ! $check_lines || ! $transfer_reprocess) {
                         foreach ($products as $key => $product) {
                             $newKey = $key + 1;
                             $dataSorting[] = [
@@ -952,7 +1002,7 @@ class SortingController extends Controller
                             ];
                             $historyDataSorting[] = [
                                 'name_history' => 'Add Sorting Finish',
-                                'content_history' => 'Tambah By Product (Sortir) - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                                'content_history' => 'Tambah By Product (Sortir) - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -968,11 +1018,11 @@ class SortingController extends Controller
                                 ->where('crackings.id_production', $idp)
                                 ->where('crackings.id_label', $idl)
                                 ->where('crackings.no_bagian', $get_no_bagian)
-                                ->update(array(
+                                ->update([
                                     'status' => 1,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
-                                ));
+                                ]);
                             $getFinishSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
@@ -999,17 +1049,17 @@ class SortingController extends Controller
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian', $get_no_bagian)
-                                ->update(array(
+                                ->update([
                                     'susut_sorting' => $shrinkSorting,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
-                                ));
+                                ]);
                             //if($calcShrinkSorting) {
                             DB::table('histories')->insert($historyDataSorting);
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                    'content_history' => 'Update Cracking - '.$pluck_label.' - '.$get_no_bagian,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -1018,14 +1068,15 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: ' . $barcode]);
+
+                            return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: '.$barcode]);
                             /* } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         } */
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
                         }
-                    } else if ($transfer_reprocess/* && $get_id_sorting *//* || !$check_lines */) {
+                    } elseif ($transfer_reprocess/* && $get_id_sorting *//* || !$check_lines */) {
                         foreach ($products as $key => $product) {
                             $pluckLastNumber = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
@@ -1059,7 +1110,7 @@ class SortingController extends Controller
                             ];
                             $historyDataSortingReprocess[] = [
                                 'name_history' => 'Add Sorting Finish from Reprocess',
-                                'content_history' => 'Tambah By Product (Sortir) dari Reproses - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                                'content_history' => 'Tambah By Product (Sortir) dari Reproses - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -1078,20 +1129,20 @@ class SortingController extends Controller
                                 ->where('no_bagian', $get_no_bagian)
                                 ->where('total_reproses', $pluck_total_reprocess)
                                 ->where('transfer_finish_sorting', 0)
-                                ->update(array(
+                                ->update([
                                     'transfer_finish_sorting' => 1,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
-                                ));
+                                ]);
                             $update_cracking = DB::table('crackings')
                                 ->where('crackings.id_production', $idp)
                                 ->where('crackings.id_label', $idl)
                                 ->where('crackings.no_bagian', $get_no_bagian)
-                                ->update(array(
+                                ->update([
                                     'status' => 1,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
-                                ));
+                                ]);
                             $getFinishSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
@@ -1118,17 +1169,17 @@ class SortingController extends Controller
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian', $get_no_bagian)
-                                ->update(array(
+                                ->update([
                                     'susut_sorting' => $shrinkSorting,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
-                                ));
+                                ]);
                             //if($calcShrinkSortingReprocess) {
                             DB::table('histories')->insert($historyDataSortingReprocess);
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Update Reprocess',
-                                    'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                    'content_history' => 'Update Reproses - '.$pluck_label.' - '.$get_no_bagian,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -1137,20 +1188,21 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
+
+                            return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: '.$barcode]);
                             /* } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
                         } */
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
                         }
-                    } else if ($get_id_sorting) {
-                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists . ' - ' . $barcode]);
-                    } else if ($check_lines) {
-                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : ' . $barcode]);
+                    } elseif ($get_id_sorting) {
+                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : '.$productLists.' - '.$barcode]);
+                    } elseif ($check_lines) {
+                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '.$barcode]);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! ' . $barcode]);
+                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! '.$barcode]);
                 }
             } else {
                 return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
@@ -1161,6 +1213,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1266,7 +1319,7 @@ class SortingController extends Controller
                 }
                 if ($check_data) {
                     if ($check_finish_sorting) {
-                        if (!$get_id_sorting && !$check_lines || !$transfer_reprocess) {
+                        if (! $get_id_sorting && ! $check_lines || ! $transfer_reprocess) {
                             foreach ($products as $key => $product) {
                                 $newKey = $key + 1;
                                 $dataSorting[] = [
@@ -1290,7 +1343,7 @@ class SortingController extends Controller
                                 ];
                                 $historyDataSorting[] = [
                                     'name_history' => 'Add Sorting Reject',
-                                    'content_history' => 'Tambah Sortir Reject - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                                    'content_history' => 'Tambah Sortir Reject - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
                                     'alert_history' => 'success',
                                     'action_history' => 'plus',
                                     'status' => 1,
@@ -1306,11 +1359,11 @@ class SortingController extends Controller
                                     ->where('crackings.id_production', $idp)
                                     ->where('crackings.id_label', $idl)
                                     ->where('crackings.no_bagian', $get_no_bagian)
-                                    ->update(array(
+                                    ->update([
                                         'status' => 1,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
-                                    ));
+                                    ]);
                                 $getFinishSorting = DB::table('sortings')
                                     ->where('sortings.id_share_line', $id)
                                     ->where('sortings.id_production', $idp)
@@ -1337,17 +1390,17 @@ class SortingController extends Controller
                                     ->where('sortings.id_production', $idp)
                                     ->where('sortings.id_label', $idl)
                                     ->where('sortings.no_bagian', $get_no_bagian)
-                                    ->update(array(
+                                    ->update([
                                         'susut_sorting' => $shrinkSorting,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
-                                    ));
+                                    ]);
                                 //if($calcShrinkSorting) {
                                 DB::table('histories')->insert($historyDataSorting);
                                 DB::table('histories')
                                     ->insert([
                                         'name_history' => 'Update Cracking',
-                                        'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'content_history' => 'Update Cracking - '.$pluck_label.' - '.$get_no_bagian,
                                         'alert_history' => 'warning',
                                         'action_history' => 'edit',
                                         'status' => 1,
@@ -1356,14 +1409,15 @@ class SortingController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $barcode]);
+
+                                return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: '.$barcode]);
                                 /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                             } */
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
+                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: '.$barcode]);
                             }
-                        } else if ($transfer_reprocess || $get_total_reprocesses) {
+                        } elseif ($transfer_reprocess || $get_total_reprocesses) {
                             foreach ($products as $key => $product) {
                                 $pluckLastNumber = DB::table('sortings')
                                     ->where('sortings.id_share_line', $id)
@@ -1397,7 +1451,7 @@ class SortingController extends Controller
                                 ];
                                 $historyDataSortingReprocess[] = [
                                     'name_history' => 'Add Sorting Finish from Reprocess',
-                                    'content_history' => 'Tambah By Product (Sortir) dari Reproses - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                                    'content_history' => 'Tambah By Product (Sortir) dari Reproses - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
                                     'alert_history' => 'success',
                                     'action_history' => 'plus',
                                     'status' => 1,
@@ -1416,20 +1470,20 @@ class SortingController extends Controller
                                     ->where('no_bagian', $get_no_bagian)
                                     ->where('total_reproses', $pluck_total_reprocess)
                                     ->where('transfer_reject_sorting', 0)
-                                    ->update(array(
+                                    ->update([
                                         'transfer_reject_sorting' => 1,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
-                                    ));
+                                    ]);
                                 $update_cracking = DB::table('crackings')
                                     ->where('crackings.id_production', $idp)
                                     ->where('crackings.id_label', $idl)
                                     ->where('crackings.no_bagian', $get_no_bagian)
-                                    ->update(array(
+                                    ->update([
                                         'status' => 1,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
-                                    ));
+                                    ]);
                                 $getFinishSorting = DB::table('sortings')
                                     ->where('sortings.id_share_line', $id)
                                     ->where('sortings.id_production', $idp)
@@ -1456,17 +1510,17 @@ class SortingController extends Controller
                                     ->where('sortings.id_production', $idp)
                                     ->where('sortings.id_label', $idl)
                                     ->where('sortings.no_bagian', $get_no_bagian)
-                                    ->update(array(
+                                    ->update([
                                         'susut_sorting' => $shrinkSorting,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
-                                    ));
+                                    ]);
                                 //if($calcShrinkSortingReprocess) {
                                 DB::table('histories')->insert($historyDataSortingReprocess);
                                 DB::table('histories')
                                     ->insert([
                                         'name_history' => 'Update Reprocess',
-                                        'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'content_history' => 'Update Reproses - '.$pluck_label.' - '.$get_no_bagian,
                                         'alert_history' => 'warning',
                                         'action_history' => 'edit',
                                         'status' => 1,
@@ -1475,21 +1529,22 @@ class SortingController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
+
+                                return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: '.$barcode]);
                                 /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
                             } */
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
+                                return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
                             }
-                        } else if ($get_id_sorting || !$get_total_reprocesses) {
-                            return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists . ' - ' . $barcode]);
+                        } elseif ($get_id_sorting || ! $get_total_reprocesses) {
+                            return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : '.$productLists.' - '.$barcode]);
                         }
                     } else {
-                        return json_encode(['code' => 2, 'message' => 'Sortir Finish Belum Terisi ' . $barcode]);
+                        return json_encode(['code' => 2, 'message' => 'Sortir Finish Belum Terisi '.$barcode]);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih! ' . $barcode]);
+                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih! '.$barcode]);
                 }
             } else {
                 return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
@@ -1500,6 +1555,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1533,7 +1589,7 @@ class SortingController extends Controller
                     ->where('crackings.no_bagian', $sid)
                     ->pluck('crackings.berat_netto_cracking')
                     ->first();
-                if (!$sorting_data) {
+                if (! $sorting_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah data Sorting gagal']);
                 } else {
                     $sorting_update = DB::table('sortings')
@@ -1542,13 +1598,13 @@ class SortingController extends Controller
                         ->where('id_production', $idp)
                         ->where('id_label', $idl)
                         ->where('no_bagian', $sid)
-                        ->update(array(
+                        ->update([
                             'berat_bruto_sorting' => $request['berat_bruto_sorting'],
                             'berat_keranjang_sorting' => $request['berat_keranjang_sorting'],
                             'berat_netto_sorting' => $request['berat_netto_sorting'],
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($sorting_update) {
                         $getFinishSorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
@@ -1576,11 +1632,11 @@ class SortingController extends Controller
                             ->where('sortings.id_production', $idp)
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian', $sid)
-                            ->update(array(
+                            ->update([
                                 'susut_sorting' => $shrinkSorting,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         if ($calcShrinkSorting) {
                             $dataSelectedSorting = DB::table('sortings')
                                 ->where('id', $zid)
@@ -1594,7 +1650,7 @@ class SortingController extends Controller
                                 DB::table('histories')
                                     ->insert([
                                         'name_history' => 'Save Sorting Finish',
-                                        'content_history' => 'Simpan Sortir Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                        'content_history' => 'Simpan Sortir Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                         'alert_history' => 'warning',
                                         'action_history' => 'edit',
                                         'status' => 1,
@@ -1603,12 +1659,13 @@ class SortingController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                return json_encode(['code' => 1, 'message' => 'Simpan Sortir Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
-                            } else if ($dataSelectedSorting == 0) {
+
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sortir Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                            } elseif ($dataSelectedSorting == 0) {
                                 DB::table('histories')
                                     ->insert([
                                         'name_history' => 'Save Sorting Reject',
-                                        'content_history' => 'Simpan Sortir Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                        'content_history' => 'Simpan Sortir Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                         'alert_history' => 'warning',
                                         'action_history' => 'edit',
                                         'status' => 1,
@@ -1617,7 +1674,8 @@ class SortingController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                return json_encode(['code' => 1, 'message' => 'Simpan Sortir Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sortir Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan Sortir gagal']);
                             }
@@ -1637,6 +1695,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1717,11 +1776,11 @@ class SortingController extends Controller
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
                     ->where('sortings.no_bagian', $sid)
-                    ->update(array(
+                    ->update([
                         'susut_sorting' => $shrinkSorting,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
-                    ));
+                    ]);
                 if ($pluck_reprocess_status >= 1) {
                     if ($pluck_status == 1) {
                         $updateReprocess = DB::table('reprocesses')
@@ -1730,15 +1789,15 @@ class SortingController extends Controller
                             ->where('reprocesses.id_label', $idl)
                             ->where('reprocesses.no_bagian', $sid)
                             ->where('reprocesses.total_reproses', $pluck_reprocess_status)
-                            ->update(array(
+                            ->update([
                                 'transfer_finish_sorting' => 0,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Update Reprocess',
-                                'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Update Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -1747,23 +1806,24 @@ class SortingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
-                    } else if ($pluck_status == 0) {
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                    } elseif ($pluck_status == 0) {
                         $updateReprocess = DB::table('reprocesses')
                             ->where('reprocesses.id_share_line', $id)
                             ->where('reprocesses.id_production', $idp)
                             ->where('reprocesses.id_label', $idl)
                             ->where('reprocesses.no_bagian', $sid)
                             ->where('reprocesses.total_reproses', $pluck_reprocess_status)
-                            ->update(array(
+                            ->update([
                                 'transfer_reject_sorting' => 0,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Update Reprocess',
-                                'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Update Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -1772,23 +1832,24 @@ class SortingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     }
-                } else if ($pluck_reprocess_status == 0 || $pluck_reprocess_status == null || $pluck_reprocess_status <= 0) {
-                    if (!$dataSortingForDelete) {
+                } elseif ($pluck_reprocess_status == 0 || $pluck_reprocess_status == null || $pluck_reprocess_status <= 0) {
+                    if (! $dataSortingForDelete) {
                         DB::table('crackings')
                             ->where('crackings.id_production', $idp)
                             ->where('crackings.id_label', $idl)
                             ->where('crackings.no_bagian', $sid)
-                            ->update(array(
+                            ->update([
                                 'status' => 0,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Update Cracking',
-                                'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Update Cracking - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -1801,7 +1862,7 @@ class SortingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Delete Sortir',
-                                    'content_history' => 'Delete Sortir - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'danger',
                                     'action_history' => 'trash',
                                     'status' => 1,
@@ -1810,7 +1871,8 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
                         }
@@ -1819,7 +1881,7 @@ class SortingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Delete Sortir',
-                                    'content_history' => 'Delete Sortir - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'danger',
                                     'action_history' => 'trash',
                                     'status' => 1,
@@ -1828,7 +1890,8 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
                         }
@@ -1843,6 +1906,7 @@ class SortingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

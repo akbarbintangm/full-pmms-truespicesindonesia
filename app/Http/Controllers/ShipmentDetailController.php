@@ -181,6 +181,7 @@ class ShipmentDetailController extends Controller
                     'code' => 1,
                 ]);
             }
+
             return view('warehouse/detail-shipment', compact('firstName', 'lastName', 'dataShipment'))->with('dataShipmentGoods', json_encode($dataShipmentGoods, true));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -188,6 +189,7 @@ class ShipmentDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -205,6 +207,7 @@ class ShipmentDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->where('shipment_details.id_shipment', $id)
                     ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', 'shipment_details.id', 'shipment_details.id_shipment', 'shipment_details.status', 'shipment_details.id_plug_sample_detail', 'shipment_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
+
                 return Datatables::of($dataDetailShipment)
                     ->addIndexColumn()
                 /* ->addColumn('check', function ($row) {
@@ -216,11 +219,13 @@ class ShipmentDetailController extends Controller
                         $dataDetailShipment['id'] = $row->id;
                         $dataDetailShipment['id_pallet_production'] = $row->id_pallet_production;
                         $dataDetailShipment['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.shipment.detail.pallet', $dataDetailShipment);
                     })
                     ->addColumn('label', function ($row) {
                         $dataDetailShipment['id'] = $row->id;
                         $dataDetailShipment['label_sample'] = $row->label_sample;
+
                         return view('components.warehouse.shipment.detail.label', $dataDetailShipment);
                     })
                     ->addColumn('weight', function ($row) {
@@ -242,17 +247,20 @@ class ShipmentDetailController extends Controller
                                 ->pluck('plug_sample_details.hasil_sampel')
                                 ->first();
                         }
+
                         return view('components.warehouse.shipment.detail.weight', $dataDetailShipment);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailShipment['id'] = $row->id;
                         $dataDetailShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.detail.status', $dataDetailShipment);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataDetailShipment['id'] = $row->id;
                         $dataDetailShipment['id_pallet_production'] = $row->id_pallet_production;
                         $dataDetailShipment['status'] = $row->status;
+
                         return view('components.warehouse.shipment.detail.button-delete', $dataDetailShipment);
                     })
                     ->rawColumns([/* 'check', */'pallet', 'label', 'weight', 'status', 'reset'])
@@ -269,6 +277,7 @@ class ShipmentDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -282,7 +291,7 @@ class ShipmentDetailController extends Controller
                 $dataShipmentGoods = [];
                 $dataShipmentGoods = array_fill_keys(array_keys($dataShipmentGoods), 0);
                 $barcode = Str::upper(Str::squish($request['barcode']));
-                if ($barcode != null || !$barcode || $barcode != '') {
+                if ($barcode != null || ! $barcode || $barcode != '') {
                     $getDataShipment = DB::table('shipments')
                         ->where('id', $id)
                         ->select('*')
@@ -308,11 +317,11 @@ class ShipmentDetailController extends Controller
                         ->where('label_sample_barcode', $barcode)
                         ->select('*')
                         ->first();
-                    if (!$getLabelDataSampleDetail) {
+                    if (! $getLabelDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada Sample tidak ditemukan!']);
                     } elseif ($getActiveRackingDetail || $getActiveAuthorityProductDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada Shipment Sudah ada!']);
-                    } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail || !$getActiveAuthorityProductDetail) {
+                    } elseif ($getLabelDataSampleDetail || ! $getActiveRackingDetail || ! $getActiveAuthorityProductDetail) {
                         $getDataRackingDetail = DB::table('racking_details')
                             ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
@@ -373,7 +382,7 @@ class ShipmentDetailController extends Controller
                             ];
                             $historyAddDetailShipmentFromRacking = [
                                 'name_history' => 'Add Detail Shipment from Racking',
-                                'content_history' => 'Tambah Detail Shipment dari Racking Berhasil - ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample,
+                                'content_history' => 'Tambah Detail Shipment dari Racking Berhasil - '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -424,7 +433,7 @@ class ShipmentDetailController extends Controller
                             ];
                             $historyAddDetailShipmentFromAuthorityProduct = [
                                 'name_history' => 'Add Detail Shipment from Authority Product',
-                                'content_history' => 'Tambah Detail Shipment dari OKKPD Berhasil - ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample,
+                                'content_history' => 'Tambah Detail Shipment dari OKKPD Berhasil - '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -596,7 +605,7 @@ class ShipmentDetailController extends Controller
                         }
                         if (($labelShipment1 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment1)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment1)) {
                             if ($countDataGoods1 >= $dataGoods1->total_product_1 || $countDataGoods1 == $dataGoods1->total_product_1) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment1 . ' melebihi kapasitas produk! Batas: ' . $dataGoods1->total_product_1]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment1.' melebihi kapasitas produk! Batas: '.$dataGoods1->total_product_1]);
                             } else {
                                 if ($dataGoods1 && $countDataGoods1 <= $dataGoods1->total_product_1 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment1) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -618,7 +627,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -644,7 +654,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -655,7 +666,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment2 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment2)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment2)) {
                             if ($countDataGoods2 >= $dataGoods2->total_product_2 || $countDataGoods2 == $dataGoods2->total_product_2) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment2 . ' melebihi kapasitas produk! Batas: ' . $dataGoods2->total_product_2]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment2.' melebihi kapasitas produk! Batas: '.$dataGoods2->total_product_2]);
                             } else {
                                 if ($dataGoods2 && $countDataGoods2 <= $dataGoods2->total_product_2 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment2) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -677,7 +688,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -703,7 +715,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -714,7 +727,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment3 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment3)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment3)) {
                             if ($countDataGoods3 >= $dataGoods3->total_product_3 || $countDataGoods3 == $dataGoods3->total_product_3) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment3 . ' melebihi kapasitas produk! Batas: ' . $dataGoods3->total_product_3]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment3.' melebihi kapasitas produk! Batas: '.$dataGoods3->total_product_3]);
                             } else {
                                 if ($dataGoods3 && $countDataGoods3 <= $dataGoods3->total_product_3 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment3) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -736,7 +749,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -762,7 +776,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -773,7 +788,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment4 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment4)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment4)) {
                             if ($countDataGoods4 >= $dataGoods4->total_product_4 || $countDataGoods4 == $dataGoods4->total_product_4) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment4 . ' melebihi kapasitas produk! Batas: ' . $dataGoods4->total_product_4]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment4.' melebihi kapasitas produk! Batas: '.$dataGoods4->total_product_4]);
                             } else {
                                 if ($dataGoods4 && $countDataGoods4 <= $dataGoods4->total_product_4 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment4) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -795,7 +810,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -821,7 +837,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -832,7 +849,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment5 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment5)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment5)) {
                             if ($countDataGoods5 >= $dataGoods5->total_product_5 || $countDataGoods5 == $dataGoods5->total_product_5) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment5 . ' melebihi kapasitas produk! Batas: ' . $dataGoods5->total_product_5]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment5.' melebihi kapasitas produk! Batas: '.$dataGoods5->total_product_5]);
                             } else {
                                 if ($dataGoods5 && $countDataGoods5 <= $dataGoods5->total_product_5 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment5) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -854,7 +871,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -880,7 +898,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -891,7 +910,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment6 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment6)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment6)) {
                             if ($countDataGoods6 >= $dataGoods6->total_product_6 || $countDataGoods6 == $dataGoods6->total_product_6) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment6 . ' melebihi kapasitas produk! Batas: ' . $dataGoods6->total_product_6]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment6.' melebihi kapasitas produk! Batas: '.$dataGoods6->total_product_6]);
                             } else {
                                 if ($dataGoods6 && $countDataGoods6 <= $dataGoods6->total_product_6 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment6) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -913,7 +932,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -939,7 +959,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -950,7 +971,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment7 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment7)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment7)) {
                             if ($countDataGoods7 >= $dataGoods7->total_product_7 || $countDataGoods7 == $dataGoods7->total_product_7) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment7 . ' melebihi kapasitas produk! Batas: ' . $dataGoods7->total_product_7]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment7.' melebihi kapasitas produk! Batas: '.$dataGoods7->total_product_7]);
                             } else {
                                 if ($dataGoods7 && $countDataGoods7 <= $dataGoods7->total_product_7 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment7) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -972,7 +993,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -998,7 +1020,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -1009,7 +1032,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment8 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment8)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment8)) {
                             if ($countDataGoods8 >= $dataGoods8->total_product_8 || $countDataGoods8 == $dataGoods8->total_product_8) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment8 . ' melebihi kapasitas produk! Batas: ' . $dataGoods8->total_product_8]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment8.' melebihi kapasitas produk! Batas: '.$dataGoods8->total_product_8]);
                             } else {
                                 if ($dataGoods8 && $countDataGoods8 <= $dataGoods8->total_product_8 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment8) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -1031,7 +1054,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -1057,7 +1081,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -1068,7 +1093,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment9 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment9)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment9)) {
                             if ($countDataGoods9 >= $dataGoods9->total_product_9 || $countDataGoods9 == $dataGoods9->total_product_9) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment9 . ' melebihi kapasitas produk! Batas: ' . $dataGoods9->total_product_9]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment9.' melebihi kapasitas produk! Batas: '.$dataGoods9->total_product_9]);
                             } else {
                                 if ($dataGoods9 && $countDataGoods9 <= $dataGoods9->total_product_9 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment9) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -1090,7 +1115,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -1116,7 +1142,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -1127,7 +1154,7 @@ class ShipmentDetailController extends Controller
                             }
                         } elseif (($labelShipment10 && ($getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment10)) || ($getDataAuthorityProductDetail && $getDataAuthorityProductDetail->label_sample_shipment == $labelShipment10)) {
                             if ($countDataGoods10 >= $dataGoods10->total_product_10 || $countDataGoods10 == $dataGoods10->total_product_10) {
-                                return json_encode(['code' => 0, 'message' => 'Data ' . $labelShipment10 . ' melebihi kapasitas produk! Batas: ' . $dataGoods10->total_product_10]);
+                                return json_encode(['code' => 0, 'message' => 'Data '.$labelShipment10.' melebihi kapasitas produk! Batas: '.$dataGoods10->total_product_10]);
                             } else {
                                 if ($dataGoods10 && $countDataGoods10 <= $dataGoods10->total_product_10 && $getDataRackingDetail && $getDataRackingDetail->label_sample_shipment == $labelShipment10) {
                                     if ($getDataRackingDetail->id_rapid_test == null || $getDataRackingDetail->id_rapid_test_detail == null) {
@@ -1149,7 +1176,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromRacking);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking ' . $getDataRackingDetail->pallet_code . ' - ' . $getDataRackingDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari Racking '.$getDataRackingDetail->pallet_code.' - '.$getDataRackingDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                         }
@@ -1175,7 +1203,8 @@ class ShipmentDetailController extends Controller
                                             ]);
                                         if ($updateDetailSample) {
                                             DB::table('histories')->insert($historyAddDetailShipmentFromAuthorityProduct);
-                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD ' . $getDataAuthorityProductDetail->pallet_code . ' - ' . $getDataAuthorityProductDetail->label_sample . ' berhasil!']);
+
+                                            return json_encode(['code' => 1, 'message' => 'Input Scan Shipment dari OKKPD '.$getDataAuthorityProductDetail->pallet_code.' - '.$getDataAuthorityProductDetail->label_sample.' berhasil!']);
                                         } else {
                                             return json_encode(['code' => 0, 'message' => 'Input Scan OKKPD gagal disimpan!']);
                                         }
@@ -1202,6 +1231,7 @@ class ShipmentDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1247,7 +1277,7 @@ class ShipmentDetailController extends Controller
                     if ($updateAuthorityProductInShipment || $updateRackingInShipment) {
                         DB::table('histories')->insert([
                             'name_history' => 'Delete Detail Shipment',
-                            'content_history' => 'Hapus Detail Shipment Berhasil - ' . $getPalletCode->pallet_code,
+                            'content_history' => 'Hapus Detail Shipment Berhasil - '.$getPalletCode->pallet_code,
                             'alert_history' => 'danger',
                             'action_history' => 'trash',
                             'status' => 1,
@@ -1262,6 +1292,7 @@ class ShipmentDetailController extends Controller
                             ->where('pallet_productions.id', $pid)
                             ->where('rackings.id_pallet_production', $pid)
                             ->delete();
+
                         return json_encode(['code' => 1, 'message' => 'Hapus Shipment Berhasil!']);
                     }
                 } else {
@@ -1278,6 +1309,7 @@ class ShipmentDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1302,7 +1334,7 @@ class ShipmentDetailController extends Controller
                 if ($updateDataShipment) {
                     DB::table('histories')->insert([
                         'name_history' => 'Finish Shipment',
-                        'content_history' => 'Finish Shipment Berhasil - ' . $getDataShipment->date_shipment . ' - ' . $getDataShipment->reference_number . ' - ' . $getDataShipment->passport_number,
+                        'content_history' => 'Finish Shipment Berhasil - '.$getDataShipment->date_shipment.' - '.$getDataShipment->reference_number.' - '.$getDataShipment->passport_number,
                         'alert_history' => 'success',
                         'action_history' => 'check',
                         'status' => 1,
@@ -1312,6 +1344,7 @@ class ShipmentDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Finish Shipment berhasil!']);
             } else {
                 return redirect()
@@ -1324,6 +1357,7 @@ class ShipmentDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Shipment!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

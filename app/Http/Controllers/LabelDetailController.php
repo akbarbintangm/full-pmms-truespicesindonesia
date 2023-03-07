@@ -2,19 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class LabelDetailController extends Controller
 {
@@ -64,6 +56,7 @@ class LabelDetailController extends Controller
                 ->where('label_details.id_label', $id)
                 ->where('labels.id', $id)
                 ->get();
+
             return view('label/detail-label-print', compact('firstName', 'lastName', 'listSackWeight', 'countTotalSampleWeight', 'countTotalSackWeight', 'dataLabel', 'dataDetailLabel', 'notes'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -71,6 +64,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -103,6 +97,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -136,6 +131,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -174,6 +170,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -194,30 +191,31 @@ class LabelDetailController extends Controller
                     ->where('status', 1)
                     ->get();
                 $sackLists = '';
-                if (!$getSackWeightBefore) {
+                if (! $getSackWeightBefore) {
                     $sackLists .= '<option disabled="disabled" selected="selected" value="default_option">- Berat Sak (Kg) -</option>';
                     foreach ($listSackWeight as $key => $listSackWeight) {
                         $sackLists .=
-                            '
-                            <option value="' .
-                            $listSackWeight->sack_weight .
-                            '">' .
-                            $listSackWeight->sack_weight .
+                        '
+                            <option value="'.
+                        $listSackWeight->sack_weight.
+                        '">'.
+                        $listSackWeight->sack_weight.
                             ' Kg</option>
                         ';
                     }
                 } else {
                     $sackLists .= '<option disabled="disabled" value="default_option">- Berat Sak Lama (Kg) -</option>';
-                    $sackLists .= '<option selected="selected" value="' . $getSackWeightBefore->berat_sak . '">' . $getSackWeightBefore->berat_sak . ' Kg</option>';
+                    $sackLists .= '<option selected="selected" value="'.$getSackWeightBefore->berat_sak.'">'.$getSackWeightBefore->berat_sak.' Kg</option>';
                     $sackLists .= '<option disabled="disabled" value="default_option">- Berat Sak Baru (Kg) -</option>';
                     foreach ($listSackWeight as $key => $listSackWeight) {
-                        $sackLists .= '<option value="' . $listSackWeight->sack_weight . '">' . $listSackWeight->sack_weight . ' Kg</option>';
+                        $sackLists .= '<option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>';
                     }
                 }
                 $data = [
                     'sack_weights' => $sackLists,
                     'code' => 1,
                 ];
+
                 return json_encode($data);
             } else {
                 return redirect()
@@ -230,6 +228,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -251,7 +250,7 @@ class LabelDetailController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Add Sample Weight',
-                        'content_history' => 'Tambah Berat Sample - ' . $sampleWeight . ' Kg',
+                        'content_history' => 'Tambah Berat Sample - '.$sampleWeight.' Kg',
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -261,9 +260,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($updateSampleWeightBefore) {
-                        return json_encode(['code' => 1, 'message' => 'Update Berat Sample berhasil. <br> Berat: ' . $sampleWeight . ' Kg']);
+                        return json_encode(['code' => 1, 'message' => 'Update Berat Sample berhasil. <br> Berat: '.$sampleWeight.' Kg']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Berat Sample ' . $sampleWeight . ' Kg gagal ditambahkan, mohon isikan ulang.']);
+                        return json_encode(['code' => 0, 'message' => 'Berat Sample '.$sampleWeight.' Kg gagal ditambahkan, mohon isikan ulang.']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Input Berat Sample kosong, mohon isikan ulang.']);
@@ -279,6 +278,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -300,7 +300,7 @@ class LabelDetailController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Add Notes',
-                        'content_history' => 'Tambah Catatan : ' . $notes,
+                        'content_history' => 'Tambah Catatan : '.$notes,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -310,9 +310,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($updateNotesBefore) {
-                        return json_encode(['code' => 1, 'message' => 'Update Notes berhasil. <br> Catatan : ' . $notes]);
+                        return json_encode(['code' => 1, 'message' => 'Update Notes berhasil. <br> Catatan : '.$notes]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Notes ' . $notes . ' gagal ditambahkan, mohon isikan ulang.']);
+                        return json_encode(['code' => 0, 'message' => 'Notes '.$notes.' gagal ditambahkan, mohon isikan ulang.']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Input notes kosong, mohon isikan ulang.']);
@@ -328,6 +328,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -354,51 +355,60 @@ class LabelDetailController extends Controller
                     )
                     ->where('label_details.id_label', $id)
                     ->where('labels.id', $id);
+
                 return Datatables::of($dataDetailLabel)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
+
                         return view('components.label.detail.check-button', $dataDetailLabel);
                     })
                     ->addColumn('no_bagian', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
+
                         return view('components.label.detail.no-bagian', $dataDetailLabel);
                     })
                     ->addColumn('berat_bruto', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['berat_bruto'] = $row->berat_bruto;
+
                         return view('components.label.detail.berat-bruto', $dataDetailLabel);
                     })
                     ->addColumn('berat_sak', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['berat_sak'] = $row->berat_sak;
+
                         return view('components.label.detail.berat-sak', $dataDetailLabel);
                     })
                     ->addColumn('berat_netto', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['berat_netto'] = $row->berat_netto;
+
                         return view('components.label.detail.berat-netto', $dataDetailLabel);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['status'] = $row->status;
+
                         return view('components.label.detail.status', $dataDetailLabel);
                     })
-                    /* ->addColumn('keterangan', function($row){
-                            $dataDetailLabel['created_by'] = $row->created_by;
-                            $dataDetailLabel['created_at'] = $row->created_at;
-                            return view('components.label.detail.date', $dataDetailLabel);
-                        }) */
+                /* ->addColumn('keterangan', function($row){
+                $dataDetailLabel['created_by'] = $row->created_by;
+                $dataDetailLabel['created_at'] = $row->created_at;
+                return view('components.label.detail.date', $dataDetailLabel);
+                }) */
                     ->addColumn('print', function ($row) {
                         $dataDetailLabel['id'] = $row->id;
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['status'] = $row->status;
+
                         return view('components.label.detail.button-print', $dataDetailLabel);
                     })
                     ->addColumn('delete', function ($row) {
                         $dataDetailLabel['id'] = $row->id;
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['status'] = $row->status;
+
                         return view('components.label.detail.button-delete', $dataDetailLabel);
                     })
                     ->rawColumns(['check', 'no_bagian', 'berat_bruto', 'berat_sak', 'berat_netto', 'status' /* ,'keterangan' */, 'print', 'delete'])
@@ -415,6 +425,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -435,7 +446,7 @@ class LabelDetailController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Add Sack Weight',
-                    'content_history' => 'Tambah Berat Sak - ' . $request['berat_sak_baru'] . ' Kg',
+                    'content_history' => 'Tambah Berat Sak - '.$request['berat_sak_baru'].' Kg',
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -445,9 +456,9 @@ class LabelDetailController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($addSackWeight) {
-                    return json_encode(['code' => 1, 'message' => 'Tambah Berat Sak berhasil. <br> Berat: ' . $request['berat_sak_baru'] . ' Kg']);
+                    return json_encode(['code' => 1, 'message' => 'Tambah Berat Sak berhasil. <br> Berat: '.$request['berat_sak_baru'].' Kg']);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Berat Sak ' . $request['berat_sak_baru'] . ' Kg gagal ditambahkan, mohon isikan ulang.']);
+                    return json_encode(['code' => 0, 'message' => 'Berat Sak '.$request['berat_sak_baru'].' Kg gagal ditambahkan, mohon isikan ulang.']);
                 }
             } else {
                 return redirect()
@@ -460,6 +471,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -492,9 +504,9 @@ class LabelDetailController extends Controller
                     ->where('id_label', $id)
                     ->where('no_bagian', $newNoBagian)
                     ->first();
-                $label_detail = $labels . '/' . $newNoBagian;
-                $label_detail_barcode = $labels_barcodes . $newNoBagian;
-                if (!$labels_details_data) {
+                $label_detail = $labels.'/'.$newNoBagian;
+                $label_detail_barcode = $labels_barcodes.$newNoBagian;
+                if (! $labels_details_data) {
                     $add_label_detail = DB::table('label_details')->insert([
                         'id_label' => $id,
                         'no_bagian' => $newNoBagian,
@@ -511,7 +523,7 @@ class LabelDetailController extends Controller
                     ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Add Detail Label',
-                        'content_history' => 'Tambah Detail Label - ' . $label_detail,
+                        'content_history' => 'Tambah Detail Label - '.$label_detail,
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -521,9 +533,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($add_label_detail) {
-                        return json_encode(['code' => 1, 'message' => 'Tambah Label Incoming Berhasil. Label: ' . $label_detail]);
+                        return json_encode(['code' => 1, 'message' => 'Tambah Label Incoming Berhasil. Label: '.$label_detail]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah Label ' . $label_detail . ' gagal, mohon ulang sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Tambah Label '.$label_detail.' gagal, mohon ulang sekali lagi.']);
                     }
                 } else {
                     $update_label_detail = DB::table('label_details')
@@ -538,7 +550,7 @@ class LabelDetailController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Update Detail Label',
-                        'content_history' => 'Update Detail Label - ' . $label_detail,
+                        'content_history' => 'Update Detail Label - '.$label_detail,
                         'alert_history' => 'warning',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -548,9 +560,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($update_label_detail) {
-                        return json_encode(['code' => 1, 'message' => 'Update Label Incoming Berhasil. Label: ' . $label_detail]);
+                        return json_encode(['code' => 1, 'message' => 'Update Label Incoming Berhasil. Label: '.$label_detail]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Update Label ' . $label_detail . ' gagal, mohon ulang sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Update Label '.$label_detail.' gagal, mohon ulang sekali lagi.']);
                     }
                 }
             } else {
@@ -564,6 +576,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -597,9 +610,9 @@ class LabelDetailController extends Controller
                     ->where('id_label', $id)
                     ->where('no_bagian', $sid)
                     ->first();
-                if (!$labels_details_data) {
-                    $label_detail = $labels . '/' . $sid;
-                    $label_detail_barcode = $labels_barcodes . $sid;
+                if (! $labels_details_data) {
+                    $label_detail = $labels.'/'.$sid;
+                    $label_detail_barcode = $labels_barcodes.$sid;
                     $label_detail_save = DB::table('label_details')->insert([
                         'id_label' => $id,
                         'no_bagian' => $sid,
@@ -616,7 +629,7 @@ class LabelDetailController extends Controller
                     ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Add Detail Label',
-                        'content_history' => 'Tambah Detail Label - ' . $label_detail,
+                        'content_history' => 'Tambah Detail Label - '.$label_detail,
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -626,9 +639,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($label_detail_save) {
-                        return json_encode(['code' => 1, 'message' => 'Print Label Incoming ' . $label_detail . ' Berhasil']);
+                        return json_encode(['code' => 1, 'message' => 'Print Label Incoming '.$label_detail.' Berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Print Label Incoming ' . $label_detail . ' gagal, mohon ulang sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Print Label Incoming '.$label_detail.' gagal, mohon ulang sekali lagi.']);
                     }
                 } else {
                     $pluck_label_detail = DB::table('label_details')
@@ -648,7 +661,7 @@ class LabelDetailController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Update Detail Label',
-                        'content_history' => 'Update Detail Label - ' . $pluck_label_detail,
+                        'content_history' => 'Update Detail Label - '.$pluck_label_detail,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -658,9 +671,9 @@ class LabelDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($label_detail_update) {
-                        return json_encode(['code' => 1, 'message' => 'Print Label Incoming ' . $pluck_label_detail . ' Berhasil']);
+                        return json_encode(['code' => 1, 'message' => 'Print Label Incoming '.$pluck_label_detail.' Berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Print Label Incoming ' . $pluck_label_detail . ' gagal, mohon ulang sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Print Label Incoming '.$pluck_label_detail.' gagal, mohon ulang sekali lagi.']);
                     }
                 }
             } else {
@@ -674,6 +687,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -695,7 +709,7 @@ class LabelDetailController extends Controller
                     ->delete();
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Detail Label',
-                    'content_history' => 'Hapus Detail Label - ' . $pluck_label_detail,
+                    'content_history' => 'Hapus Detail Label - '.$pluck_label_detail,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -705,9 +719,9 @@ class LabelDetailController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($delete_label_detail) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Label Incoming berhasil. <br> Karung No. : ' . $sid]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Label Incoming berhasil. <br> Karung No. : '.$sid]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Label Incoming ' . $pluck_label_detail . ' gagal dihapus, mohon coba sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Label Incoming '.$pluck_label_detail.' gagal dihapus, mohon coba sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -720,6 +734,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -739,7 +754,7 @@ class LabelDetailController extends Controller
                     ->delete();
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Detail Label',
-                    'content_history' => 'Delete Detail Label - ' . $labels,
+                    'content_history' => 'Delete Detail Label - '.$labels,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -748,7 +763,8 @@ class LabelDetailController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now(),
                 ]);
-                return json_encode(['code' => 1, 'message' => 'Label Incoming ' . $labels . ' Berhasil dikosongkan']);
+
+                return json_encode(['code' => 1, 'message' => 'Label Incoming '.$labels.' Berhasil dikosongkan']);
             } else {
                 return redirect()
                     ->back()
@@ -760,6 +776,7 @@ class LabelDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Incoming Bahan Baku!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -782,7 +799,7 @@ class LabelDetailController extends Controller
             ->first();
         DB::table('histories')->insert([
             'name_history' => 'Print Detail Label',
-            'content_history' => 'Print Detail Label - ' . $pluck_label_detail,
+            'content_history' => 'Print Detail Label - '.$pluck_label_detail,
             'alert_history' => 'info',
             'action_history' => 'printer-fill',
             'status' => 1,
@@ -791,6 +808,7 @@ class LabelDetailController extends Controller
             'updated_by' => Auth::user()->id,
             'updated_at' => Carbon::now(),
         ]);
+
         return view('label/print-label', compact('printDetailLabel'));
     }
 
@@ -811,7 +829,7 @@ class LabelDetailController extends Controller
             ->get();
         DB::table('histories')->insert([
             'name_history' => 'Print Detail Label',
-            'content_history' => 'Print Detail Label ' . $labels . ', No Karung: ' . $newData,
+            'content_history' => 'Print Detail Label '.$labels.', No Karung: '.$newData,
             'alert_history' => 'info',
             'action_history' => 'printer-fill',
             'status' => 1,
@@ -820,6 +838,7 @@ class LabelDetailController extends Controller
             'updated_by' => Auth::user()->id,
             'updated_at' => Carbon::now(),
         ]);
+
         return view('label/print-semua-label', compact('printAllDetailLabel'));
     }
 }

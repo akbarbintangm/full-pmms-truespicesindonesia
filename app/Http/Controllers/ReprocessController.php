@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 
 class ReprocessController extends Controller
 {
@@ -82,12 +83,12 @@ class ReprocessController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->first();
-            if (!$checkDataSorting) {
+            if (! $checkDataSorting) {
                 return redirect()->route('sortir', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger', 'Data Sortir belum terisi. Mohon isi data terlebih dahulu.');
             } else {
-                if (!$dataReprocess) {
+                if (! $dataReprocess) {
                     return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-                } else if (!$dataShareLine) {
+                } elseif (! $dataShareLine) {
                     return redirect()->route('share-line')->with('danger', 'Data Share Line belum terisi.');
                 } else {
                     return view('produksi/share-line/reproses', compact(
@@ -105,6 +106,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -135,6 +137,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -166,6 +169,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -208,25 +212,30 @@ class ReprocessController extends Controller
                     ->where('label_details.id_label', $idl)
                     ->where('productions.id', $idp)
                     ->where('share_lines.id', $id);
+
                 return Datatables::of($dataRejectReprocess)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $data = '';
                         $data .= $row->no_bagian;
+
                         return $data;
                     })
                     ->addColumn('label_detail', function ($row) {
                         $data = '';
                         $data .= $row->label_detail;
+
                         return $data;
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
                             $data .= $row->produk_bahan_baku;
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ')';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.')';
+
                             return $data;
                         }
                     })
@@ -248,9 +257,11 @@ class ReprocessController extends Controller
                             $dataRejectReprocess['id'] = $row->id;
                             $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                             $dataRejectReprocess['data'] = $data;
+
                             return view('components.production.reprocess.reject.berat-netto-sorting', $dataRejectReprocess);
                         } else {
                             $data = '0 Kg';
+
                             return $data;
                         }
                     })
@@ -258,24 +269,28 @@ class ReprocessController extends Controller
                         $dataRejectReprocess['id'] = $row->id;
                         $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                         $dataRejectReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+
                         return view('components.production.reprocess.reject.berat-bruto-reproses', $dataRejectReprocess);
                     })
                     ->addColumn('berat_keranjang_reproses', function ($row) {
                         $dataRejectReprocess['id'] = $row->id;
                         $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                         $dataRejectReprocess['berat_keranjang_reproses'] = $row->berat_keranjang_reproses;
+
                         return view('components.production.reprocess.reject.berat-keranjang-reproses', $dataRejectReprocess);
                     })
                     ->addColumn('berat_netto_reproses', function ($row) {
                         $dataRejectReprocess['id'] = $row->id;
                         $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                         $dataRejectReprocess['berat_netto_reproses'] = $row->berat_netto_reproses;
+
                         return view('components.production.reprocess.reject.berat-netto-reproses', $dataRejectReprocess);
                     })
                     ->addColumn('susut_reproses', function ($row) {
                         $dataRejectReprocess['id'] = $row->id;
                         $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                         $dataRejectReprocess['susut_reproses'] = $row->susut_reproses;
+
                         return view('components.production.reprocess.reject.susut-reproses', $dataRejectReprocess);
                     })
                     ->addColumn('status', function ($row) {
@@ -285,6 +300,7 @@ class ReprocessController extends Controller
                         $dataRejectReprocess['total_reproses'] = $row->total_reproses;
                         $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
                         $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
+
                         return view('components.production.reprocess.reject.status', $dataRejectReprocess);
                     })
                     ->addColumn('save', function ($row) {
@@ -295,6 +311,7 @@ class ReprocessController extends Controller
                         $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
                         $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
                         $dataRejectReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+
                         return view('components.production.reprocess.reject.button-save', $dataRejectReprocess);
                     })
                     ->addColumn('reset', function ($row) {
@@ -304,6 +321,7 @@ class ReprocessController extends Controller
                         $dataRejectReprocess['total_reproses'] = $row->total_reproses;
                         $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
                         $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
+
                         return view('components.production.reprocess.reject.button-reset', $dataRejectReprocess);
                     })
                 /* ->addColumn('reprocess', function ($row) {
@@ -337,6 +355,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -381,30 +400,36 @@ class ReprocessController extends Controller
                     ->whereNot('sortings.berat_keranjang_sorting', 0)
                     ->whereNot('sortings.berat_netto_sorting', 0)
                     ->whereNotIn('sortings.status', [1, 2, 3]);
+
                 return Datatables::of($dataRejectSorting)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
+
                         return view('components.production.reprocess.reject-sorting.check-button', $dataRejectSorting);
                     })
                     ->addColumn('no_bagian', function ($row) {
                         $data = null;
                         $data .= $row->no_bagian;
+
                         return $data;
                     })
                     ->addColumn('label_detail', function ($row) {
                         $data = null;
                         $data .= $row->label_detail;
+
                         return $data;
                     })
                     ->addColumn('produk_bahan_baku', function ($row) {
                         $data = '';
                         if ($row->total_reproses == 0 || $row->total_reproses == null) {
                             $data .= $row->produk_bahan_baku;
+
                             return $data;
                         } else {
-                            $data .= $row->produk_bahan_baku . ' (R' . $row->total_reproses . ')';
+                            $data .= $row->produk_bahan_baku.' (R'.$row->total_reproses.')';
+
                             return $data;
                         }
                     })
@@ -414,7 +439,8 @@ class ReprocessController extends Controller
                     $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
                     return view('components.production.reprocess.reject-sorting.berat-bruto-sortir', $dataRejectSorting); */
                         $data = null;
-                        $data .= $row->berat_bruto_sorting . ' Kg';
+                        $data .= $row->berat_bruto_sorting.' Kg';
+
                         return $data;
                     })
                     ->addColumn('berat_keranjang_sorting', function ($row) {
@@ -423,7 +449,8 @@ class ReprocessController extends Controller
                     $dataRejectSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
                     return view('components.production.reprocess.reject-sorting.berat-keranjang-sortir', $dataRejectSorting); */
                         $data = null;
-                        $data .= $row->berat_keranjang_sorting . ' Kg';
+                        $data .= $row->berat_keranjang_sorting.' Kg';
+
                         return $data;
                     })
                     ->addColumn('berat_netto_sorting', function ($row) {
@@ -432,13 +459,15 @@ class ReprocessController extends Controller
                     $dataRejectSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
                     return view('components.production.reprocess.reject-sorting.berat-netto-sortir', $dataRejectSorting); */
                         $data = null;
-                        $data .= $row->berat_netto_sorting . ' Kg';
+                        $data .= $row->berat_netto_sorting.' Kg';
+
                         return $data;
                     })
                     ->addColumn('status', function ($row) {
                         $dataRejectSorting['id'] = $row->id;
                         $dataRejectSorting['no_bagian'] = $row->no_bagian;
                         $dataRejectSorting['status'] = $row->status;
+
                         return view('components.production.reprocess.reject-sorting.status', $dataRejectSorting);
                     })
                     ->rawColumns([
@@ -462,6 +491,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -532,7 +562,7 @@ class ReprocessController extends Controller
                     ];
                     $historyDataReprocess[] = [
                         'name_history' => 'Add Reprocess Reject',
-                        'content_history' => 'Tambah Reproses Reject - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key] . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Tambah Reproses Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -543,7 +573,7 @@ class ReprocessController extends Controller
                     ];
                     $historyDataUpdateSorting[] = [
                         'name_history' => 'Update Sorting Reject',
-                        'content_history' => 'Update Sortir Reject - ' . $pluck_label . ' - ' . $pluck_no_bagian[$key] . ' - ' . $pluck_product[$key],
+                        'content_history' => 'Update Sortir Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -564,14 +594,15 @@ class ReprocessController extends Controller
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.status', 0)
-                        ->update(array(
+                        ->update([
                             'status' => 2,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($updateSorting) {
                         $historySorting[] = DB::table('histories')->insert($historyDataUpdateSorting);
-                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. ' . $pluck_label . ' - ' . $noBagianArray . ' - ' . $productArray]);
+
+                        return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. '.$pluck_label.' - '.$noBagianArray.' - '.$productArray]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Data Gagal Update']);
                     }
@@ -587,6 +618,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -621,7 +653,7 @@ class ReprocessController extends Controller
                     ->where('id_label', $idl)
                     ->where('no_bagian', $sid)
                     ->get();
-                if (!$cutting_data) {
+                if (! $cutting_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah data Reproses gagal']);
                 } else {
                     $cutting_update = DB::table('reprocesses')
@@ -630,7 +662,7 @@ class ReprocessController extends Controller
                         ->where('id_production', $idp)
                         ->where('id_label', $idl)
                         ->where('no_bagian', $sid)
-                        ->update(array(
+                        ->update([
                             'berat_bruto_reproses' => $request['berat_bruto_reproses'],
                             'berat_keranjang_reproses' => $request['berat_keranjang_reproses'],
                             'berat_netto_reproses' => $request['berat_netto_reproses'],
@@ -638,7 +670,7 @@ class ReprocessController extends Controller
                             'transfer_reject_sorting' => 0,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     if ($cutting_update) {
                         $get_netto_sorting = DB::table('sortings')
                             ->select('sortings.*')
@@ -656,11 +688,11 @@ class ReprocessController extends Controller
                             ->where('reprocesses.id_label', $idl)
                             ->where('reprocesses.no_bagian', $sid)
                             ->where('reprocesses.id', $zid)
-                            ->update(array(
+                            ->update([
                                 'susut_reproses' => $shrinkReprocess,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
-                            ));
+                            ]);
                         //if ($shrinkReprocess) {
                         $dataSelectedReprocess = DB::table('reprocesses')
                             ->where('id', $zid)
@@ -674,7 +706,7 @@ class ReprocessController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Reprocess Finish',
-                                    'content_history' => 'Simpan Reproses Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Simpan Reproses Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -683,12 +715,13 @@ class ReprocessController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Reproses Finish Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
-                        } else if ($dataSelectedReprocess == 0) {
+
+                            return json_encode(['code' => 1, 'message' => 'Simpan Reproses Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                        } elseif ($dataSelectedReprocess == 0) {
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Reprocess Reject',
-                                    'content_history' => 'Simpan Reproses Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                    'content_history' => 'Simpan Reproses Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -697,7 +730,8 @@ class ReprocessController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Reproses Reject Berhasil - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Simpan Reproses Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Simpan Reproses gagal']);
                         }
@@ -717,6 +751,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -783,15 +818,15 @@ class ReprocessController extends Controller
                         ->where('produk_bahan_baku', $pluck_product)
                         ->where('total_reproses', $pluck_reprocess - 1)
                         ->where('status_sorting', 0)
-                        ->update(array(
+                        ->update([
                             'status' => 0,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
-                        ));
+                        ]);
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Update Sorting',
-                            'content_history' => 'Update Sortir - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                            'content_history' => 'Update Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -804,7 +839,7 @@ class ReprocessController extends Controller
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Delete Reprocess',
-                                'content_history' => 'Delete Reproses - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Delete Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -813,7 +848,8 @@ class ReprocessController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Reproses berhasil. Reproses. - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Reproses berhasil. Reproses. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Reproses gagal dihapus, mohon coba sekali lagi.']);
                     }
@@ -822,7 +858,7 @@ class ReprocessController extends Controller
                         DB::table('histories')
                             ->insert([
                                 'name_history' => 'Delete Reprocess',
-                                'content_history' => 'Delete Reproses - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product,
+                                'content_history' => 'Delete Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -831,7 +867,8 @@ class ReprocessController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                        return json_encode(['code' => 1, 'message' => 'Hapus Reproses berhasil. Reproses. - ' . $pluck_label . ' - ' . $sid . ' - ' . $pluck_product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Hapus Reproses berhasil. Reproses. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Reproses gagal dihapus, mohon coba sekali lagi.']);
                     }
@@ -845,6 +882,7 @@ class ReprocessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

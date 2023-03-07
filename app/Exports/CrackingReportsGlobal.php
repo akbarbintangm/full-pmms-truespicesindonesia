@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class CrackingReportsGlobal implements FromView, WithStyles
@@ -30,12 +16,14 @@ class CrackingReportsGlobal implements FromView, WithStyles
     public function label(int $label)
     {
         $this->label = $label;
+
         return $this;
     }
 
     public function production(int $production)
     {
         $this->production = $production;
+
         return $this;
     }
 
@@ -113,7 +101,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Cracking | ' . $pluckLabelTransfer);
+        $sheet->setTitle('Cracking | '.$pluckLabelTransfer);
         $sheet->getStyle('A7:G7')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -138,6 +126,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
@@ -180,6 +169,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
             ->get();
+
         return view('report.cracking-global', [
             'pluckLabelTransfer' => $pluckLabelTransfer,
             'dataGlobal' => $dataGlobal,

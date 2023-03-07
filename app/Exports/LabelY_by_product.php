@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class LabelY_by_product implements FromView, WithStyles
@@ -30,24 +16,28 @@ class LabelY_by_product implements FromView, WithStyles
     public function share_line(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
     public function production(int $idp)
     {
         $this->idp = $idp;
+
         return $this;
     }
 
     public function label(int $idl)
     {
         $this->idl = $idl;
+
         return $this;
     }
 
     public function number(string $number)
     {
         $this->number = $number;
+
         return $this;
     }
 
@@ -57,6 +47,7 @@ class LabelY_by_product implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Label Y - UV');
+
         return $sheet;
     }
 
@@ -118,11 +109,12 @@ class LabelY_by_product implements FromView, WithStyles
                 ->first();
             $dataReturnLabel[] = [
                 'produk_bahan_baku' => $explodedProductNew,
-                'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
-                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1,
+                'label_ultraviolet' => $explodedLabelNew.'/'.$value + 1,
+                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value + 1,
                 'ketentuan_karung' => number_format($explodedSackNew, 0),
             ];
         }
+
         return view('report.label-y', [
             'printAllFinishLabel' => $printAllFinishLabel,
             'dataReturnLabel' => $dataReturnLabel,

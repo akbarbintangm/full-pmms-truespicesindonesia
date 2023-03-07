@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 
 class ProductionDetailController extends Controller
 {
@@ -62,7 +55,7 @@ class ProductionDetailController extends Controller
                 ->where('productions.id', $id)
                 ->where('productions.id_label', $sid)
                 ->first();
-            if (!$countTotalSackWeight) {
+            if (! $countTotalSackWeight) {
                 return redirect()
                     ->route('transfer-produksi')
                     ->with('danger', 'Data Detail Incoming belum terisi.');
@@ -75,6 +68,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -115,6 +109,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -146,6 +141,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -182,6 +178,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -201,46 +198,55 @@ class ProductionDetailController extends Controller
                     ->where('production_details.id_label', $sid)
                     ->where('productions.id', $id)
                     ->where('label_details.id_label', $sid);
+
                 return Datatables::of($dataDetailTransferProductions)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['id_label'] = $row->id_label;
+
                         return view('components.production.transfer-production.detail.no-bagian', $dataDetailTransferProductions);
                     })
                     ->addColumn('label_barcode', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['label_detail'] = $row->label_detail;
+
                         return view('components.production.transfer-production.detail.label-barcode', $dataDetailTransferProductions);
                     })
                     ->addColumn('berat_bruto', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['berat_bruto_tf'] = $row->berat_bruto_tf;
+
                         return view('components.production.transfer-production.detail.berat-bruto', $dataDetailTransferProductions);
                     })
                     ->addColumn('berat_sak', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['berat_sak_tf'] = $row->berat_sak_tf;
+
                         return view('components.production.transfer-production.detail.berat-sak', $dataDetailTransferProductions);
                     })
                     ->addColumn('berat_netto', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['berat_netto_tf'] = $row->berat_netto_tf;
+
                         return view('components.production.transfer-production.detail.berat-netto', $dataDetailTransferProductions);
                     })
                     ->addColumn('berat_bersih', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['berat_bersih'] = $row->berat_bersih;
+
                         return view('components.production.transfer-production.detail.berat-bersih', $dataDetailTransferProductions);
                     })
                     ->addColumn('susut', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['susut'] = $row->susut;
+
                         return view('components.production.transfer-production.detail.susut', $dataDetailTransferProductions);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['status'] = $row->status;
+
                         return view('components.production.transfer-production.detail.status', $dataDetailTransferProductions);
                     })
                     ->addColumn('save', function ($row) {
@@ -251,22 +257,24 @@ class ProductionDetailController extends Controller
                         $dataDetailTransferProductions['berat_bersih'] = $row->berat_bersih;
                         $dataDetailTransferProductions['susut'] = $row->susut;
                         $dataDetailTransferProductions['status'] = $row->status;
+
                         return view('components.production.transfer-production.detail.button-save', $dataDetailTransferProductions);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataDetailTransferProductions['status'] = $row->status;
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+
                         return view('components.production.transfer-production.detail.button-reset', $dataDetailTransferProductions);
                     })
-                    /* ->addColumn('keterangan', function($row){
-                        $dataDetailTransferProductions['created_by'] = $row->created_by;
-                        $dataDetailTransferProductions['created_at'] = $row->created_at;
-                        return view('components.production.transfer-production.detail.date', $dataDetailTransferProductions);
-                    }) */
-                    /* ->addColumn('action', function($row){
-                        $dataDetailTransferProductions['id'] = $row->id;
-                        return view('components.production.transfer-production.detail.button-action', $dataDetailTransferProductions);
-                    }) */
+                /* ->addColumn('keterangan', function($row){
+                $dataDetailTransferProductions['created_by'] = $row->created_by;
+                $dataDetailTransferProductions['created_at'] = $row->created_at;
+                return view('components.production.transfer-production.detail.date', $dataDetailTransferProductions);
+                }) */
+                /* ->addColumn('action', function($row){
+                $dataDetailTransferProductions['id'] = $row->id;
+                return view('components.production.transfer-production.detail.button-action', $dataDetailTransferProductions);
+                }) */
                     ->rawColumns(['no_bagian', 'label_barcode', 'berat_bruto', 'berat_sak', 'berat_netto', 'berat_bersih', 'susut', 'status', 'save', 'reset' /* ,'keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
@@ -281,6 +289,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -342,7 +351,7 @@ class ProductionDetailController extends Controller
                     ->get()
                     ->toArray();
                 if ($check_data) {
-                    if (!$get_id_detail) {
+                    if (! $get_id_detail) {
                         $addTransferDetail = DB::table('production_details')->insert([
                             'id_production' => $id,
                             'id_label' => $get_id_label,
@@ -368,7 +377,7 @@ class ProductionDetailController extends Controller
                             ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Add Transfer Production',
-                            'content_history' => 'Tambah Transfer Produksi - ' . $pluck_label . ' - ' . $get_no_bagian,
+                            'content_history' => 'Tambah Transfer Produksi - '.$pluck_label.' - '.$get_no_bagian,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -379,7 +388,7 @@ class ProductionDetailController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Update Label Detail',
-                            'content_history' => 'Update Label Detail - ' . $pluck_label . ' - ' . $get_no_bagian,
+                            'content_history' => 'Update Label Detail - '.$pluck_label.' - '.$get_no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -389,14 +398,14 @@ class ProductionDetailController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         if ($addTransferDetail) {
-                            return json_encode(['code' => 1, 'message' => 'Tambah Transfer Detail Berhasil: ' . $request['searchbarcode']]);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Transfer Detail Berhasil: '.$request['searchbarcode']]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah gagal']);
                         }
                     } else {
                         return json_encode(['code' => 2, 'message' => 'Data sudah ada di kolom tabel atau di Form Lain!']);
                     }
-                } elseif (!$check_data) {
+                } elseif (! $check_data) {
                     return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih!']);
                 }
             } else {
@@ -410,6 +419,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -429,7 +439,7 @@ class ProductionDetailController extends Controller
                     ->where('id_label', $sid)
                     ->where('no_bagian', $tid)
                     ->first();
-                if (!$production_details_data) {
+                if (! $production_details_data) {
                     return json_encode(['code' => 0, 'message' => 'Tambah gagal']);
                 } else {
                     $production_details_update = DB::table('production_details')
@@ -447,7 +457,7 @@ class ProductionDetailController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Update Transfer Production',
-                        'content_history' => 'Update Transfer Produksi - ' . $pluck_label . ' - ' . $tid,
+                        'content_history' => 'Update Transfer Produksi - '.$pluck_label.' - '.$tid,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -490,7 +500,7 @@ class ProductionDetailController extends Controller
                             'berat_kusam_cracking' => 0,
                             'berat_tidak_kusam_cracking' => 0,
                             'berat_bruto_tf_cracking' => $get_bruto_tf,
-                            'berat_sak_tf_cracking' => /* $get_sak_tf */ 0,
+                            'berat_sak_tf_cracking' => /* $get_sak_tf */0,
                             'berat_bruto_cracking' => 0,
                             'berat_netto_cracking' => 0,
                             'berat_bersih_cracking' => 0,
@@ -505,7 +515,7 @@ class ProductionDetailController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Save Cracking',
-                            'content_history' => 'Simpan Cracking - ' . $pluck_label . ' - ' . $tid,
+                            'content_history' => 'Simpan Cracking - '.$pluck_label.' - '.$tid,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -534,6 +544,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -564,7 +575,7 @@ class ProductionDetailController extends Controller
                     ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Add Demand',
-                    'content_history' => 'Tambah Permintaan ' . $request['total_demand'] . ' karung pada ' . $pluck_label,
+                    'content_history' => 'Tambah Permintaan '.$request['total_demand'].' karung pada '.$pluck_label,
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -574,9 +585,9 @@ class ProductionDetailController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($production_details_demand) {
-                    return json_encode(['code' => 1, 'message' => 'Tambah Permintaan ' . $request['total_demand'] . ' Karung Berhasil']);
+                    return json_encode(['code' => 1, 'message' => 'Tambah Permintaan '.$request['total_demand'].' Karung Berhasil']);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Tambah Permintaan ' . $request['total_demand'] . ' gagal']);
+                    return json_encode(['code' => 0, 'message' => 'Tambah Permintaan '.$request['total_demand'].' gagal']);
                 }
             } else {
                 return redirect()
@@ -589,6 +600,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -626,7 +638,7 @@ class ProductionDetailController extends Controller
                     ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Transfer Production',
-                    'content_history' => 'Hapus Transfer Produksi - ' . $pluck_label . ' - ' . $tid,
+                    'content_history' => 'Hapus Transfer Produksi - '.$pluck_label.' - '.$tid,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -637,7 +649,7 @@ class ProductionDetailController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Update Label Detail',
-                    'content_history' => 'Update Label Detail - ' . $pluck_label,
+                    'content_history' => 'Update Label Detail - '.$pluck_label,
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -647,7 +659,7 @@ class ProductionDetailController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($deleteDetailTransferProduction) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil ' . $pluck_label . '-' . $tid]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil '.$pluck_label.'-'.$tid]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus gagal']);
                 }
@@ -662,6 +674,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -688,7 +701,7 @@ class ProductionDetailController extends Controller
                     ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Delete Transfer Production',
-                    'content_history' => 'Hapus Transfer Produksi - ' . $pluck_label,
+                    'content_history' => 'Hapus Transfer Produksi - '.$pluck_label,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -699,7 +712,7 @@ class ProductionDetailController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Update Label Detail',
-                    'content_history' => 'Update Label Detail - ' . $pluck_label,
+                    'content_history' => 'Update Label Detail - '.$pluck_label,
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -709,7 +722,7 @@ class ProductionDetailController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($deleteAllDetailTransferProduction) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil ' . $pluck_label]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil '.$pluck_label]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus gagal']);
                 }
@@ -724,6 +737,7 @@ class ProductionDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Transfer Produksi!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

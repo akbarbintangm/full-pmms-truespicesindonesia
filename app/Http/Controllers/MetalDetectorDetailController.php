@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 
 class MetalDetectorDetailController extends Controller
@@ -56,6 +55,7 @@ class MetalDetectorDetailController extends Controller
                 ->select('*')
                 ->where('id_metal_detector', $id)
                 ->get();
+
             return view('warehouse/detail-metal-detector', compact('firstName', 'lastName', 'countDataDetailMetalDetector', 'dataMetalDetector', 'dataDetailMetalDetector'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -63,6 +63,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -93,6 +94,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -108,34 +110,40 @@ class MetalDetectorDetailController extends Controller
                     ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
                     ->select('ultraviolets.label_ultraviolet', 'metal_detector_details.id', 'metal_detector_details.id_plug_sample_detail', 'metal_detector_details.id_metal_detector', 'metal_detector_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'metal_detector_details.status_sack', 'metal_detector_details.status_sample', 'metal_detector_details.status')
                     ->where('metal_detector_details.id_metal_detector', $id);
+
                 return Datatables::of($dataDetailMetalDetector)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+
                         return view('components.warehouse.metal-detector.detail.check', $dataDetailMetalDetector);
                     })
                     ->addColumn('label', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['label_ultraviolet'] = $row->label_ultraviolet;
                         $dataDetailMetalDetector['no_bagian'] = $row->no_bagian;
+
                         return view('components.warehouse.metal-detector.detail.label', $dataDetailMetalDetector);
                     })
                     ->addColumn('status_sack', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['hasil_sampel'] = $row->hasil_sampel;
                         $dataDetailMetalDetector['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.metal-detector.detail.status-sack', $dataDetailMetalDetector);
                     })
                     ->addColumn('status_sample', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['sampel'] = $row->sampel;
                         $dataDetailMetalDetector['status_sample'] = $row->status_sample;
+
                         return view('components.warehouse.metal-detector.detail.status-sample', $dataDetailMetalDetector);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['status'] = $row->status;
+
                         return view('components.warehouse.metal-detector.detail.status', $dataDetailMetalDetector);
                     })
                     ->addColumn('save', function ($row) {
@@ -143,6 +151,7 @@ class MetalDetectorDetailController extends Controller
                         $dataDetailMetalDetector['status_sack'] = $row->status_sack;
                         $dataDetailMetalDetector['status_sample'] = $row->status_sample;
                         $dataDetailMetalDetector['status'] = $row->status;
+
                         return view('components.warehouse.metal-detector.detail.button-save', $dataDetailMetalDetector);
                     })
                     ->addColumn('reset', function ($row) {
@@ -150,6 +159,7 @@ class MetalDetectorDetailController extends Controller
                         $dataDetailMetalDetector['status_sack'] = $row->status_sack;
                         $dataDetailMetalDetector['status_sample'] = $row->status_sample;
                         $dataDetailMetalDetector['status'] = $row->status;
+
                         return view('components.warehouse.metal-detector.detail.button-delete', $dataDetailMetalDetector);
                     })
                     ->rawColumns(['check', 'label', 'status_sack', 'status_sample', 'status', 'save', 'reset'])
@@ -166,6 +176,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -177,7 +188,7 @@ class MetalDetectorDetailController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $barcode = Str::upper(Str::squish($request['barcode']));
-                if ($barcode != null || !$barcode || $barcode != '') {
+                if ($barcode != null || ! $barcode || $barcode != '') {
                     $getDataMetalDetector = DB::table('metal_detectors')
                         ->where('id', $id)
                         ->select('*')
@@ -191,11 +202,11 @@ class MetalDetectorDetailController extends Controller
                         ->where('label_sample_barcode', $barcode)
                         ->select('*')
                         ->first();
-                    if (!$getLabelDataSampleDetail) {
+                    if (! $getLabelDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
                     } elseif ($getActiveMetalDectorDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Metal Detector Sudah ada!']);
-                    } elseif ($getLabelDataSampleDetail || !$getActiveMetalDectorDataSampleDetail) {
+                    } elseif ($getLabelDataSampleDetail || ! $getActiveMetalDectorDataSampleDetail) {
                         $getDataSampleDetail = DB::table('plug_sample_details')
                             ->where('label_sample_barcode', $barcode)
                             ->where('status', 0)
@@ -232,7 +243,7 @@ class MetalDetectorDetailController extends Controller
                                 if ($updateDetailSample) {
                                     DB::table('histories')->insert([
                                         'name_history' => 'Add Detail Metal Detector',
-                                        'content_history' => 'Tambah Detail Metal Detector Berhasil - ' . $getDataSampleDetail->label_sample,
+                                        'content_history' => 'Tambah Detail Metal Detector Berhasil - '.$getDataSampleDetail->label_sample,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -241,7 +252,8 @@ class MetalDetectorDetailController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Metal Detector ' . $getDataSampleDetail->label_sample . ' berhasil!']);
+
+                                    return json_encode(['code' => 1, 'message' => 'Input Scan Metal Detector '.$getDataSampleDetail->label_sample.' berhasil!']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector gagal disimpan!']);
                                 }
@@ -268,6 +280,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -299,7 +312,7 @@ class MetalDetectorDetailController extends Controller
                     if ($updateDetailMetalDetector) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Detail Metal Detector',
-                            'content_history' => 'Update Detail Metal Detector Berhasil - ' . $getDataDetailMetalDetector->label_ultraviolet . '/ ' . $getDataDetailMetalDetector->no_bagian,
+                            'content_history' => 'Update Detail Metal Detector Berhasil - '.$getDataDetailMetalDetector->label_ultraviolet.'/ '.$getDataDetailMetalDetector->no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -308,7 +321,8 @@ class MetalDetectorDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Input Status Metal Detector ' . $getDataDetailMetalDetector->label_ultraviolet . '/' . $getDataDetailMetalDetector->no_bagian . ' berhasil!']);
+
+                        return json_encode(['code' => 1, 'message' => 'Input Status Metal Detector '.$getDataDetailMetalDetector->label_ultraviolet.'/'.$getDataDetailMetalDetector->no_bagian.' berhasil!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Input Status Metal Detector gagal disimpan!']);
                     }
@@ -326,6 +340,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -354,7 +369,7 @@ class MetalDetectorDetailController extends Controller
                 if ($updateDetailMetalDetector) {
                     DB::table('histories')->insert([
                         'name_history' => 'Reset Detail Metal Detector',
-                        'content_history' => 'Reset Detail Metal Detector Berhasil - ' . $getDataDetailMetalDetector->label_ultraviolet . '/ ' . $getDataDetailMetalDetector->no_bagian,
+                        'content_history' => 'Reset Detail Metal Detector Berhasil - '.$getDataDetailMetalDetector->label_ultraviolet.'/ '.$getDataDetailMetalDetector->no_bagian,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -363,7 +378,8 @@ class MetalDetectorDetailController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Reset Status Metal Detector ' . $getDataDetailMetalDetector->label_ultraviolet . '/' . $getDataDetailMetalDetector->no_bagian . ' berhasil!']);
+
+                    return json_encode(['code' => 1, 'message' => 'Reset Status Metal Detector '.$getDataDetailMetalDetector->label_ultraviolet.'/'.$getDataDetailMetalDetector->no_bagian.' berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Reset Status Metal Detector gagal disimpan!']);
                 }
@@ -378,6 +394,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -411,7 +428,7 @@ class MetalDetectorDetailController extends Controller
                         if ($updateMetalDetectorInSample) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Detail Metal Detector',
-                                'content_history' => 'Hapus Detail Metal Detector Berhasil - ' . $getDataDetailMetalDetector->label_ultraviolet . '/' . $getDataDetailMetalDetector->no_bagian,
+                                'content_history' => 'Hapus Detail Metal Detector Berhasil - '.$getDataDetailMetalDetector->label_ultraviolet.'/'.$getDataDetailMetalDetector->no_bagian,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -425,6 +442,7 @@ class MetalDetectorDetailController extends Controller
                                 ->delete();
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Hapus Metal Detector berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus Metal Detector gagal!']);
@@ -440,6 +458,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -473,7 +492,7 @@ class MetalDetectorDetailController extends Controller
                 if ($updatePalletProductionCode) {
                     DB::table('histories')->insert([
                         'name_history' => 'Finish Metal Detector',
-                        'content_history' => 'Finish Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
+                        'content_history' => 'Finish Metal Detector Berhasil - '.$getDataMetalDetector->shift.' - '.$getDataMetalDetector->pallet_code,
                         'alert_history' => 'sucess',
                         'action_history' => 'check',
                         'status' => 1,
@@ -483,6 +502,7 @@ class MetalDetectorDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Finish Metal Detector berhasil!']);
             } else {
                 return redirect()
@@ -495,6 +515,7 @@ class MetalDetectorDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Metal Detector!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

@@ -2,24 +2,12 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithDrawings;
-use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
@@ -30,6 +18,7 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
     public function id(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
@@ -55,7 +44,7 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             ->select('authority_products.*')
             ->where('authority_products.id', $this->id)
             ->first();
-        $sheet->setTitle('OKKPD (' . date('d-m-Y', strtotime($dataAuthorityProduct->date_authority_product)) . ')');
+        $sheet->setTitle('OKKPD ('.date('d-m-Y', strtotime($dataAuthorityProduct->date_authority_product)).')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -64,12 +53,13 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
     public function drawings()
     {
-        $drawing = new Drawing();
+        $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/logo-a.png'));
@@ -77,6 +67,7 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
+
         return $drawing;
     }
 
@@ -148,6 +139,7 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
             ->where('authority_product_details.id_authority_product', $this->id)
             ->get();
+
         return view('report.authority-product-report', [
             'getDataAuthorityProduct' => $getDataAuthorityProduct,
             'getCodePalletOfDetailAuthorityProduct' => $getCodePalletOfDetailAuthorityProduct,

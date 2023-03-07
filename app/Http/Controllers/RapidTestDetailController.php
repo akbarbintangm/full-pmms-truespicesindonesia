@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Response;
 
 class RapidTestDetailController extends Controller
 {
@@ -68,6 +66,7 @@ class RapidTestDetailController extends Controller
                 ->select('*')
                 ->where('id_rapid_test', $id)
                 ->get();
+
             return view('warehouse/detail-rapid-test', compact('firstName', 'lastName', 'checkStatusDataDetailRapidTest', 'countDataDetailRapidTest', 'dataRapidTest', 'dataDetailRapidTest'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -75,6 +74,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -90,10 +90,12 @@ class RapidTestDetailController extends Controller
                     $formatted_tags = [];
                     $formatted_tags[] = ['id' => 0, 'text' => 'Tidak Lolos [Reprocess]'];
                     $formatted_tags[] = ['id' => 1, 'text' => 'Lolos'];
+
                     return response()->json($formatted_tags);
                 }
                 $formatted_tags[] = ['id' => 0, 'text' => 'Tidak Lolos [Reprocess]'];
                 $formatted_tags[] = ['id' => 1, 'text' => 'Lolos'];
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -106,6 +108,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -136,6 +139,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -152,11 +156,13 @@ class RapidTestDetailController extends Controller
                     ->where('rapid_test_details.id_rapid_test', $id)
                     ->whereIn('rapid_test_details.status_sack', [10, 1])
                     ->select('ultraviolets.label_ultraviolet', 'rapid_test_details.id', 'rapid_test_details.reprocess', 'rapid_test_details.sack_weight', 'rapid_test_details.sack_weight_to_production', 'rapid_test_details.sack_weight_after_reprocess', 'rapid_test_details.id_plug_sample_detail', 'rapid_test_details.id_rapid_test', 'rapid_test_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'rapid_test_details.status_sack', 'rapid_test_details.status');
+
                 return Datatables::of($dataDetailRapidTest)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+
                         return view('components.warehouse.rapid-test.detail.all.check', $dataDetailRapidTest);
                     })
                     ->addColumn('label', function ($row) {
@@ -164,23 +170,27 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['label_ultraviolet'] = $row->label_ultraviolet;
                         $dataDetailRapidTest['no_bagian'] = $row->no_bagian;
                         $dataDetailRapidTest['hasil_sampel'] = $row->hasil_sampel;
+
                         return view('components.warehouse.rapid-test.detail.all.label', $dataDetailRapidTest);
                     })
                     ->addColumn('status_sack', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['hasil_sampel'] = $row->hasil_sampel;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.rapid-test.detail.all.status-sack', $dataDetailRapidTest);
                     })
                     ->addColumn('sack_status', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
+
                         return view('components.warehouse.rapid-test.detail.all.sack-status', $dataDetailRapidTest);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.all.status', $dataDetailRapidTest);
                     })
                     ->addColumn('save', function ($row) {
@@ -188,6 +198,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.all.button-save', $dataDetailRapidTest);
                     })
                     ->addColumn('reset', function ($row) {
@@ -195,6 +206,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.all.button-delete', $dataDetailRapidTest);
                     })
                     ->rawColumns(['check', 'label', 'status_sack', 'status', 'save', 'reset'])
@@ -211,6 +223,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -227,6 +240,7 @@ class RapidTestDetailController extends Controller
                     ->where('rapid_test_details.id_rapid_test', $id)
                     ->whereIn('rapid_test_details.status_sack', [0])
                     ->select('ultraviolets.label_ultraviolet', 'rapid_test_details.id', 'rapid_test_details.reprocess', 'rapid_test_details.sack_weight', 'rapid_test_details.sack_weight_to_production', 'rapid_test_details.sack_weight_after_reprocess', 'rapid_test_details.id_plug_sample_detail', 'rapid_test_details.id_rapid_test', 'rapid_test_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'rapid_test_details.status_sack', 'rapid_test_details.status');
+
                 return Datatables::of($dataDetailRapidTest)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
@@ -234,6 +248,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['label_ultraviolet'] = $row->label_ultraviolet;
                         $dataDetailRapidTest['no_bagian'] = $row->no_bagian;
                         $dataDetailRapidTest['hasil_sampel'] = $row->hasil_sampel;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.label', $dataDetailRapidTest);
                     })
                     ->addColumn('sack_weight', function ($row) {
@@ -243,6 +258,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['sack_weight'] = $row->sack_weight;
                         $dataDetailRapidTest['sack_weight_to_production'] = $row->sack_weight_to_production;
                         $dataDetailRapidTest['sack_weight_after_reprocess'] = $row->sack_weight_after_reprocess;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.sack-weight', $dataDetailRapidTest);
                     })
                     ->addColumn('sack_weight_to_production', function ($row) {
@@ -252,6 +268,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['sack_weight'] = $row->sack_weight;
                         $dataDetailRapidTest['sack_weight_to_production'] = $row->sack_weight_to_production;
                         $dataDetailRapidTest['sack_weight_after_reprocess'] = $row->sack_weight_after_reprocess;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.sack-weight-to-production', $dataDetailRapidTest);
                     })
                     ->addColumn('sack_weight_after_reprocess', function ($row) {
@@ -261,27 +278,32 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['sack_weight'] = $row->sack_weight;
                         $dataDetailRapidTest['sack_weight_to_production'] = $row->sack_weight_to_production;
                         $dataDetailRapidTest['sack_weight_after_reprocess'] = $row->sack_weight_after_reprocess;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.sack-weight-after-reprocess', $dataDetailRapidTest);
                     })
                     ->addColumn('status_sack', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.status-sack', $dataDetailRapidTest);
                     })
                     ->addColumn('sack_status', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.sack-status', $dataDetailRapidTest);
                     })
                     ->addColumn('reprocess', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.reprocess', $dataDetailRapidTest);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.status', $dataDetailRapidTest);
                     })
                     ->addColumn('save', function ($row) {
@@ -289,6 +311,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.button-save', $dataDetailRapidTest);
                     })
                     ->addColumn('reset', function ($row) {
@@ -296,6 +319,7 @@ class RapidTestDetailController extends Controller
                         $dataDetailRapidTest['reprocess'] = $row->reprocess;
                         $dataDetailRapidTest['status_sack'] = $row->status_sack;
                         $dataDetailRapidTest['status'] = $row->status;
+
                         return view('components.warehouse.rapid-test.detail.reprocess.button-delete', $dataDetailRapidTest);
                     })
                     ->rawColumns(['label', 'sack_weight', 'sack_weight_to_production', 'sack_weight_after_reprocess', 'status_sack', 'sack_status', 'reprocess', 'status', 'save', 'reset'])
@@ -312,6 +336,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -354,7 +379,7 @@ class RapidTestDetailController extends Controller
                         if ($updateBulkStatusRapidTest) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Update Status Detail Rapid Test',
-                                'content_history' => 'Update Status Detail Rapid Test Berhasil - ' . $dataDetailRapidTest->pallet_code,
+                                'content_history' => 'Update Status Detail Rapid Test Berhasil - '.$dataDetailRapidTest->pallet_code,
                                 'alert_history' => 'success',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -365,6 +390,7 @@ class RapidTestDetailController extends Controller
                             ]);
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Update Status Rapid Test berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Update Status Rapid Test gagal!']);
@@ -380,6 +406,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -420,7 +447,7 @@ class RapidTestDetailController extends Controller
                     if ($updateBulkStatusRapidTest) {
                         DB::table('histories')->insert([
                             'name_history' => 'Reset Status Detail Rapid Test',
-                            'content_history' => 'Reset Status Detail Rapid Test Berhasil - ' . $dataDetailRapidTest->pallet_code,
+                            'content_history' => 'Reset Status Detail Rapid Test Berhasil - '.$dataDetailRapidTest->pallet_code,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -431,6 +458,7 @@ class RapidTestDetailController extends Controller
                         ]);
                     }
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Update Status Rapid Test berhasil!']);
             } else {
                 return redirect()
@@ -443,6 +471,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -454,7 +483,7 @@ class RapidTestDetailController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $barcode = Str::upper(Str::squish($request['barcode']));
-                if ($barcode != null || !$barcode || $barcode != '') {
+                if ($barcode != null || ! $barcode || $barcode != '') {
                     $getDataRapidTest = DB::table('rapid_tests')
                         ->where('id', $id)
                         ->select('*')
@@ -475,13 +504,13 @@ class RapidTestDetailController extends Controller
                         ->where('label_sample_barcode', $barcode)
                         ->select('*')
                         ->first();
-                    if (!$getLabelDataSampleDetail) {
+                    if (! $getLabelDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
                     } elseif ($getActiveMetalDetectorDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Rapid Test Sudah ada!']);
                     } elseif ($getActiveRackingDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Racking!']);
-                    } elseif ($getLabelDataSampleDetail || !$getActiveMetalDetectorDataSampleDetail || !$getActiveRackingDataSampleDetail) {
+                    } elseif ($getLabelDataSampleDetail || ! $getActiveMetalDetectorDataSampleDetail || ! $getActiveRackingDataSampleDetail) {
                         $getDataSampleDetail = DB::table('metal_detector_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
                             ->where('plug_sample_details.label_sample_barcode', $barcode)
@@ -525,7 +554,7 @@ class RapidTestDetailController extends Controller
                                 if ($updateDetailSample) {
                                     DB::table('histories')->insert([
                                         'name_history' => 'Add Detail Rapid Test',
-                                        'content_history' => 'Tambah Detail Rapid Test Berhasil - ' . $getDataSampleDetail->label_sample,
+                                        'content_history' => 'Tambah Detail Rapid Test Berhasil - '.$getDataSampleDetail->label_sample,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -534,7 +563,8 @@ class RapidTestDetailController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Rapid Test ' . $getDataSampleDetail->label_sample . ' berhasil!']);
+
+                                    return json_encode(['code' => 1, 'message' => 'Input Scan Rapid Test '.$getDataSampleDetail->label_sample.' berhasil!']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Rapid Test gagal disimpan!']);
                                 }
@@ -561,6 +591,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -596,7 +627,7 @@ class RapidTestDetailController extends Controller
                             if ($updateDetailRapidTest) {
                                 DB::table('histories')->insert([
                                     'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
+                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -605,7 +636,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                             }
@@ -621,7 +653,7 @@ class RapidTestDetailController extends Controller
                             if ($updateDetailRapidTest) {
                                 DB::table('histories')->insert([
                                     'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
+                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -630,7 +662,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                             }
@@ -647,7 +680,7 @@ class RapidTestDetailController extends Controller
                             if ($updateDetailRapidTest) {
                                 DB::table('histories')->insert([
                                     'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
+                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -656,11 +689,13 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                             }
                         }
+
                         return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                     } elseif ($action == 'passed') {
                         if ($statusSack != '' || $statusSack != ' ') {
@@ -677,7 +712,7 @@ class RapidTestDetailController extends Controller
                             if ($updateDetailRapidTest) {
                                 DB::table('histories')->insert([
                                     'name_history' => 'Update Detail Rapid Test',
-                                    'content_history' => 'Update Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian,
+                                    'content_history' => 'Update Detail Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian,
                                     'alert_history' => 'warning',
                                     'action_history' => 'edit',
                                     'status' => 1,
@@ -686,7 +721,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Input Status Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                                return json_encode(['code' => 1, 'message' => 'Input Status Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Input Status Rapid Test gagal disimpan!']);
                             }
@@ -710,6 +746,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -738,7 +775,7 @@ class RapidTestDetailController extends Controller
                     if ($updateDetailRapidTest) {
                         DB::table('histories')->insert([
                             'name_history' => 'Pindah ke Sisa Hasil Detail Rapid Test',
-                            'content_history' => 'Pindah ke Sisa Hasil Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                            'content_history' => 'Pindah ke Sisa Hasil Detail Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/ '.$getDataDetailRapidTest->no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -747,7 +784,8 @@ class RapidTestDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Pindah ke Sisa Hasil Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                        return json_encode(['code' => 1, 'message' => 'Pindah ke Sisa Hasil Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Pindah ke Sisa Hasil Rapid Test gagal disimpan!']);
                     }
@@ -765,6 +803,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -798,7 +837,7 @@ class RapidTestDetailController extends Controller
                         if ($updateDetailRapidTest) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Reset Detail Reprocess Rapid Test',
-                                'content_history' => 'Reset Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                                'content_history' => 'Reset Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/ '.$getDataDetailRapidTest->no_bagian,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -807,7 +846,8 @@ class RapidTestDetailController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Reset Status Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                            return json_encode(['code' => 1, 'message' => 'Reset Status Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Reset Status Reprocess Rapid Test gagal disimpan!']);
                         }
@@ -825,7 +865,7 @@ class RapidTestDetailController extends Controller
                         if ($updateDetailRapidTest) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Reset Detail Reprocess Rapid Test',
-                                'content_history' => 'Reset Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                                'content_history' => 'Reset Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/ '.$getDataDetailRapidTest->no_bagian,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -834,7 +874,8 @@ class RapidTestDetailController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Reset Status Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+
+                            return json_encode(['code' => 1, 'message' => 'Reset Status Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Reset Status Rapid Test gagal disimpan!']);
                         }
@@ -855,6 +896,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -888,7 +930,7 @@ class RapidTestDetailController extends Controller
                         if ($updateRapidTestInSample) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Detail Rapid Test',
-                                'content_history' => 'Hapus Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_sample,
+                                'content_history' => 'Hapus Detail Rapid Test Berhasil - '.$getDataDetailRapidTest->label_sample,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -902,6 +944,7 @@ class RapidTestDetailController extends Controller
                                 ->delete();
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Hapus Rapid Test berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus Rapid Test gagal!']);
@@ -917,6 +960,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -949,7 +993,7 @@ class RapidTestDetailController extends Controller
                 if ($updateDataRapidTest || $updatePalletProductionCode) {
                     DB::table('histories')->insert([
                         'name_history' => 'Finish Rapid Test',
-                        'content_history' => 'Finish Rapid Test Berhasil - ' . $getDataRapidTest->pallet_code,
+                        'content_history' => 'Finish Rapid Test Berhasil - '.$getDataRapidTest->pallet_code,
                         'alert_history' => 'success',
                         'action_history' => 'check',
                         'status' => 1,
@@ -959,6 +1003,7 @@ class RapidTestDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Finish Rapid Test berhasil!']);
             } else {
                 return redirect()
@@ -971,6 +1016,7 @@ class RapidTestDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

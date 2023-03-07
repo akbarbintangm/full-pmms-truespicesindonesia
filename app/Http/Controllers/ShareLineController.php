@@ -8,7 +8,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
-use Response;
+use Illuminate\Support\Str;
 
 class ShareLineController extends Controller
 {
@@ -32,6 +32,7 @@ class ShareLineController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('produksi/share-line/share-line', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -39,6 +40,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -59,46 +61,54 @@ class ShareLineController extends Controller
                     ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
                     ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                     ->orderBy('share_lines.created_at', 'DESC');
+
                 return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
+
                         return view('components.production.share-line.label', $dataShareLine);
                     })
                     ->addColumn('line', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['line'] = $row->line;
+
                         return view('components.production.share-line.line', $dataShareLine);
                     })
                     ->addColumn('leader', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_leader'] = $row->user_leader;
+
                         return view('components.production.share-line.leader', $dataShareLine);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['shift'] = $row->shift;
+
                         return view('components.production.share-line.shift', $dataShareLine);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.supervisor', $dataShareLine);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShareLine['created_by'] = $row->created_by;
                         $dataShareLine['created_at'] = $row->created_at;
+
                         return view('components.production.share-line.date', $dataShareLine);
                     })
                     ->addColumn('sorting', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['id_label'] = $row->id_label;
+
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function ($row) {
-                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $shiftShareLine = $row->work_hour_first.' - '.$row->work_hour_last;
                         $getUserShareLine = DB::table('share_lines')
                             ->where('share_lines.id', $row->id)
                             ->pluck('share_lines.id_user_line')
@@ -119,6 +129,7 @@ class ShareLineController extends Controller
                         $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'sorting', 'action'])
@@ -135,6 +146,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -156,46 +168,54 @@ class ShareLineController extends Controller
                     ->where('share_lines.created_at', '>=', Carbon::now()->today())
                     ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                     ->orderBy('share_lines.created_at', 'DESC');
+
                 return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
+
                         return view('components.production.share-line.label', $dataShareLine);
                     })
                     ->addColumn('line', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['line'] = $row->line;
+
                         return view('components.production.share-line.line', $dataShareLine);
                     })
                     ->addColumn('leader', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_leader'] = $row->user_leader;
+
                         return view('components.production.share-line.leader', $dataShareLine);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['shift'] = $row->shift;
+
                         return view('components.production.share-line.shift', $dataShareLine);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.supervisor', $dataShareLine);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShareLine['created_by'] = $row->created_by;
                         $dataShareLine['created_at'] = $row->created_at;
+
                         return view('components.production.share-line.date', $dataShareLine);
                     })
                     ->addColumn('sorting', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['id_label'] = $row->id_label;
+
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function ($row) {
-                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $shiftShareLine = $row->work_hour_first.' - '.$row->work_hour_last;
                         $getUserShareLine = DB::table('share_lines')
                             ->where('share_lines.id', $row->id)
                             ->pluck('share_lines.id_user_line')
@@ -216,6 +236,7 @@ class ShareLineController extends Controller
                         $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'sorting', 'action'])
@@ -232,6 +253,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -253,46 +275,54 @@ class ShareLineController extends Controller
                     ->where('share_lines.created_at', '>=', Carbon::now()->yesterday())
                     ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                     ->orderBy('share_lines.created_at', 'DESC');
+
                 return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
+
                         return view('components.production.share-line.label', $dataShareLine);
                     })
                     ->addColumn('line', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['line'] = $row->line;
+
                         return view('components.production.share-line.line', $dataShareLine);
                     })
                     ->addColumn('leader', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_leader'] = $row->user_leader;
+
                         return view('components.production.share-line.leader', $dataShareLine);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['shift'] = $row->shift;
+
                         return view('components.production.share-line.shift', $dataShareLine);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.supervisor', $dataShareLine);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShareLine['created_by'] = $row->created_by;
                         $dataShareLine['created_at'] = $row->created_at;
+
                         return view('components.production.share-line.date', $dataShareLine);
                     })
                     ->addColumn('sorting', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['id_label'] = $row->id_label;
+
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function ($row) {
-                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $shiftShareLine = $row->work_hour_first.' - '.$row->work_hour_last;
                         $getUserShareLine = DB::table('share_lines')
                             ->where('share_lines.id', $row->id)
                             ->pluck('share_lines.id_user_line')
@@ -313,6 +343,7 @@ class ShareLineController extends Controller
                         $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'sorting', 'action'])
@@ -329,6 +360,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -350,46 +382,54 @@ class ShareLineController extends Controller
                     ->whereBetween('share_lines.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                     ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                     ->orderBy('share_lines.created_at', 'DESC');
+
                 return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
+
                         return view('components.production.share-line.label', $dataShareLine);
                     })
                     ->addColumn('line', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['line'] = $row->line;
+
                         return view('components.production.share-line.line', $dataShareLine);
                     })
                     ->addColumn('leader', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_leader'] = $row->user_leader;
+
                         return view('components.production.share-line.leader', $dataShareLine);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['shift'] = $row->shift;
+
                         return view('components.production.share-line.shift', $dataShareLine);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.supervisor', $dataShareLine);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShareLine['created_by'] = $row->created_by;
                         $dataShareLine['created_at'] = $row->created_at;
+
                         return view('components.production.share-line.date', $dataShareLine);
                     })
                     ->addColumn('sorting', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['id_label'] = $row->id_label;
+
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function ($row) {
-                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $shiftShareLine = $row->work_hour_first.' - '.$row->work_hour_last;
                         $getUserShareLine = DB::table('share_lines')
                             ->where('share_lines.id', $row->id)
                             ->pluck('share_lines.id_user_line')
@@ -410,6 +450,7 @@ class ShareLineController extends Controller
                         $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'sorting', 'action'])
@@ -426,6 +467,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -447,46 +489,54 @@ class ShareLineController extends Controller
                     ->whereBetween('share_lines.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                     ->select('share_lines.id', 'share_lines.shift as shifts', 'share_lines.id_supervisor', 'share_lines.id_production', 'share_lines.id_label', 'labels.label', 'share_lines.line', 'users_leader.name as user_leader', 'share_lines.id_user_line as user_line', 'users_supervisor.name as user_supervisor', 'shifts.shift', 'shifts.work_hour_first', 'shifts.work_hour_last', 'share_lines.status', 'share_lines.created_at', 'users1.name as created_by')
                     ->orderBy('share_lines.created_at', 'DESC');
+
                 return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
+
                         return view('components.production.share-line.label', $dataShareLine);
                     })
                     ->addColumn('line', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['line'] = $row->line;
+
                         return view('components.production.share-line.line', $dataShareLine);
                     })
                     ->addColumn('leader', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_leader'] = $row->user_leader;
+
                         return view('components.production.share-line.leader', $dataShareLine);
                     })
                     ->addColumn('shift', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['shift'] = $row->shift;
+
                         return view('components.production.share-line.shift', $dataShareLine);
                     })
                     ->addColumn('supervisor', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.supervisor', $dataShareLine);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShareLine['created_by'] = $row->created_by;
                         $dataShareLine['created_at'] = $row->created_at;
+
                         return view('components.production.share-line.date', $dataShareLine);
                     })
                     ->addColumn('sorting', function ($row) {
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['id_label'] = $row->id_label;
+
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function ($row) {
-                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $shiftShareLine = $row->work_hour_first.' - '.$row->work_hour_last;
                         $getUserShareLine = DB::table('share_lines')
                             ->where('share_lines.id', $row->id)
                             ->pluck('share_lines.id_user_line')
@@ -507,6 +557,7 @@ class ShareLineController extends Controller
                         $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
+
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label', 'line', 'leader', 'shift', 'supervisor', 'keterangan', 'sorting', 'action'])
@@ -523,6 +574,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -547,14 +599,14 @@ class ShareLineController extends Controller
                         $BladeElement .=
                         '
                         <li>
-                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" class="custom-control-input" id="line-' .
-                        $lowerLine .
-                        '" name="lines" required="required" type="radio" value="' .
-                        $dataLine->line .
-                        '"><label class="custom-control-label" for="line-' .
-                        $lowerLine .
-                        '"><strong>' .
-                        $dataLine->line .
+                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" class="custom-control-input" id="line-'.
+                        $lowerLine.
+                        '" name="lines" required="required" type="radio" value="'.
+                        $dataLine->line.
+                        '"><label class="custom-control-label" for="line-'.
+                        $lowerLine.
+                        '"><strong>'.
+                        $dataLine->line.
                             '</strong></label>
                             </div>
                         </li>
@@ -566,6 +618,7 @@ class ShareLineController extends Controller
                         'lines_upper' => $upperLine,
                         'elements' => $BladeElement,
                     ];
+
                     return json_encode(['code' => 1, 'message' => 'Data View Line Berhasil', 'elements' => $blade]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Belum Mengisi Daftar Line', 'elements' => 'Line Kosong.']);
@@ -581,6 +634,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -598,8 +652,9 @@ class ShareLineController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line ' . $tag->line];
+                        $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line '.$tag->line];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('lines')
@@ -608,8 +663,9 @@ class ShareLineController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line ' . $tag->line];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => 'Line '.$tag->line];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -622,6 +678,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -639,8 +696,9 @@ class ShareLineController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('shifts')
@@ -652,8 +710,9 @@ class ShareLineController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -666,6 +725,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -690,14 +750,14 @@ class ShareLineController extends Controller
                         $BladeElement .=
                         '
                         <li>
-                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" class="custom-control-input" id="line-' .
-                        $lowerLine .
-                        '-update" name="lines_update" required="required" type="radio" value="' .
-                        $dataLine->line .
-                        '"><label class="custom-control-label" for="line-' .
-                        $lowerLine .
-                        '-update"><strong>' .
-                        $dataLine->line .
+                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" class="custom-control-input" id="line-'.
+                        $lowerLine.
+                        '-update" name="lines_update" required="required" type="radio" value="'.
+                        $dataLine->line.
+                        '"><label class="custom-control-label" for="line-'.
+                        $lowerLine.
+                        '-update"><strong>'.
+                        $dataLine->line.
                             '</strong></label>
                             </div>
                         </li>
@@ -709,6 +769,7 @@ class ShareLineController extends Controller
                         'lines_upper' => $upperLine,
                         'elements' => $BladeElement,
                     ];
+
                     return json_encode(['code' => 1, 'message' => 'Data View Line Berhasil', 'elements' => $blade]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Belum Mengisi Daftar Line', 'elements' => 'Line Kosong.']);
@@ -724,6 +785,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -753,6 +815,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -773,8 +836,9 @@ class ShareLineController extends Controller
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
                         $date = date('d M Y H:i:s', strtotime($tag->updated_at));
-                        $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+                        $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels.' ['.$tag->shift.' - '.$date.' WIB]'];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('productions')
@@ -786,8 +850,9 @@ class ShareLineController extends Controller
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $date = date('d M Y H:i:s', strtotime($tag->updated_at));
-                    $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels.' ['.$tag->shift.' - '.$date.' WIB]'];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -800,6 +865,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -819,6 +885,7 @@ class ShareLineController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('labels')
@@ -830,6 +897,7 @@ class ShareLineController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -842,6 +910,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -862,6 +931,7 @@ class ShareLineController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('users')
@@ -873,6 +943,7 @@ class ShareLineController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -885,6 +956,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -905,6 +977,7 @@ class ShareLineController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('users')
@@ -916,6 +989,7 @@ class ShareLineController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -928,6 +1002,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -948,6 +1023,7 @@ class ShareLineController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('users')
@@ -959,6 +1035,7 @@ class ShareLineController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -971,6 +1048,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1006,7 +1084,7 @@ class ShareLineController extends Controller
                     ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Add Share Line',
-                        'content_history' => 'Tambah Share Line - ' . $pluck_label,
+                        'content_history' => 'Tambah Share Line - '.$pluck_label,
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -1016,9 +1094,9 @@ class ShareLineController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($add_share_line) {
-                        return json_encode(['code' => 1, 'message' => 'Simpan Share Line Berhasil. ' . $pluck_label]);
+                        return json_encode(['code' => 1, 'message' => 'Simpan Share Line Berhasil. '.$pluck_label]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Simpan Share Line ' . $pluck_label . ' gagal']);
+                        return json_encode(['code' => 0, 'message' => 'Simpan Share Line '.$pluck_label.' gagal']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Data Share Line tidak boleh kosong!']);
@@ -1034,6 +1112,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1068,7 +1147,7 @@ class ShareLineController extends Controller
                         ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Update Share Line',
-                        'content_history' => 'Update Share Line - ' . $pluck_label,
+                        'content_history' => 'Update Share Line - '.$pluck_label,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -1078,9 +1157,9 @@ class ShareLineController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($update_share_line) {
-                        return json_encode(['code' => 1, 'message' => 'Update Share Line ' . $pluck_label . ' berhasil.']);
+                        return json_encode(['code' => 1, 'message' => 'Update Share Line '.$pluck_label.' berhasil.']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Update Share Line ' . $pluck_label . ' gagal.']);
+                        return json_encode(['code' => 0, 'message' => 'Update Share Line '.$pluck_label.' gagal.']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Data Share Line tidak boleh kosong!']);
@@ -1096,6 +1175,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1130,13 +1210,13 @@ class ShareLineController extends Controller
                 $checkDataUV = DB::table('ultraviolets')
                     ->where('id_share_line', $id)
                     ->first();
-                if (!$checkDataSorting && !$checkDataCutting && !$checkDataReprocess && !$checkDataUV) {
+                if (! $checkDataSorting && ! $checkDataCutting && ! $checkDataReprocess && ! $checkDataUV) {
                     $deleteShareLine = DB::table('share_lines')
                         ->where('share_lines.id', $id)
                         ->delete();
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Share Line',
-                        'content_history' => 'Hapus Share Line Berhasil - Line ' . $newDataLine . ', Label ' . $pluck_label,
+                        'content_history' => 'Hapus Share Line Berhasil - Line '.$newDataLine.', Label '.$pluck_label,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -1146,20 +1226,20 @@ class ShareLineController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($deleteShareLine) {
-                        return json_encode(['code' => 1, 'message' => 'Share Line berhasil dihapus - Line ' . $newDataLine . ', Label ' . $pluck_label]);
+                        return json_encode(['code' => 1, 'message' => 'Share Line berhasil dihapus - Line '.$newDataLine.', Label '.$pluck_label]);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Share Line gagal dihapus, mohon coba lagi.']);
                     }
                 } elseif ($checkDataSorting) {
-                    return json_encode(['code' => 2, 'message' => 'Share Line ' . $newDataLine . ' dengan Label ' . $pluck_label . ' <br> Terhubung di Sortir']);
+                    return json_encode(['code' => 2, 'message' => 'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Sortir']);
                 } elseif ($checkDataCutting) {
-                    return json_encode(['code' => 2, 'message' => 'Share Line ' . $newDataLine . ' dengan Label ' . $pluck_label . ' <br> Terhubung di Cutting.']);
+                    return json_encode(['code' => 2, 'message' => 'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Cutting.']);
                 } elseif ($checkDataReprocess) {
-                    return json_encode(['code' => 2, 'message' => 'Share Line ' . $newDataLine . ' dengan Label ' . $pluck_label . ' <br> Terhubung di Reproses.']);
+                    return json_encode(['code' => 2, 'message' => 'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Reproses.']);
                 } elseif ($checkDataUV) {
-                    return json_encode(['code' => 2, 'message' => 'Share Line ' . $newDataLine . ' dengan Label ' . $pluck_label . ' <br> Terhubung di Ultraviolet.']);
+                    return json_encode(['code' => 2, 'message' => 'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Ultraviolet.']);
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Share Line ' . $newDataLine . ' dengan Label ' . $pluck_label . ' <br> Terhubung di Data Lain.']);
+                    return json_encode(['code' => 2, 'message' => 'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Data Lain.']);
                 }
             } else {
                 return redirect()
@@ -1172,6 +1252,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1196,6 +1277,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1381,6 +1463,7 @@ class ShareLineController extends Controller
                         'code' => 1,
                     ]);
                 }
+
                 return json_encode($dataSHFinish);
             } else {
                 return redirect()
@@ -1393,6 +1476,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1603,6 +1687,7 @@ class ShareLineController extends Controller
                         'code' => 1,
                     ]);
                 }
+
                 return json_encode($dataSHFinish);
             } else {
                 return redirect()
@@ -1615,6 +1700,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1741,6 +1827,7 @@ class ShareLineController extends Controller
                         'code' => 1,
                     ]);
                 }
+
                 return json_encode($dataSHSortingCutting);
             } else {
                 return redirect()
@@ -1753,6 +1840,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1879,6 +1967,7 @@ class ShareLineController extends Controller
                         'code' => 1,
                     ]);
                 }
+
                 return json_encode($dataSHReject);
             } else {
                 return redirect()
@@ -1891,6 +1980,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1944,9 +2034,9 @@ class ShareLineController extends Controller
                         $pluckShift = '1';
                         $replaceLabel = str_replace(['/'], '.', $getDataUVFinishFromSH->label_ultraviolet);
                         $explodedLabel = explode('.', $replaceLabel);
-                        $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
-                        $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
-                        $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                        $labelUltravioletSH = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine;
+                        $labelUltravioletBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine;
+                        $labelSampleBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                     }
                 } elseif ($status == 'finish') {
                     $statusUV = 93;
@@ -1985,9 +2075,9 @@ class ShareLineController extends Controller
                         $pluckShift = '1';
                         $replaceLabel = str_replace(['/'], '.', $getDataUVFinish->label_ultraviolet);
                         $explodedLabel = explode('.', $replaceLabel);
-                        $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
-                        $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
-                        $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                        $labelUltravioletSH = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine;
+                        $labelUltravioletBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine;
+                        $labelSampleBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                     }
                 }
                 $checkDataSHFinish = DB::table('ultraviolets')
@@ -2010,7 +2100,7 @@ class ShareLineController extends Controller
                     ->pluck('ultraviolets.no_bagian')
                     ->first();
                 $getSumDataSHFinishBefore = $weight;
-                if (!$checkDataSHFinish) {
+                if (! $checkDataSHFinish) {
                     $deviationSack = number_format(~~($getSumDataSHFinishBefore / $sack), 2);
                     $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - $sack * $deviationSack, 2);
                     if ($finalSumDeviationSack == $sack) {
@@ -2083,7 +2173,7 @@ class ShareLineController extends Controller
                         }
                         $historySHUV = DB::table('histories')->insert([
                             'name_history' => 'Add Remaining of UV',
-                            'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                            'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -2092,9 +2182,10 @@ class ShareLineController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                     }
                 } else {
                     $getDataSHFinish = DB::table('ultraviolets')
@@ -2115,9 +2206,9 @@ class ShareLineController extends Controller
                         ->first();
                     $replaceLabel = str_replace(['/'], '.', $getDataSHFinish->label_ultraviolet);
                     $explodedLabel = explode('.', $replaceLabel);
-                    $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $explodedLabel[5];
-                    $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $explodedLabel[5];
-                    $labelSampleBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                    $labelUltravioletSHNew = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$explodedLabel[5];
+                    $labelUltravioletBarcodeSHNew = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$explodedLabel[5];
+                    $labelSampleBarcodeSHNew = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                     $sumDataSHForNew = $getSumDataSHFinishBefore/* + $getDataSHFinish->total_berat */;
                     $deviationSack = number_format(~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung), 2);
                     $finalSumDeviationSack = number_format($sumDataSHForNew - $getDataSHFinish->ketentuan_karung * $deviationSack, 2);
@@ -2192,7 +2283,7 @@ class ShareLineController extends Controller
                             }
                             $historySHUV = DB::table('histories')->insert([
                                 'name_history' => 'Add Remaining of UV',
-                                'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                                'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -2201,9 +2292,10 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                         }
                     }
                 }
@@ -2218,6 +2310,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2259,9 +2352,9 @@ class ShareLineController extends Controller
                 $newDate = date('dmy', strtotime(Carbon::now()));
                 $replaceLabel = str_replace(['/'], '.', $getDataUVReject->label_ultraviolet);
                 $explodedLabel = explode('.', $replaceLabel);
-                $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
-                $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
-                $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $labelUltravioletSH = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine;
+                $labelUltravioletBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine;
+                $labelSampleBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                 $checkDataSHReject = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     ->where('ultraviolets.status_sorting', 0)
@@ -2286,7 +2379,7 @@ class ShareLineController extends Controller
                 } else {
                     $getSumDataSHRejectBefore = $weight;
                 }
-                if (!$checkDataSHReject) {
+                if (! $checkDataSHReject) {
                     $addDataSHReject = DB::table('ultraviolets')->insert([
                         'id_production' => $idp,
                         'id_label' => $idl,
@@ -2331,7 +2424,7 @@ class ShareLineController extends Controller
                             ]);
                         $historySHUV = DB::table('histories')->insert([
                             'name_history' => 'Add Remaining of UV',
-                            'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                            'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -2340,9 +2433,10 @@ class ShareLineController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                     }
                 } else {
                     $getDataSHReject = DB::table('ultraviolets')
@@ -2401,7 +2495,7 @@ class ShareLineController extends Controller
                                 ]);
                             $historySHUV = DB::table('histories')->insert([
                                 'name_history' => 'Add Remaining of UV',
-                                'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                                'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -2410,9 +2504,10 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                         }
                     }
                 }
@@ -2427,6 +2522,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2469,9 +2565,9 @@ class ShareLineController extends Controller
                 $pluckShift = '1';
                 $replaceLabel = str_replace(['/'], '.', $getDataUVSortingCutting->label_ultraviolet);
                 $explodedLabel = explode('.', $replaceLabel);
-                $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
-                $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
-                $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $labelUltravioletSH = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine;
+                $labelUltravioletBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine;
+                $labelSampleBarcodeSH = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                 $checkDataSHReject = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     ->where('ultraviolets.status_sorting', 0)
@@ -2496,7 +2592,7 @@ class ShareLineController extends Controller
                 } else {
                     $getSumDataSHRejectBefore = $weight;
                 }
-                if (!$checkDataSHReject) {
+                if (! $checkDataSHReject) {
                     $addDataSHReject = DB::table('ultraviolets')->insert([
                         'id_production' => $idp,
                         'id_label' => $idl,
@@ -2541,7 +2637,7 @@ class ShareLineController extends Controller
                             ]);
                         $historySHUV = DB::table('histories')->insert([
                             'name_history' => 'Add Remaining of UV',
-                            'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                            'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -2550,9 +2646,10 @@ class ShareLineController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                     }
                 } else {
                     $getDataSHReject = DB::table('ultraviolets')
@@ -2611,7 +2708,7 @@ class ShareLineController extends Controller
                                 ]);
                             $historySHUV = DB::table('histories')->insert([
                                 'name_history' => 'Add Remaining of UV',
-                                'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                                'content_history' => 'Tambah Sisa Hasil '.$product.' dari UV.',
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -2620,9 +2717,10 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+
+                            return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: '.$product]);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: '.$product]);
                         }
                     }
                 }
@@ -2637,6 +2735,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2736,6 +2835,7 @@ class ShareLineController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
+
                     return json_encode(['code' => 1, 'message' => 'Hapus UV Sisa Hasil Berhasil.']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus UV Sisa Hasil Gagal.']);
@@ -2751,6 +2851,7 @@ class ShareLineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -2779,7 +2880,7 @@ class ShareLineController extends Controller
         if ($printAllSHLabel->status_sorting == 1) {
             $updateHistoryPrint[] = [
                 'name_history' => 'Print Remaining UV Ultraviolet Finish',
-                'content_history' => 'Print Sisa Hasil Ultraviolet Finish - By Product ' . $printAllSHLabel->produk_bahan_baku . ', Label ' . $printAllSHLabel->label_ultraviolet . ', ' . $printAllSHLabel->hasil_bagi_karung . ' Karung.',
+                'content_history' => 'Print Sisa Hasil Ultraviolet Finish - By Product '.$printAllSHLabel->produk_bahan_baku.', Label '.$printAllSHLabel->label_ultraviolet.', '.$printAllSHLabel->hasil_bagi_karung.' Karung.',
                 'alert_history' => 'info',
                 'action_history' => 'printer-fill',
                 'status' => 1,
@@ -2854,15 +2955,15 @@ class ShareLineController extends Controller
                     $dataReturnLabel[] = [
                         'produk_bahan_baku' => $explodedProductNew,
                         'ketentuan_karung' => $explodedWeightNew,
-                        'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1 + $dataSHFinishBefore,
-                        'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1 + $dataSHFinishBefore,
+                        'label_ultraviolet' => $explodedLabelNew.'/'.$value + 1 + $dataSHFinishBefore,
+                        'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value + 1 + $dataSHFinishBefore,
                     ];
                 } else {
                     $dataReturnLabel[] = [
                         'produk_bahan_baku' => $explodedProductNew,
                         'ketentuan_karung' => $explodedWeightNew,
-                        'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
-                        'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1,
+                        'label_ultraviolet' => $explodedLabelNew.'/'.$value + 1,
+                        'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value + 1,
                     ];
                 }
                 /* $dataReturnLabel[] = [
@@ -2875,7 +2976,7 @@ class ShareLineController extends Controller
         } else {
             $updateHistoryPrint[] = [
                 'name_history' => 'Print Remaining UV Reject Ultraviolet',
-                'content_history' => 'Print Sisa Hasil Ultraviolet Reject - By Product ' . $printAllSHLabel->produk_bahan_baku . ', Label ' . $printAllSHLabel->label_ultraviolet . ', 1 Karung.',
+                'content_history' => 'Print Sisa Hasil Ultraviolet Reject - By Product '.$printAllSHLabel->produk_bahan_baku.', Label '.$printAllSHLabel->label_ultraviolet.', 1 Karung.',
                 'alert_history' => 'info',
                 'action_history' => 'printer-fill',
                 'status' => 1,
@@ -2900,12 +3001,13 @@ class ShareLineController extends Controller
                 $dataReturnLabel[] = [
                     'produk_bahan_baku' => $printAllSHRejectLabel->produk_bahan_baku,
                     'ketentuan_karung' => 0,
-                    'label_ultraviolet' => $printAllSHRejectLabel->label_ultraviolet . '/' . $printAllSHRejectLabel->no_bagian,
-                    'label_ultraviolet_barcode' => $printAllSHRejectLabel->label_ultraviolet_barcode . $printAllSHRejectLabel->no_bagian,
+                    'label_ultraviolet' => $printAllSHRejectLabel->label_ultraviolet.'/'.$printAllSHRejectLabel->no_bagian,
+                    'label_ultraviolet_barcode' => $printAllSHRejectLabel->label_ultraviolet_barcode.$printAllSHRejectLabel->no_bagian,
                 ];
             }
         }
         DB::table('histories')->insert($updateHistoryPrint);
+
         return view('produksi/share-line/print-semua-sh-ultraviolet', compact('printAllSHLabel'))->with('dataReturnLabel', json_encode($dataReturnLabel, true));
     }
 }

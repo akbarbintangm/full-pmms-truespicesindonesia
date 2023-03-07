@@ -2,24 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
@@ -30,36 +17,42 @@ class IncomingReportsSummary implements FromView, WithStyles
     public function label(int $idl)
     {
         $this->idl = $idl;
+
         return $this;
     }
 
     public function firstDate($firstDate)
     {
         $this->firstDate = $firstDate;
+
         return $this;
     }
 
     public function lastDate($lastDate)
     {
         $this->lastDate = $lastDate;
+
         return $this;
     }
 
     public function truckNumber(string $truckNumber)
     {
         $this->truck_number = $truckNumber;
+
         return $this;
     }
 
     public function container(string $container)
     {
         $this->container = $container;
+
         return $this;
     }
 
     public function estimation($estimation)
     {
         $this->estimation = $estimation;
+
         return $this;
     }
 
@@ -99,7 +92,7 @@ class IncomingReportsSummary implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
         $sheet->getStyle('A16:E16')->applyFromArray([
             'borders' => [
@@ -107,8 +100,9 @@ class IncomingReportsSummary implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
+
         return $sheet;
     }
 
@@ -140,16 +134,17 @@ class IncomingReportsSummary implements FromView, WithStyles
         $pluckDataSack = DB::table('label_details')->select('label_details.berat_sak')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_sak')->sum();
         $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
         $deviationTotal = $this->estimation - $sumNettoTotal;
+
         return view('report.incoming-summary', [
             'dataSummary' => $dataSummary,
-            'sumSackTotal' => number_format($sumSackTotal,2),
-            'sumBrutoTotal' => number_format($sumBrutoTotal,2),
+            'sumSackTotal' => number_format($sumSackTotal, 2),
+            'sumBrutoTotal' => number_format($sumBrutoTotal, 2),
             'pluckDataSack' => $pluckDataSack,
-            'sumNettoTotal' => number_format($sumNettoTotal,2),
-            'deviationTotal' => number_format($deviationTotal,2),
+            'sumNettoTotal' => number_format($sumNettoTotal, 2),
+            'deviationTotal' => number_format($deviationTotal, 2),
             'truckNumber' => $this->truck_number,
             'container' => $this->container,
-            'estimation' => number_format($this->estimation,2),
+            'estimation' => number_format($this->estimation, 2),
         ]);
     }
 }

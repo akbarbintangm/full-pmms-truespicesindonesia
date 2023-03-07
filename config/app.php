@@ -179,6 +179,8 @@ return [
         Milon\Barcode\BarcodeServiceProvider::class,
         Yajra\DataTables\DataTablesServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
+        Kbs1\Abbreviations\AbbreviationsServiceProvider::class,
+
     ],
 
     /*
@@ -198,6 +200,7 @@ return [
         'DNS2D' => Milon\Barcode\Facades\DNS2DFacade::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+        'Abbreviation' => Kbs1\Abbreviations\Abbreviation::class,
     ])->toArray(),
 
 ];

@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class TransferReportsGlobal implements FromView, WithStyles
@@ -30,24 +16,28 @@ class TransferReportsGlobal implements FromView, WithStyles
     public function label($idl)
     {
         $this->idl = $idl;
+
         return $this;
     }
 
     public function shift($shift)
     {
         $this->shift = $shift;
+
         return $this;
     }
 
     public function startDate($startDate)
     {
         $this->start_date = $startDate;
+
         return $this;
     }
 
     public function endDate($endDate)
     {
         $this->end_date = $endDate;
+
         return $this;
     }
 
@@ -75,14 +65,15 @@ class TransferReportsGlobal implements FromView, WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
-            ]
+            ],
         ]);
+
         return $sheet;
     }
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label', $this->idl)->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])->pluck('productions.id')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.shift', $this->shift)->where('productions.id_label', $this->idl)->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])->pluck('productions.id')->first();
         $pluckShift = DB::table('shifts')->where('shifts.id', $this->shift)->pluck('shifts.shift')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id', $this->idl)->pluck('labels.id_bahan_baku')->first();
         $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
@@ -121,13 +112,14 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->where('labels.id_bahan_baku', $pluckRawMaterialTransfer)
             ->where('raw_materials.id', $pluckRawMaterialTransfer)
             ->get();
+
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
             'pluckShift' => $pluckShift,
-            'sumBrutoTotal' => number_format($sumBrutoTotal,2),
-            'sumSakTotal' => number_format($sumSakTotal,2),
-            'sumBersihTotal' => number_format($sumBersihTotal,2),
-            'sumSusutTotal' => number_format($sumSusutTotal,2),
+            'sumBrutoTotal' => number_format($sumBrutoTotal, 2),
+            'sumSakTotal' => number_format($sumSakTotal, 2),
+            'sumBersihTotal' => number_format($sumBersihTotal, 2),
+            'sumSusutTotal' => number_format($sumSusutTotal, 2),
         ]);
     }
 }

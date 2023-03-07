@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class LineController extends Controller
 {
@@ -36,6 +29,7 @@ class LineController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('master/line', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -43,6 +37,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -72,6 +67,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -86,20 +82,24 @@ class LineController extends Controller
                     ->join('users as users1', 'users1.id', 'lines.created_by')
                     ->select('lines.id', 'lines.line', 'lines.created_at', 'users1.name as created_by')
                     ->where('lines.status', 1);
+
                 return Datatables::of($dataShifts)
                     ->addIndexColumn()
                     ->addColumn('line', function ($row) {
                         $dataShifts['line'] = $row->line;
+
                         return view('components.master.line.line', $dataShifts);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataShifts['created_by'] = $row->created_by;
                         $dataShifts['created_at'] = $row->created_at;
+
                         return view('components.master.line.date', $dataShifts);
                     })
                     ->addColumn('action', function ($row) {
                         $dataShifts['id'] = $row->id;
                         $dataShifts['line'] = $row->line;
+
                         return view('components.master.line.button-action', $dataShifts);
                     })
                     ->rawColumns(['line', 'keterangan', 'action'])
@@ -116,6 +116,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -127,11 +128,11 @@ class LineController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $lineUpper = Str::squish(Str::upper($request['line']));
-                if (!str_contains($lineUpper, ' ')) {
+                if (! str_contains($lineUpper, ' ')) {
                     $checkData = DB::table('lines')
                         ->where('line', $lineUpper)
                         ->first();
-                    if (!$checkData) {
+                    if (! $checkData) {
                         $addShift = DB::table('lines')->insert([
                             'line' => $lineUpper,
                             'status' => 1,
@@ -142,7 +143,7 @@ class LineController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Add Lines',
-                            'content_history' => 'Tambah Line ' . $lineUpper,
+                            'content_history' => 'Tambah Line '.$lineUpper,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -152,15 +153,15 @@ class LineController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         if ($addShift) {
-                            return json_encode(['code' => 1, 'message' => 'Tambah Line ' . $lineUpper . ' berhasil']);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Line '.$lineUpper.' berhasil']);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Line ' . $lineUpper . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                            return json_encode(['code' => 0, 'message' => 'Line '.$lineUpper.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                         }
                     } else {
-                        return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sudah ada di Database.']);
+                        return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sudah ada di Database.']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Line ' . $lineUpper . ' gagal ditambahkan, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
+                    return json_encode(['code' => 0, 'message' => 'Line '.$lineUpper.' gagal ditambahkan, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
                 }
             } else {
                 return redirect()
@@ -173,6 +174,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -184,7 +186,7 @@ class LineController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $lineUpper = Str::squish(Str::upper($request['line']));
-                if (!str_contains($lineUpper, ' ')) {
+                if (! str_contains($lineUpper, ' ')) {
                     $checkDataShareLine = DB::table('share_lines')
                         ->where('line', $lineUpper)
                         ->first();
@@ -192,8 +194,8 @@ class LineController extends Controller
                         ->whereNot('id', $id)
                         ->where('line', $lineUpper)
                         ->first();
-                    if (!$checkData) {
-                        if (!$checkDataShareLine) {
+                    if (! $checkData) {
+                        if (! $checkDataShareLine) {
                             $updateShift = DB::table('lines')
                                 ->where('lines.id', $id)
                                 ->update([
@@ -203,7 +205,7 @@ class LineController extends Controller
                                 ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Update Lines',
-                                'content_history' => 'Update Line ' . $lineUpper,
+                                'content_history' => 'Update Line '.$lineUpper,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -213,20 +215,20 @@ class LineController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($updateShift) {
-                                return json_encode(['code' => 1, 'message' => 'Update Line ' . $lineUpper . ' berhasil']);
+                                return json_encode(['code' => 1, 'message' => 'Update Line '.$lineUpper.' berhasil']);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Line ' . $lineUpper . ' gagal diupdate, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Line '.$lineUpper.' gagal diupdate, mohon isikan dengan sekali lagi.']);
                             }
                         } elseif ($checkDataShareLine) {
-                            return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sedang digunakan di Share Line.']);
+                            return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sedang digunakan di Share Line.']);
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sedang digunakan di Data Lain.']);
+                            return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sedang digunakan di Data Lain.']);
                         }
                     } else {
-                        return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sudah ada di Database']);
+                        return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sudah ada di Database']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'messages' => 'Line ' . $lineUpper . ' gagal diupdate, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
+                    return json_encode(['code' => 0, 'messages' => 'Line '.$lineUpper.' gagal diupdate, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
                 }
             } else {
                 return redirect()
@@ -239,6 +241,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -254,13 +257,13 @@ class LineController extends Controller
                 $checkDataShareLine = DB::table('share_lines')
                     ->where('line', $lineUpper)
                     ->first();
-                if (!$checkDataShareLine) {
+                if (! $checkDataShareLine) {
                     $deleteShift = DB::table('lines')
                         ->where('id', $id)
                         ->delete();
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Lines',
-                        'content_history' => 'Hapus Line ' . $lineUpper,
+                        'content_history' => 'Hapus Line '.$lineUpper,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -270,14 +273,14 @@ class LineController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($deleteShift) {
-                        return json_encode(['code' => 1, 'message' => 'Hapus Line ' . $lineUpper . ' berhasil']);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Line '.$lineUpper.' berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Line ' . $lineUpper . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Line '.$lineUpper.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                     }
                 } elseif ($checkDataShareLine) {
-                    return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sedang digunakan di Share Line.']);
+                    return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sedang digunakan di Share Line.']);
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Data Line ' . $lineUpper . ' sedang digunakan di Data Lain.']);
+                    return json_encode(['code' => 2, 'message' => 'Data Line '.$lineUpper.' sedang digunakan di Data Lain.']);
                 }
             } else {
                 return redirect()
@@ -290,6 +293,7 @@ class LineController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

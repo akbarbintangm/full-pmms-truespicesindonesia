@@ -3,18 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-use DataTables;
-use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class HistoryController extends Controller
 {
@@ -22,8 +13,8 @@ class HistoryController extends Controller
     {
         if ($request->ajax()) {
             $allActivityNotifBar = DB::table('histories')
-                ->join('users','users.id','histories.created_by')
-                ->where('histories.created_by',Auth::user()->id)
+                ->join('users', 'users.id', 'histories.created_by')
+                ->where('histories.created_by', Auth::user()->id)
                 ->select(
                     'histories.name_history',
                     'histories.content_history',
@@ -31,10 +22,10 @@ class HistoryController extends Controller
                     'histories.action_history',
                     'histories.created_at'
                 )
-                ->orderBy('histories.created_at','DESC')
+                ->orderBy('histories.created_at', 'DESC')
                 ->paginate(5);
             $notificationLists = '';
-            foreach($allActivityNotifBar as $key=>$allActivityNotifBar) {
+            foreach ($allActivityNotifBar as $key => $allActivityNotifBar) {
                 $diffTime = Carbon::parse($allActivityNotifBar->created_at)->diffForHumans();
                 $notificationLists .= '
                     <div class="nk-notification-item dropdown-inner">
@@ -48,13 +39,14 @@ class HistoryController extends Controller
                     </div>
                 ';
             }
-            $data = array(
-                'notifications'=>$notificationLists,
-                'code'=>1
-            );
+            $data = [
+                'notifications' => $notificationLists,
+                'code' => 1,
+            ];
+
             return json_encode($data);
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -62,8 +54,8 @@ class HistoryController extends Controller
     {
         if ($request->ajax()) {
             $getAllActivityNotifBar = DB::table('histories')
-                ->join('users','users.id','histories.created_by')
-                ->where('histories.created_by',Auth::user()->id)
+                ->join('users', 'users.id', 'histories.created_by')
+                ->where('histories.created_by', Auth::user()->id)
                 ->where('histories.created_at', '=', Carbon::now())
                 ->select(
                     'histories.name_history',
@@ -74,18 +66,19 @@ class HistoryController extends Controller
                 )
                 ->first();
             $notificationDots = '';
-            if($getAllActivityNotifBar) {
+            if ($getAllActivityNotifBar) {
                 $notificationDots .= 'icon-status-success';
             } else {
                 $notificationDots .= 'icon-status-success';
             }
-            $data = array(
-                'dots_notifications'=>$notificationDots,
-                'code'=>1
-            );
+            $data = [
+                'dots_notifications' => $notificationDots,
+                'code' => 1,
+            ];
+
             return json_encode($data);
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 }

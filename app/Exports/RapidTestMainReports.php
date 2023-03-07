@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class RapidTestMainReports implements FromView, WithStyles
@@ -30,6 +16,7 @@ class RapidTestMainReports implements FromView, WithStyles
     public function id(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
@@ -105,7 +92,7 @@ class RapidTestMainReports implements FromView, WithStyles
             ->where('rapid_tests.status', 0)
             ->where('rapid_tests.id', $this->id)
             ->first();
-        $sheet->setTitle('RT (Main) - ' . $dataRapidTest->pallet_code . ' ' . date('d-m-y', strtotime($dataRapidTest->date_rapid)) . '');
+        $sheet->setTitle('RT (Main) - '.$dataRapidTest->pallet_code.' '.date('d-m-y', strtotime($dataRapidTest->date_rapid)).'');
         $sheet->getStyle('A11:E11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -114,6 +101,7 @@ class RapidTestMainReports implements FromView, WithStyles
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
@@ -147,6 +135,7 @@ class RapidTestMainReports implements FromView, WithStyles
             ->where('labels.id', $dataProduct->id_label)
             ->select('labels.no_po', 'raw_materials.nama_bahan_baku')
             ->first();
+
         return view('report.rapid-report-main', [
             'dataRapidTest' => $dataRapidTest,
             'dataDetailRapidTest' => $dataDetailRapidTest,

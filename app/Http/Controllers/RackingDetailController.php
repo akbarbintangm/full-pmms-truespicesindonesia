@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Response;
 
 class RackingDetailController extends Controller
 {
@@ -51,6 +49,7 @@ class RackingDetailController extends Controller
                 ->select('*')
                 ->where('id_racking', $id)
                 ->get();
+
             return view('warehouse/detail-racking', compact('firstName', 'lastName', 'countDataDetailRacking', 'dataRacking', 'dataDetailRacking'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -58,6 +57,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -80,6 +80,7 @@ class RackingDetailController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('rackings')
@@ -96,6 +97,7 @@ class RackingDetailController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -108,6 +110,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -138,6 +141,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -152,17 +156,20 @@ class RackingDetailController extends Controller
                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                     ->where('racking_details.id_racking', $id)
                     ->select('racking_details.id', 'racking_details.status_sack', 'racking_details.status as status', 'racking_details.id_plug_sample_detail', 'racking_details.id_rapid_test_detail', 'racking_details.status_merge', 'racking_details.id_merger_from_pallet', 'racking_details.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status as status_sample');
+
                 return Datatables::of($dataDetailRacking)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['id_plug_sample_detail'] = $row->id_plug_sample_detail;
                         $dataDetailRacking['status'] = $row->status;
+
                         return view('components.warehouse.racking.detail.check', $dataDetailRacking);
                     })
                     ->addColumn('label', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['label_sample'] = $row->label_sample;
+
                         return view('components.warehouse.racking.detail.label', $dataDetailRacking);
                     })
                     ->addColumn('weight', function ($row) {
@@ -184,6 +191,7 @@ class RackingDetailController extends Controller
                                 ->pluck('plug_sample_details.hasil_sampel')
                                 ->first();
                         }
+
                         return view('components.warehouse.racking.detail.weight', $dataDetailRacking);
                     })
                     ->addColumn('status_sack', function ($row) {
@@ -206,11 +214,13 @@ class RackingDetailController extends Controller
                             $dataDetailRacking['reprocess'] = 0;
                             $dataDetailRacking['id_rapid_test_detail'] = null;
                         }
+
                         return view('components.warehouse.racking.detail.status-sack', $dataDetailRacking);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['status'] = $row->status;
+
                         return view('components.warehouse.racking.detail.status', $dataDetailRacking);
                     })
                     ->addColumn('history_movement', function ($row) {
@@ -226,23 +236,27 @@ class RackingDetailController extends Controller
                             ->where('pallet_productions.id', $row->id_merger_from_pallet)
                             ->pluck('pallet_productions.pallet_code')
                             ->first();
+
                         return view('components.warehouse.racking.detail.history-movement', $dataDetailRacking);
                     })
                     ->addColumn('movement', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['status'] = $row->status;
+
                         return view('components.warehouse.racking.detail.movement', $dataDetailRacking);
                     })
                     ->addColumn('save', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['status'] = $row->status;
                         $dataDetailRacking['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.racking.detail.button-save', $dataDetailRacking);
                     })
                     ->addColumn('reset', function ($row) {
                         $dataDetailRacking['id'] = $row->id;
                         $dataDetailRacking['status'] = $row->status;
                         $dataDetailRacking['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.racking.detail.button-delete', $dataDetailRacking);
                     })
                     ->rawColumns(['check', 'label', 'weight', 'status_sack', 'status', 'history_movement', 'movement', 'save', 'reset'])
@@ -259,6 +273,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -270,7 +285,7 @@ class RackingDetailController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $barcode = Str::upper(Str::squish($request['barcode']));
-                if ($barcode != null || !$barcode || $barcode != '') {
+                if ($barcode != null || ! $barcode || $barcode != '') {
                     $getDataRacking = DB::table('rackings')
                         ->where('id', $id)
                         ->select('*')
@@ -291,11 +306,11 @@ class RackingDetailController extends Controller
                         ->where('label_sample_barcode', $barcode)
                         ->select('*')
                         ->first();
-                    if (!$getLabelDataSampleDetail) {
+                    if (! $getLabelDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
                     } elseif ($getActiveMetalDetectorDataSampleDetail || $getActiveRapidTestDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Racking Sudah ada!']);
-                    } elseif ($getLabelDataSampleDetail || !$getActiveMetalDetectorDataSampleDetail || !$getActiveRapidTestDataSampleDetail) {
+                    } elseif ($getLabelDataSampleDetail || ! $getActiveMetalDetectorDataSampleDetail || ! $getActiveRapidTestDataSampleDetail) {
                         $getDataMetalDetectorDetail = DB::table('metal_detector_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
                             ->where('plug_sample_details.label_sample_barcode', $barcode)
@@ -344,7 +359,7 @@ class RackingDetailController extends Controller
                                 if ($updateDetailSample) {
                                     DB::table('histories')->insert([
                                         'name_history' => 'Add Detail Racking from Rapid Test',
-                                        'content_history' => 'Tambah Detail Racking dari Rapid Test Berhasil - ' . $getDataRapidTestDetail->label_sample,
+                                        'content_history' => 'Tambah Detail Racking dari Rapid Test Berhasil - '.$getDataRapidTestDetail->label_sample,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -353,7 +368,8 @@ class RackingDetailController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Racking dari Rapid Test ' . $getDataRapidTestDetail->label_sample . ' berhasil!']);
+
+                                    return json_encode(['code' => 1, 'message' => 'Input Scan Racking dari Rapid Test '.$getDataRapidTestDetail->label_sample.' berhasil!']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                 }
@@ -393,7 +409,7 @@ class RackingDetailController extends Controller
                                 if ($updateDetailSample) {
                                     DB::table('histories')->insert([
                                         'name_history' => 'Add Detail Racking from Metal Detector',
-                                        'content_history' => 'Tambah Detail Racking dari Metal Detector Berhasil - ' . $getDataMetalDetectorDetail->label_sample,
+                                        'content_history' => 'Tambah Detail Racking dari Metal Detector Berhasil - '.$getDataMetalDetectorDetail->label_sample,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -402,7 +418,8 @@ class RackingDetailController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan Racking dari Metal Detector ' . $getDataMetalDetectorDetail->label_sample . ' berhasil!']);
+
+                                    return json_encode(['code' => 1, 'message' => 'Input Scan Racking dari Metal Detector '.$getDataMetalDetectorDetail->label_sample.' berhasil!']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                 }
@@ -429,6 +446,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -479,7 +497,7 @@ class RackingDetailController extends Controller
                         if ($updateDetailRacking) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Move Racking',
-                                'content_history' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1,
+                                'content_history' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_2.' ke '.$getNewDetailRacking->pallet_1,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -488,13 +506,14 @@ class RackingDetailController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil ' . $getNewDetailRacking->label_sample . ' dari ' . $getNewDetailRacking->pallet_2 . ' ke ' . $getNewDetailRacking->pallet_1]);
+
+                            return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_2.' ke '.$getNewDetailRacking->pallet_1]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
                         }
-                        // } else {
+                    // } else {
                         //     return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
-                        // }
+                    // }
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Pemindahan Pallet harus beda Code Pallet!']);
                     }
@@ -512,6 +531,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -538,7 +558,7 @@ class RackingDetailController extends Controller
                 if ($updateDetailRacking) {
                     DB::table('histories')->insert([
                         'name_history' => 'Reset Move Racking',
-                        'content_history' => 'Reset Pemindahan Racking Berhasil - ' . $getDataDetailRacking->label_sample,
+                        'content_history' => 'Reset Pemindahan Racking Berhasil - '.$getDataDetailRacking->label_sample,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -547,7 +567,8 @@ class RackingDetailController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Reset Pemindahan Racking ' . $getDataDetailRacking->label_sample . ' berhasil!']);
+
+                    return json_encode(['code' => 1, 'message' => 'Reset Pemindahan Racking '.$getDataDetailRacking->label_sample.' berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Reset Pemindahan Racking gagal disimpan!']);
                 }
@@ -562,6 +583,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -603,7 +625,7 @@ class RackingDetailController extends Controller
                         if ($updateRackingInRapidTest || $updateRackingInMetalDetector) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Detail Racking',
-                                'content_history' => 'Hapus Detail Racking Berhasil - ' . $getDataDetailRacking->label_sample,
+                                'content_history' => 'Hapus Detail Racking Berhasil - '.$getDataDetailRacking->label_sample,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -618,6 +640,7 @@ class RackingDetailController extends Controller
                                 ->delete();
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Hapus Racking berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal!']);
@@ -633,6 +656,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -673,7 +697,7 @@ class RackingDetailController extends Controller
                 if ($updatePalletProductionCode) {
                     DB::table('histories')->insert([
                         'name_history' => 'Finish Racking',
-                        'content_history' => 'Finish Racking Berhasil - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
+                        'content_history' => 'Finish Racking Berhasil - '.$getDataRacking->pallet_code.' - '.$getDataRacking->rack_code,
                         'alert_history' => 'success',
                         'action_history' => 'check',
                         'status' => 1,
@@ -683,6 +707,7 @@ class RackingDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Finish Racking berhasil!']);
             } else {
                 return redirect()
@@ -695,6 +720,7 @@ class RackingDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

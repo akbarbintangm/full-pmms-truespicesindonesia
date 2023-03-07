@@ -3,21 +3,15 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\RegistersUsers;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-use DataTables;
-use Response;
-use App\Models\User;
 
 class RegisterController extends Controller
 {
@@ -59,7 +53,6 @@ class RegisterController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
     protected function validator(array $data)
@@ -70,7 +63,6 @@ class RegisterController extends Controller
     /**
      * Create a new user instance after a valid registration.
      *
-     * @param  array  $data
      * @return \App\Models\User
      */
     protected function create(array $data)
@@ -83,57 +75,57 @@ class RegisterController extends Controller
         $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|unique:users',
-            'password' => 'required|min:3|max:255'
-        ],[
+            'password' => 'required|min:3|max:255',
+        ], [
             'name' => 'The Field is required',
             'email' => 'The Field is required',
-            'password' => 'The Field is required'
+            'password' => 'The Field is required',
         ]);
         $newEmail = Str::lower($validated['email']);
         $newName = Str::title($validated['name']);
         $validated['password'] = Hash::make($validated['password']);
         $role = 'FIN';
         $status = 0;
-        $userCheck = DB::table('users')->where('email',$newEmail)->first();
-        if(!$userCheck) {
+        $userCheck = DB::table('users')->where('email', $newEmail)->first();
+        if (! $userCheck) {
             DB::table('users')
             ->insert([
-                'name'=>$newName,
-                'phone'=>null,
-                'staff_code'=>null,
-                'status_sdm'=>null,
-                'status'=>$status,
-                'role'=>$role,
-                'email'=>$newEmail,
-                'password'=>$validated['password'],
-                'created_by'=>1,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>1,
-                'updated_at'=>Carbon::now()
+                'name' => $newName,
+                'phone' => null,
+                'staff_code' => null,
+                'status_sdm' => null,
+                'status' => $status,
+                'role' => $role,
+                'email' => $newEmail,
+                'password' => $validated['password'],
+                'created_by' => 1,
+                'created_at' => Carbon::now(),
+                'updated_by' => 1,
+                'updated_at' => Carbon::now(),
             ]);
-            $pluckId = DB::table('users')->where('email',$newEmail)->pluck('id');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckId = DB::table('users')->where('email', $newEmail)->pluck('id');
+            $newDataId = str_replace(['[', '"', ']'], '', $pluckId[0]);
             DB::table('users')
-            ->where('id',$newDataId)
-            ->update(array(
-                'created_by'=>$newDataId,
-                'updated_by'=>$newDataId,
-            ));
+            ->where('id', $newDataId)
+            ->update([
+                'created_by' => $newDataId,
+                'updated_by' => $newDataId,
+            ]);
             DB::table('histories')
             ->insert([
-                'name_history'=>'Register',
-                'content_history'=>'Pendaftaran Akun berhasil',
-                'alert_history'=>'success',
-                'action_history'=>'user-add',
-                'status'=>1,
-                'created_by'=>$newDataId,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>$newDataId,
-                'updated_at'=>Carbon::now()
+                'name_history' => 'Register',
+                'content_history' => 'Pendaftaran Akun berhasil',
+                'alert_history' => 'success',
+                'action_history' => 'user-add',
+                'status' => 1,
+                'created_by' => $newDataId,
+                'created_at' => Carbon::now(),
+                'updated_by' => $newDataId,
+                'updated_at' => Carbon::now(),
             ]);
+
             return redirect()->route('auth-login')->with('success', 'Register berhasil, silahkan login dengan akun yang telah diregistrasi.');
-        }
-        else {
+        } else {
             return redirect()->route('auth-register')->with('danger', 'Email sudah terdaftar, mohon login dengan akun email lama Anda.');
         }
     }

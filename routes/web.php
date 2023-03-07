@@ -1,46 +1,43 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\HistoryController;
-use App\Http\Controllers\WebsiteController; /* Unused */
-use App\Http\Controllers\TransactionController; /* Unused */
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\RawMaterialController;
-use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\SackWeightController;
-use App\Http\Controllers\ShiftController;
-use App\Http\Controllers\LineController;
-use App\Http\Controllers\PalletProductionController;
-use App\Http\Controllers\PalletWarehouseController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\MenuAccessController;
-use App\Http\Controllers\LabelController;
-use App\Http\Controllers\LabelDetailController;
-use App\Http\Controllers\ProductionController;
-use App\Http\Controllers\ProductionDetailController;
-use App\Http\Controllers\PreCrackingController; /* Unused, Backlog */
-use App\Http\Controllers\CrackingController;
-use App\Http\Controllers\ShareLineController;
-use App\Http\Controllers\SortingController;
-use App\Http\Controllers\CuttingController;
-use App\Http\Controllers\ReprocessController;
-use App\Http\Controllers\UltravioletController;
-use App\Http\Controllers\WorkInProgressController; /* Unused, Backlog */
-use App\Http\Controllers\PlugSampleController;
-use App\Http\Controllers\PlugSampleDetailController;
-use App\Http\Controllers\MetalDetectorController;
-use App\Http\Controllers\MetalDetectorDetailController;
-use App\Http\Controllers\RapidTestController;
-use App\Http\Controllers\RapidTestDetailController;
-use App\Http\Controllers\RackingController;
-use App\Http\Controllers\RackingDetailController;
-use App\Http\Controllers\ShipmentController;
-use App\Http\Controllers\ShipmentDetailController;
 use App\Http\Controllers\AuthorityProductController;
 use App\Http\Controllers\AuthorityProductDetailController;
+use App\Http\Controllers\CrackingController;
+use App\Http\Controllers\CuttingController; /* Unused */
+use App\Http\Controllers\HistoryController; /* Unused */
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LabelController;
+use App\Http\Controllers\LabelDetailController;
+use App\Http\Controllers\LineController;
+use App\Http\Controllers\MenuAccessController;
+use App\Http\Controllers\MetalDetectorController;
+use App\Http\Controllers\MetalDetectorDetailController;
+use App\Http\Controllers\PalletProductionController;
+use App\Http\Controllers\PalletWarehouseController;
+use App\Http\Controllers\PlugSampleController;
+use App\Http\Controllers\PlugSampleDetailController;
+use App\Http\Controllers\ProductionController;
+use App\Http\Controllers\ProductionDetailController;
+use App\Http\Controllers\RackingController; /* Unused, Backlog */
+use App\Http\Controllers\RackingDetailController;
+use App\Http\Controllers\RapidTestController;
+use App\Http\Controllers\RapidTestDetailController;
+use App\Http\Controllers\RawMaterialController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReprocessController;
+use App\Http\Controllers\SackWeightController; /* Unused, Backlog */
+use App\Http\Controllers\ShareLineController;
+use App\Http\Controllers\ShiftController;
+use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\ShipmentDetailController;
+use App\Http\Controllers\SortingController;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UltravioletController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WorkInProgressController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,7 +48,7 @@ use App\Http\Controllers\AuthorityProductDetailController;
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
-*/
+ */
 
 Auth::routes();
 /* Clear Cache */
@@ -61,6 +58,7 @@ Route::get('/reset', function () {
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
+
     return redirect()
         ->back()
         ->with('info', 'Data Cache telah dibersihkan.');
@@ -284,18 +282,18 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Pre Cracking */
     /* Route::controller(PreCrackingController::class)->group(function () {
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking', 'index')->name('pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/all', 'get_all')->name('all-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/count', 'get_count')->name('count-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/net_weight', 'get_net_weight')->name('net-weight-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/search', 'search')->name('cari-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save/{tid}', 'save')->name('simpan-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save', 'save_all')->name('simpan-all-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print/{tid}', 'print')->name('print-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print-all/{data}', 'print_all')->name('print-all-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/{tid}', 'destroy')->name('hapus-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/', 'destroy_all')->name('hapus-all-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking', 'index')->name('pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/all', 'get_all')->name('all-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/count', 'get_count')->name('count-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/net_weight', 'get_net_weight')->name('net-weight-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/search', 'search')->name('cari-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save/{tid}', 'save')->name('simpan-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save', 'save_all')->name('simpan-all-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print/{tid}', 'print')->name('print-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print-all/{data}', 'print_all')->name('print-all-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/{tid}', 'destroy')->name('hapus-pre-cracking');
+    Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/', 'destroy_all')->name('hapus-all-pre-cracking');
     }); */
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {

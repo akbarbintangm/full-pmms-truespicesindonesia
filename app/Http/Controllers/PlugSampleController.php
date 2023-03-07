@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
-use Response;
 
 class PlugSampleController extends Controller
 {
@@ -34,6 +32,7 @@ class PlugSampleController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('warehouse/plug-sample', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -41,6 +40,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -71,6 +71,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -85,11 +86,13 @@ class PlugSampleController extends Controller
                     ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
                     ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by');
+
                 return Datatables::of($dataSample)
                     ->addIndexColumn()
                     ->addColumn('shift', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.shift', $dataSample);
                     })
                     ->addColumn('total', function ($row) {
@@ -98,12 +101,14 @@ class PlugSampleController extends Controller
                             ->select('plug_sample_details.*')
                             ->where('plug_sample_details.id_plug_sample', $row->id)
                             ->count();
+
                         return view('components.warehouse.plug-sample.total', $dataSample);
                     })
                     ->addColumn('created', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['created_at'] = $row->created_at;
                         $dataSample['created_by'] = $row->created_by;
+
                         return view('components.warehouse.plug-sample.created', $dataSample);
                     })
                     ->addColumn('action', function ($row) {
@@ -112,6 +117,7 @@ class PlugSampleController extends Controller
                         $dataSample['id_label'] = $row->id_label;
                         $dataSample['date_sample'] = $row->date_sample;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.action', $dataSample);
                     })
                     ->rawColumns(['shift', 'total', 'created', 'action'])
@@ -128,6 +134,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -143,11 +150,13 @@ class PlugSampleController extends Controller
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
                     ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
                     ->where('plug_samples.created_at', '>=', Carbon::now()->today());
+
                 return Datatables::of($dataSample)
                     ->addIndexColumn()
                     ->addColumn('shift', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.shift', $dataSample);
                     })
                     ->addColumn('total', function ($row) {
@@ -156,12 +165,14 @@ class PlugSampleController extends Controller
                             ->select('plug_sample_details.*')
                             ->where('plug_sample_details.id_plug_sample', $row->id)
                             ->count();
+
                         return view('components.warehouse.plug-sample.total', $dataSample);
                     })
                     ->addColumn('created', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['created_at'] = $row->created_at;
                         $dataSample['created_by'] = $row->created_by;
+
                         return view('components.warehouse.plug-sample.created', $dataSample);
                     })
                     ->addColumn('action', function ($row) {
@@ -170,6 +181,7 @@ class PlugSampleController extends Controller
                         $dataSample['id_label'] = $row->id_label;
                         $dataSample['date_sample'] = $row->date_sample;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.action', $dataSample);
                     })
                     ->rawColumns(['shift', 'total', 'created', 'action'])
@@ -186,6 +198,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -201,11 +214,13 @@ class PlugSampleController extends Controller
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
                     ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
                     ->where('plug_samples.created_at', '>=', Carbon::now()->yesterday());
+
                 return Datatables::of($dataSample)
                     ->addIndexColumn()
                     ->addColumn('shift', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.shift', $dataSample);
                     })
                     ->addColumn('total', function ($row) {
@@ -214,12 +229,14 @@ class PlugSampleController extends Controller
                             ->select('plug_sample_details.*')
                             ->where('plug_sample_details.id_plug_sample', $row->id)
                             ->count();
+
                         return view('components.warehouse.plug-sample.total', $dataSample);
                     })
                     ->addColumn('created', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['created_at'] = $row->created_at;
                         $dataSample['created_by'] = $row->created_by;
+
                         return view('components.warehouse.plug-sample.created', $dataSample);
                     })
                     ->addColumn('action', function ($row) {
@@ -228,6 +245,7 @@ class PlugSampleController extends Controller
                         $dataSample['id_label'] = $row->id_label;
                         $dataSample['date_sample'] = $row->date_sample;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.action', $dataSample);
                     })
                     ->rawColumns(['shift', 'total', 'created', 'action'])
@@ -244,6 +262,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -259,11 +278,13 @@ class PlugSampleController extends Controller
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
                     ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
                     ->whereBetween('plug_samples.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+
                 return Datatables::of($dataSample)
                     ->addIndexColumn()
                     ->addColumn('shift', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.shift', $dataSample);
                     })
                     ->addColumn('total', function ($row) {
@@ -272,12 +293,14 @@ class PlugSampleController extends Controller
                             ->select('plug_sample_details.*')
                             ->where('plug_sample_details.id_plug_sample', $row->id)
                             ->count();
+
                         return view('components.warehouse.plug-sample.total', $dataSample);
                     })
                     ->addColumn('created', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['created_at'] = $row->created_at;
                         $dataSample['created_by'] = $row->created_by;
+
                         return view('components.warehouse.plug-sample.created', $dataSample);
                     })
                     ->addColumn('action', function ($row) {
@@ -286,6 +309,7 @@ class PlugSampleController extends Controller
                         $dataSample['id_label'] = $row->id_label;
                         $dataSample['date_sample'] = $row->date_sample;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.action', $dataSample);
                     })
                     ->rawColumns(['shift', 'total', 'created', 'action'])
@@ -302,6 +326,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -317,11 +342,13 @@ class PlugSampleController extends Controller
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
                     ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
                     ->whereBetween('plug_samples.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+
                 return Datatables::of($dataSample)
                     ->addIndexColumn()
                     ->addColumn('shift', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.shift', $dataSample);
                     })
                     ->addColumn('total', function ($row) {
@@ -330,12 +357,14 @@ class PlugSampleController extends Controller
                             ->select('plug_sample_details.*')
                             ->where('plug_sample_details.id_plug_sample', $row->id)
                             ->count();
+
                         return view('components.warehouse.plug-sample.total', $dataSample);
                     })
                     ->addColumn('created', function ($row) {
                         $dataSample['id'] = $row->id;
                         $dataSample['created_at'] = $row->created_at;
                         $dataSample['created_by'] = $row->created_by;
+
                         return view('components.warehouse.plug-sample.created', $dataSample);
                     })
                     ->addColumn('action', function ($row) {
@@ -344,6 +373,7 @@ class PlugSampleController extends Controller
                         $dataSample['id_label'] = $row->id_label;
                         $dataSample['date_sample'] = $row->date_sample;
                         $dataSample['shift'] = $row->shift;
+
                         return view('components.warehouse.plug-sample.action', $dataSample);
                     })
                     ->rawColumns(['shift', 'total', 'created', 'action'])
@@ -360,6 +390,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -377,8 +408,9 @@ class PlugSampleController extends Controller
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
-                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('shifts')
@@ -390,8 +422,9 @@ class PlugSampleController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -404,6 +437,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -424,8 +458,9 @@ class PlugSampleController extends Controller
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
                         $date = date('d M Y H:i:s', strtotime($tag->updated_at));
-                        $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+                        $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels.' ['.$tag->shift.' - '.$date.' WIB]'];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('productions')
@@ -437,8 +472,9 @@ class PlugSampleController extends Controller
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $date = date('d M Y H:i:s', strtotime($tag->updated_at));
-                    $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels.' ['.$tag->shift.' - '.$date.' WIB]'];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -451,6 +487,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -470,6 +507,7 @@ class PlugSampleController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('labels')
@@ -481,6 +519,7 @@ class PlugSampleController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -493,6 +532,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -512,6 +552,7 @@ class PlugSampleController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('labels')
@@ -523,6 +564,7 @@ class PlugSampleController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -535,6 +577,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -555,6 +598,7 @@ class PlugSampleController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('users')
@@ -566,6 +610,7 @@ class PlugSampleController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -578,6 +623,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -631,16 +677,16 @@ class PlugSampleController extends Controller
                                     foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
                                         $labelShortened = str_replace(['/'], '.', $UVInLabelProduction->label_ultraviolet);
                                         $labelShortenedArray = explode('.', $labelShortened);
-                                        $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
-                                        $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
+                                        $labelSampleShortened = $labelShortenedArray[0].'.'.$labelShortenedArray[1].'.'.$labelShortenedArray[2].'.'.$labelShortenedArray[3];
+                                        $labelSampleShortenedBarcode = $labelShortenedArray[0].$labelShortenedArray[1].$labelShortenedArray[2].$labelShortenedArray[3];
                                         $labelSampleShipment = $labelShortenedArray[1];
                                         $labelSampleShipmentBarcode = $labelShortenedArray[1];
                                         for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
                                             $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                                 'id_plug_sample' => $addSample,
                                                 'id_ultraviolet' => $UVInLabelProduction->id,
-                                                'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
-                                                'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
+                                                'label_sample' => $UVInLabelProduction->label_ultraviolet.'/'.$sackLists + 1,
+                                                'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode.$sackLists + 1,
                                                 'label_sample_short' => $labelSampleShortened,
                                                 'label_sample_short_barcode' => $labelSampleShortenedBarcode,
                                                 'label_sample_shipment' => $labelSampleShipment,
@@ -673,7 +719,7 @@ class PlugSampleController extends Controller
                                     }
                                     DB::table('histories')->insert([
                                         'name_history' => 'Save Sample',
-                                        'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                        'content_history' => 'Simpan Sample Berhasil - '.$shift.' - '.$dateSample,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -682,6 +728,7 @@ class PlugSampleController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
+
                                     return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
@@ -728,8 +775,8 @@ class PlugSampleController extends Controller
                                     foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
                                         $labelShortened = str_replace(['/'], '.', $UVInLabelProduction->label_ultraviolet);
                                         $labelShortenedArray = explode('.', $labelShortened);
-                                        $labelSampleShortened = $labelShortenedArray[0] . '.' . $labelShortenedArray[1] . '.' . $labelShortenedArray[2] . '.' . $labelShortenedArray[3];
-                                        $labelSampleShortenedBarcode = $labelShortenedArray[0] . $labelShortenedArray[1] . $labelShortenedArray[2] . $labelShortenedArray[3];
+                                        $labelSampleShortened = $labelShortenedArray[0].'.'.$labelShortenedArray[1].'.'.$labelShortenedArray[2].'.'.$labelShortenedArray[3];
+                                        $labelSampleShortenedBarcode = $labelShortenedArray[0].$labelShortenedArray[1].$labelShortenedArray[2].$labelShortenedArray[3];
                                         $labelSampleShipment = $labelShortenedArray[1];
                                         $labelSampleShipmentBarcode = $labelShortenedArray[1];
                                         $getDataSHFinish = DB::table('ultraviolets')
@@ -754,8 +801,8 @@ class PlugSampleController extends Controller
                                             $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                                 'id_plug_sample' => $addSample,
                                                 'id_ultraviolet' => $UVInLabelProduction->id,
-                                                'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + $sackNumber + 1,
-                                                'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + $sackNumber + 1,
+                                                'label_sample' => $UVInLabelProduction->label_ultraviolet.'/'.$sackLists + $sackNumber + 1,
+                                                'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode.$sackLists + $sackNumber + 1,
                                                 'label_sample_short' => $labelSampleShortened,
                                                 'label_sample_short_barcode' => $labelSampleShortenedBarcode,
                                                 'label_sample_shipment' => $labelSampleShipment,
@@ -788,7 +835,7 @@ class PlugSampleController extends Controller
                                     }
                                     DB::table('histories')->insert([
                                         'name_history' => 'Save Sample',
-                                        'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSampleNow,
+                                        'content_history' => 'Simpan Sample Berhasil - '.$shift.' - '.$dateSampleNow,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -797,6 +844,7 @@ class PlugSampleController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
+
                                     return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
@@ -821,7 +869,7 @@ class PlugSampleController extends Controller
                             if ($addSample) {
                                 DB::table('histories')->insert([
                                     'name_history' => 'Save Sample',
-                                    'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                    'content_history' => 'Simpan Sample Berhasil - '.$shift.' - '.$dateSample,
                                     'alert_history' => 'success',
                                     'action_history' => 'plus',
                                     'status' => 1,
@@ -830,6 +878,7 @@ class PlugSampleController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
+
                                 return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
@@ -854,6 +903,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -879,7 +929,7 @@ class PlugSampleController extends Controller
                     if ($updateSample) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Sample',
-                            'content_history' => 'Update Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                            'content_history' => 'Update Sample Berhasil - '.$shift.' - '.$dateSample,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -888,6 +938,7 @@ class PlugSampleController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Update Sample Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Sample gagal.']);
@@ -906,6 +957,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -932,12 +984,12 @@ class PlugSampleController extends Controller
                     ->where('id_plug_sample', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
+                if (! $checkDataMetalDetector || ! $checkDataRapidTest || ! $checkDataRacking || ! $checkDataAuthrorityProduct) {
                     $checkDataDetail = DB::table('plug_sample_details')
                         ->where('id_plug_sample', $id)
                         ->select('*')
                         ->first();
-                    if (!$checkDataDetail) {
+                    if (! $checkDataDetail) {
                         $getDataSample = DB::table('plug_samples')
                             ->join('shifts', 'shifts.id', 'plug_samples.shift')
                             ->select('plug_samples.*', 'shifts.shift')
@@ -967,7 +1019,7 @@ class PlugSampleController extends Controller
                         if ($deleteSample || $deleteSampleDetail) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Sample',
-                                'content_history' => 'Hapus Sample Berhasil - ' . $getDataSample->shift . ' - ' . $getDataSample->date_sample,
+                                'content_history' => 'Hapus Sample Berhasil - '.$getDataSample->shift.' - '.$getDataSample->date_sample,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -976,6 +1028,7 @@ class PlugSampleController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+
                             return json_encode(['code' => 1, 'message' => 'Hapus Sample Berhasil']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Hapus Sample gagal.']);
@@ -1003,6 +1056,7 @@ class PlugSampleController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Response;
 
 class RackingController extends Controller
 {
@@ -35,6 +34,7 @@ class RackingController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('warehouse/racking', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -42,6 +42,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -131,6 +132,7 @@ class RackingController extends Controller
                         'code' => 0,
                     ]);
                 }
+
                 return json_encode($dataArrayCarouselFinish);
             } else {
                 return redirect()
@@ -143,6 +145,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -173,6 +176,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -204,6 +208,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -264,6 +269,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -284,6 +290,7 @@ class RackingController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('pallet_productions')
@@ -296,6 +303,7 @@ class RackingController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -308,6 +316,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -328,6 +337,7 @@ class RackingController extends Controller
                     foreach ($tags as $tag) {
                         $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('pallet_warehouses')
@@ -340,6 +350,7 @@ class RackingController extends Controller
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -352,6 +363,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -440,6 +452,7 @@ class RackingController extends Controller
                         'code' => 0,
                     ]);
                 }
+
                 return json_encode($dataArrayDetailRacking);
             } else {
                 return redirect()
@@ -452,6 +465,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -468,16 +482,19 @@ class RackingController extends Controller
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.status', 0);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -486,17 +503,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -504,6 +524,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -520,6 +541,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -536,16 +558,19 @@ class RackingController extends Controller
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.status', 1);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -554,17 +579,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -572,6 +600,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -588,6 +617,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -605,16 +635,19 @@ class RackingController extends Controller
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.created_at', '>=', Carbon::now()->today())
                     ->where('rackings.status', 0);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -623,17 +656,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -641,6 +677,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -657,6 +694,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -674,16 +712,19 @@ class RackingController extends Controller
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.created_at', '>=', Carbon::now()->yesterday())
                     ->where('rackings.status', 0);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -692,17 +733,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -710,6 +754,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -726,6 +771,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -743,16 +789,19 @@ class RackingController extends Controller
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
                     ->where('rackings.status', 0);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -761,17 +810,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -779,6 +831,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -795,6 +848,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -812,16 +866,19 @@ class RackingController extends Controller
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
                     ->where('rackings.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
                     ->where('rackings.status', 0);
+
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()
                     ->addColumn('rack', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['rack_code'] = $row->rack_code;
+
                         return view('components.warehouse.racking.rack', $dataRacking);
                     })
                     ->addColumn('pallet', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.racking.pallet', $dataRacking);
                     })
                     ->addColumn('total', function ($row) {
@@ -830,17 +887,20 @@ class RackingController extends Controller
                             ->select('racking_details.*')
                             ->where('racking_details.id_racking', $row->id)
                             ->count();
+
                         return view('components.warehouse.racking.total', $dataRacking);
                     })
                     ->addColumn('date', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.date', $dataRacking);
                     })
                     ->addColumn('created', function ($row) {
                         $dataRacking['id'] = $row->id;
                         $dataRacking['created_at'] = $row->created_at;
                         $dataRacking['created_by'] = $row->created_by;
+
                         return view('components.warehouse.racking.created', $dataRacking);
                     })
                     ->addColumn('action', function ($row) {
@@ -848,6 +908,7 @@ class RackingController extends Controller
                         $dataRacking['pallet_code'] = $row->pallet_code;
                         $dataRacking['rack_code'] = $row->rack_code;
                         $dataRacking['date_movement'] = $row->date_movement;
+
                         return view('components.warehouse.racking.action', $dataRacking);
                     })
                     ->rawColumns(['pallet', 'total', 'created', 'action'])
@@ -864,6 +925,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -915,7 +977,7 @@ class RackingController extends Controller
                             ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Save Racking',
-                            'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code . ' - ' . $getRackCode->pallet_code,
+                            'content_history' => 'Simpan Racking Berhasil - '.$getPalletCode->pallet_code.' - '.$getRackCode->pallet_code,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -924,6 +986,7 @@ class RackingController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Simpan Racking Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Racking gagal.']);
@@ -942,6 +1005,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1010,7 +1074,7 @@ class RackingController extends Controller
                     if ($updateRacking) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Racking',
-                            'content_history' => 'Update Racking Berhasil - ' . $getPalletCode->pallet_code . ' - ' . $getRackCode->pallet_code,
+                            'content_history' => 'Update Racking Berhasil - '.$getPalletCode->pallet_code.' - '.$getRackCode->pallet_code,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -1019,6 +1083,7 @@ class RackingController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+
                         return json_encode(['code' => 1, 'message' => 'Update Racking Berhasil']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Racking gagal.']);
@@ -1037,6 +1102,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -1051,12 +1117,12 @@ class RackingController extends Controller
                     ->where('id_racking', $id)
                     ->select('*')
                     ->first();
-                if (!$checkDataAuthrorityProduct) {
+                if (! $checkDataAuthrorityProduct) {
                     $checkDataDetail = DB::table('racking_details')
                         ->where('id_racking', $id)
                         ->select('*')
                         ->first();
-                    if (!$checkDataDetail) {
+                    if (! $checkDataDetail) {
                         $getDataRacking = DB::table('rackings')
                             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                             ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
@@ -1111,7 +1177,7 @@ class RackingController extends Controller
                         if ($deleteRacking || $deleteRackingDetail) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Racking',
-                                'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
+                                'content_history' => 'Hapus Racking Berhasil  - '.$getDataRacking->pallet_code.' - '.$getDataRacking->rack_code,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -1120,6 +1186,7 @@ class RackingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+
                             return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
@@ -1141,6 +1208,7 @@ class RackingController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Racking!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

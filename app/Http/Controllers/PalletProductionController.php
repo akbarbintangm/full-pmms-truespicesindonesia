@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PalletProductionController extends Controller
 {
@@ -36,6 +29,7 @@ class PalletProductionController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('master/pallet', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -43,6 +37,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -60,12 +55,14 @@ class PalletProductionController extends Controller
                 if ($lastID) {
                     $lastIDExploded = explode('/', $lastID);
                     $calcLastID = $lastIDExploded[1] + 1;
-                    $lastIDImploded = $lastIDExploded[0] . '/' . $calcLastID;
+                    $lastIDImploded = $lastIDExploded[0].'/'.$calcLastID;
+
                     return json_encode(['code' => 1, 'id' => $lastIDImploded]);
                 } else {
                     $pallet = 'P';
                     $number = 1;
-                    $newCodePallet = $pallet . '/' . $number;
+                    $newCodePallet = $pallet.'/'.$number;
+
                     return json_encode(['code' => 0, 'id' => $newCodePallet]);
                 }
             } else {
@@ -79,6 +76,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -106,6 +104,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -119,21 +118,25 @@ class PalletProductionController extends Controller
                 $dataPallet = DB::table('pallet_productions')
                     ->join('users as users1', 'users1.id', 'pallet_productions.created_by')
                     ->select('pallet_productions.id', 'pallet_productions.pallet_code', 'pallet_productions.pallet_content', 'pallet_productions.created_at', 'users1.name as created_by');
+
                 return Datatables::of($dataPallet)
                     ->addIndexColumn()
                     ->addColumn('pallet_code', function ($row) {
                         $dataPallet['pallet_code'] = $row->pallet_code;
+
                         return view('components.master.pallet.code', $dataPallet);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataPallet['created_by'] = $row->created_by;
                         $dataPallet['created_at'] = $row->created_at;
+
                         return view('components.master.pallet.date', $dataPallet);
                     })
                     ->addColumn('action', function ($row) {
                         $dataPallet['id'] = $row->id;
                         $dataPallet['pallet_code'] = $row->pallet_code;
                         $dataPallet['pallet_content'] = $row->pallet_content;
+
                         return view('components.master.pallet.button-action', $dataPallet);
                     })
                     ->rawColumns(['pallet_code', 'keterangan', 'action'])
@@ -150,6 +153,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -170,7 +174,7 @@ class PalletProductionController extends Controller
                     $checkData = DB::table('pallet_productions')
                         ->where('pallet_code', $palletNumber)
                         ->first();
-                    if (!$checkData) {
+                    if (! $checkData) {
                         $addPallet = DB::table('pallet_productions')->insert([
                             'pallet_code' => $palletNumber,
                             'pallet_code_barcode' => $palletNumberBarcode,
@@ -188,7 +192,7 @@ class PalletProductionController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Add Pallet Production',
-                            'content_history' => 'Tambah Pallet pada ' . $palletNumber,
+                            'content_history' => 'Tambah Pallet pada '.$palletNumber,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -198,22 +202,22 @@ class PalletProductionController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         if ($addPallet) {
-                            return json_encode(['code' => 1, 'message' => 'Tambah Pallet di ' . $palletNumber . ' berhasil']);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Pallet di '.$palletNumber.' berhasil']);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Pallet ' . $palletNumber . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                            return json_encode(['code' => 0, 'message' => 'Pallet '.$palletNumber.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                         }
                     } else {
-                        return json_encode(['code' => 2, 'message' => 'Data Pallet ' . $palletNumber . ' sudah ada di Database.']);
+                        return json_encode(['code' => 2, 'message' => 'Data Pallet '.$palletNumber.' sudah ada di Database.']);
                     }
                 } else {
                     if ($lastID) {
                         $lastIDExploded = explode('/', $lastID);
-                        $arrayIDPalletCode = $lastIDExploded[0] . '/' . $lastIDExploded[1] + 1;
-                        $arrayIDPalletCodeBarcode = $lastIDExploded[0] . $lastIDExploded[1] + 1;
+                        $arrayIDPalletCode = $lastIDExploded[0].'/'.$lastIDExploded[1] + 1;
+                        $arrayIDPalletCodeBarcode = $lastIDExploded[0].$lastIDExploded[1] + 1;
                         $checkData = DB::table('pallet_productions')
                             ->where('pallet_code', $arrayIDPalletCode)
                             ->first();
-                        if (!$checkData) {
+                        if (! $checkData) {
                             $addPallet = DB::table('pallet_productions')->insert([
                                 'pallet_code' => $arrayIDPalletCode,
                                 'pallet_code_barcode' => $arrayIDPalletCodeBarcode,
@@ -231,7 +235,7 @@ class PalletProductionController extends Controller
                             ]);
                             DB::table('histories')->insert([
                                 'name_history' => 'Add Pallet Production',
-                                'content_history' => 'Tambah Pallet pada ' . $arrayIDPalletCode,
+                                'content_history' => 'Tambah Pallet pada '.$arrayIDPalletCode,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -241,18 +245,18 @@ class PalletProductionController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
                             if ($addPallet) {
-                                return json_encode(['code' => 1, 'message' => 'Tambah Pallet di ' . $arrayIDPalletCode . ' berhasil']);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Pallet di '.$arrayIDPalletCode.' berhasil']);
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Pallet ' . $arrayIDPalletCode . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                                return json_encode(['code' => 0, 'message' => 'Pallet '.$arrayIDPalletCode.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                             }
                         } else {
-                            return json_encode(['code' => 2, 'message' => 'Data Pallet ' . $arrayIDPalletCode . ' sudah ada di Database.']);
+                            return json_encode(['code' => 2, 'message' => 'Data Pallet '.$arrayIDPalletCode.' sudah ada di Database.']);
                         }
                     } else {
                         $pallet = 'P';
                         $number = 1;
-                        $newCodePallet = $pallet . '/' . $number;
-                        $newCodePalletBarcode = $pallet . $number;
+                        $newCodePallet = $pallet.'/'.$number;
+                        $newCodePalletBarcode = $pallet.$number;
                         $addPallet = DB::table('pallet_productions')->insert([
                             'pallet_code' => $newCodePallet,
                             'pallet_code_barcode' => $newCodePalletBarcode,
@@ -270,7 +274,7 @@ class PalletProductionController extends Controller
                         ]);
                         DB::table('histories')->insert([
                             'name_history' => 'Add Pallet Production',
-                            'content_history' => 'Tambah Pallet pada ' . $newCodePallet,
+                            'content_history' => 'Tambah Pallet pada '.$newCodePallet,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -280,9 +284,9 @@ class PalletProductionController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
                         if ($addPallet) {
-                            return json_encode(['code' => 1, 'message' => 'Tambah Pallet di ' . $newCodePallet . ' berhasil']);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Pallet di '.$newCodePallet.' berhasil']);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Pallet ' . $newCodePallet . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                            return json_encode(['code' => 0, 'message' => 'Pallet '.$newCodePallet.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                         }
                     }
                 }
@@ -297,6 +301,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -318,6 +323,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -336,7 +342,7 @@ class PalletProductionController extends Controller
             ->get();
         DB::table('histories')->insert([
             'name_history' => 'Print Pallet Label',
-            'content_history' => 'Print Pallet Label - ' . $pluckLabelPallet,
+            'content_history' => 'Print Pallet Label - '.$pluckLabelPallet,
             'alert_history' => 'info',
             'action_history' => 'printer-fill',
             'status' => 1,
@@ -345,6 +351,7 @@ class PalletProductionController extends Controller
             'updated_by' => Auth::user()->id,
             'updated_at' => Carbon::now(),
         ]);
+
         return view('master/print-pallet', compact('printPallet'));
     }
 
@@ -367,13 +374,13 @@ class PalletProductionController extends Controller
                     ->select('*')
                     ->first();
                 // $checkDataAuthrorityProduct = DB::table('authority_products')->where('id_pallet_warehouse', $id)->select('*')->first();
-                if (/* !$checkDataMetalDetector || !$checkDataRapidTest || */ !$checkDataRacking /* || !$checkDataAuthrorityProduct */) {
+                if ( /* !$checkDataMetalDetector || !$checkDataRapidTest || */! $checkDataRacking/* || !$checkDataAuthrorityProduct */) {
                     $deletePallet = DB::table('pallet_productions')
                         ->where('id', $id)
                         ->delete();
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Pallet Production',
-                        'content_history' => 'Hapus Pallet ' . $pluckDataCode,
+                        'content_history' => 'Hapus Pallet '.$pluckDataCode,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,
@@ -383,12 +390,12 @@ class PalletProductionController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                     if ($deletePallet) {
-                        return json_encode(['code' => 1, 'message' => 'Hapus Pallet ' . $pluckDataCode . ' berhasil']);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Pallet '.$pluckDataCode.' berhasil']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Pallet ' . $pluckDataCode . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code' => 0, 'message' => 'Pallet '.$pluckDataCode.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Data Pallet ' . $pluckDataCode . ' sedang digunakan di Data Lain.']);
+                    return json_encode(['code' => 2, 'message' => 'Data Pallet '.$pluckDataCode.' sedang digunakan di Data Lain.']);
                 }
             } else {
                 return redirect()
@@ -401,6 +408,7 @@ class PalletProductionController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Master Data!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

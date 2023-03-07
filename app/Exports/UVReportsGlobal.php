@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class UVReportsGlobal implements FromView, WithStyles
@@ -30,18 +16,21 @@ class UVReportsGlobal implements FromView, WithStyles
     public function label(int $label)
     {
         $this->label = $label;
+
         return $this;
     }
 
     public function production(int $production)
     {
         $this->production = $production;
+
         return $this;
     }
 
     public function share_line(int $share_line)
     {
         $this->share_line = $share_line;
+
         return $this;
     }
 
@@ -95,7 +84,7 @@ class UVReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('UV | ' . $fetchLabel);
+        $sheet->setTitle('UV | '.$fetchLabel);
         $sheet->getStyle('D3:D11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -104,6 +93,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
@@ -301,6 +291,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->select('users.name')
             ->whereIn('users.id', $explodedUserLine)
             ->get();
+
         return view('report.uv-global', [
             'getLabels' => $getLabels,
             'dataShareLine' => $dataShareLine,

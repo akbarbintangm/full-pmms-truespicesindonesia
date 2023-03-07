@@ -2,24 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
@@ -30,12 +17,14 @@ class WIPReports implements FromView, WithStyles
     public function wip(int $wip)
     {
         $this->wip = $wip;
+
         return $this;
     }
 
     public function date(string $date)
     {
         $this->date = $date;
+
         return $this;
     }
 
@@ -109,7 +98,7 @@ class WIPReports implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('WIP ' . $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
+        $sheet->setTitle('WIP '.$replaceCodePallet.' | '.date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -118,6 +107,7 @@ class WIPReports implements FromView, WithStyles
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
@@ -149,6 +139,7 @@ class WIPReports implements FromView, WithStyles
             ->where('work_in_progress_details.id_work_in_progress', $this->wip)
             ->where('work_in_progress.id', $this->wip)
             ->get();
+
         return view('report.wip-report', [
             'dataWIP' => $dataWIP,
             'dataDetailWIP' => $dataDetailWIP,

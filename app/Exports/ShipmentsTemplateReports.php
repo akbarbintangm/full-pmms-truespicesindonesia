@@ -2,24 +2,12 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithDrawings;
-use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
@@ -30,6 +18,7 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
     public function id(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
@@ -49,15 +38,15 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
         // Rumus Duplikat
         // =IF(E4="","",IF(COUNTIF($E$4:$E$1501,E4)>1,"DUPLIKAT","OK"))
         for ($c = 16; $c <= $count_label + 15; $c++) {
-            $sheet->setCellValue('F' . $c, '=IF(C' . $c . '="","",IF(D' . $c . '="","",IF(ISNA(MATCH(C' . $c . ',$D$16:$D$' . $count_label + 15 . ',0)),"TIDAK SESUAI PACKING LIST","SESUAI PACKING LIST")))');
-            $sheet->setCellValue('E' . $c, '=IF(C' . $c . '="","",IF(COUNTIF($C$16:$C$' . $count_label + 15 . ',C' . $c . ')>1,"DUPLIKAT","OK"))');
+            $sheet->setCellValue('F'.$c, '=IF(C'.$c.'="","",IF(D'.$c.'="","",IF(ISNA(MATCH(C'.$c.',$D$16:$D$'.$count_label + 15 .',0)),"TIDAK SESUAI PACKING LIST","SESUAI PACKING LIST")))');
+            $sheet->setCellValue('E'.$c, '=IF(C'.$c.'="","",IF(COUNTIF($C$16:$C$'.$count_label + 15 .',C'.$c.')>1,"DUPLIKAT","OK"))');
         }
         // set judul sheet
         $dataAuthorityProduct = DB::table('shipments')
             ->select('shipments.*')
             ->where('shipments.id', $this->id)
             ->first();
-        $sheet->setTitle('Shipment (' . $dataAuthorityProduct->passport_number . ')');
+        $sheet->setTitle('Shipment ('.$dataAuthorityProduct->passport_number.')');
         $sheet->getStyle('A12:D12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -66,12 +55,13 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
     public function drawings()
     {
-        $drawing = new Drawing();
+        $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/logo-a.png'));
@@ -79,6 +69,7 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
+
         return $drawing;
     }
 
@@ -282,6 +273,7 @@ class ShipmentsTemplateReports implements FromView, WithStyles, WithDrawings
             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
             ->where('shipment_details.id_shipment', $this->id)
             ->get();
+
         return view('report.shipment-template-report', [
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,

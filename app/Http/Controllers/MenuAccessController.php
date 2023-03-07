@@ -2,19 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
+use Abbreviation;
 use DataTables;
-use Response;
-use Kbs1\Abbreviations\HasAbbreviation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class MenuAccessController extends Controller
 {
@@ -36,6 +30,7 @@ class MenuAccessController extends Controller
             $name_array = explode(' ', trim($initialsName));
             $firstName = $name_array[0];
             $lastName = $name_array[count($name_array) - 1];
+
             return view('master/menu-access', compact('firstName', 'lastName'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -43,6 +38,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -72,6 +68,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -87,23 +84,28 @@ class MenuAccessController extends Controller
                     ->select('menu_accesses.*', 'users1.name as created_by')
                     ->select('menu_accesses.id', 'menu_accesses.role', 'menu_accesses.kode_role', 'menu_accesses.list_menu', 'menu_accesses.status', 'menu_accesses.created_at', 'users1.name as created_by')
                     ->where('menu_accesses.status', 1);
+
                 return Datatables::of($dataMenuAccess)
                     ->addIndexColumn()
                     ->addColumn('role', function ($row) {
                         $dataMenuAccess['role'] = $row->role;
+
                         return view('components.master.menu-access.role', $dataMenuAccess);
                     })
                     ->addColumn('kode_role', function ($row) {
                         $dataMenuAccess['kode_role'] = $row->kode_role;
+
                         return view('components.master.menu-access.kode-role', $dataMenuAccess);
                     })
                     ->addColumn('list_menu', function ($row) {
                         $dataMenuAccess['list_menu'] = $row->list_menu;
+
                         return view('components.master.menu-access.list-menu', $dataMenuAccess);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataMenuAccess['created_by'] = $row->created_by;
                         $dataMenuAccess['created_at'] = $row->created_at;
+
                         return view('components.master.menu-access.date', $dataMenuAccess);
                     })
                     ->addColumn('action', function ($row) {
@@ -112,6 +114,7 @@ class MenuAccessController extends Controller
                         $dataMenuAccess['kode_role'] = $row->kode_role;
                         $dataMenuAccess['list_menu'] = $row->list_menu;
                         $dataMenuAccess['status'] = $row->status;
+
                         return view('components.master.menu-access.button-action', $dataMenuAccess);
                     })
                     ->rawColumns(['role', 'kode_role', 'list_menu', 'keterangan', 'action'])
@@ -128,6 +131,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -139,7 +143,7 @@ class MenuAccessController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $role = Str::squish(Str::title($request['role']));
-                $kode_role = abbreviate($role);
+                $kode_role = Abbreviation::make($role);
                 $list_menu = $request['list_menu'];
                 $last_list_menu = implode(',', $list_menu);
                 $lasts_list_menu = Str::squish(Str::title($last_list_menu));
@@ -155,7 +159,7 @@ class MenuAccessController extends Controller
                 ]);
                 DB::table('histories')->insert([
                     'name_history' => 'Add Menu Access',
-                    'content_history' => 'Tambah Menu Akses: ' . $kode_role . ' - ' . $request['role'],
+                    'content_history' => 'Tambah Menu Akses: '.$kode_role.' - '.$request['role'],
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -165,9 +169,9 @@ class MenuAccessController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($addMenuAccess) {
-                    return json_encode(['code' => 1, 'message' => 'Tambah Menu Akses berhasil. <br>' . $kode_role . ' - ' . $request['role']]);
+                    return json_encode(['code' => 1, 'message' => 'Tambah Menu Akses berhasil. <br>'.$kode_role.' - '.$request['role']]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Menu Akses ' . $kode_role . ' - ' . $request['role'] . ' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Menu Akses '.$kode_role.' - '.$request['role'].' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -180,6 +184,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -191,7 +196,7 @@ class MenuAccessController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $role = Str::squish(Str::title($request['role']));
-                $kode_role = abbreviate($role);
+                $kode_role = Abbreviation::make($role);
                 $list_menu = $request['list_menu'];
                 if ($list_menu == null) {
                     $editMenuAccess = DB::table('menu_accesses')
@@ -219,7 +224,7 @@ class MenuAccessController extends Controller
                 }
                 DB::table('histories')->insert([
                     'name_history' => 'Edit Menu Access',
-                    'content_history' => 'Edit Menu Akses: ' . $kode_role . ' - ' . $request['role'],
+                    'content_history' => 'Edit Menu Akses: '.$kode_role.' - '.$request['role'],
                     'alert_history' => 'success',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -229,9 +234,9 @@ class MenuAccessController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($editMenuAccess) {
-                    return json_encode(['code' => 1, 'message' => 'Edit Menu Akses berhasil. <br>' . $kode_role . ' - ' . $request['role']]);
+                    return json_encode(['code' => 1, 'message' => 'Edit Menu Akses berhasil. <br>'.$kode_role.' - '.$request['role']]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Menu Akses ' . $kode_role . ' - ' . $request['role'] . ' gagal diedit, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Menu Akses '.$kode_role.' - '.$request['role'].' gagal diedit, mohon isikan dengan sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -244,6 +249,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -264,7 +270,7 @@ class MenuAccessController extends Controller
                     ->first();
                 DB::table('histories')->insert([
                     'name_history' => 'Deactivate Menu Access',
-                    'content_history' => 'Nonaktif Menu Akses: ' . $newRole . ' - ' . $newNameRole,
+                    'content_history' => 'Nonaktif Menu Akses: '.$newRole.' - '.$newNameRole,
                     'alert_history' => 'danger',
                     'action_history' => 'trash',
                     'status' => 1,
@@ -274,9 +280,9 @@ class MenuAccessController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 /* DB::table('menu_accesses')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->delete(); */
+                ->where('id', $id)
+                ->orWhere('id', $request['id'])
+                ->delete(); */
                 $deleteMenuAccess = DB::table('menu_accesses')
                     ->where('id', $id)
                     ->orWhere('id', $request['id'])
@@ -286,9 +292,9 @@ class MenuAccessController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 if ($deleteMenuAccess) {
-                    return json_encode(['code' => 1, 'message' => 'Hapus Menu Akses berhasil. <br>' . $newRole . ' - ' . $newNameRole]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Menu Akses berhasil. <br>'.$newRole.' - '.$newNameRole]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Menu Akses ' . $newRole . ' - ' . $newNameRole . ' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code' => 0, 'message' => 'Menu Akses '.$newRole.' - '.$newNameRole.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                 }
             } else {
                 return redirect()
@@ -301,6 +307,7 @@ class MenuAccessController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Management Hak Akses!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

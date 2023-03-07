@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Response;
 
 class AuthorityProductDetailController extends Controller
 {
@@ -44,6 +42,7 @@ class AuthorityProductDetailController extends Controller
                 ->select('authority_product_details.*')
                 ->where('authority_product_details.id_authority_product', $id)
                 ->first();
+
             return view('warehouse/detail-authority-product', compact('firstName', 'lastName', 'dataAuthorityProduct', 'dataDetailAuthorityProduct'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
@@ -51,6 +50,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -81,6 +81,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -115,6 +116,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -139,10 +141,11 @@ class AuthorityProductDetailController extends Controller
                             ->where('racking_details.id_racking', $tag->id)
                             ->select('racking_details.*')
                             ->first();
-                        if (!$checkEmptyDetailRackings) {
-                            $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->rack_code . ' - ' . $tag->pallet_code];
+                        if (! $checkEmptyDetailRackings) {
+                            $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->rack_code.' - '.$tag->pallet_code];
                         }
                     }
+
                     return response()->json($formatted_tags);
                 }
                 $tags = DB::table('rackings')
@@ -161,10 +164,11 @@ class AuthorityProductDetailController extends Controller
                         ->where('racking_details.id_racking', $tag->id)
                         ->select('racking_details.*')
                         ->first();
-                    if (!$checkEmptyDetailRackings) {
-                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->rack_code . ' - ' . $tag->pallet_code];
+                    if (! $checkEmptyDetailRackings) {
+                        $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->rack_code.' - '.$tag->pallet_code];
                     }
                 }
+
                 return response()->json($formatted_tags);
             } else {
                 return redirect()
@@ -177,6 +181,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -278,7 +283,7 @@ class AuthorityProductDetailController extends Controller
                         if ($createAuthorityProductInRacking) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Move Detail Authority Product',
-                                'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - ' . $getPalletAuthorityProduct->pallet_code,
+                                'content_history' => 'Pindah Detail OKKPD ke Racking Baru Berhasil - '.$getPalletAuthorityProduct->pallet_code,
                                 'alert_history' => 'warning',
                                 'action_history' => 'arrow-right',
                                 'status' => 1,
@@ -289,6 +294,7 @@ class AuthorityProductDetailController extends Controller
                             ]);
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Pindah OKKPD berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Pindah OKKPD gagal!']);
@@ -304,6 +310,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -321,6 +328,7 @@ class AuthorityProductDetailController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->where('authority_product_details.id_authority_product', $id)
                     ->select('pallet_productions.pallet_code', 'racking_details.id_racking', 'racking_details.id_pallet_production', 'authority_product_details.id_authority_product', 'authority_product_details.id', 'authority_product_details.status', 'authority_product_details.status_sack', 'authority_product_details.status_move', 'authority_product_details.id_plug_sample_detail', 'authority_product_details.id_rapid_test_detail', 'rackings.id_pallet_production', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel');
+
                 return Datatables::of($dataDetailAuthorityProduct)
                     ->addIndexColumn()
                     ->addColumn('check', function ($row) {
@@ -336,11 +344,13 @@ class AuthorityProductDetailController extends Controller
                     ->addColumn('pallet', function ($row) {
                         $dataDetailAuthorityProduct['id'] = $row->id;
                         $dataDetailAuthorityProduct['pallet_code'] = $row->pallet_code;
+
                         return view('components.warehouse.authority-product.detail.pallet', $dataDetailAuthorityProduct);
                     })
                     ->addColumn('label', function ($row) {
                         $dataDetailAuthorityProduct['id'] = $row->id;
                         $dataDetailAuthorityProduct['label_sample'] = $row->label_sample;
+
                         return view('components.warehouse.authority-product.detail.label', $dataDetailAuthorityProduct);
                     })
                     ->addColumn('weight', function ($row) {
@@ -362,21 +372,25 @@ class AuthorityProductDetailController extends Controller
                                 ->pluck('plug_sample_details.hasil_sampel')
                                 ->first();
                         }
+
                         return view('components.warehouse.authority-product.detail.weight', $dataDetailAuthorityProduct);
                     })
                     ->addColumn('status_sack', function ($row) {
                         $dataDetailAuthorityProduct['id'] = $row->id;
                         $dataDetailAuthorityProduct['status_sack'] = $row->status_sack;
+
                         return view('components.warehouse.authority-product.detail.status-sack', $dataDetailAuthorityProduct);
                     })
                     ->addColumn('status', function ($row) {
                         $dataDetailAuthorityProduct['id'] = $row->id;
                         $dataDetailAuthorityProduct['status'] = $row->status;
+
                         return view('components.warehouse.authority-product.detail.status', $dataDetailAuthorityProduct);
                     })
                     ->addColumn('status_move', function ($row) {
                         $dataDetailAuthorityProduct['id'] = $row->id;
                         $dataDetailAuthorityProduct['status_move'] = $row->status_move;
+
                         return view('components.warehouse.authority-product.detail.status-move', $dataDetailAuthorityProduct);
                     })
                     ->rawColumns(['check', 'pallet', 'label', 'weight', 'status_sack', 'status', 'status_move'])
@@ -393,6 +407,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -404,7 +419,7 @@ class AuthorityProductDetailController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $barcode = Str::upper(Str::squish($request['barcode']));
-                if ($barcode != null || !$barcode || $barcode != '') {
+                if ($barcode != null || ! $barcode || $barcode != '') {
                     $getDataAuthorityProduct = DB::table('authority_products')
                         ->where('id', $id)
                         ->select('*')
@@ -423,11 +438,11 @@ class AuthorityProductDetailController extends Controller
                         ->where('pallet_code_barcode', $barcode)
                         ->select('*')
                         ->first();
-                    if (!$getLabelDataSampleDetail) {
+                    if (! $getLabelDataSampleDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada Pallet tidak ditemukan!']);
                     } elseif ($getActiveRackingDetail) {
                         return json_encode(['code' => 0, 'message' => 'Input Scan Barcode pada OKKPD Sudah ada!']);
-                    } elseif ($getLabelDataSampleDetail || !$getActiveRackingDetail) {
+                    } elseif ($getLabelDataSampleDetail || ! $getActiveRackingDetail) {
                         $getDataRackingDetail = DB::table('racking_details')
                         //->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
                             ->join('rackings', 'rackings.id', 'racking_details.id_racking')
@@ -499,7 +514,7 @@ class AuthorityProductDetailController extends Controller
                                 if ($updateDetailSample) {
                                     DB::table('histories')->insert([
                                         'name_history' => 'Add Detail Authority Product from Racking',
-                                        'content_history' => 'Tambah Detail OKKPD dari Racking Berhasil - ' . $getDataRackingDetail->pallet_code,
+                                        'content_history' => 'Tambah Detail OKKPD dari Racking Berhasil - '.$getDataRackingDetail->pallet_code,
                                         'alert_history' => 'success',
                                         'action_history' => 'plus',
                                         'status' => 1,
@@ -508,7 +523,8 @@ class AuthorityProductDetailController extends Controller
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
-                                    return json_encode(['code' => 1, 'message' => 'Input Scan OKKPD dari Racking ' . $getDataRackingDetail->pallet_code . ' berhasil!']);
+
+                                    return json_encode(['code' => 1, 'message' => 'Input Scan OKKPD dari Racking '.$getDataRackingDetail->pallet_code.' berhasil!']);
                                 } else {
                                     return json_encode(['code' => 0, 'message' => 'Input Scan Racking gagal disimpan!']);
                                 }
@@ -533,6 +549,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -562,7 +579,7 @@ class AuthorityProductDetailController extends Controller
                     if ($updateAllDetailAuthorityProduct) {
                         DB::table('histories')->insert([
                             'name_history' => 'Update Status Detail Authority Product',
-                            'content_history' => 'Update Status Semua Sak Detail OKKPD Berhasil - Status: ' . $sackStatus,
+                            'content_history' => 'Update Status Semua Sak Detail OKKPD Berhasil - Status: '.$sackStatus,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -571,7 +588,8 @@ class AuthorityProductDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        return json_encode(['code' => 1, 'message' => 'Update Status Semua Sak Detail OKKPD - Status: ' . $sackStatus . ' berhasil!']);
+
+                        return json_encode(['code' => 1, 'message' => 'Update Status Semua Sak Detail OKKPD - Status: '.$sackStatus.' berhasil!']);
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Update Status Semua Sak Detail OKKPD gagal! Atau check lagi jika data di Shipment!']);
                     }
@@ -589,6 +607,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -629,7 +648,7 @@ class AuthorityProductDetailController extends Controller
                         if ($updateRackinginAuthorityProduct) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Delete Detail Authority Product',
-                                'content_history' => 'Hapus Detail OKKPD Berhasil - ' . $getDataDetailAuthorityProduct->pallet_code,
+                                'content_history' => 'Hapus Detail OKKPD Berhasil - '.$getDataDetailAuthorityProduct->pallet_code,
                                 'alert_history' => 'danger',
                                 'action_history' => 'trash',
                                 'status' => 1,
@@ -645,6 +664,7 @@ class AuthorityProductDetailController extends Controller
                                 ->delete();
                         }
                     }
+
                     return json_encode(['code' => 1, 'message' => 'Hapus OKKPD berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus OKKPD gagal!']);
@@ -660,6 +680,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
@@ -684,7 +705,7 @@ class AuthorityProductDetailController extends Controller
                 if ($updateDataAuthorityProduct) {
                     DB::table('histories')->insert([
                         'name_history' => 'Finish Authority Product',
-                        'content_history' => 'Finish OKKPD Berhasil - ' . $getDataAuthorityProduct->date_authority_product,
+                        'content_history' => 'Finish OKKPD Berhasil - '.$getDataAuthorityProduct->date_authority_product,
                         'alert_history' => 'success',
                         'action_history' => 'check',
                         'status' => 1,
@@ -694,6 +715,7 @@ class AuthorityProductDetailController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
                 }
+
                 return json_encode(['code' => 1, 'message' => 'Finish OKKPD berhasil!']);
             } else {
                 return redirect()
@@ -706,6 +728,7 @@ class AuthorityProductDetailController extends Controller
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke OKKPD!');
         } else {
             Auth::Logout();
+
             return redirect()
                 ->route('auth-login')
                 ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');

@@ -21,8 +21,8 @@ return new class extends Migration
             $table->string('label_wip');
             $table->string('shift');
             $table->integer('no_bagian');
-            $table->float('sampel',10,2);
-            $table->float('hasil_sampel',10,2);
+            $table->float('sampel', 10, 2);
+            $table->float('hasil_sampel', 10, 2);
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

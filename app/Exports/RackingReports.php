@@ -2,25 +2,11 @@
 
 namespace App\Exports;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-
 use Illuminate\Contracts\View\View;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\FromView;
-use Maatwebsite\Excel\Concerns\WithDrawings;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class RackingReports implements FromView, WithStyles
@@ -30,6 +16,7 @@ class RackingReports implements FromView, WithStyles
     public function id(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
@@ -104,7 +91,7 @@ class RackingReports implements FromView, WithStyles
             ->select('rackings.*', 'pallet_productions.pallet_code_barcode as pallet_code', 'pallet_warehouses.pallet_code_barcode as rack_code')
             ->where('rackings.id', $this->id)
             ->first();
-        $sheet->setTitle('R ' . $dataRacking->rack_code . ' - ' . $dataRacking->pallet_code);
+        $sheet->setTitle('R '.$dataRacking->rack_code.' - '.$dataRacking->pallet_code);
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -113,6 +100,7 @@ class RackingReports implements FromView, WithStyles
                 ],
             ],
         ]);
+
         return $sheet;
     }
 
@@ -144,6 +132,7 @@ class RackingReports implements FromView, WithStyles
             ->where('labels.id', $dataProduct->id_label)
             ->select('labels.no_po', 'raw_materials.nama_bahan_baku')
             ->first();
+
         return view('report.racking-report', [
             'dataRacking' => $dataRacking,
             'dataDetailRacking' => $dataDetailRacking,
