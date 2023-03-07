@@ -136,7 +136,7 @@
                         <th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->in_shipment_today }}</th>
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->last_netto_today }}</th>
+                        <th align="center" style="border: 1px solid #000000"></th>
                     </tr>
                 @endforeach
                 <tr>

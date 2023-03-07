@@ -49,6 +49,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
     public function styles(Worksheet $sheet)
     {
         $sheet->getColumnDimension('A')->setAutoSize(true);
+        $sheet->getRowDimension('6')->setRowHeight(43);
         foreach (range('B', 'N') as $column) {
             $sheet->getColumnDimension($column)->setWidth(12);
         }
@@ -63,7 +64,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->count();
         // Formula Raw Material
         for ($c = 8; $c <= $dataIncoming + 7; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'C' . $c . '-' . 'D' . $c .'');
+            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'C' . $c . '-' . 'D' . $c . '');
         }
         $sheet->setCellValue('B' . $dataIncoming + 8, '=SUM(B8:B' . $dataIncoming + 7 . ')');
         $sheet->setCellValue('C' . $dataIncoming + 8, '=SUM(C8:C' . $dataIncoming + 7 . ')');
@@ -82,14 +83,16 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->get()
             ->count();
 
+        $sheet->getRowDimension($dataIncoming + 10)->setRowHeight(43);
+
         for ($c = $dataIncoming + 12; $c <= $dataUltraviolet + 31; $c++) {
             $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
         }
-        $sheet->setCellValue('B' . $dataUltraviolet + 32, '=SUM(B'. $dataIncoming + 12 .':B' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('G' . $dataUltraviolet + 32, '=SUM(G'. $dataIncoming + 12 .':G' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('J' . $dataUltraviolet + 32, '=SUM(J'. $dataIncoming + 12 .':J' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('K' . $dataUltraviolet + 32, '=SUM(K'. $dataIncoming + 12 .':K' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('N' . $dataUltraviolet + 32, '=SUM(N'. $dataIncoming + 12 .':N' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('B' . $dataUltraviolet + 32, '=SUM(B' . $dataIncoming + 12 . ':B' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('G' . $dataUltraviolet + 32, '=SUM(G' . $dataIncoming + 12 . ':G' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('J' . $dataUltraviolet + 32, '=SUM(J' . $dataIncoming + 12 . ':J' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('K' . $dataUltraviolet + 32, '=SUM(K' . $dataIncoming + 12 . ':K' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('N' . $dataUltraviolet + 32, '=SUM(N' . $dataIncoming + 12 . ':N' . $dataUltraviolet + 31 . ')');
 
         $sheet
             ->fromArray([], null, 'B6', false, false)
@@ -146,21 +149,44 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('F7')
             ->getAlignment()
             ->setWrapText(true);
+
+        // Wrap Text Finish Goods
         $sheet
-            ->fromArray([], null, 'D12', false, false)
-            ->getStyle('D12')
+            ->fromArray([], null, 'B' . $dataIncoming + 10, false, false)
+            ->getStyle('B' . $dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'E12', false, false)
-            ->getStyle('E12')
+            ->fromArray([], null, 'C' . $dataIncoming + 10, false, false)
+            ->getStyle('C' . $dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'F12', false, false)
-            ->getStyle('F12')
+            ->fromArray([], null, 'D' . $dataIncoming + 11, false, false)
+            ->getStyle('D' . $dataIncoming + 11)
             ->getAlignment()
             ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'E' . $dataIncoming + 11, false, false)
+            ->getStyle('E' . $dataIncoming + 11)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'F' . $dataIncoming + 11, false, false)
+            ->getStyle('F' . $dataIncoming + 11)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'K' . $dataIncoming + 10, false, false)
+            ->getStyle('K' . $dataIncoming + 10)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'N' . $dataIncoming + 10, false, false)
+            ->getStyle('N' . $dataIncoming + 10)
+            ->getAlignment()
+            ->setWrapText(true);
+
         $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime($this->date)) . ')');
         return $sheet;
     }
@@ -168,6 +194,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
     public function view(): View
     {
         $dateNow = date('Y-m-d', strtotime($this->date));
+        $dateYesterday = date('Y-m-d', strtotime($this->date. '- 1 day' ));
         $dataArrayLabelRaw = [];
         $dataArrayLabelRaw = array_fill_keys(array_keys($dataArrayLabelRaw), 0);
         $totalAllRaw = null;
@@ -192,18 +219,45 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->get();
 
         foreach ($dataIncoming as $keys => $dataIncoming) {
-            $sumNettoYesterday = DB::table('label_details')
+            $sumNettoBefore = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
-            $sumSampleYesterday = DB::table('labels')
+            $sumSampleBefore = DB::table('labels')
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
+            $sumNettoAfterSampleBefore = $sumNettoBefore - $sumSampleBefore;
+            
+
+            // Yesterday
+            $sumNettoYesterday = DB::table('label_details')
+                ->join('labels', 'labels.id', 'label_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateYesterday)
+                ->select('label_details.berat_netto')
+                ->sum('label_details.berat_netto');
+            $sumSampleYesterday = DB::table('labels')
+                ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateYesterday)
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
             $sumNettoAfterSampleYesterday = $sumNettoYesterday - $sumSampleYesterday;
+            $sumNettoTransferYesterday = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateYesterday)
+                ->select('production_details.berat_netto_tf')
+                ->sum('production_details.berat_netto_tf');
+            $nettoTransferYesterday = $sumNettoTransferYesterday;
+
+            $lastNettoRawYesterday = $sumNettoAfterSampleBefore + $sumNettoAfterSampleYesterday - $nettoTransferYesterday;
+
+
+            // Today
             $sumNettoToday = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -237,12 +291,12 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('production_details.berat_bersih')
                 ->sum('production_details.berat_bersih');
             $nettoCleanTransferToday = $sumNettoCleanTransferToday;
-            $lastNettoRawToday = $sumNettoAfterSampleYesterday + $sumNettoAfterSampleToday - $nettoTransferToday;
+            $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumNettoAfterSampleToday - $nettoTransferToday;
             $totalAllRaw += $lastNettoRawToday;
             array_push($dataArrayLabelRaw, [
                 'key' => $keys + 1,
                 'product' => $dataIncoming->nama_bahan_baku,
-                'stock_netto_incoming_before' => doubleval($sumNettoAfterSampleYesterday),
+                'stock_netto_incoming_before' => doubleval($lastNettoRawYesterday),
                 'stock_netto_incoming_today' => doubleval($sumNettoAfterSampleToday),
                 'netto_transfer_today' => doubleval($nettoTransferToday),
                 'shrink_transfer_today' => doubleval($shrinkTransferToday),
