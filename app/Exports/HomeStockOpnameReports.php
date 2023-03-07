@@ -230,7 +230,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleBefore = $sumNettoBefore - $sumSampleBefore;
+            $sumNettoAfterSampleBefore = $sumNettoBefore;
             
 
             // Yesterday
@@ -245,7 +245,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateYesterday)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleYesterday = $sumNettoYesterday - $sumSampleYesterday;
+            $sumNettoAfterSampleYesterday = $sumNettoYesterday;
             $sumNettoTransferYesterday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -254,7 +254,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->sum('production_details.berat_netto_tf');
             $nettoTransferYesterday = $sumNettoTransferYesterday;
 
-            $lastNettoRawYesterday = $sumNettoAfterSampleBefore + $sumNettoAfterSampleYesterday - $nettoTransferYesterday;
+            $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
 
 
             // Today
@@ -269,7 +269,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleToday = $sumNettoToday - $sumSampleToday;
+            $sumNettoAfterSampleToday = $sumNettoToday;
             $sumNettoTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
