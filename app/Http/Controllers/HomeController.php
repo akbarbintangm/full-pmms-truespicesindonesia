@@ -24,7 +24,7 @@ class HomeController extends Controller
             return 'grant';
         } elseif (Auth::user()->role == 'AP') {
             return 'redirect';
-        } elseif (Auth::user()->role == 'KB') {
+        } elseif (Auth::user()->role == 'KB' || Auth::user()->role == '' || Auth::user()->role == ' ' || Auth::user()->role == null) {
             return 'logout';
         }
     }
@@ -62,7 +62,7 @@ class HomeController extends Controller
             return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel'));
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -146,10 +146,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -248,10 +248,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -324,10 +324,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -431,10 +431,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -518,10 +518,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -580,10 +580,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -643,10 +643,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
@@ -1064,10 +1064,10 @@ class HomeController extends Controller
                 return redirect()
                     ->back()
                     ->with('danger', 'Akses tidak diijinkan!');
-            } 
+            }
         } elseif($this->role() == 'redirect') {
             return redirect()
-                ->back()
+                ->route('transfer-produksi')
                 ->with('warning', 'Anda tidak diperbolehkan masuk ke Dashboard!');
         } else {
             Auth::Logout();
