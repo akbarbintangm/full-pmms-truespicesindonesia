@@ -5,8 +5,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AuthorityProductController;
 use App\Http\Controllers\AuthorityProductDetailController;
 use App\Http\Controllers\CrackingController;
-use App\Http\Controllers\CuttingController; /* Unused */
-use App\Http\Controllers\HistoryController; /* Unused */
+use App\Http\Controllers\CuttingController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\LabelDetailController;
@@ -20,14 +20,14 @@ use App\Http\Controllers\PlugSampleController;
 use App\Http\Controllers\PlugSampleDetailController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProductionDetailController;
-use App\Http\Controllers\RackingController; /* Unused, Backlog */
+use App\Http\Controllers\RackingController;
 use App\Http\Controllers\RackingDetailController;
 use App\Http\Controllers\RapidTestController;
 use App\Http\Controllers\RapidTestDetailController;
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReprocessController;
-use App\Http\Controllers\SackWeightController; /* Unused, Backlog */
+use App\Http\Controllers\SackWeightController;
 use App\Http\Controllers\ShareLineController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\ShipmentController;
