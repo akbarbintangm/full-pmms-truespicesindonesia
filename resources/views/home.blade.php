@@ -937,6 +937,21 @@
                     $("#owl-shrink").owlCarousel({
                         rtl: false,
                         items: 1, //10 items above 1000px browser width
+                        responsive: {
+                            0: {
+                                items: 1,
+                                nav: true
+                            },
+                            600: {
+                                items: 1,
+                                nav: true
+                            },
+                            1000: {
+                                items: 1,
+                                nav: true,
+                                loop: false
+                            }
+                        },
                         itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                         itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                         itemsTablet: [600, 2], //2 items between 600 and 0;
