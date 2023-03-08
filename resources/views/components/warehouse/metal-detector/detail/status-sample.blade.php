@@ -13,8 +13,8 @@
             <div class="form-control-wrap">
                 @if ($status_sample == '')
                     <select class="select-status select-status-sample form-control form-control-lg" data-search="on" data-ui="xl">
-                        <option disabled selected>- Pilih Status -</option>
-                        <option value="1">Lolos</option>
+                        <option disabled>- Pilih Status -</option>
+                        <option value="1" selected>Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>
                 @else
