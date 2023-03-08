@@ -340,12 +340,12 @@
                                                         <div class="card card-preview">
                                                             <div class="card-inner">
                                                                 <div class="row my-2">
-                                                                    <div class="col-lg-5">
+                                                                    <div class="col-lg-5 my-1">
                                                                         <div class="form-group">
                                                                             <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-lg-5">
+                                                                    <div class="col-lg-5 my-1">
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
                                                                                 <div class="input-daterange date-picker-range input-group">
@@ -356,7 +356,7 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-lg-2 text-right">
+                                                                    <div class="col-lg-2 my-1 text-right">
                                                                         <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
                                                                     </div>
                                                                 </div>
@@ -475,12 +475,12 @@
                                                             <div class="card card-preview">
                                                                 <div class="card-inner table-responsive-xl">
                                                                     <div class="row my-2">
-                                                                        <div class="col-lg-5">
+                                                                        <div class="col-lg-5 my-1">
                                                                             <div class="form-group">
                                                                                 <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-lg-5">
+                                                                        <div class="col-lg-5 my-1">
                                                                             <div class="form-group">
                                                                                 <div class="form-control-wrap">
                                                                                     <div class="input-daterange date-picker-range input-group">
@@ -491,7 +491,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-lg-2 text-right">
+                                                                        <div class="col-lg-2 my-1 text-right">
                                                                             <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
                                                                         </div>
                                                                     </div>
@@ -651,6 +651,22 @@
                     $('#owl-raw').html(html);
                     $("#owl-raw").owlCarousel({
                         rtl: false,
+                        responsiveClass: true,
+                        responsive: {
+                            0: {
+                                items: 1,
+                                nav: true
+                            },
+                            600: {
+                                items: 2,
+                                nav: true
+                            },
+                            1000: {
+                                items: 3,
+                                nav: true,
+                                loop: false
+                            }
+                        },
                         items: 2, //10 items above 1000px browser width
                         itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                         itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
@@ -781,6 +797,21 @@
                     $("#owl-finish").owlCarousel({
                         rtl: false,
                         items: 2, //10 items above 1000px browser width
+                        responsive: {
+                            0: {
+                                items: 1,
+                                nav: true
+                            },
+                            600: {
+                                items: 2,
+                                nav: true
+                            },
+                            1000: {
+                                items: 3,
+                                nav: true,
+                                loop: false
+                            }
+                        },
                         itemsDesktop: [1000, 2], //5 items between 1000px and 901px
                         itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
                         itemsTablet: [600, 2], //2 items between 600 and 0;
