@@ -530,7 +530,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            @if (empty($checkShrinkCarousel))
+                                                            @if (!empty($checkShrinkCarousel))
                                                                 <div class="item">
                                                                     <div class="img-box">
                                                                         <div class="card card-bordered h-100">
