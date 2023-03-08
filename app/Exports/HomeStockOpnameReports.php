@@ -237,7 +237,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateYesterday)
                 ->select('berat_sampel')
                 ->sum('berat_sampel');
-            $sumNettoAfterSampleYesterday = $sumNettoYesterday;
+        $sumNettoAfterSampleYesterday = $sumNettoYesterday;
             $sumNettoTransferYesterday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -308,7 +308,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         foreach ($dataUltraviolet as $keys => $dataUltraviolet) {
             $sumNettoUltravioletYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<=', $dateNow)
+                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
             $sumFinishGoodsToday = DB::table('ultraviolets')

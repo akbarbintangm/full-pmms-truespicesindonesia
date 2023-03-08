@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Mar 07, 2023 at 05:23 AM
+-- Generation Time: Mar 08, 2023 at 06:08 AM
 -- Server version: 10.5.12-MariaDB-cll-lve
 -- PHP Version: 7.2.34
 
@@ -2097,7 +2097,10 @@ INSERT INTO `crackings` (`id`, `id_production`, `id_label`, `no_bagian`, `berat_
 (2245, 316, 113, 95, 0.00, 0.00, 77.02, 0.10, 76.41, 76.31, 0.00, 0.71, '0', '0', 0, 6, 7, '2023-03-03 08:04:37', '2023-03-03 09:26:07'),
 (2246, 316, 113, 91, 0.00, 0.00, 75.30, 0.10, 75.43, 75.33, 0.00, -0.03, '0', '0', 0, 6, 7, '2023-03-03 08:05:18', '2023-03-03 09:25:14'),
 (2247, 317, 118, 21, 0.00, 0.00, 180.00, 0.10, 180.00, 179.90, 0.00, 0.00, '0', '0', 1, 1, 1, '2023-03-03 10:09:37', '2023-03-03 10:09:49'),
-(2248, 319, 124, 1, 0.00, 0.00, 148.00, 1.00, 147.00, 146.00, 0.00, 2.00, '0', '0', 1, 1, 1, '2023-03-05 13:17:56', '2023-03-05 13:22:16');
+(2248, 319, 124, 1, 0.00, 0.00, 148.00, 1.00, 147.00, 146.00, 0.00, 2.00, '0', '0', 1, 1, 1, '2023-03-05 13:17:56', '2023-03-05 13:22:16'),
+(2250, 320, 122, 1, 0.00, 0.00, 97.50, 1.00, 94.00, 93.00, 0.00, 4.50, '0', '0', 1, 1, 1, '2023-03-08 10:27:52', '2023-03-08 10:29:43'),
+(2251, 320, 122, 2, 0.00, 0.00, 95.50, 1.00, 91.00, 90.00, 0.00, 5.50, '0', '0', 1, 1, 1, '2023-03-08 10:28:00', '2023-03-08 10:30:19'),
+(2252, 321, 125, 1, 0.00, 0.00, 97.00, 1.00, 96.00, 95.00, 0.00, 2.00, '0', '0', 1, 1, 1, '2023-03-08 12:15:12', '2023-03-08 12:16:39');
 
 -- --------------------------------------------------------
 
@@ -4335,7 +4338,11 @@ INSERT INTO `cuttings` (`id`, `id_production`, `id_label`, `id_share_line`, `no_
 (2456, 319, 124, 748, 1, 3, 'Nutmeg Bwp', 14.00, 1.00, 13.00, 3.00, 0, 1, NULL, NULL, 99, 1, 1, '2023-03-05 13:23:28', '2023-03-05 13:23:48'),
 (2457, 319, 124, 748, 1, 3, 'Debu Ayakan Nutmeg Bwp', 0.50, 0.00, 0.50, 0.50, 0, 0, NULL, NULL, 5, 1, 1, '2023-03-05 13:23:34', '2023-03-05 13:23:42'),
 (2458, 319, 124, 748, 1, 3, 'Jamur Nutmeg Bwp', 3.00, 1.00, 2.00, 1.00, 0, 0, NULL, NULL, 9, 1, 1, '2023-03-05 13:23:34', '2023-03-05 13:23:57'),
-(2459, 319, 124, 748, 1, 3, 'Nutmeg Broken', 14.00, 1.00, 13.00, 3.00, 0, 1, 'Nutmeg Bwp', '0', 3, 1, 1, '2023-03-05 13:23:48', '2023-03-05 13:24:15');
+(2459, 319, 124, 748, 1, 3, 'Nutmeg Broken', 14.00, 1.00, 13.00, 3.00, 0, 1, 'Nutmeg Bwp', '0', 3, 1, 1, '2023-03-05 13:23:48', '2023-03-05 13:24:15'),
+(2460, 320, 122, 750, 1, 3, 'Nutmeg Bwp', 16.00, 1.00, 15.00, 3.00, 0, 1, NULL, NULL, 99, 1, 1, '2023-03-08 10:32:05', '2023-03-08 10:32:30'),
+(2461, 320, 122, 750, 1, 3, 'Debu Ayakan Nutmeg Bwp', 0.50, 0.00, 0.50, 0.50, 0, 0, NULL, NULL, 5, 1, 1, '2023-03-08 10:32:14', '2023-03-08 10:32:22'),
+(2462, 320, 122, 750, 1, 3, 'Jamur Nutmeg Bwp', 3.00, 1.00, 2.00, 1.00, 0, 0, NULL, NULL, 9, 1, 1, '2023-03-08 10:32:14', '2023-03-08 10:33:00'),
+(2463, 320, 122, 750, 1, 3, 'Nutmeg Broken', 16.00, 1.00, 15.00, 3.00, 0, 1, 'Nutmeg Bwp', '0', 3, 1, 1, '2023-03-08 10:32:29', '2023-03-08 10:33:32');
 
 -- --------------------------------------------------------
 
@@ -73445,7 +73452,161 @@ INSERT INTO `histories` (`id`, `name_history`, `content_history`, `alert_history
 (68853, 'Add Detail Shipment from Racking', 'Tambah Detail Shipment dari Racking Berhasil - P/156 - Y.NMBR.MIX.000/100223/GB/1', 'success', 'plus', 1, 1, 1, '2023-03-07 10:55:53', '2023-03-07 10:55:53'),
 (68854, 'Add Detail Shipment from Racking', 'Tambah Detail Shipment dari Racking Berhasil - P/156 - Y.NMBR.MIX.000/100223/GB/2', 'success', 'plus', 1, 1, 1, '2023-03-07 10:56:05', '2023-03-07 10:56:05'),
 (68855, 'Add Detail Shipment from Racking', 'Tambah Detail Shipment dari Racking Berhasil - P/156 - Y.NMBR.MIX.000/100223/GB/6', 'success', 'plus', 1, 1, 1, '2023-03-07 10:56:17', '2023-03-07 10:56:17'),
-(68856, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-07 11:20:02', '2023-03-07 11:20:02');
+(68856, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-07 11:20:02', '2023-03-07 11:20:02'),
+(68857, 'Update Sorting', 'Update Sortir - X.NMSSA.ELF.2222 - Nutmeg Ss', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:56:59', '2023-03-07 13:56:59'),
+(68858, 'Delete Ultraviolet', 'Delete Ultraviolet - X.NMSSA.ELF.2222 - Nutmeg Ss', 'danger', 'trash', 1, 1, 1, '2023-03-07 13:56:59', '2023-03-07 13:56:59'),
+(68859, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Nutmeg Ss - X.NMSSA.ELF.2222 - 8', 'success', 'plus', 1, 1, 1, '2023-03-07 13:57:14', '2023-03-07 13:57:14'),
+(68860, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Nutmeg Ss - X.NMSSA.ELF.2222 - 8', 'success', 'plus', 1, 1, 1, '2023-03-07 13:57:14', '2023-03-07 13:57:14'),
+(68861, 'Update UV Finish', 'Update UV Finish By Product, Product: Nutmeg Ss - Label: Y.NMSS-A.ELF.2222/050323/Ai.1', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:57:40', '2023-03-07 13:57:40'),
+(68862, 'Save Sample', 'Simpan Sample Berhasil - 1 - 1970-01-01', 'success', 'plus', 1, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(68863, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 11', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:58:22', '2023-03-07 13:58:22'),
+(68864, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 12', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:58:55', '2023-03-07 13:58:55'),
+(68865, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 13', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:59:12', '2023-03-07 13:59:12'),
+(68866, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 14', 'warning', 'edit', 1, 1, 1, '2023-03-07 13:59:18', '2023-03-07 13:59:18'),
+(68867, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 1', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:01:00', '2023-03-07 14:01:00'),
+(68868, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 2', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:01:09', '2023-03-07 14:01:09'),
+(68869, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 3', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:01:24', '2023-03-07 14:01:24'),
+(68870, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 4', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:01:37', '2023-03-07 14:01:37'),
+(68871, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 5', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:02:17', '2023-03-07 14:02:17'),
+(68872, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 6', 'warning', 'edit', 1, 1, 1, '2023-03-07 14:02:27', '2023-03-07 14:02:27'),
+(68873, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-08 10:12:14', '2023-03-08 10:12:14'),
+(68874, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 15', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:15:42', '2023-03-08 10:15:42'),
+(68875, 'Reset Detail Sample', 'Reset Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 15', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:15:48', '2023-03-08 10:15:48'),
+(68876, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 15', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:16:02', '2023-03-08 10:16:02'),
+(68877, 'Update Detail Sample', 'Update Detail Sample Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 16', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:16:09', '2023-03-08 10:16:09'),
+(68878, 'Save Metal Detector', 'Simpan Metal Detector Berhasil - 2023-03-08 - Shift 2 - P/2 - Administrator', 'success', 'plus', 1, 1, 1, '2023-03-08 10:17:41', '2023-03-08 10:17:41'),
+(68879, 'Add Detail Metal Detector', 'Tambah Detail Metal Detector Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/6', 'success', 'plus', 1, 1, 1, '2023-03-08 10:18:01', '2023-03-08 10:18:01'),
+(68880, 'Add Transfer Production', 'Tambah Transfer Produksi. X.NMSSA.RDY.345 - 2023-03-08', 'success', 'plus', 1, 1, 1, '2023-03-08 10:27:09', '2023-03-08 10:27:09'),
+(68881, 'Add Transfer Production', 'Tambah Transfer Produksi - X.NMSSA.RDY.345 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 10:27:25', '2023-03-08 10:27:25'),
+(68882, 'Update Label Detail', 'Update Label Detail - X.NMSSA.RDY.345 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:27:25', '2023-03-08 10:27:25'),
+(68883, 'Add Transfer Production', 'Tambah Transfer Produksi - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:27:30', '2023-03-08 10:27:30'),
+(68884, 'Update Label Detail', 'Update Label Detail - X.NMSSA.RDY.345 - 2', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:27:30', '2023-03-08 10:27:30'),
+(68885, 'Update Transfer Production', 'Update Transfer Produksi - X.NMSSA.RDY.345 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:27:52', '2023-03-08 10:27:52'),
+(68886, 'Save Cracking', 'Simpan Cracking - X.NMSSA.RDY.345 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 10:27:52', '2023-03-08 10:27:52'),
+(68887, 'Update Transfer Production', 'Update Transfer Produksi - X.NMSSA.RDY.345 - 2', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:28:00', '2023-03-08 10:28:00'),
+(68888, 'Save Cracking', 'Simpan Cracking - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:28:00', '2023-03-08 10:28:00'),
+(68889, 'Save Cracking', 'Simpan Cracking Berhasil - X.NMSSA.RDY.345 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:28:12', '2023-03-08 10:28:12'),
+(68890, 'Save Cracking', 'Simpan Cracking Berhasil - X.NMSSA.RDY.345 - 2', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:28:22', '2023-03-08 10:28:22'),
+(68891, 'Add Share Line', 'Tambah Share Line - X.NMSSA.RDY.345', 'success', 'plus', 1, 1, 1, '2023-03-08 10:28:50', '2023-03-08 10:28:50'),
+(68892, 'Add Share Line', 'Tambah Share Line - X.NMSSA.RDY.345', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:03', '2023-03-08 10:29:03'),
+(68893, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 1 - Nutmeg Abcd', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68894, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 1 - Nutmeg Ss', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68895, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68896, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 1 - Nutmeg 80 - 85', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68897, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 1 - Shell Of Nutmeg', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68898, 'Update Cracking', 'Update Cracking - X.NMSSA.RDY.345 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:29:33'),
+(68899, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 1 - Jamur Abcd Visual', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:29:43'),
+(68900, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 1 - Jamur Ss Visual', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:29:43'),
+(68901, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 1 - Debu Shell', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:29:43'),
+(68902, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 1 - Kulit Nempel', 'success', 'plus', 1, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:29:43'),
+(68903, 'Update Cracking', 'Update Cracking - X.NMSSA.RDY.345 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:29:43'),
+(68904, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 2 - Nutmeg Abcd', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68905, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 2 - Nutmeg Ss', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68906, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 2 - Nutmeg Bwp', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68907, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 2 - Nutmeg 80 - 85', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68908, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.NMSSA.RDY.345 - 2 - Shell Of Nutmeg', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68909, 'Update Cracking', 'Update Cracking - X.NMSSA.RDY.345 - 2', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:30:06'),
+(68910, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 2 - Jamur Abcd Visual', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:30:19'),
+(68911, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 2 - Jamur Ss Visual', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:30:19'),
+(68912, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 2 - Debu Shell', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:30:19'),
+(68913, 'Add Sorting Reject', 'Tambah Sortir Reject - X.NMSSA.RDY.345 - 2 - Kulit Nempel', 'success', 'plus', 1, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:30:19'),
+(68914, 'Update Cracking', 'Update Cracking - X.NMSSA.RDY.345 - 2', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:30:19'),
+(68915, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Abcd', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:30:42', '2023-03-08 10:30:42'),
+(68916, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg 80 - 85', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:30:45', '2023-03-08 10:30:45'),
+(68917, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Ss', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:30:58', '2023-03-08 10:30:58'),
+(68918, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.NMSSA.RDY.345 - 1 - Shell Of Nutmeg', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:16', '2023-03-08 10:31:16'),
+(68919, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:26', '2023-03-08 10:31:26'),
+(68920, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.NMSSA.RDY.345 - 1 - Jamur Abcd Visual', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:42', '2023-03-08 10:31:42'),
+(68921, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.NMSSA.RDY.345 - 1 - Kulit Nempel', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:46', '2023-03-08 10:31:46'),
+(68922, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.NMSSA.RDY.345 - 1 - Debu Shell', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:49', '2023-03-08 10:31:49'),
+(68923, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.NMSSA.RDY.345 - 1 - Jamur Ss Visual', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:31:55', '2023-03-08 10:31:55'),
+(68924, 'Add Cutting Finish', 'Tambah Cutting Finish - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'success', 'plus', 1, 1, 1, '2023-03-08 10:32:05', '2023-03-08 10:32:05'),
+(68925, 'Update Sorting Finish', 'Update Sortir Finish - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:05', '2023-03-08 10:32:05'),
+(68926, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:14', '2023-03-08 10:32:14'),
+(68927, 'Save Cutting Reject', 'Simpan Cutting Reject Berhasil - X.NMSSA.RDY.345 - 1 - Jamur Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:18', '2023-03-08 10:32:18'),
+(68928, 'Save Cutting Jamur', 'Simpan Cutting Jamur Berhasil - X.NMSSA.RDY.345 - 1 - Debu Ayakan Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:22', '2023-03-08 10:32:22'),
+(68929, 'Save Cutting Tracing', 'Simpan Cutting Produk Baru Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Broken', 'success', 'plus', 1, 1, 1, '2023-03-08 10:32:30', '2023-03-08 10:32:30'),
+(68930, 'Update Cutting Old Finish Product', 'Update Cutting Produk Finish Lama Berhasil - X.NMSSA.RDY.345 - 1 - Nutmeg Bwp', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:30', '2023-03-08 10:32:30'),
+(68931, 'Update Cutting Old Reject Product', 'Update Cutting Produk Reject Lama Berhasil - X.NMSSA.RDY.345 - 1 - 0', 'warning', 'edit', 1, 1, 1, '2023-03-08 10:32:30', '2023-03-08 10:32:30'),
+(68932, 'Save Not Ultraviolet', 'Simpan Produk Bukan UV - Jamur Nutmeg Bwp - X.NMSSA.RDY.345 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:00', '2023-03-08 10:33:00'),
+(68933, 'Print UV Not Ultraviolet', 'Print UV Bukan Ultraviolet, Product: Jamur Nutmeg Bwp - Label: Z.JNB.RDY.345/080323/Ii.2', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:33:00', '2023-03-08 10:33:00'),
+(68934, 'Save Not Ultraviolet', 'Simpan Produk Bukan UV - Shell Of Nutmeg - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:16', '2023-03-08 10:33:16'),
+(68935, 'Print UV Not Ultraviolet', 'Print UV Bukan Ultraviolet, Product: Shell Of Nutmeg - Label: Y.SON.RDY.345/080323/Ii.2', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:33:16', '2023-03-08 10:33:16'),
+(68936, 'Save Not Ultraviolet', 'Simpan Produk Bukan UV - Kulit Nempel - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:19', '2023-03-08 10:33:19'),
+(68937, 'Print UV Not Ultraviolet', 'Print UV Bukan Ultraviolet, Product: Kulit Nempel - Label: Z.KN.RDY.345/080323/Ii.2', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:33:19', '2023-03-08 10:33:19'),
+(68938, 'Save Not Ultraviolet', 'Simpan Produk Bukan UV - Debu Shell - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:22', '2023-03-08 10:33:22'),
+(68939, 'Print UV Not Ultraviolet', 'Print UV Bukan Ultraviolet, Product: Debu Shell - Label: Z.DS.RDY.345/080323/Ii.2', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:33:22', '2023-03-08 10:33:22'),
+(68940, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Nutmeg Broken - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:32', '2023-03-08 10:33:32'),
+(68941, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Nutmeg Broken - X.NMSSA.RDY.345 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:32', '2023-03-08 10:33:32'),
+(68942, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Nutmeg 80 - 85 - X.NMSSA.RDY.345 - 3', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:44', '2023-03-08 10:33:44'),
+(68943, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Nutmeg 80 - 85 - X.NMSSA.RDY.345 - 3', 'success', 'plus', 1, 1, 1, '2023-03-08 10:33:44', '2023-03-08 10:33:44'),
+(68944, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Nutmeg Abcd - X.NMSSA.RDY.345 - 4', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:04', '2023-03-08 10:34:04'),
+(68945, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Nutmeg Abcd - X.NMSSA.RDY.345 - 4', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:04', '2023-03-08 10:34:04'),
+(68946, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Nutmeg Ss - X.NMSSA.RDY.345 - 5', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:13', '2023-03-08 10:34:13'),
+(68947, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Nutmeg Ss - X.NMSSA.RDY.345 - 5', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:13', '2023-03-08 10:34:13'),
+(68948, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur Abcd Visual - X.NMSSA.RDY.345 - 6', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:49', '2023-03-08 10:34:49'),
+(68949, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Jamur Abcd Visual - X.NMSSA.RDY.345 - 6', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:49', '2023-03-08 10:34:49'),
+(68950, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur Ss Visual - X.NMSSA.RDY.345 - 7', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:53', '2023-03-08 10:34:53'),
+(68951, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Jamur Ss Visual - X.NMSSA.RDY.345 - 7', 'success', 'plus', 1, 1, 1, '2023-03-08 10:34:53', '2023-03-08 10:34:53'),
+(68952, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Nutmeg Broken - X.NMSSA.RDY.345 - 9129', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:03', '2023-03-08 10:35:03'),
+(68953, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9129', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:04', '2023-03-08 10:35:04'),
+(68954, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Nutmeg 80 - 85 - X.NMSSA.RDY.345 - 9131', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:09', '2023-03-08 10:35:09'),
+(68955, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9131', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:09', '2023-03-08 10:35:09'),
+(68956, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Nutmeg Abcd - X.NMSSA.RDY.345 - 9133', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:16', '2023-03-08 10:35:16'),
+(68957, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9133', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:16', '2023-03-08 10:35:16'),
+(68958, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Nutmeg Ss - X.NMSSA.RDY.345 - 9135', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:22', '2023-03-08 10:35:22'),
+(68959, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9135', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:22', '2023-03-08 10:35:22'),
+(68960, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Jamur Abcd Visual - X.NMSSA.RDY.345 - 9137', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:29', '2023-03-08 10:35:29'),
+(68961, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9137', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:29', '2023-03-08 10:35:29'),
+(68962, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Jamur UV Jamur Ss Visual - X.NMSSA.RDY.345 - 9139', 'success', 'plus', 1, 1, 1, '2023-03-08 10:35:39', '2023-03-08 10:35:39'),
+(68963, 'Print Reject Ultraviolet', 'Print Reject Ultraviolet - Label X.NMSSA.RDY.345, No Karung 9139', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 10:35:39', '2023-03-08 10:35:39'),
+(68964, 'Delete Share Line', 'Hapus Share Line Berhasil - Line J, Label X.NMSSA.RDY.345', 'danger', 'trash', 1, 1, 1, '2023-03-08 10:36:17', '2023-03-08 10:36:17'),
+(68965, 'Delete Share Line', 'Hapus Share Line Berhasil - Line B, Label X.NMSSA.ELF.2222', 'danger', 'trash', 1, 1, 1, '2023-03-08 10:36:31', '2023-03-08 10:36:31'),
+(68966, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2023-03-08 10:58:12', '2023-03-08 10:58:12'),
+(68967, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-08 11:23:48', '2023-03-08 11:23:48'),
+(68968, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2023-03-08 11:48:30', '2023-03-08 11:48:30'),
+(68969, 'Update Detail Metal Detector', 'Update Detail Metal Detector Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 6', 'warning', 'edit', 1, 1, 1, '2023-03-08 11:49:38', '2023-03-08 11:49:38'),
+(68970, 'Add Detail Metal Detector', 'Tambah Detail Metal Detector Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/5', 'success', 'plus', 1, 1, 1, '2023-03-08 11:50:03', '2023-03-08 11:50:03'),
+(68971, 'Update Detail Metal Detector', 'Update Detail Metal Detector Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/ 5', 'warning', 'edit', 1, 1, 1, '2023-03-08 11:50:06', '2023-03-08 11:50:06'),
+(68972, 'Save Rapid Test', 'Simpan Rapid Test Berhasil - 2023-03-08 - P/27', 'success', 'plus', 1, 1, 1, '2023-03-08 11:50:20', '2023-03-08 11:50:20'),
+(68973, 'Add Detail Rapid Test', 'Tambah Detail Rapid Test Berhasil - Y.NMSS-A.ELF.2222/050323/Ai.1/5', 'success', 'plus', 1, 1, 1, '2023-03-08 11:50:34', '2023-03-08 11:50:34'),
+(68974, 'Add Label', 'Tambah Label Berhasil - X.MCF.ELF.1234', 'success', 'plus', 1, 1, 1, '2023-03-08 12:13:39', '2023-03-08 12:13:39'),
+(68975, 'Add Detail Label', 'Tambah Detail Label - X.MCF.ELF.1234/1', 'success', 'plus', 1, 1, 1, '2023-03-08 12:13:47', '2023-03-08 12:13:47'),
+(68976, 'Update Detail Label', 'Update Detail Label - X.MCF.ELF.1234/1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:13:52', '2023-03-08 12:13:52'),
+(68977, 'Print Detail Label', 'Print Detail Label - X.MCF.ELF.1234/1', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 12:13:53', '2023-03-08 12:13:53'),
+(68978, 'Add Transfer Production', 'Tambah Transfer Produksi. X.MCF.ELF.1234 - 2023-03-08', 'success', 'plus', 1, 1, 1, '2023-03-08 12:14:08', '2023-03-08 12:14:08'),
+(68979, 'Add Transfer Production', 'Tambah Transfer Produksi - X.MCF.ELF.1234 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 12:15:04', '2023-03-08 12:15:04'),
+(68980, 'Update Label Detail', 'Update Label Detail - X.MCF.ELF.1234 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:15:04', '2023-03-08 12:15:04'),
+(68981, 'Update Transfer Production', 'Update Transfer Produksi - X.MCF.ELF.1234 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:15:12', '2023-03-08 12:15:12'),
+(68982, 'Save Cracking', 'Simpan Cracking - X.MCF.ELF.1234 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 12:15:12', '2023-03-08 12:15:12'),
+(68983, 'Save Cracking', 'Simpan Cracking Berhasil - X.MCF.ELF.1234 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:15:24', '2023-03-08 12:15:24'),
+(68984, 'Add Share Line', 'Tambah Share Line - X.MCF.ELF.1234', 'success', 'plus', 1, 1, 1, '2023-03-08 12:15:55', '2023-03-08 12:15:55'),
+(68985, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.MCF.ELF.1234 - 1 - Mace Whole', 'success', 'plus', 1, 1, 1, '2023-03-08 12:16:25', '2023-03-08 12:16:25'),
+(68986, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.MCF.ELF.1234 - 1 - Mace Broken', 'success', 'plus', 1, 1, 1, '2023-03-08 12:16:25', '2023-03-08 12:16:25'),
+(68987, 'Update Cracking', 'Update Cracking - X.MCF.ELF.1234 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:16:25', '2023-03-08 12:16:25'),
+(68988, 'Add Sorting Reject', 'Tambah Sortir Reject - X.MCF.ELF.1234 - 1 - Debu Mace', 'success', 'plus', 1, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:16:39'),
+(68989, 'Add Sorting Reject', 'Tambah Sortir Reject - X.MCF.ELF.1234 - 1 - Mace Hitam', 'success', 'plus', 1, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:16:39'),
+(68990, 'Add Sorting Reject', 'Tambah Sortir Reject - X.MCF.ELF.1234 - 1 - Biji Mace', 'success', 'plus', 1, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:16:39'),
+(68991, 'Update Cracking', 'Update Cracking - X.MCF.ELF.1234 - 1', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:16:39'),
+(68992, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.MCF.ELF.1234 - 1 - Mace Whole', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:16:47', '2023-03-08 12:16:47'),
+(68993, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.MCF.ELF.1234 - 1 - Mace Broken', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:16:50', '2023-03-08 12:16:50'),
+(68994, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.MCF.ELF.1234 - 1 - Debu Mace', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:16:57', '2023-03-08 12:16:57'),
+(68995, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.MCF.ELF.1234 - 1 - Mace Hitam', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:17:03', '2023-03-08 12:17:03'),
+(68996, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.MCF.ELF.1234 - 1 - Biji Mace', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:17:07', '2023-03-08 12:17:07'),
+(68997, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Mace Broken - X.MCF.ELF.1234 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 12:17:20', '2023-03-08 12:17:20'),
+(68998, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Mace Broken - X.MCF.ELF.1234 - 1', 'success', 'plus', 1, 1, 1, '2023-03-08 12:17:20', '2023-03-08 12:17:20'),
+(68999, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Mace Whole - X.MCF.ELF.1234 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 12:17:25', '2023-03-08 12:17:25'),
+(69000, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Mace Whole - X.MCF.ELF.1234 - 2', 'success', 'plus', 1, 1, 1, '2023-03-08 12:17:25', '2023-03-08 12:17:25'),
+(69001, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Biji Mace - X.MCF.ELF.1234 - 3', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:06', '2023-03-08 12:18:06'),
+(69002, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Biji Mace - X.MCF.ELF.1234 - 3', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:06', '2023-03-08 12:18:06'),
+(69003, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Debu Mace - X.MCF.ELF.1234 - 4', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:11', '2023-03-08 12:18:11'),
+(69004, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Debu Mace - X.MCF.ELF.1234 - 4', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:11', '2023-03-08 12:18:11'),
+(69005, 'Save Finish Ultraviolet', 'Simpan Finish Ultraviolet - Mace Hitam - X.MCF.ELF.1234 - 5', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:25', '2023-03-08 12:18:25'),
+(69006, 'Save Reject Ultraviolet', 'Simpan Reject Ultraviolet - Mace Hitam - X.MCF.ELF.1234 - 5', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:25', '2023-03-08 12:18:25'),
+(69007, 'Update Sorting', 'Update Sortir - X.MCF.ELF.1234 - Biji Mace', 'warning', 'edit', 1, 1, 1, '2023-03-08 12:18:38', '2023-03-08 12:18:38'),
+(69008, 'Delete Ultraviolet', 'Delete Ultraviolet - X.MCF.ELF.1234 - Biji Mace', 'danger', 'trash', 1, 1, 1, '2023-03-08 12:18:38', '2023-03-08 12:18:38'),
+(69009, 'Save Not Ultraviolet', 'Simpan Produk Bukan UV - Biji Mace - X.MCF.ELF.1234 - 6', 'success', 'plus', 1, 1, 1, '2023-03-08 12:18:46', '2023-03-08 12:18:46'),
+(69010, 'Print UV Not Ultraviolet', 'Print UV Bukan Ultraviolet, Product: Biji Mace - Label: Z.BM.ELF.1234/080323/Ji.1', 'info', 'printer-fill', 1, 1, 1, '2023-03-08 12:18:46', '2023-03-08 12:18:46');
 
 -- --------------------------------------------------------
 
@@ -73576,7 +73737,8 @@ INSERT INTO `labels` (`id`, `label`, `label_barcode`, `berat_estimasi`, `berat_s
 (121, 'X.NMSSA.WWT.234', 'XNMSSAWWT234', 2345.00, 5.00, '234', 20, 2, NULL, 1, 1, 1, '2023-03-03 10:54:57', '2023-03-04 10:41:53'),
 (122, 'X.NMSSA.RDY.345', 'XNMSSARDY345', 1000.00, 5.00, '345', 20, 3, NULL, 1, 1, 1, '2023-03-03 10:55:09', '2023-03-04 10:41:15'),
 (123, 'X.NMSSA.MRI.900', 'XNMSSAMRI900', 7899.00, 5.00, '900', 20, 4, NULL, 1, 1, 1, '2023-03-04 10:08:00', '2023-03-04 10:42:17'),
-(124, 'X.NMSSA.ELF.2222', 'XNMSSAELF2222', 1000.00, 0.50, '2222', 20, 17, NULL, 1, 1, 1, '2023-03-05 13:15:25', '2023-03-05 13:36:06');
+(124, 'X.NMSSA.ELF.2222', 'XNMSSAELF2222', 1000.00, 0.50, '2222', 20, 17, NULL, 1, 1, 1, '2023-03-05 13:15:25', '2023-03-05 13:36:06'),
+(125, 'X.MCF.ELF.1234', 'XMCFELF1234', 1000.00, 0.00, '1234', 7, 17, NULL, 1, 1, 1, '2023-03-08 12:13:39', '2023-03-08 12:13:39');
 
 -- --------------------------------------------------------
 
@@ -75850,14 +76012,15 @@ INSERT INTO `label_details` (`id`, `id_label`, `no_bagian`, `berat_bruto`, `bera
 (2587, 120, 1, 100.50, 0.50, 100.00, 'X.NMSSA.KDK.123/1', 'XNMSSAKDK1231', 0, 1, 1, '2023-03-03 10:55:37', '2023-03-03 10:55:53'),
 (2588, 120, 2, 100.50, 0.50, 100.00, 'X.NMSSA.KDK.123/2', 'XNMSSAKDK1232', 0, 1, 1, '2023-03-03 10:55:56', '2023-03-03 10:55:58'),
 (2589, 120, 3, 100.50, 0.50, 100.00, 'X.NMSSA.KDK.123/3', 'XNMSSAKDK1233', 0, 1, 1, '2023-03-03 10:56:00', '2023-03-03 10:56:03'),
-(2590, 122, 1, 100.50, 0.50, 100.00, 'X.NMSSA.RDY.345/1', 'XNMSSARDY3451', 0, 1, 1, '2023-03-03 10:56:09', '2023-03-04 10:05:00'),
-(2591, 122, 2, 100.50, 0.50, 100.00, 'X.NMSSA.RDY.345/2', 'XNMSSARDY3452', 0, 1, 1, '2023-03-03 10:56:13', '2023-03-04 10:05:02'),
+(2590, 122, 1, 100.50, 0.50, 100.00, 'X.NMSSA.RDY.345/1', 'XNMSSARDY3451', 1, 1, 1, '2023-03-03 10:56:09', '2023-03-08 10:27:25'),
+(2591, 122, 2, 100.50, 0.50, 100.00, 'X.NMSSA.RDY.345/2', 'XNMSSARDY3452', 1, 1, 1, '2023-03-03 10:56:13', '2023-03-08 10:27:30'),
 (2592, 122, 3, 100.50, 0.50, 100.00, 'X.NMSSA.RDY.345/3', 'XNMSSARDY3453', 0, 1, 1, '2023-03-03 10:56:18', '2023-03-04 10:05:18'),
 (2593, 121, 1, 100.50, 0.50, 100.00, 'X.NMSSA.WWT.234/1', 'XNMSSAWWT2341', 0, 1, 1, '2023-03-03 10:56:25', '2023-03-03 10:56:28'),
 (2594, 121, 2, 100.50, 0.50, 100.00, 'X.NMSSA.WWT.234/2', 'XNMSSAWWT2342', 0, 1, 1, '2023-03-03 10:56:30', '2023-03-03 10:56:32'),
 (2595, 121, 3, 100.50, 0.50, 100.00, 'X.NMSSA.WWT.234/3', 'XNMSSAWWT2343', 0, 1, 1, '2023-03-03 10:56:34', '2023-03-03 10:56:37'),
 (2596, 123, 1, 200.50, 0.50, 200.00, 'X.NMSSA.MRI.900/1', 'XNMSSAMRI9001', 0, 1, 1, '2023-03-04 10:08:16', '2023-03-04 10:08:26'),
-(2597, 124, 1, 150.00, 1.00, 149.00, 'X.NMSSA.ELF.2222/1', 'XNMSSAELF22221', 1, 1, 1, '2023-03-05 13:16:03', '2023-03-05 13:17:14');
+(2597, 124, 1, 150.00, 1.00, 149.00, 'X.NMSSA.ELF.2222/1', 'XNMSSAELF22221', 1, 1, 1, '2023-03-05 13:16:03', '2023-03-05 13:17:14'),
+(2603, 125, 1, 101.00, 1.00, 100.00, 'X.MCF.ELF.1234/1', 'XMCFELF12341', 1, 1, 1, '2023-03-08 12:13:47', '2023-03-08 12:15:04');
 
 -- --------------------------------------------------------
 
@@ -76010,7 +76173,8 @@ INSERT INTO `metal_detectors` (`id`, `id_pallet_production`, `shift`, `date_meta
 (67, 53, 1, '2023-03-01', 14, 1, 7, 13, '2023-03-01 13:13:12', '2023-03-01 16:19:44'),
 (68, 55, 1, '2023-03-01', 14, 1, 7, 13, '2023-03-01 15:03:38', '2023-03-01 16:22:18'),
 (69, 55, 1, '2023-03-02', 14, 1, 7, 13, '2023-03-02 11:53:51', '2023-03-02 14:41:10'),
-(70, 56, 1, '2023-03-02', 14, 1, 7, 13, '2023-03-02 14:24:50', '2023-03-02 15:47:53');
+(70, 56, 1, '2023-03-02', 14, 1, 7, 13, '2023-03-02 14:24:50', '2023-03-02 15:47:53'),
+(71, 2, 2, '2023-03-08', 1, 0, 1, 1, '2023-03-08 10:17:41', '2023-03-08 10:17:41');
 
 -- --------------------------------------------------------
 
@@ -77054,7 +77218,9 @@ INSERT INTO `metal_detector_details` (`id`, `id_pallet_production`, `id_metal_de
 (1149, 21, 14, 193, 1154, 9121, NULL, NULL, 2, 1, 1, '2023-03-07 10:52:20', '2023-03-07 10:54:20'),
 (1150, 21, 14, 193, 1152, 9121, NULL, NULL, 2, 1, 1, '2023-03-07 10:52:41', '2023-03-07 10:54:40'),
 (1151, 21, 14, 193, 1153, 9121, NULL, NULL, 2, 1, 1, '2023-03-07 10:53:00', '2023-03-07 10:54:51'),
-(1152, 21, 14, 193, 1157, 9121, NULL, NULL, 2, 1, 1, '2023-03-07 10:53:22', '2023-03-07 10:55:05');
+(1152, 21, 14, 193, 1157, 9121, NULL, NULL, 2, 1, 1, '2023-03-07 10:53:22', '2023-03-07 10:55:05'),
+(1153, 2, 71, 194, 1170, 9122, 1, 1, 0, 1, 1, '2023-03-08 10:18:01', '2023-03-08 11:49:38'),
+(1154, 2, 71, 194, 1169, 9122, 1, 1, 1, 1, 1, '2023-03-08 11:50:03', '2023-03-08 11:50:34');
 
 -- --------------------------------------------------------
 
@@ -77139,8 +77305,8 @@ CREATE TABLE `pallet_productions` (
 --
 
 INSERT INTO `pallet_productions` (`id`, `pallet_code`, `pallet_code_barcode`, `pallet_content`, `status`, `status_sample`, `status_metal_detector`, `status_rapid_test`, `status_racking`, `status_authority_product`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(2, 'P/2', 'P2', 0, 1, 1, 1, 1, 0, 1, 1, 1, '2023-01-15 11:02:22', '2023-03-05 06:12:54'),
-(3, 'P/27', 'P27', 0, 1, 1, 1, 1, 1, 1, 1, 6, '2023-01-17 15:27:38', '2023-02-09 15:06:08'),
+(2, 'P/2', 'P2', 0, 1, 1, 0, 1, 0, 1, 1, 1, '2023-01-15 11:02:22', '2023-03-08 10:17:41'),
+(3, 'P/27', 'P27', 0, 1, 1, 1, 0, 1, 1, 1, 1, '2023-01-17 15:27:38', '2023-03-08 11:50:20'),
 (4, 'P/28', 'P28', 0, 1, 1, 1, 0, 1, 1, 1, 13, '2023-01-17 15:28:16', '2023-02-10 16:51:44'),
 (5, 'P/3', 'P3', 0, 1, 1, 1, 1, 1, 1, 1, 13, '2023-01-17 15:28:22', '2023-02-10 16:07:02'),
 (6, 'P/192', 'P192', 0, 1, 1, 1, 1, 1, 1, 1, 13, '2023-02-06 14:02:51', '2023-02-13 16:45:57'),
@@ -77452,7 +77618,8 @@ INSERT INTO `plug_samples` (`id`, `shift`, `id_production`, `id_label`, `date_sa
 (189, 1, 0, 118, '2023-03-02', 0, 7, 7, '2023-03-02 14:58:17', '2023-03-02 14:58:17'),
 (190, 1, 0, 118, '2023-03-02', 0, 7, 7, '2023-03-02 15:17:48', '2023-03-02 15:17:48'),
 (191, 1, 0, 118, '2023-03-03', 0, 1, 1, '2023-03-03 10:12:47', '2023-03-03 10:12:47'),
-(193, 1, 0, 107, '2023-03-07', 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57');
+(193, 1, 0, 107, '2023-03-07', 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57'),
+(194, 1, 319, 124, '2023-03-07', 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07');
 
 -- --------------------------------------------------------
 
@@ -78556,7 +78723,36 @@ INSERT INTO `plug_sample_details` (`id`, `id_plug_sample`, `id_ultraviolet`, `la
 (1161, 193, 9121, 'Y.NMBR.MIX.000/100223/GB/10', 'YNMBRMIX000100223GB10', 'Y.NMBR.MIX.000', 'YNMBRMIX000', 'NMBR', 'NMBR', 10, 25.10, NULL, 0.00, 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57'),
 (1162, 193, 9121, 'Y.NMBR.MIX.000/100223/GB/11', 'YNMBRMIX000100223GB11', 'Y.NMBR.MIX.000', 'YNMBRMIX000', 'NMBR', 'NMBR', 11, 25.10, NULL, 0.00, 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57'),
 (1163, 193, 9121, 'Y.NMBR.MIX.000/100223/GB/12', 'YNMBRMIX000100223GB12', 'Y.NMBR.MIX.000', 'YNMBRMIX000', 'NMBR', 'NMBR', 12, 25.10, NULL, 0.00, 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57'),
-(1164, 193, 9121, 'Y.NMBR.MIX.000/100223/GB/13', 'YNMBRMIX000100223GB13', 'Y.NMBR.MIX.000', 'YNMBRMIX000', 'NMBR', 'NMBR', 13, 25.10, NULL, 0.00, 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57');
+(1164, 193, 9121, 'Y.NMBR.MIX.000/100223/GB/13', 'YNMBRMIX000100223GB13', 'Y.NMBR.MIX.000', 'YNMBRMIX000', 'NMBR', 'NMBR', 13, 25.10, NULL, 0.00, 0, 1, 1, '2023-03-07 10:47:57', '2023-03-07 10:47:57'),
+(1165, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/1', 'YNMSS-AELF2222050323Ai11', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 1, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 14:01:00'),
+(1166, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/2', 'YNMSS-AELF2222050323Ai12', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 2, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 14:01:09'),
+(1167, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/3', 'YNMSS-AELF2222050323Ai13', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 3, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 14:01:24'),
+(1168, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/4', 'YNMSS-AELF2222050323Ai14', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 4, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 14:01:37'),
+(1169, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/5', 'YNMSS-AELF2222050323Ai15', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 5, 50.20, 0.20, 50.00, 1, 1, 1, '2023-03-07 13:58:07', '2023-03-08 11:50:03'),
+(1170, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/6', 'YNMSS-AELF2222050323Ai16', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 6, 50.20, 0.20, 50.00, 1, 1, 1, '2023-03-07 13:58:07', '2023-03-08 10:18:01'),
+(1171, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/7', 'YNMSS-AELF2222050323Ai17', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 7, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1172, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/8', 'YNMSS-AELF2222050323Ai18', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 8, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1173, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/9', 'YNMSS-AELF2222050323Ai19', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 9, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1174, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/10', 'YNMSS-AELF2222050323Ai110', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 10, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1175, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/11', 'YNMSS-AELF2222050323Ai111', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 11, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:22'),
+(1176, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/12', 'YNMSS-AELF2222050323Ai112', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 12, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:55'),
+(1177, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/13', 'YNMSS-AELF2222050323Ai113', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 13, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:59:12'),
+(1178, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/14', 'YNMSS-AELF2222050323Ai114', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 14, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:59:18'),
+(1179, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/15', 'YNMSS-AELF2222050323Ai115', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 15, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-08 10:16:02'),
+(1180, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/16', 'YNMSS-AELF2222050323Ai116', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 16, 50.20, 0.20, 50.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-08 10:16:09'),
+(1181, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/17', 'YNMSS-AELF2222050323Ai117', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 17, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1182, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/18', 'YNMSS-AELF2222050323Ai118', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 18, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1183, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/19', 'YNMSS-AELF2222050323Ai119', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 19, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1184, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/20', 'YNMSS-AELF2222050323Ai120', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 20, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1185, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/21', 'YNMSS-AELF2222050323Ai121', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 21, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1186, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/22', 'YNMSS-AELF2222050323Ai122', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 22, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1187, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/23', 'YNMSS-AELF2222050323Ai123', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 23, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1188, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/24', 'YNMSS-AELF2222050323Ai124', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 24, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1189, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/25', 'YNMSS-AELF2222050323Ai125', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 25, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1190, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/26', 'YNMSS-AELF2222050323Ai126', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 26, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1191, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/27', 'YNMSS-AELF2222050323Ai127', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 27, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1192, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/28', 'YNMSS-AELF2222050323Ai128', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 28, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07'),
+(1193, 194, 9122, 'Y.NMSS-A.ELF.2222/050323/Ai.1/29', 'YNMSS-AELF2222050323Ai129', 'Y.NMSS-A.ELF.2222', 'YNMSS-AELF2222', 'NMSS-A', 'NMSS-A', 29, 50.20, NULL, 0.00, 0, 1, 1, '2023-03-07 13:58:07', '2023-03-07 13:58:07');
 
 -- --------------------------------------------------------
 
@@ -78875,7 +79071,9 @@ INSERT INTO `productions` (`id`, `tanggal_permintaan`, `id_label`, `shift`, `jum
 (315, '2023-03-02', 118, 1, 10, 1, 7, 7, '2023-03-02 08:09:14', '2023-03-02 08:09:14'),
 (316, '2023-03-03', 113, 1, 20, 1, 6, 6, '2023-03-03 07:36:53', '2023-03-03 07:36:53'),
 (317, '2023-03-03', 118, 1, 10, 1, 7, 7, '2023-03-03 07:52:39', '2023-03-03 07:52:39'),
-(319, '2023-03-05', 124, 1, 2, 1, 1, 1, '2023-03-05 13:16:54', '2023-03-05 13:16:54');
+(319, '2023-03-05', 124, 1, 2, 1, 1, 1, '2023-03-05 13:16:54', '2023-03-05 13:16:54'),
+(320, '2023-03-08', 122, 2, 2, 1, 1, 1, '2023-03-08 10:27:09', '2023-03-08 10:27:09'),
+(321, '2023-03-08', 125, 1, 1, 1, 1, 1, '2023-03-08 12:14:08', '2023-03-08 12:14:08');
 
 -- --------------------------------------------------------
 
@@ -80866,7 +81064,10 @@ INSERT INTO `production_details` (`id`, `id_production`, `id_label`, `no_bagian`
 (2124, 316, 113, 88, 75.49, 0.10, 75.95, 75.39, 0.56, 1, 6, 6, '2023-03-03 07:57:33', '2023-03-03 08:03:10'),
 (2125, 316, 113, 95, 77.12, 0.10, 77.40, 77.02, 0.38, 1, 6, 6, '2023-03-03 07:57:48', '2023-03-03 08:04:37'),
 (2126, 317, 118, 21, 180.00, 0.10, 189.90, 179.90, 10.00, 1, 1, 1, '2023-03-03 10:09:33', '2023-03-03 10:09:37'),
-(2130, 319, 124, 1, 149.00, 1.00, 149.00, 148.00, 1.00, 1, 1, 1, '2023-03-05 13:17:14', '2023-03-05 13:17:56');
+(2130, 319, 124, 1, 149.00, 1.00, 149.00, 148.00, 1.00, 1, 1, 1, '2023-03-05 13:17:14', '2023-03-05 13:17:56'),
+(2132, 320, 122, 1, 98.00, 0.50, 100.00, 97.50, 2.50, 1, 1, 1, '2023-03-08 10:27:25', '2023-03-08 10:27:52'),
+(2133, 320, 122, 2, 96.00, 0.50, 100.00, 95.50, 4.50, 1, 1, 1, '2023-03-08 10:27:30', '2023-03-08 10:28:00'),
+(2134, 321, 125, 1, 98.00, 1.00, 100.00, 97.00, 3.00, 1, 1, 1, '2023-03-08 12:15:04', '2023-03-08 12:15:12');
 
 -- --------------------------------------------------------
 
@@ -81384,7 +81585,8 @@ INSERT INTO `rapid_tests` (`id`, `id_pallet_production`, `shift`, `date_rapid_te
 (34, 48, NULL, '2023-02-28', NULL, 0, 13, 13, '2023-02-28 15:53:20', '2023-02-28 15:53:20'),
 (35, 49, NULL, '2023-02-28', NULL, 0, 13, 13, '2023-02-28 16:40:46', '2023-02-28 16:40:46'),
 (36, 55, NULL, '2023-03-01', NULL, 0, 13, 13, '2023-03-01 16:38:59', '2023-03-01 16:38:59'),
-(37, 58, NULL, '2023-03-02', NULL, 0, 13, 13, '2023-03-02 15:58:53', '2023-03-02 15:58:53');
+(37, 58, NULL, '2023-03-02', NULL, 0, 13, 13, '2023-03-02 15:58:53', '2023-03-02 15:58:53'),
+(38, 3, NULL, '2023-03-08', NULL, 0, 1, 1, '2023-03-08 11:50:20', '2023-03-08 11:50:20');
 
 -- --------------------------------------------------------
 
@@ -81781,7 +81983,8 @@ INSERT INTO `rapid_test_details` (`id`, `id_pallet_production`, `id_rapid_test`,
 (465, 58, 37, 70, 1076, 190, 1145, 9094, 0, 25.00, NULL, NULL, 1, 1, 13, 1, '2023-03-02 16:20:03', '2023-03-05 06:14:07'),
 (466, 58, 37, 70, 1078, 190, 1147, 9094, 0, 25.00, NULL, NULL, 1, 1, 13, 1, '2023-03-02 16:20:13', '2023-03-05 06:14:12'),
 (467, 55, 36, 70, 1074, 189, 1138, 9072, 0, 25.00, NULL, NULL, 10, 0, 13, 13, '2023-03-02 16:28:52', '2023-03-02 16:28:52'),
-(468, 39, 32, 57, 776, 143, 841, 8412, 0, 25.00, NULL, NULL, 10, 0, 1, 1, '2023-03-04 10:51:16', '2023-03-04 10:51:16');
+(468, 39, 32, 57, 776, 143, 841, 8412, 0, 25.00, NULL, NULL, 10, 0, 1, 1, '2023-03-04 10:51:16', '2023-03-04 10:51:16'),
+(469, 3, 38, 71, 1154, 194, 1169, 9122, 0, 50.00, NULL, NULL, 10, 0, 1, 1, '2023-03-08 11:50:34', '2023-03-08 11:50:34');
 
 -- --------------------------------------------------------
 
@@ -82578,7 +82781,8 @@ INSERT INTO `share_lines` (`id`, `id_production`, `id_label`, `line`, `id_leader
 (746, 317, 118, 'I', 48, '46,20', 14, 1, 1, 7, 7, '2023-03-03 08:04:16', '2023-03-03 08:04:16'),
 (747, 317, 118, 'J', 23, '22,17,80', 14, 1, 1, 7, 7, '2023-03-03 08:04:38', '2023-03-03 08:04:38'),
 (748, 319, 124, 'A', 1, '1', 1, 1, 1, 1, 1, '2023-03-05 13:21:31', '2023-03-05 13:21:31'),
-(749, 319, 124, 'B', 6, '6', 1, 1, 1, 1, 1, '2023-03-05 13:21:40', '2023-03-05 13:21:40');
+(750, 320, 122, 'I', 1, '6', 8, 2, 1, 1, 1, '2023-03-08 10:28:50', '2023-03-08 10:28:50'),
+(752, 321, 125, 'J', 1, '6', 1, 1, 1, 1, 1, '2023-03-08 12:15:55', '2023-03-08 12:15:55');
 
 -- --------------------------------------------------------
 
@@ -87680,14 +87884,37 @@ INSERT INTO `sortings` (`id`, `id_production`, `id_label`, `id_share_line`, `no_
 (5812, 317, 118, 747, 21, 1, 'Nutmeg Bwp', 21.00, 1.00, 20.00, 139.90, 0, 1, 1, 1, 1, '2023-03-03 10:09:49', '2023-03-03 10:10:02'),
 (5813, 317, 118, 747, 21, 2, 'Nutmeg Abcd', 21.00, 1.00, 20.00, 139.90, 0, 1, 0, 1, 1, '2023-03-03 10:09:49', '2023-03-03 10:09:57'),
 (5814, 319, 124, 748, 1, 1, 'Nutmeg Abcd', 27.00, 1.00, 26.00, 1.00, 0, 1, 3, 1, 1, '2023-03-05 13:22:07', '2023-03-05 13:24:37'),
-(5815, 319, 124, 748, 1, 2, 'Nutmeg Ss', 28.00, 1.00, 27.00, 1.00, 0, 1, 3, 1, 1, '2023-03-05 13:22:07', '2023-03-05 13:24:41'),
+(5815, 319, 124, 748, 1, 2, 'Nutmeg Ss', 28.00, 1.00, 27.00, 1.00, 0, 1, 3, 1, 1, '2023-03-05 13:22:07', '2023-03-07 13:57:14'),
 (5816, 319, 124, 748, 1, 3, 'Nutmeg Bwp', 17.00, 1.00, 16.00, 1.00, 0, 1, 1, 1, 1, '2023-03-05 13:22:07', '2023-03-05 13:23:28'),
 (5817, 319, 124, 748, 1, 4, 'Nutmeg 80 - 85', 4.00, 1.00, 3.00, 1.00, 0, 1, 3, 1, 1, '2023-03-05 13:22:07', '2023-03-05 13:24:18'),
 (5818, 319, 124, 748, 1, 5, 'Shell Of Nutmeg', 56.00, 1.00, 55.00, 1.00, 0, 1, 9, 1, 1, '2023-03-05 13:22:07', '2023-03-05 13:24:07'),
 (5819, 319, 124, 748, 1, 1, 'Jamur Abcd Visual', 8.00, 1.00, 7.00, 1.00, 0, 0, 3, 1, 1, '2023-03-05 13:22:16', '2023-03-05 13:24:47'),
 (5820, 319, 124, 748, 1, 2, 'Jamur Ss Visual', 9.00, 1.00, 8.00, 1.00, 0, 0, 3, 1, 1, '2023-03-05 13:22:16', '2023-03-05 13:24:51'),
 (5821, 319, 124, 748, 1, 3, 'Debu Shell', 2.00, 1.00, 1.00, 1.00, 0, 0, 9, 1, 1, '2023-03-05 13:22:16', '2023-03-05 13:23:59'),
-(5822, 319, 124, 748, 1, 4, 'Kulit Nempel', 3.00, 1.00, 2.00, 1.00, 0, 0, 9, 1, 1, '2023-03-05 13:22:16', '2023-03-05 13:24:04');
+(5822, 319, 124, 748, 1, 4, 'Kulit Nempel', 3.00, 1.00, 2.00, 1.00, 0, 0, 9, 1, 1, '2023-03-05 13:22:16', '2023-03-05 13:24:04'),
+(5823, 320, 122, 750, 1, 1, 'Nutmeg Abcd', 53.00, 1.00, 52.00, -89.00, 0, 1, 3, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:34:04'),
+(5824, 320, 122, 750, 1, 2, 'Nutmeg Ss', 57.00, 1.00, 56.00, -89.00, 0, 1, 3, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:34:13'),
+(5825, 320, 122, 750, 1, 3, 'Nutmeg Bwp', 19.00, 1.00, 18.00, -89.00, 0, 1, 1, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:32:05'),
+(5826, 320, 122, 750, 1, 4, 'Nutmeg 80 - 85', 4.00, 1.00, 3.00, -89.00, 0, 1, 3, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:33:44'),
+(5827, 320, 122, 750, 1, 5, 'Shell Of Nutmeg', 41.00, 1.00, 40.00, -89.00, 0, 1, 9, 1, 1, '2023-03-08 10:29:33', '2023-03-08 10:33:16'),
+(5828, 320, 122, 750, 1, 1, 'Jamur Abcd Visual', 7.00, 1.00, 6.00, -89.00, 0, 0, 3, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:34:49'),
+(5829, 320, 122, 750, 1, 2, 'Jamur Ss Visual', 4.00, 1.00, 3.00, -89.00, 0, 0, 3, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:34:53'),
+(5830, 320, 122, 750, 1, 3, 'Debu Shell', 2.00, 1.00, 1.00, -89.00, 0, 0, 9, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:33:22'),
+(5831, 320, 122, 750, 1, 4, 'Kulit Nempel', 4.00, 1.00, 3.00, -89.00, 0, 0, 9, 1, 1, '2023-03-08 10:29:43', '2023-03-08 10:33:19'),
+(5832, 320, 122, 750, 2, 1, 'Nutmeg Abcd', 0.00, 0.00, 0.00, 90.00, 0, 1, 3, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:34:04'),
+(5833, 320, 122, 750, 2, 2, 'Nutmeg Ss', 0.00, 0.00, 0.00, 90.00, 0, 1, 3, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:34:13'),
+(5834, 320, 122, 750, 2, 3, 'Nutmeg Bwp', 0.00, 0.00, 0.00, 90.00, 0, 1, 1, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:32:05'),
+(5835, 320, 122, 750, 2, 4, 'Nutmeg 80 - 85', 0.00, 0.00, 0.00, 90.00, 0, 1, 3, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:33:44'),
+(5836, 320, 122, 750, 2, 5, 'Shell Of Nutmeg', 0.00, 0.00, 0.00, 90.00, 0, 1, 9, 1, 1, '2023-03-08 10:30:06', '2023-03-08 10:33:16'),
+(5837, 320, 122, 750, 2, 1, 'Jamur Abcd Visual', 0.00, 0.00, 0.00, 90.00, 0, 0, 3, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:34:49'),
+(5838, 320, 122, 750, 2, 2, 'Jamur Ss Visual', 0.00, 0.00, 0.00, 90.00, 0, 0, 3, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:34:53'),
+(5839, 320, 122, 750, 2, 3, 'Debu Shell', 0.00, 0.00, 0.00, 90.00, 0, 0, 9, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:33:22'),
+(5840, 320, 122, 750, 2, 4, 'Kulit Nempel', 0.00, 0.00, 0.00, 90.00, 0, 0, 9, 1, 1, '2023-03-08 10:30:19', '2023-03-08 10:33:19'),
+(5841, 321, 125, 752, 1, 1, 'Mace Whole', 34.00, 1.00, 33.00, 2.00, 0, 1, 3, 1, 1, '2023-03-08 12:16:25', '2023-03-08 12:17:25'),
+(5842, 321, 125, 752, 1, 2, 'Mace Broken', 34.00, 1.00, 33.00, 2.00, 0, 1, 3, 1, 1, '2023-03-08 12:16:25', '2023-03-08 12:17:20'),
+(5843, 321, 125, 752, 1, 1, 'Debu Mace', 4.00, 1.00, 3.00, 2.00, 0, 0, 3, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:18:11'),
+(5844, 321, 125, 752, 1, 2, 'Mace Hitam', 15.00, 1.00, 14.00, 2.00, 0, 0, 3, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:18:25'),
+(5845, 321, 125, 752, 1, 3, 'Biji Mace', 11.00, 1.00, 10.00, 2.00, 0, 0, 9, 1, 1, '2023-03-08 12:16:39', '2023-03-08 12:18:46');
 
 -- --------------------------------------------------------
 
@@ -96048,13 +96275,39 @@ INSERT INTO `ultraviolets` (`id`, `id_production`, `id_label`, `id_share_line`, 
 (9110, 319, 124, 748, 3, 'Jamur Uv Nutmeg 80 - 85', 0.50, 0.00, 0.50, 0.50, 0, 0, 1.00, NULL, NULL, 0.50, 0.50, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:18', '2023-03-05 13:25:07'),
 (9113, 319, 124, 748, 4, 'Nutmeg Abcd', 26.00, 0.50, 25.50, 0.50, 1, 1, 26.00, NULL, NULL, 25.50, 25.50, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:37', '2023-03-05 13:24:37'),
 (9114, 319, 124, 748, 4, 'Jamur Uv Nutmeg Abcd', 0.20, 0.00, 0.20, 0.30, 0, 0, 0.50, NULL, NULL, 0.20, 0.20, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:37', '2023-03-05 13:25:24'),
-(9115, 319, 124, 748, 5, 'Nutmeg Ss', 27.00, 1.00, 26.00, 1.00, 1, 1, 27.00, NULL, NULL, 26.00, 26.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:41', '2023-03-05 13:24:41'),
-(9116, 319, 124, 748, 5, 'Jamur Uv Nutmeg Ss', 0.50, 0.00, 0.50, 0.50, 0, 0, 1.00, NULL, NULL, 0.50, 0.50, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:41', '2023-03-05 13:25:11'),
 (9117, 319, 124, 748, 6, 'Jamur Abcd Visual', 7.00, 1.00, 6.00, 1.00, 0, 1, 7.00, NULL, NULL, 6.00, 6.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:47', '2023-03-05 13:24:47'),
 (9118, 319, 124, 748, 6, 'Jamur Uv Jamur Abcd Visual', 0.50, 0.00, 0.50, 0.50, 0, 0, 1.00, NULL, NULL, 0.50, 0.50, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:47', '2023-03-05 13:25:15'),
 (9119, 319, 124, 748, 7, 'Jamur Ss Visual', 8.00, 1.00, 7.00, 1.00, 0, 1, 8.00, NULL, NULL, 7.00, 7.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:51', '2023-03-05 13:24:51'),
 (9120, 319, 124, 748, 7, 'Jamur Uv Jamur Ss Visual', 0.50, 0.00, 0.50, 0.50, 0, 0, 1.00, NULL, NULL, 0.50, 0.50, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-05 13:24:51', '2023-03-05 13:25:19'),
-(9121, 0, 107, NULL, 1, 'Nutmeg Broken', 0.00, 0.00, 0.00, 0.00, 1, 1, 348.98, 25.10, 13, 22.68, 22.68, NULL, NULL, NULL, 93, 'Y.NMBR.MIX.000/100223/GB', 'YNMBRMIX000100223GB', 'YNMBRMIX000', 1, 1, 1, 1, '2023-03-07 10:45:00', '2023-03-07 10:47:57');
+(9121, 0, 107, NULL, 1, 'Nutmeg Broken', 0.00, 0.00, 0.00, 0.00, 1, 1, 348.98, 25.10, 13, 22.68, 22.68, NULL, NULL, NULL, 93, 'Y.NMBR.MIX.000/100223/GB', 'YNMBRMIX000100223GB', 'YNMBRMIX000', 1, 1, 1, 1, '2023-03-07 10:45:00', '2023-03-07 10:47:57'),
+(9122, 319, 124, 748, 8, 'Nutmeg Ss', 1501.00, 1.00, 1500.00, -1473.00, 1, 1, 27.00, 50.20, 29, 44.20, 44.20, NULL, NULL, NULL, 0, 'Y.NMSS-A.ELF.2222/050323/Ai.1', 'YNMSS-AELF2222050323Ai1', 'YNMSS-AELF2222', 1, 1, 1, 1, '2023-03-07 13:57:14', '2023-03-07 13:58:07'),
+(9123, 319, 124, 748, 8, 'Jamur UV Nutmeg Ss', -1473.00, 0.00, -1473.00, -1473.00, 0, 0, -1473.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-07 13:57:14', '2023-03-07 13:57:14'),
+(9124, 320, 122, 750, 1, 'Jamur Nutmeg Bwp', 3.00, 1.00, 2.00, 1.00, 0, 1, 2.00, NULL, NULL, 2.00, 2.00, NULL, NULL, NULL, 95, 'Z.JNB.RDY.345/080323/Ii.2', 'ZJNBRDY345080323Ii2', 'ZJNBRDY345', 0, 0, 1, 1, '2023-03-08 10:33:00', '2023-03-08 10:33:00'),
+(9125, 320, 122, 750, 1, 'Shell Of Nutmeg', 41.00, 1.00, 40.00, -89.00, 1, 1, 40.00, NULL, NULL, 40.00, 40.00, NULL, NULL, NULL, 95, 'Y.SON.RDY.345/080323/Ii.2', 'YSONRDY345080323Ii2', 'YSONRDY345', 0, 0, 1, 1, '2023-03-08 10:33:16', '2023-03-08 10:33:16');
+INSERT INTO `ultraviolets` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `produk_bahan_baku`, `berat_bruto_ultraviolet`, `berat_keranjang_ultraviolet`, `berat_netto_ultraviolet`, `susut_ultraviolet`, `status_sorting`, `status_final`, `total_berat`, `ketentuan_karung`, `hasil_bagi_karung`, `sisa_hasil_berat`, `sisa_hasil_berat_sh`, `produk_awal`, `produk_akhir`, `metode`, `status_ultraviolet`, `label_ultraviolet`, `label_ultraviolet_barcode`, `label_sample`, `status`, `status_sample`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+(9126, 320, 122, 750, 1, 'Kulit Nempel', 4.00, 1.00, 3.00, -89.00, 0, 1, 3.00, NULL, NULL, 3.00, 3.00, NULL, NULL, NULL, 95, 'Z.KN.RDY.345/080323/Ii.2', 'ZKNRDY345080323Ii2', 'ZKNRDY345', 0, 0, 1, 1, '2023-03-08 10:33:19', '2023-03-08 10:33:19'),
+(9127, 320, 122, 750, 1, 'Debu Shell', 2.00, 1.00, 1.00, -89.00, 0, 1, 1.00, NULL, NULL, 1.00, 1.00, NULL, NULL, NULL, 95, 'Z.DS.RDY.345/080323/Ii.2', 'ZDSRDY345080323Ii2', 'ZDSRDY345', 0, 0, 1, 1, '2023-03-08 10:33:22', '2023-03-08 10:33:22'),
+(9128, 320, 122, 750, 2, 'Nutmeg Broken', 14.00, 1.00, 13.00, 2.00, 1, 1, 15.00, NULL, NULL, 13.00, 13.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:33:32', '2023-03-08 10:33:32'),
+(9129, 320, 122, 750, 2, 'Jamur Uv Nutmeg Broken', 1.90, 0.00, 1.90, 0.10, 0, 0, 2.00, NULL, NULL, 1.90, 1.90, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:33:32', '2023-03-08 10:35:03'),
+(9130, 320, 122, 750, 3, 'Nutmeg 80 - 85', 2.00, 1.00, 1.00, 2.00, 1, 1, 3.00, NULL, NULL, 1.00, 1.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:33:44', '2023-03-08 10:33:44'),
+(9131, 320, 122, 750, 3, 'Jamur Uv Nutmeg 80 - 85', 1.80, 0.00, 1.80, 0.20, 0, 0, 2.00, NULL, NULL, 1.80, 1.80, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:33:44', '2023-03-08 10:35:09'),
+(9132, 320, 122, 750, 4, 'Nutmeg Abcd', 52.00, 1.00, 51.00, 1.00, 1, 1, 52.00, NULL, NULL, 51.00, 51.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:04', '2023-03-08 10:34:04'),
+(9133, 320, 122, 750, 4, 'Jamur Uv Nutmeg Abcd', 0.60, 0.00, 0.60, 0.40, 0, 0, 1.00, NULL, NULL, 0.60, 0.60, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:04', '2023-03-08 10:35:16'),
+(9134, 320, 122, 750, 5, 'Nutmeg Ss', 54.00, 1.00, 53.00, 3.00, 1, 1, 56.00, NULL, NULL, 53.00, 53.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:13', '2023-03-08 10:34:13'),
+(9135, 320, 122, 750, 5, 'Jamur Uv Nutmeg Ss', 2.80, 0.00, 2.80, 0.20, 0, 0, 3.00, NULL, NULL, 2.80, 2.80, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:13', '2023-03-08 10:35:22'),
+(9136, 320, 122, 750, 6, 'Jamur Abcd Visual', 5.00, 1.00, 4.00, 2.00, 0, 1, 6.00, NULL, NULL, 4.00, 4.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:49', '2023-03-08 10:34:49'),
+(9137, 320, 122, 750, 6, 'Jamur Uv Jamur Abcd Visual', 1.60, 0.00, 1.60, 0.40, 0, 0, 2.00, NULL, NULL, 1.60, 1.60, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:49', '2023-03-08 10:35:29'),
+(9138, 320, 122, 750, 7, 'Jamur Ss Visual', 2.00, 1.00, 1.00, 2.00, 0, 1, 3.00, NULL, NULL, 1.00, 1.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:53', '2023-03-08 10:34:53'),
+(9139, 320, 122, 750, 7, 'Jamur Uv Jamur Ss Visual', 1.40, 0.00, 1.40, 0.60, 0, 0, 2.00, NULL, NULL, 1.40, 1.40, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 10:34:53', '2023-03-08 10:35:39'),
+(9140, 321, 125, 752, 1, 'Mace Broken', 33.00, 1.00, 32.00, 1.00, 1, 1, 33.00, NULL, NULL, 32.00, 32.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:17:20', '2023-03-08 12:17:20'),
+(9141, 321, 125, 752, 1, 'Jamur UV Mace Broken', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:17:20', '2023-03-08 12:17:20'),
+(9142, 321, 125, 752, 2, 'Mace Whole', 33.00, 1.00, 32.00, 1.00, 1, 1, 33.00, NULL, NULL, 32.00, 32.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:17:25', '2023-03-08 12:17:25'),
+(9143, 321, 125, 752, 2, 'Jamur UV Mace Whole', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:17:25', '2023-03-08 12:17:25'),
+(9146, 321, 125, 752, 4, 'Debu Mace', 3.00, 1.00, 2.00, 1.00, 0, 1, 3.00, NULL, NULL, 2.00, 2.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:18:11', '2023-03-08 12:18:11'),
+(9147, 321, 125, 752, 4, 'Jamur UV Debu Mace', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, 1.00, 1.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:18:11', '2023-03-08 12:18:11'),
+(9148, 321, 125, 752, 5, 'Mace Hitam', 14.00, 1.00, 13.00, 1.00, 0, 1, 14.00, NULL, NULL, 13.00, 13.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:18:25', '2023-03-08 12:18:25'),
+(9149, 321, 125, 752, 5, 'Jamur UV Mace Hitam', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, 1.00, 1.00, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 1, 1, '2023-03-08 12:18:25', '2023-03-08 12:18:25'),
+(9150, 321, 125, 752, 1, 'Biji Mace', 11.00, 1.00, 10.00, 2.00, 0, 1, 10.00, NULL, NULL, 10.00, 10.00, NULL, NULL, NULL, 95, 'Z.BM.ELF.1234/080323/Ji.1', 'ZBMELF1234080323Ji1', 'ZBMELF1234', 0, 0, 1, 1, '2023-03-08 12:18:46', '2023-03-08 12:18:46');
 
 -- --------------------------------------------------------
 
@@ -96088,7 +96341,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `phone`, `staff_code`, `status_sdm`, `status`, `role`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `created_by`, `updated_by`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Administrator', NULL, NULL, NULL, 1, 'SA', 'administrator@gmail.com', NULL, '$2y$10$L135JAOJUsilrx5mcpbDGuNCz0AgvpeOhIs7DvSXg5lCRTB.WVON2', NULL, NULL, NULL, 1, 1, '3wud4yEUXunJcSuVgw4G8YG9Be6oBm79VudFmNxZcILPGtNczf5mus2LxeLs', '2022-11-14 15:43:08', '2023-03-04 14:02:46'),
+(1, 'Administrator', NULL, NULL, NULL, 1, 'SA', 'administrator@gmail.com', NULL, '$2y$10$L135JAOJUsilrx5mcpbDGuNCz0AgvpeOhIs7DvSXg5lCRTB.WVON2', NULL, NULL, NULL, 1, 1, 'OGfwrlNXy95A79IFs6VmLqQxSKKCSODpryp5pmzWkj1MPsQoh3PKpi9IqJkS', '2022-11-14 15:43:08', '2023-03-04 14:02:46'),
 (2, 'Developer', NULL, NULL, NULL, 0, 'SA', 'developer@gmail.com', NULL, '$2y$10$lNoRxRPHU0IBKyEqpA31O.d2p53fL.l3wdvewRTC.yskXtOq2Nlr6', NULL, NULL, NULL, 2, 1, NULL, '2022-11-14 15:43:08', '2022-12-02 22:26:18'),
 (3, 'Programmer', NULL, NULL, NULL, 0, 'SA', 'programmer@gmail.com', NULL, '$2y$10$UkmpCJjQPyN.o/9G1.y9zemwlteNp.CExTMAmMTHA1RXw7yTiNBnq', NULL, NULL, NULL, 3, 1, NULL, '2022-11-14 15:43:08', '2022-12-02 22:26:11'),
 (4, 'User', NULL, NULL, NULL, 0, 'FIN', 'user@gmail.com', NULL, '$2y$10$W0gZf621ELKCHZhh/vUEcuT3oBQTzbkdMKYWUkDcWh6/kPATBM2VK', NULL, NULL, NULL, 4, 4, NULL, '2022-11-14 15:43:08', '2022-11-14 15:43:08'),
@@ -96516,13 +96769,13 @@ ALTER TABLE `authority_product_details`
 -- AUTO_INCREMENT for table `crackings`
 --
 ALTER TABLE `crackings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2250;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2253;
 
 --
 -- AUTO_INCREMENT for table `cuttings`
 --
 ALTER TABLE `cuttings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2460;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2464;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -96534,19 +96787,19 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `histories`
 --
 ALTER TABLE `histories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68857;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69011;
 
 --
 -- AUTO_INCREMENT for table `labels`
 --
 ALTER TABLE `labels`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=125;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
 
 --
 -- AUTO_INCREMENT for table `label_details`
 --
 ALTER TABLE `label_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2603;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2604;
 
 --
 -- AUTO_INCREMENT for table `lines`
@@ -96564,13 +96817,13 @@ ALTER TABLE `menu_accesses`
 -- AUTO_INCREMENT for table `metal_detectors`
 --
 ALTER TABLE `metal_detectors`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
 -- AUTO_INCREMENT for table `metal_detector_details`
 --
 ALTER TABLE `metal_detector_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1153;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1155;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -96600,13 +96853,13 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT for table `plug_samples`
 --
 ALTER TABLE `plug_samples`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=194;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=195;
 
 --
 -- AUTO_INCREMENT for table `plug_sample_details`
 --
 ALTER TABLE `plug_sample_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1165;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1194;
 
 --
 -- AUTO_INCREMENT for table `pre_crackings`
@@ -96618,13 +96871,13 @@ ALTER TABLE `pre_crackings`
 -- AUTO_INCREMENT for table `productions`
 --
 ALTER TABLE `productions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=320;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=322;
 
 --
 -- AUTO_INCREMENT for table `production_details`
 --
 ALTER TABLE `production_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2132;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2135;
 
 --
 -- AUTO_INCREMENT for table `rackings`
@@ -96642,13 +96895,13 @@ ALTER TABLE `racking_details`
 -- AUTO_INCREMENT for table `rapid_tests`
 --
 ALTER TABLE `rapid_tests`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT for table `rapid_test_details`
 --
 ALTER TABLE `rapid_test_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=469;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=470;
 
 --
 -- AUTO_INCREMENT for table `raw_materials`
@@ -96678,7 +96931,7 @@ ALTER TABLE `sack_weights`
 -- AUTO_INCREMENT for table `share_lines`
 --
 ALTER TABLE `share_lines`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=750;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=753;
 
 --
 -- AUTO_INCREMENT for table `shifts`
@@ -96702,7 +96955,7 @@ ALTER TABLE `shipment_details`
 -- AUTO_INCREMENT for table `sortings`
 --
 ALTER TABLE `sortings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5823;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5846;
 
 --
 -- AUTO_INCREMENT for table `suppliers`
@@ -96720,7 +96973,7 @@ ALTER TABLE `transactions`
 -- AUTO_INCREMENT for table `ultraviolets`
 --
 ALTER TABLE `ultraviolets`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9122;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9151;
 
 --
 -- AUTO_INCREMENT for table `users`
