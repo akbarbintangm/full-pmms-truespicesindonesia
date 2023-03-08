@@ -60,7 +60,7 @@ class LabelController extends Controller
 
                     return response()->json($formatted_tags);
                 }
-                $tags = DB::table('productions')
+                $tags = DB::table('labels')
                     ->select('labels.*')
                     ->where('labels.label', 'LIKE', "%$term%")
                     ->get();
