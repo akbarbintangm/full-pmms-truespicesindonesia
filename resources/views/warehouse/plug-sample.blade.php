@@ -126,7 +126,7 @@
                                                         <table class="w-100 table-all table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Pallet</th>
+                                                                    <th>No.</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
