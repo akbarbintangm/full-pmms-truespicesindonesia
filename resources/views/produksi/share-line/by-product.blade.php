@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    By Product
+    By Product [ {{ $dataShareLine->line }} ]
 @endsection
 
 @section('body')

@@ -126,7 +126,7 @@
                                                         <table class="w-100 table-all table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>No.</th>
+                                                                    <th>Pallet</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -140,7 +140,7 @@
                                                         <table class="w-100 table-today table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Pallet</th>
+                                                                    <th>No.</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -154,7 +154,7 @@
                                                         <table class="w-100 table-yesterday table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Pallet</th>
+                                                                    <th>No.</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -168,7 +168,7 @@
                                                         <table class="w-100 table-weekly table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Pallet</th>
+                                                                    <th>No.</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -182,7 +182,7 @@
                                                         <table class="w-100 table-monthly table">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Pallet</th>
+                                                                    <th>No.</th>
                                                                     <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -393,7 +393,7 @@
             </div>
         </div>
     </div>
-    
+
     {{-- <div class="modal fade" id="print-global">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
