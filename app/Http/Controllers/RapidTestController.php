@@ -135,6 +135,7 @@ class RapidTestController extends Controller
                     $tags = DB::table('pallet_productions')
                         ->select('pallet_productions.*')
                         ->where('pallet_productions.status_rapid_test', 1)
+                        ->whereNot('pallet_productions.status_rapid_test', 0)
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
@@ -146,8 +147,11 @@ class RapidTestController extends Controller
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
                     ->where('pallet_productions.status_rapid_test', 1)
+                    ->whereNot('pallet_productions.status_rapid_test', 0)
                     ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                     ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
+                    ->where('pallet_productions.status_rapid_test', 1)
+                    ->whereNot('pallet_productions.status_rapid_test', 0)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {

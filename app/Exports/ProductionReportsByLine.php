@@ -142,14 +142,15 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->where('id', $this->supervisor)
             ->select('users.*')
             ->first();
-        $getDate = DB::table('share_lines')
+        /* $getDate = DB::table('share_lines')
             ->where('id_production', $this->production)
             ->where('id_label', $this->label)
             ->where('id_supervisor', $this->supervisor)
             ->where('shift', $this->shift)
             ->where('line', $getLineIDName)
             ->pluck('created_at')
-            ->first();
+            ->first(); */
+        $getDate = DB::table('productions')->where('id', $this->production)->where('id_label', $this->label)->where('shift', $this->shift)->pluck('created_at')->first();
         $totalManPower = 0;
         $workHours = 0;
         $dataCrackingProduct = [];

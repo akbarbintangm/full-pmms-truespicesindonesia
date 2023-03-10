@@ -4791,7 +4791,7 @@ class UltravioletController extends Controller
                             ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
                             ->update([
                                 'ketentuan_karung' => $getNettoUnder,
-                                'hasil_bagi_karung' => 1,
+                                'hasil_bagi_karung' => 0,
                                 'sisa_hasil_berat' => $getNettoUnder,
                                 'sisa_hasil_berat_sh' => $getNettoUnder,
                                 'label_ultraviolet' => $dataLabel[$key],

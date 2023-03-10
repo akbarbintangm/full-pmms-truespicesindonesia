@@ -131,10 +131,8 @@ class ProductionReportsSummaryPO implements FromView, WithStyles
             ->first();
         // $shift = DB::table('shifts')->where('id',$this->shift)->select('shifts.*')->first();
         // $supervisor = DB::table('users')->where('id',$this->supervisor)->select('users.*')->first();
-        $getDate = DB::table('share_lines') /* ->where('id_production',$this->production) */
-            ->where('id_label', $this->label) /* ->where('id_supervisor',$this->supervisor)->where('shift',$this->shift) */
-            ->pluck('created_at')
-            ->first();
+        // $getDate = DB::table('share_lines') /* ->where('id_production',$this->production) */->where('id_label', $this->label) /* ->where('id_supervisor',$this->supervisor)->where('shift',$this->shift) */->pluck('created_at')->first();
+        $getDate = DB::table('productions')/* ->where('id', $this->production) */->where('id_label', $this->label)/* ->where('shift', $this->shift) */->pluck('created_at')->first();
         $totalManPower = 0;
         $workHours = 0;
         $dataCrackingProduct = [];

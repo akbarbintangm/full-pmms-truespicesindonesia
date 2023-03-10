@@ -285,6 +285,7 @@ class RackingController extends Controller
                     $tags = DB::table('pallet_productions')
                         ->select('pallet_productions.*')
                         ->where('pallet_productions.status_racking', 1)
+                        ->whereNot('pallet_productions.status_racking', 0)
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
@@ -296,8 +297,11 @@ class RackingController extends Controller
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
                     ->where('pallet_productions.status_racking', 1)
+                    ->whereNot('pallet_productions.status_racking', 0)
                     ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                     ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
+                    ->where('pallet_productions.status_racking', 1)
+                    ->whereNot('pallet_productions.status_racking', 0)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -332,6 +336,7 @@ class RackingController extends Controller
                     $tags = DB::table('pallet_warehouses')
                         ->select('pallet_warehouses.*')
                         ->where('pallet_warehouses.status_racking', 1)
+                        ->whereNot('pallet_warehouses.status_racking', 0)
                         ->get();
                     $formatted_tags = [];
                     foreach ($tags as $tag) {
@@ -343,8 +348,11 @@ class RackingController extends Controller
                 $tags = DB::table('pallet_warehouses')
                     ->select('pallet_warehouses.*')
                     ->where('pallet_warehouses.status_racking', 1)
+                    ->whereNot('pallet_warehouses.status_racking', 0)
                     ->where('pallet_warehouses.pallet_code', 'LIKE', "%$term%")
                     ->orWhere('pallet_warehouses.pallet_code_barcode', 'LIKE', "%$term%")
+                    ->where('pallet_warehouses.status_racking', 1)
+                    ->whereNot('pallet_warehouses.status_racking', 0)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -386,22 +394,23 @@ class RackingController extends Controller
                         ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                         ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                        ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by', DB::raw('MAX(racking_details.created_at) as latest_created_at'), DB::raw('MAX(racking_details.id_racking) as latest_id_racking'))
+                        ->orderBy('racking_details.created_at', 'DESC')
+                        ->latest('latest_created_at')
+                        ->latest('racking_details.created_at')
+                        ->groupBy('racking_details.id_plug_sample_detail')
                         ->where('plug_sample_details.label_sample_short', 'LIKE', "%$dataLabel%")
                         ->orWhere('plug_sample_details.label_sample_short_barcode', 'LIKE', "%$explodedDataLabel%")
                         ->orWhere('plug_sample_details.label_sample', 'LIKE', "%$dataLabel%")
                         ->orWhere('plug_sample_details.label_sample_barcode', 'LIKE', "%$explodedDataLabel%")
-                        ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at', 'users1.name as created_by')
-                    // ->groupBy('rackings.id_pallet_production')
-                    // ->groupBy('rackings.id_pallet_warehouse')
-                    // ->groupBy('plug_sample_details.label_sample_short')
                         ->get();
                     if ($dataDetailRacking) {
                         foreach ($dataDetailRacking as $key => $dataDetailRacking) {
-                            $dataReturnDetailRacking['id'] = $dataDetailRacking->id;
+                            $dataReturnDetailRacking['id'] = $dataDetailRacking->latest_id_racking;
                             $dataReturnDetailRacking['label'] = $dataDetailRacking->label_sample;
                             $dataReturnDetailRacking['rack_code'] = $dataDetailRacking->rack_code;
                             $dataReturnDetailRacking['pallet_code'] = $dataDetailRacking->pallet_code;
-                            $dataReturnDetailRacking['created_at'] = $dataDetailRacking->created_at;
+                            $dataReturnDetailRacking['created_at'] = $dataDetailRacking->latest_created_at;
                             $dataReturnDetailRacking['created_by'] = $dataDetailRacking->created_by;
                             $dataReturnDetailRacking['total'] = DB::table('racking_details')
                                 ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')

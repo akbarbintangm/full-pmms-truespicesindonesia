@@ -971,7 +971,7 @@ class SortingController extends Controller
                     ->where('sortings.total_reproses', $pluck_reprocess)
                     ->whereIn('sortings.produk_bahan_baku', $products)
                     ->where('label_details.label_detail_barcode', $barcode)
-                    ->get();
+                    ->first();
                 if ($pluck_reprocess) {
                     $pluck_total_reprocess = $pluck_reprocess;
                 } else {
