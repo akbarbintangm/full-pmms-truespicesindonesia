@@ -967,7 +967,7 @@ class SortingController extends Controller
                     ->where('sortings.id_label', $idl)
                     ->where('sortings.no_bagian', $get_no_bagian)
                     ->where('sortings.status_sorting', 1)
-                    ->where('sortings.total_reproses', $pluck_reprocess)
+                    //->where('sortings.total_reproses', $pluck_reprocess)
                     ->where('label_details.label_detail_barcode', $barcode)
                     ->first();
                 if ($pluck_reprocess) {
