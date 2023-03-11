@@ -20,6 +20,7 @@ class HomeController extends Controller
             return 'redirect';
         } elseif (Auth::user()->role == 'KB' || Auth::user()->role == '' || Auth::user()->role == ' ' || Auth::user()->role == null) {
             return 'logout';
+            
         }
     }
 
