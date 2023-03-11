@@ -277,6 +277,7 @@ class SortingController extends Controller
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
                 $sumTotalFinishSorting = DB::table('sortings')
+                    ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
                     ->where('sortings.status_sorting', 1)
@@ -924,8 +925,7 @@ class SortingController extends Controller
                     ->where('label_details.id_label', $idl)
                     ->where('label_details.status', 1)
                     ->where('label_details.label_detail_barcode', $barcode)
-                    ->get()
-                    ->toArray();
+                    ->get();
                 $transfer_reprocess = DB::table('reprocesses')
                     ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
                     ->select('reprocesses.*', 'label_details.label_detail')
@@ -963,13 +963,11 @@ class SortingController extends Controller
                 $check_lines = DB::table('sortings')
                     ->join('label_details', 'label_details.id_label', 'sortings.id_label')
                     ->select('sortings.*', 'label_details.label_detail')
-                //->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
                     ->where('sortings.no_bagian', $get_no_bagian)
                     ->where('sortings.status_sorting', 1)
                     ->where('sortings.total_reproses', $pluck_reprocess)
-                    ->whereIn('sortings.produk_bahan_baku', $products)
                     ->where('label_details.label_detail_barcode', $barcode)
                     ->first();
                 if ($pluck_reprocess) {
@@ -978,348 +976,10 @@ class SortingController extends Controller
                     $pluck_total_reprocess = 0;
                 }
                 if ($check_data) {
-                    if (! $get_id_sorting && ! $check_lines || ! $transfer_reprocess) {
-                        foreach ($products as $key => $product) {
-                            $newKey = $key + 1;
-                            $dataSorting[] = [
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $get_no_bagian,
-                                'no_urut' => $newKey,
-                                'produk_bahan_baku' => $product,
-                                'berat_bruto_sorting' => 0,
-                                'berat_keranjang_sorting' => 0,
-                                'berat_netto_sorting' => 0,
-                                'susut_sorting' => 0,
-                                'status_sorting' => 1,
-                                'total_reproses' => $pluck_total_reprocess,
-                                'status' => 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ];
-                            $historyDataSorting[] = [
-                                'name_history' => 'Add Sorting Finish',
-                                'content_history' => 'Tambah By Product (Sortir) - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ];
-                        }
-                        $addSorting[] = DB::table('sortings')->insert($dataSorting);
-                        if ($addSorting) {
-                            $update_cracking = DB::table('crackings')
-                                ->where('crackings.id_production', $idp)
-                                ->where('crackings.id_label', $idl)
-                                ->where('crackings.no_bagian', $get_no_bagian)
-                                ->update([
-                                    'status' => 1,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            $getFinishSorting = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->where('sortings.status_sorting', 1)
-                                ->whereNotIn('sortings.status', [2])
-                                ->select('sortings.*')
-                                ->pluck('sortings.berat_netto_sorting')
-                                ->sum();
-                            $getRejectSorting = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->where('sortings.status_sorting', 0)
-                                ->whereNotIn('sortings.status', [2])
-                                ->select('sortings.*')
-                                ->pluck('sortings.berat_netto_sorting')
-                                ->sum();
-                            $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                            $calcShrinkSorting = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->update([
-                                    'susut_sorting' => $shrinkSorting,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            //if($calcShrinkSorting) {
-                            DB::table('histories')->insert($historyDataSorting);
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - '.$pluck_label.' - '.$get_no_bagian,
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-
-                            return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: '.$barcode]);
-                            /* } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
-                        } */
-                        } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
-                        }
-                    } elseif ($transfer_reprocess/* && $get_id_sorting *//* || !$check_lines */) {
-                        foreach ($products as $key => $product) {
-                            $pluckLastNumber = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->where('sortings.produk_bahan_baku', $product)
-                                ->where('sortings.status_sorting', 1)
-                            /* ->latest('sortings.id') */
-                                ->pluck('sortings.no_urut')
-                                ->first();
-                            $newKey = /* $key+1+ */$pluckLastNumber;
-                            $dataSortingReprocess[] = [
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $get_no_bagian,
-                                'no_urut' => $newKey,
-                                'produk_bahan_baku' => $product,
-                                'berat_bruto_sorting' => 0,
-                                'berat_keranjang_sorting' => 0,
-                                'berat_netto_sorting' => 0,
-                                'susut_sorting' => 0,
-                                'total_reproses' => $pluck_total_reprocess,
-                                'status_sorting' => 1,
-                                'status' => 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ];
-                            $historyDataSortingReprocess[] = [
-                                'name_history' => 'Add Sorting Finish from Reprocess',
-                                'content_history' => 'Tambah By Product (Sortir) dari Reproses - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ];
-                        }
-                        $addSortingReprocess = DB::table('sortings')->insert($dataSortingReprocess);
-                        if ($addSortingReprocess) {
-                            $updateReprocess = DB::table('reprocesses')
-                                ->where('id_share_line', $id)
-                                ->where('id_production', $idp)
-                                ->where('id_label', $idl)
-                                ->where('no_bagian', $get_no_bagian)
-                                ->where('total_reproses', $pluck_total_reprocess)
-                                ->where('transfer_finish_sorting', 0)
-                                ->update([
-                                    'transfer_finish_sorting' => 1,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            $update_cracking = DB::table('crackings')
-                                ->where('crackings.id_production', $idp)
-                                ->where('crackings.id_label', $idl)
-                                ->where('crackings.no_bagian', $get_no_bagian)
-                                ->update([
-                                    'status' => 1,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            $getFinishSorting = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->where('sortings.status_sorting', 1)
-                                ->whereNotIn('sortings.status', [2])
-                                ->select('sortings.*')
-                                ->pluck('sortings.berat_netto_sorting')
-                                ->sum();
-                            $getRejectSorting = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->where('sortings.status_sorting', 0)
-                                ->whereNotIn('sortings.status', [2])
-                                ->select('sortings.*')
-                                ->pluck('sortings.berat_netto_sorting')
-                                ->sum();
-                            $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                            $calcShrinkSortingReprocess = DB::table('sortings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian', $get_no_bagian)
-                                ->update([
-                                    'susut_sorting' => $shrinkSorting,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                            //if($calcShrinkSortingReprocess) {
-                            DB::table('histories')->insert($historyDataSortingReprocess);
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Update Reprocess',
-                                    'content_history' => 'Update Reproses - '.$pluck_label.' - '.$get_no_bagian,
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-
-                            return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: '.$barcode]);
-                            /* } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
-                        } */
-                        } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
-                        }
-                    } elseif ($get_id_sorting) {
-                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : '.$productLists.' - '.$barcode]);
-                    } elseif ($check_lines) {
+                    if ($check_lines) {
                         return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '.$barcode]);
-                    }
-                } else {
-                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! '.$barcode]);
-                }
-            } else {
-                return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-            }
-        } elseif ($this->role() == 'redirect') {
-            return redirect()
-                ->route('dashboard')
-                ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
-        } else {
-            Auth::Logout();
-
-            return redirect()
-                ->route('auth-login')
-                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
-        }
-    }
-
-    public function search_reject_sorting(Request $request, $id, $idp, $idl)
-    {
-        if ($this->role() == 'grant') {
-            if ($request->ajax()) {
-                $barcode = $request['reject_searchbarcode'];
-                $products = $request['reject_product_lists'];
-                $productLists = implode(',', $products);
-                $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
-                $get_no_bagian = DB::table('label_details')
-                    ->where('label_details.label_detail_barcode', $barcode)
-                    ->where('label_details.id_label', $idl)
-                    ->pluck('label_details.no_bagian')
-                    ->first();
-                $get_netto_cracking = DB::table('crackings')
-                    ->select('crackings.*')
-                    ->where('crackings.id_production', $idp)
-                    ->where('crackings.id_label', $idl)
-                    ->where('crackings.no_bagian', $get_no_bagian)
-                    ->pluck('crackings.berat_netto_cracking')
-                    ->first();
-                $get_id_sorting = DB::table('sortings')
-                    ->select('sortings.*')
-                    ->where('sortings.id_share_line', $id)
-                    ->where('sortings.id_production', $idp)
-                    ->where('sortings.id_label', $idl)
-                    ->where('sortings.no_bagian', $get_no_bagian)
-                    ->where('sortings.status_sorting', 0)
-                    ->where('sortings.status', 0)
-                    ->whereIn('sortings.produk_bahan_baku', $products)
-                    ->pluck('sortings.produk_bahan_baku')
-                    ->first();
-                $check_finish_sorting = DB::table('sortings')
-                    ->where('id_production', $idp)
-                    ->where('id_label', $idl)
-                    ->where('id_share_line', $id)
-                    ->where('status_sorting', 1)
-                    ->first();
-                $check_lines = DB::table('sortings')
-                    ->select('sortings.*')
-                //->where('sortings.id_share_line', $id)
-                    ->where('sortings.id_production', $idp)
-                    ->where('sortings.id_label', $idl)
-                    ->where('sortings.no_bagian', $get_no_bagian)
-                    ->where('sortings.status_sorting', 0)
-                    ->first();
-                $check_data = DB::table('label_details')
-                    ->join('users as users1', 'users1.id', 'label_details.created_by')
-                    ->join('labels', 'labels.id', 'label_details.id_label')
-                    ->select('label_details.*')
-                    ->where('label_details.id_label', $idl)
-                    ->where('label_details.status', 1)
-                    ->where('label_details.label_detail_barcode', $barcode)
-                    ->get()
-                    ->toArray();
-                $transfer_reprocess = DB::table('reprocesses')
-                    ->join('users as users1', 'users1.id', 'reprocesses.created_by')
-                    ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
-                    ->select('reprocesses.*', 'label_details.label_detail')
-                    ->where('label_details.id_label', $idl)
-                    ->where('label_details.label_detail_barcode', $barcode)
-                    ->where('reprocesses.id_share_line', $id)
-                    ->where('reprocesses.id_production', $idp)
-                    ->where('reprocesses.id_label', $idl)
-                    ->where('reprocesses.no_bagian', $get_no_bagian)
-                    ->where('reprocesses.transfer_reject_sorting', 0)
-                    ->first();
-                $pluck_reprocess = DB::table('reprocesses')
-                    ->join('users as users1', 'users1.id', 'reprocesses.created_by')
-                    ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
-                    ->select('reprocesses.*', 'label_details.label_detail')
-                    ->where('label_details.id_label', $idl)
-                    ->where('label_details.label_detail_barcode', $barcode)
-                    ->where('reprocesses.id_share_line', $id)
-                    ->where('reprocesses.id_production', $idp)
-                    ->where('reprocesses.id_label', $idl)
-                    ->where('reprocesses.no_bagian', $get_no_bagian)
-                //->where('reprocesses.transfer_reject_sorting',0)
-                    ->latest('reprocesses.id')
-                    ->pluck('reprocesses.total_reproses')
-                    ->first();
-                $get_total_reprocesses = DB::table('sortings')
-                    ->select('sortings.*')
-                    ->where('sortings.id_share_line', $id)
-                    ->where('sortings.id_production', $idp)
-                    ->where('sortings.id_label', $idl)
-                    ->where('sortings.no_bagian', $get_no_bagian)
-                    ->where('sortings.status_sorting', 0)
-                    ->where('sortings.status', 0)
-                    ->whereIn('sortings.produk_bahan_baku', $products)
-                    ->where('sortings.total_reproses', $pluck_reprocess - 1)
-                    ->pluck('sortings.produk_bahan_baku')
-                    ->first();
-                if ($pluck_reprocess) {
-                    $pluck_total_reprocess = $pluck_reprocess;
-                } else {
-                    $pluck_total_reprocess = 0;
-                }
-                if ($check_data) {
-                    if ($check_finish_sorting) {
-                        if (! $get_id_sorting && ! $check_lines || ! $transfer_reprocess) {
+                    } else {
+                        if (! $get_id_sorting || ! $transfer_reprocess) {
                             foreach ($products as $key => $product) {
                                 $newKey = $key + 1;
                                 $dataSorting[] = [
@@ -1333,7 +993,7 @@ class SortingController extends Controller
                                     'berat_keranjang_sorting' => 0,
                                     'berat_netto_sorting' => 0,
                                     'susut_sorting' => 0,
-                                    'status_sorting' => 0,
+                                    'status_sorting' => 1,
                                     'total_reproses' => $pluck_total_reprocess,
                                     'status' => 0,
                                     'created_by' => Auth::user()->id,
@@ -1342,8 +1002,8 @@ class SortingController extends Controller
                                     'updated_at' => Carbon::now(),
                                 ];
                                 $historyDataSorting[] = [
-                                    'name_history' => 'Add Sorting Reject',
-                                    'content_history' => 'Tambah Sortir Reject - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
+                                    'name_history' => 'Add Sorting Finish',
+                                    'content_history' => 'Tambah By Product (Sortir) - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
                                     'alert_history' => 'success',
                                     'action_history' => 'plus',
                                     'status' => 1,
@@ -1410,14 +1070,14 @@ class SortingController extends Controller
                                         'updated_at' => Carbon::now(),
                                     ]);
 
-                                return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: '.$barcode]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: '.$barcode]);
                                 /* } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                             } */
                             } else {
-                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: '.$barcode]);
+                                return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
                             }
-                        } elseif ($transfer_reprocess || $get_total_reprocesses) {
+                        } elseif ($transfer_reprocess) {
                             foreach ($products as $key => $product) {
                                 $pluckLastNumber = DB::table('sortings')
                                     ->where('sortings.id_share_line', $id)
@@ -1425,7 +1085,7 @@ class SortingController extends Controller
                                     ->where('sortings.id_label', $idl)
                                     ->where('sortings.no_bagian', $get_no_bagian)
                                     ->where('sortings.produk_bahan_baku', $product)
-                                    ->where('sortings.status_sorting', 0)
+                                    ->where('sortings.status_sorting', 1)
                                 /* ->latest('sortings.id') */
                                     ->pluck('sortings.no_urut')
                                     ->first();
@@ -1442,7 +1102,7 @@ class SortingController extends Controller
                                     'berat_netto_sorting' => 0,
                                     'susut_sorting' => 0,
                                     'total_reproses' => $pluck_total_reprocess,
-                                    'status_sorting' => 0,
+                                    'status_sorting' => 1,
                                     'status' => 0,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -1469,9 +1129,9 @@ class SortingController extends Controller
                                     ->where('id_label', $idl)
                                     ->where('no_bagian', $get_no_bagian)
                                     ->where('total_reproses', $pluck_total_reprocess)
-                                    ->where('transfer_reject_sorting', 0)
+                                    ->where('transfer_finish_sorting', 0)
                                     ->update([
-                                        'transfer_reject_sorting' => 1,
+                                        'transfer_finish_sorting' => 1,
                                         'updated_by' => Auth::user()->id,
                                         'updated_at' => Carbon::now(),
                                     ]);
@@ -1537,8 +1197,352 @@ class SortingController extends Controller
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
                             }
-                        } elseif ($get_id_sorting || ! $get_total_reprocesses) {
+                        } elseif ($get_id_sorting) {
                             return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : '.$productLists.' - '.$barcode]);
+                        }
+                    }
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! '.$barcode]);
+                }
+            } else {
+                return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Produksi Harian!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function search_reject_sorting(Request $request, $id, $idp, $idl)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $barcode = $request['reject_searchbarcode'];
+                $products = $request['reject_product_lists'];
+                $productLists = implode(',', $products);
+                $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+                $get_no_bagian = DB::table('label_details')
+                    ->where('label_details.label_detail_barcode', $barcode)
+                    ->where('label_details.id_label', $idl)
+                    ->pluck('label_details.no_bagian')
+                    ->first();
+                $get_netto_cracking = DB::table('crackings')
+                    ->select('crackings.*')
+                    ->where('crackings.id_production', $idp)
+                    ->where('crackings.id_label', $idl)
+                    ->where('crackings.no_bagian', $get_no_bagian)
+                    ->pluck('crackings.berat_netto_cracking')
+                    ->first();
+                $get_id_sorting = DB::table('sortings')
+                    ->select('sortings.*')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.no_bagian', $get_no_bagian)
+                    ->where('sortings.status_sorting', 0)
+                    ->where('sortings.status', 0)
+                    ->whereIn('sortings.produk_bahan_baku', $products)
+                    ->pluck('sortings.produk_bahan_baku')
+                    ->first();
+                $check_finish_sorting = DB::table('sortings')
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('id_share_line', $id)
+                    ->where('status_sorting', 1)
+                    ->first();
+                $check_lines = DB::table('sortings')
+                    ->join('label_details', 'label_details.id_label', 'sortings.id_label')
+                    ->select('sortings.*', 'label_details.label_detail')
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.no_bagian', $get_no_bagian)
+                    ->where('sortings.status_sorting', 0)
+                    ->where('label_details.label_detail_barcode', $barcode)
+                    ->first();
+                $check_data = DB::table('label_details')
+                    ->join('users as users1', 'users1.id', 'label_details.created_by')
+                    ->join('labels', 'labels.id', 'label_details.id_label')
+                    ->select('label_details.*')
+                    ->where('label_details.id_label', $idl)
+                    ->where('label_details.status', 1)
+                    ->where('label_details.label_detail_barcode', $barcode)
+                    ->get();
+                $transfer_reprocess = DB::table('reprocesses')
+                    ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                    ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                    ->select('reprocesses.*', 'label_details.label_detail')
+                    ->where('label_details.id_label', $idl)
+                    ->where('label_details.label_detail_barcode', $barcode)
+                    ->where('reprocesses.id_share_line', $id)
+                    ->where('reprocesses.id_production', $idp)
+                    ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.no_bagian', $get_no_bagian)
+                    ->where('reprocesses.transfer_reject_sorting', 0)
+                    ->first();
+                $pluck_reprocess = DB::table('reprocesses')
+                    ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                    ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                    ->select('reprocesses.*', 'label_details.label_detail')
+                    ->where('label_details.id_label', $idl)
+                    ->where('label_details.label_detail_barcode', $barcode)
+                    ->where('reprocesses.id_share_line', $id)
+                    ->where('reprocesses.id_production', $idp)
+                    ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.no_bagian', $get_no_bagian)
+                //->where('reprocesses.transfer_reject_sorting',0)
+                    ->latest('reprocesses.id')
+                    ->pluck('reprocesses.total_reproses')
+                    ->first();
+                $get_total_reprocesses = DB::table('sortings')
+                    ->select('sortings.*')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.no_bagian', $get_no_bagian)
+                    ->where('sortings.status_sorting', 0)
+                    ->where('sortings.status', 0)
+                    ->whereIn('sortings.produk_bahan_baku', $products)
+                    ->where('sortings.total_reproses', $pluck_reprocess - 1)
+                    ->pluck('sortings.produk_bahan_baku')
+                    ->first();
+                if ($pluck_reprocess) {
+                    $pluck_total_reprocess = $pluck_reprocess;
+                } else {
+                    $pluck_total_reprocess = 0;
+                }
+                if ($check_data) {
+                    if ($check_finish_sorting) {
+                        if ($check_lines) {
+                            return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '.$barcode]);
+                        } else {
+                            if (! $get_id_sorting || ! $transfer_reprocess) {
+                                foreach ($products as $key => $product) {
+                                    $newKey = $key + 1;
+                                    $dataSorting[] = [
+                                        'id_share_line' => $id,
+                                        'id_production' => $idp,
+                                        'id_label' => $idl,
+                                        'no_bagian' => $get_no_bagian,
+                                        'no_urut' => $newKey,
+                                        'produk_bahan_baku' => $product,
+                                        'berat_bruto_sorting' => 0,
+                                        'berat_keranjang_sorting' => 0,
+                                        'berat_netto_sorting' => 0,
+                                        'susut_sorting' => 0,
+                                        'status_sorting' => 0,
+                                        'total_reproses' => $pluck_total_reprocess,
+                                        'status' => 0,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ];
+                                    $historyDataSorting[] = [
+                                        'name_history' => 'Add Sorting Reject',
+                                        'content_history' => 'Tambah Sortir Reject - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
+                                        'alert_history' => 'success',
+                                        'action_history' => 'plus',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ];
+                                }
+                                $addSorting[] = DB::table('sortings')->insert($dataSorting);
+                                if ($addSorting) {
+                                    $update_cracking = DB::table('crackings')
+                                        ->where('crackings.id_production', $idp)
+                                        ->where('crackings.id_label', $idl)
+                                        ->where('crackings.no_bagian', $get_no_bagian)
+                                        ->update([
+                                            'status' => 1,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    $getFinishSorting = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->where('sortings.status_sorting', 1)
+                                        ->whereNotIn('sortings.status', [2])
+                                        ->select('sortings.*')
+                                        ->pluck('sortings.berat_netto_sorting')
+                                        ->sum();
+                                    $getRejectSorting = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->where('sortings.status_sorting', 0)
+                                        ->whereNotIn('sortings.status', [2])
+                                        ->select('sortings.*')
+                                        ->pluck('sortings.berat_netto_sorting')
+                                        ->sum();
+                                    $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                                    $calcShrinkSorting = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->update([
+                                            'susut_sorting' => $shrinkSorting,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    //if($calcShrinkSorting) {
+                                    DB::table('histories')->insert($historyDataSorting);
+                                    DB::table('histories')
+                                        ->insert([
+                                            'name_history' => 'Update Cracking',
+                                            'content_history' => 'Update Cracking - '.$pluck_label.' - '.$get_no_bagian,
+                                            'alert_history' => 'warning',
+                                            'action_history' => 'edit',
+                                            'status' => 1,
+                                            'created_by' => Auth::user()->id,
+                                            'created_at' => Carbon::now(),
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+
+                                    return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: '.$barcode]);
+                                    /* } else {
+                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
+                                } */
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: '.$barcode]);
+                                }
+                            } elseif ($transfer_reprocess || $get_total_reprocesses) {
+                                foreach ($products as $key => $product) {
+                                    $pluckLastNumber = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->where('sortings.produk_bahan_baku', $product)
+                                        ->where('sortings.status_sorting', 0)
+                                    /* ->latest('sortings.id') */
+                                        ->pluck('sortings.no_urut')
+                                        ->first();
+                                    $newKey = /* $key+1+ */$pluckLastNumber;
+                                    $dataSortingReprocess[] = [
+                                        'id_share_line' => $id,
+                                        'id_production' => $idp,
+                                        'id_label' => $idl,
+                                        'no_bagian' => $get_no_bagian,
+                                        'no_urut' => $newKey,
+                                        'produk_bahan_baku' => $product,
+                                        'berat_bruto_sorting' => 0,
+                                        'berat_keranjang_sorting' => 0,
+                                        'berat_netto_sorting' => 0,
+                                        'susut_sorting' => 0,
+                                        'total_reproses' => $pluck_total_reprocess,
+                                        'status_sorting' => 0,
+                                        'status' => 0,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ];
+                                    $historyDataSortingReprocess[] = [
+                                        'name_history' => 'Add Sorting Finish from Reprocess',
+                                        'content_history' => 'Tambah By Product (Sortir) dari Reproses - '.$pluck_label.' - '.$get_no_bagian.' - '.$product,
+                                        'alert_history' => 'success',
+                                        'action_history' => 'plus',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ];
+                                }
+                                $addSortingReprocess = DB::table('sortings')->insert($dataSortingReprocess);
+                                if ($addSortingReprocess) {
+                                    $updateReprocess = DB::table('reprocesses')
+                                        ->where('id_share_line', $id)
+                                        ->where('id_production', $idp)
+                                        ->where('id_label', $idl)
+                                        ->where('no_bagian', $get_no_bagian)
+                                        ->where('total_reproses', $pluck_total_reprocess)
+                                        ->where('transfer_reject_sorting', 0)
+                                        ->update([
+                                            'transfer_reject_sorting' => 1,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    $update_cracking = DB::table('crackings')
+                                        ->where('crackings.id_production', $idp)
+                                        ->where('crackings.id_label', $idl)
+                                        ->where('crackings.no_bagian', $get_no_bagian)
+                                        ->update([
+                                            'status' => 1,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    $getFinishSorting = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->where('sortings.status_sorting', 1)
+                                        ->whereNotIn('sortings.status', [2])
+                                        ->select('sortings.*')
+                                        ->pluck('sortings.berat_netto_sorting')
+                                        ->sum();
+                                    $getRejectSorting = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->where('sortings.status_sorting', 0)
+                                        ->whereNotIn('sortings.status', [2])
+                                        ->select('sortings.*')
+                                        ->pluck('sortings.berat_netto_sorting')
+                                        ->sum();
+                                    $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                                    $calcShrinkSortingReprocess = DB::table('sortings')
+                                        ->where('sortings.id_share_line', $id)
+                                        ->where('sortings.id_production', $idp)
+                                        ->where('sortings.id_label', $idl)
+                                        ->where('sortings.no_bagian', $get_no_bagian)
+                                        ->update([
+                                            'susut_sorting' => $shrinkSorting,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    //if($calcShrinkSortingReprocess) {
+                                    DB::table('histories')->insert($historyDataSortingReprocess);
+                                    DB::table('histories')
+                                        ->insert([
+                                            'name_history' => 'Update Reprocess',
+                                            'content_history' => 'Update Reproses - '.$pluck_label.' - '.$get_no_bagian,
+                                            'alert_history' => 'warning',
+                                            'action_history' => 'edit',
+                                            'status' => 1,
+                                            'created_by' => Auth::user()->id,
+                                            'created_at' => Carbon::now(),
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+
+                                    return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: '.$barcode]);
+                                    /* } else {
+                                return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
+                                } */
+                                } else {
+                                    return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: '.$barcode]);
+                                }
+                            } elseif ($get_id_sorting || ! $get_total_reprocesses) {
+                                return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : '.$productLists.' - '.$barcode]);
+                            }
                         }
                     } else {
                         return json_encode(['code' => 2, 'message' => 'Sortir Finish Belum Terisi '.$barcode]);
