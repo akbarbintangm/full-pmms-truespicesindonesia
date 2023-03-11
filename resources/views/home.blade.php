@@ -927,7 +927,7 @@
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
                             $('.count-tab').html('(' + item.count + ')');
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2"><em class="ni ni-calendar mr-1"></em>' + item.created_at + ' WIB</small></div><div class="progress-amount"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
+                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span style="font-size: .675rem"><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2" style="font-size: 75%"><em class="ni ni-calendar mr-1"></em>' + item.created_at + ' WIB</small></div><div class="progress-amount d-none d-sm-none d-lg-blok d-md-block"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"><div class="progress-amount mx-auto my-1 d-block d-sm-block d-lg-none d-md-none"> <h5 class="text-center">' + item.percent + ' %</h5></div></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
 
                         } else if (item.code == 0) {
                             html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div></div></div></div></div></div>';
@@ -958,7 +958,7 @@
                         itemsMobile: [390, 1], // itemsMobile disabled - inherit from itemsTablet option
                         dots: true,
                         stagePadding: 10, //stagePadding: 50,
-                        loop: true,
+                        loop: false,
                         margin: 30,
                         pagination: true,
                         margin: 15,
