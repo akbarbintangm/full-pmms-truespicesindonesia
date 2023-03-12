@@ -211,7 +211,7 @@
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayRejectUV->reject_ultraviolet_today }}</th>
+                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayRejectUV->total_reject_ultraviolet_today }}</th>
                         <th align="center" style="border: 1px solid #000000"></th>
                         <th align="center" style="border: 1px solid #000000">{{ $dataArrayRejectUV->total_reject_ultraviolet_today }}</th>
                         <th align="center" style="border: 1px solid #000000"></th>

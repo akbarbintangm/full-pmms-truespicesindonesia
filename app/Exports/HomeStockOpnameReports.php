@@ -404,9 +404,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
-
-            // $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
-            // $totalAllUltraviolet += $lastNettoUltravioletToday;
+                
             array_push($dataArrayRejectSorting, [
                 'key' => $keys + 1,
                 'product' => $dataRejectSorting->produk_bahan_baku,
