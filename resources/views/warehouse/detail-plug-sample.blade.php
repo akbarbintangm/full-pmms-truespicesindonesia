@@ -184,16 +184,20 @@
                     <div class="tab-content">
                         <div class="tab-pane table-responsive-lg active" id="rapid-test">
                             <h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
-                            <p>Produk Bahan Baku UV : <strong>Nutmeg Broken</strong></p>
+                            <div class="form-group">
+                                <label class="form-label" for="default-01">Kode Produk</label>
+                                <div class="form-control-wrap">
+                                    <input type="text" class="form-control" id="default-01" placeholder="">
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-lg">
                                     <div class="form-group">
-                                        <label class="form-label" for="default-01">Kode Produk</label>
+                                        <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
                                         <div class="form-control-wrap">
                                             <input type="text" class="form-control" id="default-01" placeholder="">
                                         </div>
                                     </div>
-
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Ketentuan Karung</label>
                                         <div class="form-control-wrap">
@@ -235,6 +239,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <br>
                             <div class="form-group">
                                 <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
@@ -244,6 +249,16 @@
                                             <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
                                         </h3>
                                     </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-control-wrap">
+                                <div class="input-group">
+                                    <textarea cols="3" rows="5" class="form-control input-notes" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." type="text"></textarea>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
+                                    </div>
+
                                 </div>
                             </div>
                             <div class="form-group mt-3 text-right">
@@ -254,16 +269,20 @@
                         </div>
                         <div class="tab-pane table-responsive-lg" id="uv">
                             <h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
-                            <p>Produk Bahan Baku UV : <strong>Nutmeg Broken</strong></p>
+                            <div class="form-group">
+                                <label class="form-label" for="default-01">Kode Produk</label>
+                                <div class="form-control-wrap">
+                                    <input type="text" class="form-control" id="default-01" placeholder="">
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-lg">
                                     <div class="form-group">
-                                        <label class="form-label" for="default-01">Kode Produk</label>
+                                        <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
                                         <div class="form-control-wrap">
                                             <input type="text" class="form-control" id="default-01" placeholder="">
                                         </div>
                                     </div>
-
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Ketentuan Karung</label>
                                         <div class="form-control-wrap">
@@ -305,6 +324,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <br>
                             <div class="form-group">
                                 <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
@@ -314,6 +334,16 @@
                                             <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
                                         </h3>
                                     </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-control-wrap">
+                                <div class="input-group">
+                                    <textarea cols="3" rows="5" class="form-control input-notes" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." type="text"></textarea>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
+                                    </div>
+
                                 </div>
                             </div>
                             <div class="form-group mt-3 text-right">
