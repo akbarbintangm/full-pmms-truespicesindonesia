@@ -186,20 +186,20 @@
             <tbody>
                 @foreach (json_decode($dataArrayRejectSorting) as $key => $dataArrayRejectSorting)
                     <tr>
-                        <td align="center" style="border: 1px solid #000000">{{ $dataArrayRejectSorting->product }}</td>
-                        <td align="center" style="border: 1px solid #000000">{{ $dataArrayRejectSorting->stock_netto_incoming_before }}</td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayRejectSorting->reject_sorting_ultraviolet_today }}</th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000">{{ $dataArrayRejectSorting->total_reject_sorting_ultraviolet_today }}</th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000"></th>
-                        <th align="center" style="border: 1px solid #000000"></th>
+                        <td align="center" style="border: 1px solid #000000; color: yellow;">{{ $dataArrayRejectSorting->product }}</td>
+                        <td align="center" style="border: 1px solid #000000; color: yellow;">{{ $dataArrayRejectSorting->stock_netto_incoming_before }}</td>
+                        <td align="center" style="border: 1px solid #000000; color: yellow;"></td>
+                        <td align="center" style="border: 1px solid #000000; color: yellow;"></td>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;">{{ $dataArrayRejectSorting->reject_sorting_ultraviolet_today }}</th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;">{{ $dataArrayRejectSorting->total_reject_sorting_ultraviolet_today }}</th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
+                        <th align="center" style="border: 1px solid #000000; color: yellow;"></th>
                     </tr>
                 @endforeach
                 @foreach (json_decode($dataArrayRejectUV) as $key => $dataArrayRejectUV)
