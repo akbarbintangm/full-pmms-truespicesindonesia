@@ -138,7 +138,14 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
+                                                <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                    <div class="alert-text">
+                                                        <h6>Attention</h6>
+                                                        <small class="text-danger"><em class="icon ni ni-bullet-fill mr-1"></em>Jangan Klik Tombol <strong>Selesaikan</strong> di dalam Form sebelum Masuk ke <strong>Shipment</strong></small>
+                                                    </div>
+                                                </div>
                                                 <ul class="nav nav-tabs">
+
                                                     <li class="nav-item">
                                                         <a class="nav-link active all tab-all" data-toggle="tab" href="#all">All</a>
                                                     </li>
