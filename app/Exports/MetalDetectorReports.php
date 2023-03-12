@@ -85,20 +85,63 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->getStyle('K12')
             ->getAlignment()
             ->setWrapText(true);
+
+        // Set Font Size
+        $sheet
+            ->getStyle('A1')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+        $sheet
+            ->getStyle('A4:A5')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+
+        $sheet
+            ->getStyle('B4:B5')
+            ->getFont()
+            ->setBold(false)
+            ->setSize('14');
+
+        $sheet
+            ->getStyle('E4:E7')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+
+        $sheet
+            ->getStyle('F4:G7')
+            ->getFont()
+            ->setBold(false)
+            ->setSize('14');
+
+        $sheet
+            ->getStyle('A18:K18')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
+
+        $sheet
+            ->getStyle('A22:K22')
+            ->getFont()
+            ->setBold(false)
+            ->setSize('14');
+
         $dataMetalDetector = DB::table('metal_detectors')
             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
             ->select('metal_detectors.*', 'pallet_productions.pallet_code_barcode', 'shifts.shift as shifts')
             ->where('metal_detectors.id', $this->id)
             ->first();
-        $sheet->setTitle(date('dmy', strtotime($dataMetalDetector->date_metal_detector)).'_'.$dataMetalDetector->shifts.'_'.$dataMetalDetector->pallet_code_barcode);
+        $sheet->setTitle(date('dmy', strtotime($dataMetalDetector->date_metal_detector)) . '_' . $dataMetalDetector->shifts . '_' . $dataMetalDetector->pallet_code_barcode);
 
         return $sheet;
     }
 
     public function drawings()
     {
-        $drawing = new Drawing;
+        $drawing = new Drawing();
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/tsi_logo.png'));
@@ -106,7 +149,7 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
-        $drawing2 = new Drawing;
+        $drawing2 = new Drawing();
         $drawing2->setName('Stamps');
         $drawing2->setDescription('TrueSpices Indonesia');
         $drawing2->setPath(public_path('lib/images/stamp_tsi.jpeg'));
@@ -121,7 +164,7 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
 
     public function drawings1()
     {
-        $drawing = new Drawing;
+        $drawing = new Drawing();
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/tsi_logo.png'));
@@ -129,7 +172,7 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(0.7);
         $drawing->setOffsetY(0.6);
-        $drawing1 = new Drawing;
+        $drawing1 = new Drawing();
 
         return $drawing;
     }

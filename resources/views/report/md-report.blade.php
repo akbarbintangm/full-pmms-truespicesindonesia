@@ -45,12 +45,11 @@
                 </tr>
                 <tr>
                     <th align="left" style="font-weight: bold">JENIS PRODUK</th>
-                    <td align="left">: NEW PRODUK / REPROSES PRODUK <span style="font-size: 8px">*)Coret Salah Satu</span></td>
+                    <td align="left">: NEW PRODUK / REPROSES PRODUK <span> *)Coret Salah Satu</span></td>
                     <td></td>
                     <td></td>
                     <th align="left" style="font-weight: bold">SHIFT</th>
                     <td align="left">: {{ str_replace('Shift ', '', $dataMetalDetector->shifts) }}</td>
-                    {{-- <td align="center"><img src="{{ asset('') }}" alt=""></td> --}}
                 </tr>
                 <tr>
                     <td></td>
@@ -106,11 +105,11 @@
             <tbody>
                 @foreach ($dataDetailMetalDetector as $key => $dataDetailMetalDetector)
                     <tr>
-                        <td align="center" style="border: 1px solid #000000">{{ $key + 1 }}</td>
-                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->label_sample }}</td>
-                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
-                        <td align="center" style="border: 1px solid #000000">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
-                        <td align="center" style="border: 1px solid #000000">
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $key + 1 }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->label_sample }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">
                             @if ($dataDetailMetalDetector->status_sack != null)
                                 @if ($dataDetailMetalDetector->status_sack == 1)
                                     &#10004;
@@ -121,12 +120,12 @@
                             @else
                             @endif
                         </td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
-                        <td align="center" style="border: 1px solid #000000"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
                     </tr>
                 @endforeach
             </tbody>
@@ -140,7 +139,7 @@
                     <td align="center" colspan="3" style="font-weight: bold">DIBUAT OLEH,</td>
                     <td align="center" colspan="2" style="font-weight: bold">DITERIMA OLEH,</td>
                     <td align="center" colspan="2" style="font-weight: bold">DIKETAHUI OLEH,</td>
-                    <td align="center" colspan="3" style="font-weight: bold; border: 1px solid #000000">NOTES :</td>
+                    <td align="center" colspan="2" style="font-weight: bold; border: 1px solid #000000">NOTES :</td>
                 </tr>
             </thead>
             <tbody>
