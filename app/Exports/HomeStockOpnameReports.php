@@ -84,6 +84,39 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet->setCellValue('K' . $dataUltraviolet + 32, '=SUM(K' . $dataIncoming + 12 . ':K' . $dataUltraviolet + 31 . ')');
         $sheet->setCellValue('N' . $dataUltraviolet + 32, '=SUM(N' . $dataIncoming + 12 . ':N' . $dataUltraviolet + 31 . ')');
 
+        // Formula Sum Data Reject UV
+        $dataRejectSorting = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 0)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get()
+            ->count();
+
+        for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataRejectSorting + 49; $c++) {
+            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
+        }
+
+        $dataRejectUV = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 1)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get()
+            ->count();
+
+        for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataRejectSorting + $dataRejectUV + 48; $c++) {
+            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
+        }
+        $sheet->setCellValue('B' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(B' . $dataIncoming + $dataUltraviolet + 16 . ':B' . $dataRejectSorting + $dataRejectUV + 48 . ')');
+        $sheet->setCellValue('H' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(H' . $dataIncoming + $dataUltraviolet + 16 . ':H' . $dataRejectSorting + $dataRejectUV + 48 . ')');
+        $sheet->setCellValue('J' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(J' . $dataIncoming + $dataUltraviolet + 16 . ':J' . $dataRejectSorting + $dataRejectUV + 48 . ')');
+        $sheet->setCellValue('N' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(N' . $dataIncoming + $dataUltraviolet + 16 . ':N' . $dataRejectSorting + $dataRejectUV + 48 . ')');
+
         $sheet
             ->fromArray([], null, 'B6', false, false)
             ->getStyle('B6')
@@ -174,6 +207,43 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet
             ->fromArray([], null, 'N' . $dataIncoming + 10, false, false)
             ->getStyle('N' . $dataIncoming + 10)
+            ->getAlignment()
+            ->setWrapText(true);
+
+        // Wrap Text By Product
+        $sheet
+            ->fromArray([], null, 'B' . $dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('B' . $dataIncoming + $dataUltraviolet + 14)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'C' . $dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('C' . $dataIncoming + $dataUltraviolet + 14)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'D' . $dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('D' . $dataIncoming + $dataUltraviolet + 15)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'E' . $dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('E' . $dataIncoming + $dataUltraviolet + 15)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'F' . $dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('F' . $dataIncoming + $dataUltraviolet + 15)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'K' . $dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('K' . $dataIncoming + $dataUltraviolet + 14)
+            ->getAlignment()
+            ->setWrapText(true);
+        $sheet
+            ->fromArray([], null, 'N' . $dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('N' . $dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
 
@@ -404,7 +474,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
-                
+
             array_push($dataArrayRejectSorting, [
                 'key' => $keys + 1,
                 'product' => $dataRejectSorting->produk_bahan_baku,
