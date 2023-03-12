@@ -54,7 +54,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-dark" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Sisa Hasil</span></button>
+                                                        <button class="btn btn-dark" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Penggabungan Sisa Hasil</span></button>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -167,7 +167,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Sisa Hasil</h5>
+                    <h5 class="modal-title">Penggabungan Sisa Hasil</h5>
                     <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
