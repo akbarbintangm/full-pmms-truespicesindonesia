@@ -54,7 +54,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-dark" data-target="#modal-sh-rapid-test" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span> Sisa Hasil Rapid Test</span></button>
+                                                        <button class="btn btn-dark" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Sisa Hasil</span></button>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -163,29 +163,167 @@
         @include('layouts.footer')
     </div>
 
-    <div class="modal fade" id="modal-sh-rapid-test">
+    <div class="modal fade" id="modal-sh-rapid-uv">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Sisa Hasil Rapid Test</h5>
+                    <h5 class="modal-title">Sisa Hasil</h5>
                     <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <table>
-                        <thead>
-                            <tr></tr>
-                        </thead>
-                        <tbody>
-                            <tr></tr>
-                        </tbody>
-                    </table>
-                    <div class="form-group mt-3 text-right">
-                        <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                        <button class="button-reset-sh-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
-                        <button class="button-save-sh-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active all tab-rapid-test" data-toggle="tab" href="#rapid-test">Rapid Test</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link today tab-uv" data-toggle="tab" href="#uv">Ultraviolet</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane table-responsive-lg active" id="rapid-test">
+                            <h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
+                            <p>Produk Bahan Baku UV : <strong>Nutmeg Broken</strong></p>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Kode Produk</label>
+                                        <div class="form-control-wrap">
+                                            <input type="text" class="form-control" id="default-01" placeholder="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Ketentuan Karung</label>
+                                        <div class="form-control-wrap">
+                                            <select class="form-select form-control sack-select-not-ultraviolet" data-search="on" id="">
+                                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
+                                                <optgroup label="Tanpa Karung"></optgroup>
+                                                <option value="0.00">0 Kg</option>
+                                                <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                <option value="10.04">10,04 Kg</option>
+                                                <optgroup label="Nutmeg Fruit"></optgroup>
+                                                <option value="10.05">10,05 Kg</option>
+                                                <optgroup label="Shell"></optgroup>
+                                                <option value="15.00">15 Kg</option>
+                                                <optgroup label="Pala"></optgroup>
+                                                <option value="25.10">25,1 Kg</option>
+                                                <option value="50.20">50,2 Kg</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
+                                        <div class="form-control-wrap">
+                                            <input type="number" class="form-control" id="default-01" placeholder="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Hasil Pembagian</label>
+                                        <div class="form-control-wrap">
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" aria-label="Default" aria-describedby="inputGroup-sizing-default" readonly>
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-group">
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <div class="card card-preview text-light bg-transparent">
+                                    <div class="card-inner text-light text-center">
+                                        <h3 class="text-light">
+                                            <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3 text-right">
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
+                                <button class="button-save-sh-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane table-responsive-lg" id="uv">
+                            <h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
+                            <p>Produk Bahan Baku UV : <strong>Nutmeg Broken</strong></p>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Kode Produk</label>
+                                        <div class="form-control-wrap">
+                                            <input type="text" class="form-control" id="default-01" placeholder="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Ketentuan Karung</label>
+                                        <div class="form-control-wrap">
+                                            <select class="form-select form-control sack-select-not-ultraviolet" data-search="on" id="">
+                                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
+                                                <optgroup label="Tanpa Karung"></optgroup>
+                                                <option value="0.00">0 Kg</option>
+                                                <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                <option value="10.04">10,04 Kg</option>
+                                                <optgroup label="Nutmeg Fruit"></optgroup>
+                                                <option value="10.05">10,05 Kg</option>
+                                                <optgroup label="Shell"></optgroup>
+                                                <option value="15.00">15 Kg</option>
+                                                <optgroup label="Pala"></optgroup>
+                                                <option value="25.10">25,1 Kg</option>
+                                                <option value="50.20">50,2 Kg</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
+                                        <div class="form-control-wrap">
+                                            <input type="number" class="form-control" id="default-01" placeholder="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Hasil Pembagian</label>
+                                        <div class="form-control-wrap">
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" aria-label="Default" aria-describedby="inputGroup-sizing-default" readonly>
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-group">
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <div class="card card-preview text-light bg-transparent">
+                                    <div class="card-inner text-light text-center">
+                                        <h3 class="text-light">
+                                            <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3 text-right">
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
+                                <button class="button-save-sh-rapid-test btn btn-lg btn-primary" type="submit">Simpan</button>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
