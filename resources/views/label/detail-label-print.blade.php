@@ -138,15 +138,14 @@
                                                 </div>
                                                 <div class="card-footer border-top text-muted">
                                                     <div class="row">
-                                                        <div class="col-xl-4">
+                                                        {{-- <div class="col-xl-4">
                                                             <div class="form-control-wrap">
                                                                 <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat
                                                                     Sak (Kg)</label>
                                                                 <div class="input-group form-control-select">
                                                                     @if (empty($countTotalSackWeight->berat_sak))
                                                                         <select class="form-control sak-select is-invalid" style="cursor: pointer;">
-                                                                            <option disabled="disabled" selected="selected" value="default_option">- Berat Sak(Kg)
-                                                                                -</option>
+                                                                            <option disabled="disabled" selected="selected" value="default_option">- Berat Sak(Kg)-</option>
                                                                         </select>
                                                                         <div class="input-group-append">
                                                                             <button aria-expanded="false" aria-haspopup="true" class="btn btn-outline-secondary dropdown-toggle px-4" data-toggle="dropdown" type="button">Action</button>
@@ -174,7 +173,7 @@
                                                                     @endif
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                         <div class="col-xl-4">
                                                             <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Pengambilan Berat Sample (Kg)</label>
                                                             <div class="form-control-wrap">

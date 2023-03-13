@@ -162,7 +162,6 @@
         </div>
         @include('layouts.footer')
     </div>
-
     <div class="modal fade" id="modal-sh-rapid-uv">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -302,7 +301,6 @@
                                             </select>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="col-lg">
                                     <div class="form-group">
@@ -324,7 +322,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <br>
                             <div class="form-group">
                                 <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
@@ -343,7 +340,6 @@
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
                                     </div>
-
                                 </div>
                             </div>
                             <div class="form-group mt-3 text-right">
