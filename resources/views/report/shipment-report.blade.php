@@ -129,8 +129,8 @@
 					@endforeach
 				</tr>
 				@for ($loopRow = 1; $loopRow <= $getDataShipment->row_excel; $loopRow++)
-					<tr>
-						@foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
+					@foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
+						<tr>
 							@foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
 								{{-- @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
 								{{-- @if ($dataShipmentDetailRow->label_key == $key) --}}
@@ -140,8 +140,8 @@
 								<td></td>
 								{{-- @endif --}}
 							@endforeach
-						@endforeach
-					</tr>
+						</tr>
+					@endforeach
 				@endfor
 			</tbody>
 		</table>
