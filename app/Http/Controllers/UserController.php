@@ -14,9 +14,11 @@ class UserController extends Controller
 {
     public function role()
     {
-        if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD') {
+        if (Auth::user()->role == 'SA' || Auth::user()->role == 'DU' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD') {
             return 'grant';
-        } elseif (Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP' || Auth::user()->role == 'AP') {
+        } elseif (Auth::user()->role == 'AWH' || Auth::user()->role == 'AP') {
+            return 'grant';
+        } elseif(Auth::user()->role == 'KW' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP') {
             return 'redirect';
         } elseif (Auth::user()->role == 'KB' || Auth::user()->role == '' || Auth::user()->role == ' ' || Auth::user()->role == null) {
             return 'logout';

@@ -1,710 +1,725 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Racking [ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]
+	Racking [ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]
 @endsection
 
 @section('body')
-    ui-rounder npc-default has-sidebar
+	ui-rounder npc-default has-sidebar
 @endsection
 
 @section('wip-menu-item')
 @endsection
 @section('wip-menu-content')
-    menu-active
+	menu-active
 @endsection
 @section('wip-menu')
-    active
+	active
 @endsection
 @section('wip-data-menu-item')
 @endsection
 @section('rk-menu-item')
-    active current-page
+	active current-page
 @endsection
 
 @section('meta-link')
-    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+	<link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
-    @include('layouts.sidebar')
-    <div class="nk-main">
-        <div class="nk-wrap">
-            @include('layouts.header')
-            <div class="nk-content">
-                <div class="container-fluid">
-                    <div class="nk-content-inner">
-                        <div class="nk-content-body">
-                            <div class="nk-block-head nk-block-head-sm">
-                                <div class="nk-block-between">
-                                    <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('racking') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail Racking
-                                        </h3>
-                                    </div>
-                                    <div class="nk-block-head-content">
-                                        <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
-                                            <div class="toggle-expand-content" data-content="pageMenu">
-                                                <ul class="nk-block-tools g-3">
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="btn btn-secondary text-white" data-target="#print-perpallet" data-toggle="modal"><em class="icon ni ni-printer mr-2">
-                                                                </em>Export</a>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="nk-block">
-                                <div class="row g-gs">
-                                    <div class="col-xxl-12 col-sm-12">
-                                        <div class="card">
-                                            <div class="nk-ecwg nk-ecwg6">
-                                                <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-layer mr-2"></em>{{ $dataRacking->pallet_code }}
-                                                    </div>
-                                                    <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <p class="card-text"><em class="icon ni ni-view-group-wd mr-2"></em> {{ $dataRacking->rack_code }}</p>
-                                                            </div>
-                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
-                                                                <h5 class="card-title">Total :
-                                                                    <b class="total-sack">{{ $countDataDetailRacking }}</b> Karung
-                                                                </h5>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="card-footer border-top text-muted">
-                                                    <div class="row">
-                                                        <div class="col-xl-4">
-                                                        </div>
-                                                        <div class="col-xl-8">
-                                                            <p class="card-text my-1 text-right">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataRacking->created_by }}
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataRacking->created_at)) }} WIB
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-3">
-                                    <div class="card card-preview">
-                                        <div class="card-inner">
-                                            <div class="alert alert-pro alert-danger mb-3" role="alert">
-                                                <div class="alert-text">
-                                                    <h6>Attention</h6>
-                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
-                                                    <div class="row">
-                                                        <div class="col-lg-10">
-                                                            <input class="input-scan-racking form-control my-3" type="text">
-                                                        </div>
-                                                        <div class="col-lg-2 mt-2">
-                                                            <button class="button-scan-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-lg-4 mt-2 mb-2 text-left">
-                                                </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
-                                                </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
-                                                </div>
-                                            </div>
-                                            <div class="table-responsive-xl">
-                                                <table class="w-100 table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </th>
-                                                            <th>Label</th>
-                                                            <th>Berat (Kg)</th>
-                                                            <th>Status Rapid Test (Kg)</th>
-                                                            <th>Status</th>
-                                                            <th>Riwayat Pemindahan</th>
-                                                            <th>Pindahan Ke</th>
-                                                            <th>Save</th>
-                                                            <th>Reset</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="table-body"></tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @include('layouts.footer')
-    </div>
-    <div class="modal fade" id="print-perpallet">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Laporan Racking</h5>
-                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group">
-                            <label class="form-label">Cetak Laporan Racking <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>[ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]</span>
-                                ini?</label>
-                        </div>
-                        <div class="row text-right">
-                            <div class="col"></div>
-                            <div class="col"></div>
-                            {{-- <div class="col">
+	@include('layouts.sidebar')
+	<div class="nk-main">
+		<div class="nk-wrap">
+			@include('layouts.header')
+			<div class="nk-content">
+				<div class="container-fluid">
+					<div class="nk-content-inner">
+						<div class="nk-content-body">
+							<div class="nk-block-head nk-block-head-sm">
+								<div class="nk-block-between">
+									<div class="nk-block-head-content">
+										<h3 class="nk-block-title page-title">
+											<a href="{{ route('racking') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail Racking
+										</h3>
+									</div>
+									<div class="nk-block-head-content">
+										<div class="toggle-wrap nk-block-tools-toggle">
+											<a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+											<div class="toggle-expand-content" data-content="pageMenu">
+												<ul class="nk-block-tools g-3">
+													<li>
+														<div class="drodown">
+															<a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+														</div>
+													</li>
+													<li>
+														<div class="drodown">
+															<a class="btn btn-secondary text-white" data-target="#print-perpallet" data-toggle="modal"><em class="icon ni ni-printer mr-2">
+																</em>Export</a>
+														</div>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="nk-block">
+								<div class="row g-gs">
+									<div class="col-xxl-12 col-sm-12">
+										<div class="card">
+											<div class="nk-ecwg nk-ecwg6">
+												<div class="card card-bordered">
+													<div class="card-header border-bottom text-primary font-weight-bold bg-white">
+														<em class="icon ni ni-layer mr-2"></em>{{ $dataRacking->pallet_code }}
+													</div>
+													<div class="card-body">
+														<div class="row">
+															<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+																<p class="card-text"><em class="icon ni ni-view-group-wd mr-2"></em> {{ $dataRacking->rack_code }}</p>
+															</div>
+															<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
+																<h5 class="card-title">Total :
+																	<b class="total-sack">{{ $countDataDetailRacking }}</b> Karung
+																</h5>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="card-footer border-top text-muted">
+													<div class="row">
+														<div class="col-xl-4">
+														</div>
+														<div class="col-xl-8">
+															<p class="card-text my-1 text-right">
+																<em class="icon ni ni-user-alt mr-2"></em>{{ $dataRacking->created_by }}
+																<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataRacking->created_at)) }} WIB
+															</p>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="mt-3">
+									<div class="card card-preview">
+										<div class="card-inner">
+											<div class="alert alert-pro alert-danger mb-3" role="alert">
+												<div class="alert-text">
+													<h6>Attention</h6>
+													<small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
+													<div class="row">
+														@if (Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
+															<div class="col-lg-10">
+																<input class="input-scan-racking form-control disabled my-3" disabled type="text">
+															</div>
+															<div class="col-lg-2 mt-2">
+																<button class="button-scan-racking btn btn-secondary btn-lg btn-block btn-disabled" disabled><i class="ni ni-scan"></i></button>
+															</div>
+														@else
+															<div class="col-lg-10">
+																<input class="input-scan-racking form-control my-3" type="text">
+															</div>
+															<div class="col-lg-2 mt-2">
+																<button class="button-scan-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+															</div>
+														@endif
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-lg-4 mt-2 mb-2 text-left">
+												</div>
+												<div class="col-lg-4 mt-2 mb-2 text-center">
+													<button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
+												</div>
+												@if (Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
+													<div class="col-lg-4 mt-2 mb-2 text-right">
+														<button class="btn btn-danger btn-lg btn-block btn-disabled disabled" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
+													</div>
+												@else
+													<div class="col-lg-4 mt-2 mb-2 text-right">
+														<button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
+													</div>
+												@endif
+											</div>
+											<div class="table-responsive-xl">
+												<table class="w-100 table">
+													<thead>
+														<tr>
+															<th>
+																<div class="custom-control custom-control-sm custom-checkbox">
+																	<input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
+																	<label class="custom-control-label" for="check-all"></label>
+																</div>
+															</th>
+															<th>Label</th>
+															<th>Berat (Kg)</th>
+															<th>Status Rapid Test (Kg)</th>
+															<th>Status</th>
+															<th>Riwayat Pemindahan</th>
+															<th>Pindahan Ke</th>
+															<th>Save</th>
+															<th>Reset</th>
+														</tr>
+													</thead>
+													<tbody class="table-body"></tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		@include('layouts.footer')
+	</div>
+	<div class="modal fade" id="print-perpallet">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Laporan Racking</h5>
+					<button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+						<em class="icon ni ni-cross"></em>
+					</button>
+				</div>
+				<div class="modal-body">
+					<form class="form-validate is-alter">
+						<div class="form-group">
+							<label class="form-label">Cetak Laporan Racking <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>[ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]</span>
+								ini?</label>
+						</div>
+						<div class="row text-right">
+							<div class="col"></div>
+							<div class="col"></div>
+							{{-- <div class="col">
                                 <div class="form-group text-right mt-3">
                                     <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
                             </div> --}}
-                            <div class="col">
-                                <div class="form-group mt-3 text-right">
-                                    <button class="button-print-racking btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+							<div class="col">
+								<div class="form-group mt-3 text-right">
+									<button class="button-print-racking btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer bg-light">
+					<p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+				</div>
+			</div>
+		</div>
+	</div>
 @endsection
 
 @section('script')
-    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script>
-        window.onload = function() {
-            $(".input-scan-racking").focus();
-        }
+	<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+	<script>
+		window.onload = function() {
+			$(".input-scan-racking").focus();
+		}
 
-        function reloadCountRacking(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            var url = '{{ route('count-detail-racking', ['id' => ':data']) }}';
-            url = url.replace(':data', data);
-            $.ajax({
-                url: url,
-                method: 'GET',
-                _token: token,
-                data: {},
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.count-total-detail-racking').html();
-                },
-                success: function(data) {
-                    $('.count-total-detail-racking').html(data.count);
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-            return data;
-        }
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            var id = '{{ $dataRacking->id }}';
-            var table_racking = $('.table').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-detail-racking', ['id' => $dataRacking->id]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'check',
-                        name: 'check',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'label',
-                        name: 'label',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'weight',
-                        name: 'weight',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'status_sack',
-                        name: 'status_sack',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'status',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'history_movement',
-                        name: 'history_movement',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'movement',
-                        name: 'movement',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'save',
-                        name: 'save',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reset',
-                        name: 'reset',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            $('.table tbody').on('click', '.checker', function() {
-                if ($(this).prop('checked') != true) {
-                    $('.check-all').prop('checked', false);
-                }
-                let all_checked = $('.table tbody .checker:checked');
-                let status_destroy = (all_checked.length > 0);
-                $('.button-destroy-racking').prop('disabled', !status_destroy);
-            });
-            $(document).on('click', '.check-all', function() {
-                var checkAll = $('.check-all').prop('checked');
-                if (checkAll) {
-                    $('.checker').prop('checked', true);
-                    $('.button-destroy-racking').removeAttr('disabled', 'disabled');
-                } else {
-                    $('.checker').prop('checked', false);
-                    $('.button-destroy-racking').attr('disabled', 'disabled');
-                }
-            });
-            $('.button-scan-racking').on('click', function(e) {
-                e.preventDefault;
-                var barcode = $('.input-scan-racking').val();
-                var barcode_length = $('.input-scan-racking').val().length;
-                if (barcode != '' || barcode_length != 0) {
-                    var url_barcode =
-                        '{{ route('add-detail-racking', ['id' => $dataRacking->id]) }}';
-                    $.ajax({
-                        url: url_barcode,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            barcode: barcode,
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRacking(id);
-                                $('.input-scan-racking').select().val('').focus();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRacking(id);
-                                $('.input-scan-racking').select().val('').focus();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                }
-            });
-            $('.input-scan-racking').on('input', function() {
-                $('.input-scan-racking').focus();
-            }).on('click', function() {
-                $(this).val('').select();
-                $('.input-scan-racking').focus();
-            }).on('keyup', function() {
-                $('.input-scan-racking')[0].onpaste = e => e.preventDefault();
-                let inputStart, inputStop;
-                var lastInput;
-                let checkValidity = () => {
-                    if ($('.input-scan-racking').val().length < 7) {
-                        $('.input-scan-racking').val('');
-                    } else {}
-                    timeout = false;
-                }
-                let
-                    timeout = false;
-                $('.input-scan-racking').keypress(function(e) {
-                    if (performance.now() - lastInput > 500) {
-                        $('.input-scan-racking').val('');
-                    }
-                    lastInput = performance.now();
-                    if (!timeout) {
-                        timeout = setTimeout(checkValidity, 500);
-                    }
-                });
-            }).on('keypress', function(e) {
-                e.preventDefault;
-                setTimeout(() => {
-                    $('.button-scan-racking').click();
-                    $('.input-scan-racking').val('');
-                }, 250);
-                if (e.keyCode == "13" || e.key == "13") {
-                    $('.button-scan-racking').click();
-                }
-            });
-            $(document).on('click', '.save-detail-racking', function(e) {
-                e.preventDefault;
-                var sid = $(this).data('id');
-                var pallet = parseFloat($(this).closest('tr').find('.pallet-select').val());
-                var url_racking = '{{ route('update-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
-                url_racking = url_racking.replace(':sid', sid);
-                $.ajax({
-                    url: url_racking,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        sid: sid,
-                        pallet: pallet,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountRacking(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountRacking(id);
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
-                    }
-                });
-            });
-            $(document).on('click', '.reset-detail-racking', function(e) {
-                e.preventDefault;
-                var sid = $(this).data('id');
-                var url_racking = '{{ route('reset-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
-                url_racking = url_racking.replace(':sid', sid);
-                Swal.fire({
-                    title: 'Delete Row',
-                    text: "You won't be able to delete this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: url_racking,
-                            type: 'GET',
-                            _token: token,
-                            enctype: 'multipart/form-data',
-                            data: {
-                                id: id,
-                                sid: sid,
-                            },
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {},
-                            success: function(data) {
-                                if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'error',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    reloadDotsNotifications();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'success',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //success.play();
-                                    //clearconsole();
-                                }
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //clearconsole();
-                            }
-                        });
-                    }
-                })
+		function reloadCountRacking(data) {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			var url = '{{ route('count-detail-racking', ['id' => ':data']) }}';
+			url = url.replace(':data', data);
+			$.ajax({
+				url: url,
+				method: 'GET',
+				_token: token,
+				data: {},
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {
+					$('.count-total-detail-racking').html();
+				},
+				success: function(data) {
+					$('.count-total-detail-racking').html(data.count);
+				},
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					//error.play();
+					//clearconsole();
+				}
+			});
+			return data;
+		}
+		$(document).ready(function() {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			var id = '{{ $dataRacking->id }}';
+			var table_racking = $('.table').DataTable({
+				autoWidth: true,
+				processing: true,
+				serverSide: true,
+				ajax: '{{ route('all-detail-racking', ['id' => $dataRacking->id]) }}',
+				headers: {
+					'CSRFToken': token
+				},
+				columns: [{
+						data: 'check',
+						name: 'check',
+						orderable: false,
+						searchable: false
+					},
+					{
+						data: 'label',
+						name: 'label',
+						orderable: true,
+						searchable: true
+					},
+					{
+						data: 'weight',
+						name: 'weight',
+						orderable: false,
+						searchable: false
+					},
+					{
+						data: 'status_sack',
+						name: 'status_sack',
+						orderable: true,
+						searchable: true
+					},
+					{
+						data: 'status',
+						name: 'status',
+						orderable: true,
+						searchable: true
+					},
+					{
+						data: 'history_movement',
+						name: 'history_movement',
+						orderable: true,
+						searchable: true
+					},
+					{
+						data: 'movement',
+						name: 'movement',
+						orderable: true,
+						searchable: true
+					},
+					{
+						data: 'save',
+						name: 'save',
+						orderable: false,
+						searchable: false
+					},
+					{
+						data: 'reset',
+						name: 'reset',
+						orderable: false,
+						searchable: false
+					}
+				]
+			});
+			$('.table tbody').on('click', '.checker', function() {
+				if ($(this).prop('checked') != true) {
+					$('.check-all').prop('checked', false);
+				}
+				let all_checked = $('.table tbody .checker:checked');
+				let status_destroy = (all_checked.length > 0);
+				$('.button-destroy-racking').prop('disabled', !status_destroy);
+			});
+			$(document).on('click', '.check-all', function() {
+				var checkAll = $('.check-all').prop('checked');
+				if (checkAll) {
+					$('.checker').prop('checked', true);
+					$('.button-destroy-racking').removeAttr('disabled', 'disabled');
+				} else {
+					$('.checker').prop('checked', false);
+					$('.button-destroy-racking').attr('disabled', 'disabled');
+				}
+			});
+			$('.button-scan-racking').on('click', function(e) {
+				e.preventDefault;
+				var barcode = $('.input-scan-racking').val();
+				var barcode_length = $('.input-scan-racking').val().length;
+				if (barcode != '' || barcode_length != 0) {
+					var url_barcode =
+						'{{ route('add-detail-racking', ['id' => $dataRacking->id]) }}';
+					$.ajax({
+						url: url_barcode,
+						type: 'GET',
+						_token: token,
+						enctype: 'multipart/form-data',
+						data: {
+							barcode: barcode,
+							id: id,
+						},
+						async: true,
+						dataType: 'json',
+						beforeSend: function() {},
+						success: function(data) {
+							if (data.code == 0) {
+								$('.table').DataTable().ajax.reload(null, false);
+								reloadCountRacking(id);
+								$('.input-scan-racking').select().val('').focus();
+								Swal.fire({
+									position: 'top-end',
+									icon: 'error',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+								//error.play();
+								//clearconsole();
+							} else if (data.code == 1) {
+								$('.table').DataTable().ajax.reload(null, false);
+								reloadCountRacking(id);
+								$('.input-scan-racking').select().val('').focus();
+								reloadDotsNotifications();
+								Swal.fire({
+									position: 'top-end',
+									icon: 'success',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+								//success.play();
+								//clearconsole();
+							}
+						},
+						error: function(data, xhr, status, error) {
+							errorMessageToast();
+							//clearconsole();
+						}
+					});
+				}
+			});
+			$('.input-scan-racking').on('input', function() {
+				$('.input-scan-racking').focus();
+			}).on('click', function() {
+				$(this).val('').select();
+				$('.input-scan-racking').focus();
+			}).on('keyup', function() {
+				$('.input-scan-racking')[0].onpaste = e => e.preventDefault();
+				let inputStart, inputStop;
+				var lastInput;
+				let checkValidity = () => {
+					if ($('.input-scan-racking').val().length < 7) {
+						$('.input-scan-racking').val('');
+					} else {}
+					timeout = false;
+				}
+				let
+					timeout = false;
+				$('.input-scan-racking').keypress(function(e) {
+					if (performance.now() - lastInput > 500) {
+						$('.input-scan-racking').val('');
+					}
+					lastInput = performance.now();
+					if (!timeout) {
+						timeout = setTimeout(checkValidity, 500);
+					}
+				});
+			}).on('keypress', function(e) {
+				e.preventDefault;
+				setTimeout(() => {
+					$('.button-scan-racking').click();
+					$('.input-scan-racking').val('');
+				}, 250);
+				if (e.keyCode == "13" || e.key == "13") {
+					$('.button-scan-racking').click();
+				}
+			});
+			$(document).on('click', '.save-detail-racking', function(e) {
+				e.preventDefault;
+				var sid = $(this).data('id');
+				var pallet = parseFloat($(this).closest('tr').find('.pallet-select').val());
+				var url_racking = '{{ route('update-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
+				url_racking = url_racking.replace(':sid', sid);
+				$.ajax({
+					url: url_racking,
+					type: 'GET',
+					_token: token,
+					enctype: 'multipart/form-data',
+					data: {
+						id: id,
+						sid: sid,
+						pallet: pallet,
+					},
+					async: true,
+					dataType: 'json',
+					beforeSend: function() {},
+					success: function(data) {
+						if (data.code == 0) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountRacking(id);
+							Swal.fire({
+								position: 'top-end',
+								icon: 'error',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//error.play();
+							//clearconsole();
+						} else if (data.code == 1) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountRacking(id);
+							reloadDotsNotifications();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//success.play();
+							//clearconsole();
+						}
+					},
+					error: function(data, xhr, status, error) {
+						errorMessageToast();
+						//clearconsole();
+					}
+				});
+			});
+			$(document).on('click', '.reset-detail-racking', function(e) {
+				e.preventDefault;
+				var sid = $(this).data('id');
+				var url_racking = '{{ route('reset-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
+				url_racking = url_racking.replace(':sid', sid);
+				Swal.fire({
+					title: 'Delete Row',
+					text: "You won't be able to delete this!",
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Yes'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$.ajax({
+							url: url_racking,
+							type: 'GET',
+							_token: token,
+							enctype: 'multipart/form-data',
+							data: {
+								id: id,
+								sid: sid,
+							},
+							async: true,
+							dataType: 'json',
+							beforeSend: function() {},
+							success: function(data) {
+								if (data.code == 0) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									Swal.fire({
+										position: 'top-end',
+										icon: 'error',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//error.play();
+									//clearconsole();
+								} else if (data.code == 1) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									reloadDotsNotifications();
+									Swal.fire({
+										position: 'top-end',
+										icon: 'success',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//success.play();
+									//clearconsole();
+								}
+							},
+							error: function(data, xhr, status, error) {
+								errorMessageToast();
+								//clearconsole();
+							}
+						});
+					}
+				})
 
-            });
-            $(document).on('click', '.button-destroy-racking', function(e) {
-                e.preventDefault();
-                var sample = [];
-                $('.checker:checked').each(function(e) {
-                    sample.push($(this).data('id'));
-                });
-                var url_destroy_racking = "{{ route('destroy-detail-racking', [':id', ':data']) }}";
-                separator = '-';
-                var new_racking = sample.join(separator);
-                url_destroy_racking = url_destroy_racking.replace(':id', id);
-                url_destroy_racking = url_destroy_racking.replace(':data', new_racking);
-                Swal.fire({
-                    title: 'Delete Row',
-                    text: "You won't be able to delete this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: url_destroy_racking,
-                            type: 'GET',
-                            _token: token,
-                            enctype: 'multipart/form-data',
-                            data: {
-                                id: id,
-                                data: new_racking,
-                            },
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {},
-                            success: function(data) {
-                                if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'error',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    reloadDotsNotifications();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'success',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //success.play();
-                                    //clearconsole();
-                                }
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //clearconsole();
-                            }
-                        });
-                    }
-                })
-            });
-            $(document).on('click', '.button-finish-racking', function(e) {
-                e.preventDefault();
-                var url_finish_racking = '{{ route('finish-detail-racking', ['id' => $dataRacking->id]) }}';
-                var url_back_racking = '{{ route('racking') }}';
-                Swal.fire({
-                    title: 'Apakah Anda ingin mengakhiri Racking ini?',
-                    showDenyButton: true,
-                    confirmButtonText: 'Akhiri',
-                    denyButtonText: 'Tidak',
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: url_finish_racking,
-                            type: 'GET',
-                            _token: token,
-                            enctype: 'multipart/form-data',
-                            data: {
-                                id: id
-                            },
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {},
-                            success: function(data) {
-                                if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'error',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountRacking(id);
-                                    reloadDotsNotifications();
-                                    location.href = url_back_racking;
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'success',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //success.play();
-                                    //clearconsole();
-                                }
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //clearconsole();
-                            }
-                        });
-                    } else if (result.isDenied) {
-                        reloadCountRapidTest(id);
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: 'Data tidak diakhiri',
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
-                    }
-                });
-            });
-            $(document).on('click', '.button-print-racking', function(e) {
-                e.preventDefault();
-                var url = '{{ route('racking-report') }}?id=:id';
-                url = url.replace(':id', id);
-                location.href = url;
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountRacking(id);
-                reloadDotsNotifications();
-                Swal.fire({
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Print Report Berhasil',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    toast: true
-                });
-            });
-        });
-    </script>
+			});
+			$(document).on('click', '.button-destroy-racking', function(e) {
+				e.preventDefault();
+				var sample = [];
+				$('.checker:checked').each(function(e) {
+					sample.push($(this).data('id'));
+				});
+				var url_destroy_racking = "{{ route('destroy-detail-racking', [':id', ':data']) }}";
+				separator = '-';
+				var new_racking = sample.join(separator);
+				url_destroy_racking = url_destroy_racking.replace(':id', id);
+				url_destroy_racking = url_destroy_racking.replace(':data', new_racking);
+				Swal.fire({
+					title: 'Delete Row',
+					text: "You won't be able to delete this!",
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Yes'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$.ajax({
+							url: url_destroy_racking,
+							type: 'GET',
+							_token: token,
+							enctype: 'multipart/form-data',
+							data: {
+								id: id,
+								data: new_racking,
+							},
+							async: true,
+							dataType: 'json',
+							beforeSend: function() {},
+							success: function(data) {
+								if (data.code == 0) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									Swal.fire({
+										position: 'top-end',
+										icon: 'error',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//error.play();
+									//clearconsole();
+								} else if (data.code == 1) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									reloadDotsNotifications();
+									Swal.fire({
+										position: 'top-end',
+										icon: 'success',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//success.play();
+									//clearconsole();
+								}
+							},
+							error: function(data, xhr, status, error) {
+								errorMessageToast();
+								//clearconsole();
+							}
+						});
+					}
+				})
+			});
+			$(document).on('click', '.button-finish-racking', function(e) {
+				e.preventDefault();
+				var url_finish_racking = '{{ route('finish-detail-racking', ['id' => $dataRacking->id]) }}';
+				var url_back_racking = '{{ route('racking') }}';
+				Swal.fire({
+					title: 'Apakah Anda ingin mengakhiri Racking ini?',
+					showDenyButton: true,
+					confirmButtonText: 'Akhiri',
+					denyButtonText: 'Tidak',
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$.ajax({
+							url: url_finish_racking,
+							type: 'GET',
+							_token: token,
+							enctype: 'multipart/form-data',
+							data: {
+								id: id
+							},
+							async: true,
+							dataType: 'json',
+							beforeSend: function() {},
+							success: function(data) {
+								if (data.code == 0) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									Swal.fire({
+										position: 'top-end',
+										icon: 'error',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//error.play();
+									//clearconsole();
+								} else if (data.code == 1) {
+									$('.table').DataTable().ajax.reload(null, false);
+									reloadCountRacking(id);
+									reloadDotsNotifications();
+									location.href = url_back_racking;
+									Swal.fire({
+										position: 'top-end',
+										icon: 'success',
+										title: data.message,
+										showConfirmButton: false,
+										timer: 3000,
+										toast: true
+									});
+									//success.play();
+									//clearconsole();
+								}
+							},
+							error: function(data, xhr, status, error) {
+								errorMessageToast();
+								//clearconsole();
+							}
+						});
+					} else if (result.isDenied) {
+						reloadCountRapidTest(id);
+						Swal.fire({
+							position: 'top-end',
+							icon: 'error',
+							title: 'Data tidak diakhiri',
+							showConfirmButton: false,
+							timer: 5000,
+							toast: true
+						});
+					}
+				});
+			});
+			$(document).on('click', '.button-print-racking', function(e) {
+				e.preventDefault();
+				var url = '{{ route('racking-report') }}?id=:id';
+				url = url.replace(':id', id);
+				location.href = url;
+				$('.table').DataTable().ajax.reload(null, false);
+				reloadCountRacking(id);
+				reloadDotsNotifications();
+				Swal.fire({
+					position: 'top-end',
+					icon: 'success',
+					title: 'Print Report Berhasil',
+					showConfirmButton: false,
+					timer: 3000,
+					toast: true
+				});
+			});
+		});
+	</script>
 @endsection
