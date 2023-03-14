@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('ultraviolets', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('id_production');
-            $table->bigInteger('id_label');
+            $table->bigInteger('id_production')->nullable();
+            $table->bigInteger('id_label')->nullable();
             $table->bigInteger('id_share_line')->nullable();
             $table->bigInteger('no_bagian');
             $table->string('produk_bahan_baku');
@@ -40,6 +40,9 @@ return new class extends Migration
             $table->string('label_sample')->nullable();
             $table->integer('status');
             $table->integer('status_sample')->nullable();
+            $table->bigInteger('id_plug_sample')->nullable();
+            $table->bigInteger('id_plug_sample_detail')->nullable();
+            $table->text('note_plug_sample')->nullable();
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

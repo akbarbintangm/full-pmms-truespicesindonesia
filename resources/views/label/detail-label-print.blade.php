@@ -138,7 +138,7 @@
                                                 </div>
                                                 <div class="card-footer border-top text-muted">
                                                     <div class="row">
-                                                        {{-- <div class="col-xl-4">
+                                                        <div class="col-xl-4">
                                                             <div class="form-control-wrap">
                                                                 <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat
                                                                     Sak (Kg)</label>
@@ -173,7 +173,7 @@
                                                                     @endif
                                                                 </div>
                                                             </div>
-                                                        </div> --}}
+                                                        </div>
                                                         <div class="col-xl-4">
                                                             <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Pengambilan Berat Sample (Kg)</label>
                                                             <div class="form-control-wrap">
@@ -238,7 +238,7 @@
                                                             <button class="print-selected-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
                                                             <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            <button class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-placement="top" data-toggle="tooltip" disabled="disabled" title="Tambah Label" type="button"><em class="icon ni ni-plus"></em></button>
+                                                            <button class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-placement="top" data-toggle="tooltip" title="Tambah Label" type="button"><em class="icon ni ni-plus"></em></button>
                                                         @else
                                                             {{-- <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button> --}}
@@ -807,7 +807,7 @@
                                             reloadDotsNotifications();
                                             $('.add-sack').removeAttr('disabled', 'disabled');
                                             $('.sak-select').removeAttr('disabled', 'disabled').addClass('is-invalid').removeClass('is-valid');
-                                            $('.add-first-row').attr('disabled', 'disabled');
+                                            // $('.add-first-row').attr('disabled', 'disabled');
                                             $('.save-all-row').attr('disabled', 'disabled');
                                             Swal.fire(
                                                 'Deleted!',
@@ -892,69 +892,72 @@
                     }
                 });
             });
+            $(document).on('change', '.sak-select', function() {
+                $('.berat-sak').val($(this).val());
+                $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus pilih Berat Sak terlebih dahulu');
+                $(this).attr('disabled', 'disabled').removeClass('is-invalid').addClass('is-valid');
+                $('.add-sack').attr('disabled', 'disabled');
+                $('.reset-all-row').removeAttr('disabled', 'disabled');
+            });
+            $(document).on('click', '.berat-bruto', function() {
+                $(this).select();
+            }).on('keyup', function() {
+                let inputStart, inputStop;
+                $(this)[0].onpaste = e => e.preventDefault();
+                var lastInput;
+                let checkValidity = () => {
+                    if ($(this).val().length < 1) {
+                        $(this).select().val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false;
+                $(this).keypress(function(e) {
+                    if (performance.now() - lastInput > 50) {
+                        $(this).select().val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 50);
+                    }
+                });
+            });
             $(document).on('input', '.form-control', function() {
-                var idx = $(this).data('idx');
-                var idxmax = 0;
-                var all_netto = 0;
-                $(".table-body tr td input[data-idx]").each(function() {
-                    var value = $(this).data("idx");
-                    idxmax = idxmax < value ? value : idxmax;
-                });
-                var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
-                var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
-                var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
-                var total_netto = berat_bruto - berat_sak;
-                $('.sak-select').on('change', function() {
-                    $('#berat-sak-' + idx).val($('.sak-select').val());
-                    $('#berat-netto-' + idx).val(total_netto);
-                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                        'Anda harus pilih Berat Sak terlebih dahulu');
-                    $('.sak-select').attr('disabled', 'disabled').removeClass('is-invalid')
-                        .addClass('is-valid');
-                    $('.add-sack').attr('disabled', 'disabled');
-                    $('.reset-all-row').removeAttr('disabled', 'disabled');
-                });
-                $('#berat-bruto-' + idx).on('click', function() {
+                $(this).closest('tr').find('.berat-bruto').on('click', function() {
                     $(this).select();
                 }).on('keyup', function() {
                     let inputStart, inputStop;
-                    $('#berat-bruto-' + idx)[0].onpaste = e => e.preventDefault();
+                    $(this)[0].onpaste = e => e.preventDefault();
                     var lastInput;
                     let checkValidity = () => {
-                        if ($('#berat-bruto-' + idx).val().length < 1) {
-                            $('#berat-bruto-' + idx).select().val('');
+                        if ($(this).val().length < 1) {
+                            $(this).select().val('');
                         } else {}
                         timeout = false;
                     }
                     let timeout = false;
-                    $('#berat-bruto-' + idx).keypress(function(e) {
+                    $(this).keypress(function(e) {
                         if (performance.now() - lastInput > 50) {
-                            $('#berat-bruto-' + idx).select().val('');
+                            $(this).select().val('');
                         }
                         lastInput = performance.now();
                         if (!timeout) {
                             timeout = setTimeout(checkValidity, 50);
                         }
                     });
-                    $('#berat-netto-' + idx).val(total_netto);
-                    if ($('#berat-bruto-' + idx).val() == 0) {
-                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled')
-                            .html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                var berat_bruto = parseFloat($(this).closest('tr').find('.berat-bruto').val()) || 0;
+                var berat_sak = parseFloat($(this).closest('tr').find('.berat-sak').val()) || 0;
+                var berat_netto = parseFloat($(this).closest('tr').find('.berat-netto').val()) || 0;
+                var total_netto = berat_bruto - berat_sak;
+                $(this).closest('tr').find('.berat-netto').val(total_netto);
+                $(this).closest('tr').find('.berat-bruto').on('keyup', function() {
+                    if ($(this).val() == 0) {
+                        $(this).closest('tr').find('.printed').addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
-                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                            'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                        $(this).closest('tr').find('.printed').removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     }
-                    return false;
                 });
-                $('#berat-netto-' + idx).val(total_netto);
-                $('#berat-sak-' + idx).on('change', function() {
-                    $('#berat-netto-' + idx).val(total_netto);
-                });
-                for (i = 0; i <= idxmax; i++) {
-                    $('#berat-sak-' + i).val($('.sak-select').val());
-                    var total_all_netto = parseFloat($('#berat-netto-' + i).val()) || 0;
-                    all_netto += total_all_netto;
-                }
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
@@ -1023,7 +1026,7 @@
                 $('#berat-bruto-' + id).attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                    $('.add-first-row').attr('disabled', 'disabled');
+                    // $('.add-first-row').attr('disabled', 'disabled');
                     $('.save-all-row').attr('disabled', 'disabled').attr('title',
                         'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 } else {
@@ -1056,7 +1059,7 @@
                             getCountLabel();
                             getWeightsLabel();
                             getWeightsSampleLabel();
-                            $('.add-first-row').attr('disabled', 'disabled');
+                            // $('.add-first-row').attr('disabled', 'disabled');
                             $('.sak-select').removeClass('is-invalid').addClass('is-valid');
                             $('.save-all-row').attr('disabled', 'disabled');
                             Swal.fire({
@@ -1075,7 +1078,7 @@
                             getCountLabel();
                             getWeightsLabel();
                             getWeightsSampleLabel();
-                            $('.add-first-row').attr('disabled', 'disabled');
+                            // $('.add-first-row').attr('disabled', 'disabled');
                             $('.sak-select').removeClass('is-invalid').addClass('is-valid');
                             $('.save-all-row').attr('disabled', 'disabled');
                             Swal.fire({

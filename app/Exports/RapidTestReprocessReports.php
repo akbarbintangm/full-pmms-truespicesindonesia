@@ -131,7 +131,7 @@ class RapidTestReprocessReports implements FromView, WithStyles
             ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
             ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
             ->where('rapid_test_details.id_rapid_test', $this->id)
-            ->whereIn('rapid_test_details.status_sack', [0])
+            ->whereIn('rapid_test_details.status_sack', [0, 99, 98])
             ->select('ultraviolets.created_at as ultraviolet_created_at', 'plug_sample_details.label_sample', 'plug_sample_details.hasil_sampel', 'rapid_test_details.*')
             ->get();
         $getFirstDataDetailRapidTest = DB::table('rapid_test_details')

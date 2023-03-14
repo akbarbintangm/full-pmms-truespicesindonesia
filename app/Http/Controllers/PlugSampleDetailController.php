@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class PlugSampleDetailController extends Controller
 {
@@ -59,6 +58,61 @@ class PlugSampleDetailController extends Controller
                 ->get();
 
             return view('warehouse/detail-plug-sample', compact('firstName', 'lastName', 'countDataDetailSample', 'dataSample', 'dataDetailSample'));
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke QC Sample!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function get_sh_detail_plug_sample(Request $request, $id)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $dataSHSample = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    ->where('ultraviolets.id_plug_sample', $id)
+                    ->first();
+                $dataSHProductSample = [];
+                $dataSHProductSample = array_fill_keys(array_keys($dataSHProductSample), 0);
+                if ($dataSHSample) {
+                    array_push($dataSHProductSample, [
+                        'code_product' => $dataSHSample->label_ultraviolet,
+                        'name_product' => $dataSHSample->produk_bahan_baku,
+                        'weight_product' => $dataSHSample->berat_netto_ultraviolet,
+                        'sack_weight_product' => $dataSHSample->ketentuan_karung,
+                        'deviation_product' => $dataSHSample->hasil_bagi_karung,
+                        'residual_product' => $dataSHSample->sisa_hasil_berat,
+                        'note_product' => $dataSHSample->note_plug_sample,
+                        'type_product' => $dataSHSample->status_ultraviolet,
+                    ]);
+
+                    return json_encode(['code' => 1, 'data' => $dataSHProductSample]);
+                } else {
+                    array_push($dataSHProductSample, [
+                        'code_product' => null,
+                        'name_product' => null,
+                        'weight_product' => null,
+                        'sack_weight_product' => null,
+                        'deviation_product' => null,
+                        'residual_product' => null,
+                        'note_product' => null,
+                        'type_product' => null,
+                    ]);
+
+                    return json_encode(['code' => 0, 'data' => $dataSHProductSample]);
+                }
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
         } elseif ($this->role() == 'redirect') {
             return redirect()
                 ->route('dashboard')
@@ -192,100 +246,26 @@ class PlugSampleDetailController extends Controller
 
     public function add_detail_plug_sample(Request $request, $id)
     {
-        /* Unused, Backlog */if ($this->role() == 'grant') {
+        if ($this->role() == 'grant') {
             if ($request->ajax()) {
-                $barcodeSample = Str::upper(Str::squish($request['barcode']));
-                if ($barcodeSample != null) {
-                    $checkBarcodeInUV = DB::table('ultraviolets')
-                        ->select('*')
-                        ->where('label_sample', $barcodeSample)
-                        ->where('status', 0)
-                        ->where('status_sample', 0)
-                        ->where('ketentuan_karung', '>=', 10.04)
-                        ->where('status_sorting', 1)
-                        ->where('status_final', 1)
-                        ->whereNotIn('status_ultraviolet', [94, 96, 97, 98, 99])
-                        ->get();
-                    $checkIfBarcodeInUVExists = DB::table('ultraviolets')
-                        ->select('*')
-                        ->where('label_sample', $barcodeSample)
-                        ->where('status', 1)
-                        ->where('status_sample', 1)
-                        ->where('ketentuan_karung', '>=', 10.04)
-                        ->where('status_sorting', 1)
-                        ->where('status_final', 1)
-                        ->whereNotIn('status_ultraviolet', [94, 96, 97, 98, 99])
-                        ->first();
-                    if ($checkBarcodeInUV) {
-                        foreach ($checkBarcodeInUV as $key => $checkBarcodeInUV) {
-                            for ($sackLists = 0; $sackLists < $checkBarcodeInUV->hasil_bagi_karung; $sackLists++) {
-                                $addDetailSample = DB::table('plug_sample_details')->insertGetId([
-                                    'id_plug_sample' => $id,
-                                    'id_ultraviolet' => $checkBarcodeInUV->id,
-                                    'label_sample' => $barcodeSample,
-                                    'label_sample_barcode' => $barcodeSample,
-                                    'no_bagian' => $sackLists + 1,
-                                    'berat_sampel' => $checkBarcodeInUV->ketentuan_karung,
-                                    'sampel' => 0,
-                                    'hasil_sampel' => 0,
-                                    'status' => 0,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-                                $updateSampleInUV = DB::table('ultraviolets')
-                                    ->where('label_sample', $barcodeSample)
-                                    ->where('status', 0)
-                                    ->where('ketentuan_karung', '>=', 10.04)
-                                    ->where('status_sorting', 1)
-                                    ->where('status_final', 1)
-                                    ->update([
-                                        'status' => 1,
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                            }
-                        }
-                        $updateSampleInUV = DB::table('ultraviolets')
-                            ->where('label_sample', $barcodeSample)
-                            ->where('status_sample', 0)
-                            ->where('ketentuan_karung', '>=', 10.04)
-                            ->where('status_sorting', 1)
-                            ->where('status_final', 1)
-                            ->update([
-                                'status_sample' => 1,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                        if ($updateSampleInUV) {
-                            $countDataDetailSample = DB::table('plug_sample_details')
-                                ->where('id_plug_sample', $id)
-                                ->where('label_sample', $barcodeSample)
-                                ->where('status', 0)
-                                ->select('*')
-                                ->count();
-                            DB::table('histories')->insert([
-                                'name_history' => 'Add Detail Sample',
-                                'content_history' => 'Tambah Detail Sample Berhasil - '.$barcodeSample.' - '.$countDataDetailSample.' Karung',
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
+                $typeAddLabel = $request['type_label'];
+                $codeProduct = $request['code_product'];
+                $nameProduct = $request['name_product'];
+                $weightProduct = $request['weight_product'];
+                $sackWeightProduct = $request['sack_weight_product'];
+                $deviationSackProduct = $request['deviation_sack_product'];
+                $residualSackProduct = $request['residual_sack_product'];
+                $noteProduct = $request['note_product'];
+                if ($typeAddLabel != null || $codeProduct != null || $nameProduct != null || $weightProduct != null || $sackWeightProduct != null || $deviationSackProduct != null || $residualSackProduct != null || $noteProduct != null) {
+                    if ($typeAddLabel == 'rapid_test') {
 
-                            return json_encode(['code' => 1, 'message' => 'Barcode Sampel '.$barcodeSample.' berhasil disimpan']);
-                        }
-                    } elseif ($checkIfBarcodeInUVExists) {
-                        return json_encode(['code' => 0, 'message' => 'Barcode Sampel sudah ada di Detail Sampel!']);
+                    } elseif ($typeAddLabel == 'ultraviolet') {
+
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Barcode Sampel tidak ada di UV!']);
+                        return json_encode(['code' => 0, 'message' => 'Harus memilih salah satu dari menu tab label baru!']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Input Barcode Sampel tidak boleh kosong!']);
+                    return json_encode(['code' => 0, 'message' => 'Semua Input Label Baru tidak boleh kosong!']);
                 }
             } else {
                 return redirect()

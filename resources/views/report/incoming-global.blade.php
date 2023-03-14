@@ -37,9 +37,9 @@
                         <h4>Rekap Incoming Bahan Baku</h4>
                     </th>
                 </tr>
-                <tr>
+                {{-- <tr>
                     <th colspan="7" align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
-                </tr>
+                </tr> --}}
                 <tr>
                     <td colspan="7"></td>
                 </tr>

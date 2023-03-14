@@ -24,7 +24,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
     public function drawings()
     {
-        $drawing = new Drawing();
+        $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/logo-a.png'));
@@ -54,14 +54,14 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->count();
         // Formula Raw Material
         for ($c = 8; $c <= $dataIncoming + 7; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'C' . $c . '-' . 'D' . $c . '');
+            $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'C'.$c.'-'.'D'.$c.'');
         }
-        $sheet->setCellValue('B' . $dataIncoming + 8, '=SUM(B8:B' . $dataIncoming + 7 . ')');
-        $sheet->setCellValue('C' . $dataIncoming + 8, '=SUM(C8:C' . $dataIncoming + 7 . ')');
-        $sheet->setCellValue('D' . $dataIncoming + 8, '=SUM(D8:D' . $dataIncoming + 7 . ')');
-        $sheet->setCellValue('E' . $dataIncoming + 8, '=SUM(E8:E' . $dataIncoming + 7 . ')');
-        $sheet->setCellValue('F' . $dataIncoming + 8, '=SUM(F8:F' . $dataIncoming + 7 . ')');
-        $sheet->setCellValue('N' . $dataIncoming + 8, '=SUM(N8:N' . $dataIncoming + 7 . ')');
+        $sheet->setCellValue('B'.$dataIncoming + 8, '=SUM(B8:B'.$dataIncoming + 7 .')');
+        $sheet->setCellValue('C'.$dataIncoming + 8, '=SUM(C8:C'.$dataIncoming + 7 .')');
+        $sheet->setCellValue('D'.$dataIncoming + 8, '=SUM(D8:D'.$dataIncoming + 7 .')');
+        $sheet->setCellValue('E'.$dataIncoming + 8, '=SUM(E8:E'.$dataIncoming + 7 .')');
+        $sheet->setCellValue('F'.$dataIncoming + 8, '=SUM(F8:F'.$dataIncoming + 7 .')');
+        $sheet->setCellValue('N'.$dataIncoming + 8, '=SUM(N8:N'.$dataIncoming + 7 .')');
 
         // Formula Finish Goods
         $dataUltraviolet = DB::table('ultraviolets')
@@ -76,13 +76,13 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet->getRowDimension($dataIncoming + 10)->setRowHeight(43);
 
         for ($c = $dataIncoming + 12; $c <= $dataUltraviolet + 31; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
+            $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
-        $sheet->setCellValue('B' . $dataUltraviolet + 32, '=SUM(B' . $dataIncoming + 12 . ':B' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('G' . $dataUltraviolet + 32, '=SUM(G' . $dataIncoming + 12 . ':G' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('J' . $dataUltraviolet + 32, '=SUM(J' . $dataIncoming + 12 . ':J' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('K' . $dataUltraviolet + 32, '=SUM(K' . $dataIncoming + 12 . ':K' . $dataUltraviolet + 31 . ')');
-        $sheet->setCellValue('N' . $dataUltraviolet + 32, '=SUM(N' . $dataIncoming + 12 . ':N' . $dataUltraviolet + 31 . ')');
+        $sheet->setCellValue('B'.$dataUltraviolet + 32, '=SUM(B'.$dataIncoming + 12 .':B'.$dataUltraviolet + 31 .')');
+        $sheet->setCellValue('G'.$dataUltraviolet + 32, '=SUM(G'.$dataIncoming + 12 .':G'.$dataUltraviolet + 31 .')');
+        $sheet->setCellValue('J'.$dataUltraviolet + 32, '=SUM(J'.$dataIncoming + 12 .':J'.$dataUltraviolet + 31 .')');
+        $sheet->setCellValue('K'.$dataUltraviolet + 32, '=SUM(K'.$dataIncoming + 12 .':K'.$dataUltraviolet + 31 .')');
+        $sheet->setCellValue('N'.$dataUltraviolet + 32, '=SUM(N'.$dataIncoming + 12 .':N'.$dataUltraviolet + 31 .')');
 
         // Formula Sum Data Reject UV
         $dataRejectSorting = DB::table('ultraviolets')
@@ -96,7 +96,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->count();
 
         for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataRejectSorting + 49; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
+            $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
 
         $dataRejectUV = DB::table('ultraviolets')
@@ -110,12 +110,12 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->count();
 
         for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataRejectSorting + $dataRejectUV + 48; $c++) {
-            $sheet->setCellValue('N' . $c, '=B' . $c . '+' . 'J' . $c . '-' . 'K' . $c . '');
+            $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
-        $sheet->setCellValue('B' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(B' . $dataIncoming + $dataUltraviolet + 16 . ':B' . $dataRejectSorting + $dataRejectUV + 48 . ')');
-        $sheet->setCellValue('H' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(H' . $dataIncoming + $dataUltraviolet + 16 . ':H' . $dataRejectSorting + $dataRejectUV + 48 . ')');
-        $sheet->setCellValue('J' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(J' . $dataIncoming + $dataUltraviolet + 16 . ':J' . $dataRejectSorting + $dataRejectUV + 48 . ')');
-        $sheet->setCellValue('N' . $dataRejectSorting + $dataRejectUV + 49, '=SUM(N' . $dataIncoming + $dataUltraviolet + 16 . ':N' . $dataRejectSorting + $dataRejectUV + 48 . ')');
+        $sheet->setCellValue('B'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(B'.$dataIncoming + $dataUltraviolet + 16 .':B'.$dataRejectSorting + $dataRejectUV + 48 .')');
+        $sheet->setCellValue('H'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(H'.$dataIncoming + $dataUltraviolet + 16 .':H'.$dataRejectSorting + $dataRejectUV + 48 .')');
+        $sheet->setCellValue('J'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(J'.$dataIncoming + $dataUltraviolet + 16 .':J'.$dataRejectSorting + $dataRejectUV + 48 .')');
+        $sheet->setCellValue('N'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(N'.$dataIncoming + $dataUltraviolet + 16 .':N'.$dataRejectSorting + $dataRejectUV + 48 .')');
 
         $sheet
             ->fromArray([], null, 'B6', false, false)
@@ -175,79 +175,79 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
         // Wrap Text Finish Goods
         $sheet
-            ->fromArray([], null, 'B' . $dataIncoming + 10, false, false)
-            ->getStyle('B' . $dataIncoming + 10)
+            ->fromArray([], null, 'B'.$dataIncoming + 10, false, false)
+            ->getStyle('B'.$dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'C' . $dataIncoming + 10, false, false)
-            ->getStyle('C' . $dataIncoming + 10)
+            ->fromArray([], null, 'C'.$dataIncoming + 10, false, false)
+            ->getStyle('C'.$dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'D' . $dataIncoming + 11, false, false)
-            ->getStyle('D' . $dataIncoming + 11)
+            ->fromArray([], null, 'D'.$dataIncoming + 11, false, false)
+            ->getStyle('D'.$dataIncoming + 11)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'E' . $dataIncoming + 11, false, false)
-            ->getStyle('E' . $dataIncoming + 11)
+            ->fromArray([], null, 'E'.$dataIncoming + 11, false, false)
+            ->getStyle('E'.$dataIncoming + 11)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'F' . $dataIncoming + 11, false, false)
-            ->getStyle('F' . $dataIncoming + 11)
+            ->fromArray([], null, 'F'.$dataIncoming + 11, false, false)
+            ->getStyle('F'.$dataIncoming + 11)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'K' . $dataIncoming + 10, false, false)
-            ->getStyle('K' . $dataIncoming + 10)
+            ->fromArray([], null, 'K'.$dataIncoming + 10, false, false)
+            ->getStyle('K'.$dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'N' . $dataIncoming + 10, false, false)
-            ->getStyle('N' . $dataIncoming + 10)
+            ->fromArray([], null, 'N'.$dataIncoming + 10, false, false)
+            ->getStyle('N'.$dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
 
         // Wrap Text By Product
         $sheet
-            ->fromArray([], null, 'B' . $dataIncoming + $dataUltraviolet + 14, false, false)
-            ->getStyle('B' . $dataIncoming + $dataUltraviolet + 14)
+            ->fromArray([], null, 'B'.$dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('B'.$dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'C' . $dataIncoming + $dataUltraviolet + 14, false, false)
-            ->getStyle('C' . $dataIncoming + $dataUltraviolet + 14)
+            ->fromArray([], null, 'C'.$dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('C'.$dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'D' . $dataIncoming + $dataUltraviolet + 15, false, false)
-            ->getStyle('D' . $dataIncoming + $dataUltraviolet + 15)
+            ->fromArray([], null, 'D'.$dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('D'.$dataIncoming + $dataUltraviolet + 15)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'E' . $dataIncoming + $dataUltraviolet + 15, false, false)
-            ->getStyle('E' . $dataIncoming + $dataUltraviolet + 15)
+            ->fromArray([], null, 'E'.$dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('E'.$dataIncoming + $dataUltraviolet + 15)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'F' . $dataIncoming + $dataUltraviolet + 15, false, false)
-            ->getStyle('F' . $dataIncoming + $dataUltraviolet + 15)
+            ->fromArray([], null, 'F'.$dataIncoming + $dataUltraviolet + 15, false, false)
+            ->getStyle('F'.$dataIncoming + $dataUltraviolet + 15)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'K' . $dataIncoming + $dataUltraviolet + 14, false, false)
-            ->getStyle('K' . $dataIncoming + $dataUltraviolet + 14)
+            ->fromArray([], null, 'K'.$dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('K'.$dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
         $sheet
-            ->fromArray([], null, 'N' . $dataIncoming + $dataUltraviolet + 14, false, false)
-            ->getStyle('N' . $dataIncoming + $dataUltraviolet + 14)
+            ->fromArray([], null, 'N'.$dataIncoming + $dataUltraviolet + 14, false, false)
+            ->getStyle('N'.$dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
 
-        $sheet->setTitle('DAILY SO (' . date('d-m-Y', strtotime($this->date)) . ')');
+        $sheet->setTitle('DAILY SO ('.date('d-m-Y', strtotime($this->date)).')');
 
         return $sheet;
     }
@@ -255,7 +255,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
     public function view(): View
     {
         $dateNow = date('Y-m-d', strtotime($this->date));
-        $dateYesterday = date('Y-m-d', strtotime($this->date . '- 1 day'));
+        $dateYesterday = date('Y-m-d', strtotime($this->date.'- 1 day'));
         $dataArrayLabelRaw = [];
         $dataArrayLabelRaw = array_fill_keys(array_keys($dataArrayLabelRaw), 0);
         $totalAllRaw = null;

@@ -33,6 +33,8 @@ class UltravioletController extends Controller
             92 in Ultraviolets Remaining Result on Packed Product For Sample (not in UV, but in Share Line)
             93 in Ultraviolets Remaining Result on Product For Sample (not in UV, but in Share Line)
             94 in Ultraviolets Disabled Remaining Result on Product For History (not in UV, but in Share Line)
+            91 in Ultraviolets Mixed Product UV in QC Sample (not in Productions, but in QC Sample)
+            90 in Ultraviolets Mixed Product Rapid Test in QC Sample (not in Productions, but in QC Sample)
     */
 
     public function role()

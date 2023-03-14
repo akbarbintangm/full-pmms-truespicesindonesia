@@ -208,7 +208,7 @@
                                                             <button class="btn btn-secondary" data-target="#print-reproses" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
                                                         </div>
                                                     </div>
-                                                    <table class="w-100 table-reprocess table-responsive table">
+                                                    <table class="w-100 table-reprocess table">
                                                         <thead>
                                                             <tr>
                                                                 {{-- <th>
@@ -754,7 +754,7 @@
             $(document).on('click', '.save-detail-rapid-test', function(e) {
                 e.preventDefault;
                 var sid = $(this).data('id');
-                var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val()) || 0;
+                var sack = $(this).closest('tr').find('.select-status-sack').val();
                 var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val()) || 0;
                 var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val()) || 0;
                 var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val()) || 0;

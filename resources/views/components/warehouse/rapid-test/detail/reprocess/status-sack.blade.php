@@ -5,16 +5,19 @@
                 @if ($status_sack == '' || $status_sack == 10 || $status_sack == 0)
                     <select class="select-status select-status-sack form-control form-control-lg" data-search="on" data-ui="xl">
                         <option disabled selected>- Pilih Status -</option>
+                        <option value="99">Lolos (Sisa Hasil)</option>
                         <option value="1">Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>
                 @else
                     <select class="select-status select-status-sack form-control form-control-lg" data-search="on" data-ui="xl" disabled>
                         <option disabled selected>
-                            @if ($status_sack == 0 || $status_sack == 99)
+                            @if ($status_sack == 0)
                                 Tidak Lolos
-                            @else
+                            @elseif($status_sack == 1)
                                 Lolos
+                            @elseif($status_sack == 99 || $status_sack == 98)
+                                Lolos (Sisa Hasil)
                             @endif
                         </option>
                     </select>
