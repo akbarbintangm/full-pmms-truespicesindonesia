@@ -270,8 +270,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->get();
 
-        dd($dataShipmentGoods);
-        dd($getDataPalletOfDetailShipment);
+        //dd($dataShipmentGoods);
+        //dd($getDataPalletOfDetailShipment);
         dd($dataShipmentDetailPalletBatch);
         dd($dataShipmentDetail);
 
