@@ -746,7 +746,7 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
@@ -758,15 +758,15 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        orderable: true,
-                        searchable: true
+                        orderable: false,
+                        searchable: false
                     }
                 ]
             });
@@ -786,7 +786,7 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
@@ -798,7 +798,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -826,7 +826,7 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
@@ -838,7 +838,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -866,7 +866,7 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
@@ -878,7 +878,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -906,7 +906,7 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
@@ -918,7 +918,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },

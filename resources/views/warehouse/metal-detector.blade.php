@@ -503,19 +503,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -533,7 +533,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -555,19 +555,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -585,7 +585,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -607,19 +607,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -637,7 +637,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -659,19 +659,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -689,7 +689,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -711,19 +711,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -741,7 +741,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -763,19 +763,19 @@
                 },
                 columns: [{
                         data: 'pallet',
-                        name: 'pallet',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'shift',
-                        name: 'shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'date',
-                        name: 'date',
+                        name: 'metal_detectors.date_metal_detector',
                         orderable: true,
                         searchable: true
                     },
@@ -793,7 +793,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },

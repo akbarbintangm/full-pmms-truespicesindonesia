@@ -699,12 +699,6 @@
 								orderable: true,
 								searchable: true
 							},
-							// {
-							//     data: 'total',
-							//     name: 'total',
-							//     orderable: true,
-							//     searchable: true
-							// },
 							{
 								data: 'created',
 								name: 'created',
@@ -875,13 +869,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -893,13 +887,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -921,13 +915,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -939,13 +933,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -967,13 +961,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -985,13 +979,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -1013,13 +1007,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1031,13 +1025,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -1059,13 +1053,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1077,13 +1071,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -1105,13 +1099,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack',
+						name: 'rack_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1123,13 +1117,13 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rackings.date_movement',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
