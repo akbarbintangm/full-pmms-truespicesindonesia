@@ -19,11 +19,25 @@
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>
                 </li>
-                <li>
-                    <a class="print-data justify" data-id="{{ $id }}" style="cursor: pointer;">
-                        <span><em class="icon ni ni-printer mr-2"></em>Export</span>
-                    </a>
-                </li>
+                @php
+                    $totalKarung = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $id)
+                        ->count();
+                @endphp
+                @if ($totalKarung != 0)
+                    <li>
+                        <a class="print-data justify" data-id="{{ $id }}" style="cursor: pointer;">
+                            <span><em class="icon ni ni-printer mr-2"></em>Export</span>
+                        </a>
+                    </li>
+                @else
+                    <li>
+                        <a class="justify">
+                            <span><em class="icon ni ni-alert mr-2"></em>Tidak Ada Karung.</span>
+                        </a>
+                    </li>
+                @endif
             </ul>
         </div>
     </div>

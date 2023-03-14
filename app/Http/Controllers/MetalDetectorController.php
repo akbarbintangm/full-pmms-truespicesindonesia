@@ -282,6 +282,10 @@ class MetalDetectorController extends Controller
                         $dataMetalDetector['shift'] = $row->shift;
                         $dataMetalDetector['date'] = $row->date_metal_detector;
                         $dataMetalDetector['supervisor'] = $row->supervisor;
+                        $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                            ->select('metal_detector_details.*')
+                            ->where('metal_detector_details.id_metal_detector', $row->id)
+                            ->count();
 
                         return view('components.warehouse.metal-detector.action', $dataMetalDetector);
                     })

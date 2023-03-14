@@ -92,6 +92,12 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->getFont()
             ->setBold(true)
             ->setSize('14');
+
+        $sheet
+            ->getStyle('C4')
+            ->getFont()
+            ->setBold(true)
+            ->setSize('14');
         $sheet
             ->getStyle('A4:A5')
             ->getFont()
@@ -116,14 +122,13 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->setBold(false)
             ->setSize('14');
 
-        $sheet
-            ->getStyle('A18:K18')
+            $sheet
+            ->getStyle('A9:K12')
             ->getFont()
             ->setBold(true)
             ->setSize('14');
 
-       
-
+    
         $dataMetalDetector = DB::table('metal_detectors')
             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')

@@ -135,11 +135,11 @@
         <table>
             <thead>
                 <tr>
-                    <td align="center" colspan="2" style="font-weight: bold">DISERAHKAN OLEH,</td>
-                    <td align="center" colspan="3" style="font-weight: bold">DIBUAT OLEH,</td>
-                    <td align="center" colspan="2" style="font-weight: bold">DITERIMA OLEH,</td>
-                    <td align="center" colspan="2" style="font-weight: bold">DIKETAHUI OLEH,</td>
-                    <td align="center" colspan="2" style="font-weight: bold; border: 1px solid #000000">NOTES :</td>
+                    <td align="center" colspan="2" style="font-weight: bold; font-size: 16px;">DISERAHKAN OLEH,</td>
+                    <td align="center" colspan="3" style="font-weight: bold; font-size: 16px;">DIBUAT OLEH,</td>
+                    <td align="center" colspan="2" style="font-weight: bold; font-size: 16px;">DITERIMA OLEH,</td>
+                    <td align="center" colspan="2" style="font-weight: bold; font-size: 16px;">DIKETAHUI OLEH,</td>
+                    <td align="center" colspan="2" style="font-weight: bold; font-size: 16px; border: 1px solid #000000">NOTES :</td>
                 </tr>
             </thead>
             <tbody>
@@ -157,10 +157,10 @@
                     <td></td>
                 </tr>
                 <tr>
-                    <td align="center" colspan="2"></td>
-                    <td align="center" colspan="3">(PIC Produksi)</td>
-                    <td align="center" colspan="2">(PIC Warehouse)</td>
-                    <td align="center" colspan="2">(Supervisor)</td>
+                    <td align="center" style="font-weight: bold; font-size: 16px;" colspan="2"></td>
+                    <td align="center" style="font-weight: bold; font-size: 16px;" colspan="3">(PIC Produksi)</td>
+                    <td align="center" style="font-weight: bold; font-size: 16px;" colspan="2">(PIC Warehouse)</td>
+                    <td align="center" style="font-weight: bold; font-size: 16px;" colspan="2">(Supervisor)</td>
                     <td></td>
                 </tr>
             </tbody>
