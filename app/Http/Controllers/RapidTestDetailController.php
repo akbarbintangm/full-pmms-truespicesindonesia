@@ -634,7 +634,7 @@ class RapidTestDetailController extends Controller
                                     'updated_at' => Carbon::now(),
                                 ]);
                         }
-                        if ($statusSack != '' || $statusSack != ' ') {
+                        if ($statusSack != ' ' || empty($statusSack) || ! $statusSack) {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
