@@ -53,7 +53,7 @@
             <small class="good-name">{{ $printDetailLabel->nama_bahan_baku }}</small>
             <hr>
             <small class="lot-number"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</small>
-            <div class="code">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.5, 80) !!}</div>
+            <div class="code">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.3, 80) !!}</div>
         </div>
     </section>
 
