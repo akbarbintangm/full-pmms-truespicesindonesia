@@ -208,7 +208,7 @@
                                                             <button class="btn btn-secondary" data-target="#print-reproses" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export</button>
                                                         </div>
                                                     </div>
-                                                    <table class="w-100 table-reprocess table-responsive table">
+                                                    <table class="w-100 table-reprocess table">
                                                         <thead>
                                                             <tr>
                                                                 {{-- <th>
