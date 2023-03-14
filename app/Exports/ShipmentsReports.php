@@ -270,7 +270,12 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->get();
 
-        return view('report.shipment-report', [
+        dd($dataShipmentGoods);
+        dd($getDataPalletOfDetailShipment);
+        dd($dataShipmentDetailPalletBatch);
+        dd($dataShipmentDetail);
+
+        /* return view('report.shipment-report', [
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
             'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
@@ -280,6 +285,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         ])
             ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
             ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
-            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
+            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true)); */
     }
 }
