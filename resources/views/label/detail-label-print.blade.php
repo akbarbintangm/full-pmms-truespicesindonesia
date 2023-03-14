@@ -893,9 +893,9 @@
                 });
             });
             $(document).on('change', '.sak-select', function() {
-                $('.berat-sak').val($('.sak-select').val());
+                $('.berat-sak').val($(this).val());
                 $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus pilih Berat Sak terlebih dahulu');
-                $('.sak-select').attr('disabled', 'disabled').removeClass('is-invalid').addClass('is-valid');
+                $(this).attr('disabled', 'disabled').removeClass('is-invalid').addClass('is-valid');
                 $('.add-sack').attr('disabled', 'disabled');
                 $('.reset-all-row').removeAttr('disabled', 'disabled');
             });
@@ -923,6 +923,29 @@
                 });
             });
             $(document).on('input', '.form-control', function() {
+                $(document).on('click', '.berat-bruto', function() {
+                    $(this).select();
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $(this)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($(this).val().length < 1) {
+                            $(this).select().val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $(this).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $(this).select().val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                });
                 var berat_bruto = parseFloat($(this).closest('tr').find('.berat-bruto').val()) || 0;
                 var berat_sak = parseFloat($(this).closest('tr').find('.berat-sak').val()) || 0;
                 var berat_netto = parseFloat($(this).closest('tr').find('.berat-netto').val()) || 0;
