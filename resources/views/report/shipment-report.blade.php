@@ -128,24 +128,21 @@
                         <th></th>
                     @endforeach
                 </tr>
-
-
-                    {{-- @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead) --}}
+                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead)
                         @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
                         <tr>
                             @php
                                 $keyNow = 1;
                             @endphp
-                            {{-- @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
+                            @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch)
                             <td align="center" style="border: 1px solid #000000">{{ $keyNow++ }}</td>
                             <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->name_pallet_batch . ' - ' . $dataShipmentDetailRow->shipment_label }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
-                            {{-- @endif --}}
+                            @endif
                         @endforeach
                         </tr>
-                    {{-- @endforeach --}}
-                
+                    @endforeach
             </tbody>
         </table>
     </div>
