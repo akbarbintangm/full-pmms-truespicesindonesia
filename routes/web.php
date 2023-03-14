@@ -485,6 +485,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(PlugSampleDetailController::class)->group(function () {
         Route::get('/plug-sample/{id}/detail-plug-sample', 'index')->name('detail-plug-sample');
         Route::get('/plug-sample/{id}/detail-plug-sample/count', 'get_count_detail_plug_sample')->name('count-detail-plug-sample');
+        Route::get('/plug-sample/{id}/detail-plug-sample/sh', 'get_sh_detail_plug_sample')->name('sh-detail-plug-sample');
         Route::get('/plug-sample/{id}/detail-plug-sample/all', 'all_detail_plug_sample')->name('all-detail-plug-sample');
         Route::get('/plug-sample/{id}/detail-plug-sample/add', 'add_detail_plug_sample')->name('add-detail-plug-sample');
         Route::get('/plug-sample/{id}/detail-plug-sample/{sid}/update', 'update_detail_plug_sample')->name('update-detail-plug-sample');
