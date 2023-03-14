@@ -923,7 +923,7 @@
                 });
             });
             $(document).on('input', '.form-control', function() {
-                $(document).on('click', '.berat-bruto', function() {
+                $(this).closest('tr').find('.berat-bruto').on('click', function() {
                     $(this).select();
                 }).on('keyup', function() {
                     let inputStart, inputStop;
