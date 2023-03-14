@@ -624,7 +624,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                        } elseif ($weightSackAfterReprocess != null) {
+                        }
+                        if ($weightSackAfterReprocess != null) {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
@@ -632,7 +633,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                        } elseif ($statusSack != '' || $statusSack != ' ') {
+                        }
+                        if ($statusSack != '' || $statusSack != ' ') {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
