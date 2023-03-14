@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PlugSampleDetailController extends Controller
 {
@@ -250,19 +251,137 @@ class PlugSampleDetailController extends Controller
             if ($request->ajax()) {
                 $typeAddLabel = $request['type_label'];
                 $codeProduct = $request['code_product'];
-                $nameProduct = $request['name_product'];
-                $weightProduct = $request['weight_product'];
-                $sackWeightProduct = $request['sack_weight_product'];
-                $deviationSackProduct = $request['deviation_sack_product'];
-                $residualSackProduct = $request['residual_sack_product'];
+                $nameProduct = Str::title($request['name_product']);
+                $weightProduct = number_format($request['weight_product'], 2);
+                $sackWeightProduct = number_format($request['sack_weight_product'], 2);
+                $deviationSackProduct = number_format($request['deviation_sack_product'], 0);
+                $residualSackProduct = number_format($request['residual_sack_product'], 2);
                 $noteProduct = $request['note_product'];
                 if ($typeAddLabel != null || $codeProduct != null || $nameProduct != null || $weightProduct != null || $sackWeightProduct != null || $deviationSackProduct != null || $residualSackProduct != null || $noteProduct != null) {
                     if ($typeAddLabel == 'rapid_test') {
-
+                        $statusUltraviolet = 90;
                     } elseif ($typeAddLabel == 'ultraviolet') {
-
+                        $statusUltraviolet = 91;
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Harus memilih salah satu dari menu tab label baru!']);
+                        $statusUltraviolet = 0;
+                    }
+                    $replaceLabel = str_replace(['/'], '.', $codeProduct);
+                    $explodedLabel = explode('.', $replaceLabel);
+                    $newLabelUltraviolet = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$explodedLabel[4].'/'.$explodedLabel[5].'.'.$explodedLabel[6];
+                    $newLabelBarcodeUltraviolet = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$explodedLabel[4].$explodedLabel[5].$explodedLabel[6];
+                    $newLabelBarcodeSample = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
+                    $addNewLabelInUltraviolet = DB::table('ultraviolets')
+                        ->insertGetId([
+                            'no_bagian' => 1,
+                            'produk_bahan_baku' => $nameProduct,
+                            'berat_bruto_ultraviolet' => $weightProduct,
+                            'berat_keranjang_ultraviolet' => 0,
+                            'berat_netto_ultraviolet' => $weightProduct,
+                            'susut_ultraviolet' => 0,
+                            'status_sorting' => 1,
+                            'status_final' => 1,
+                            'total_berat' => $weightProduct,
+                            'ketentuan_karung' => $sackWeightProduct,
+                            'hasil_bagi_karung' => $deviationSackProduct,
+                            'sisa_hasil_berat' => $residualSackProduct,
+                            'sisa_hasil_berat_sh' => $residualSackProduct,
+                            'status_ultraviolet' => $statusUltraviolet,
+                            'label_ultraviolet' => $newLabelUltraviolet,
+                            'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
+                            'label_sample' => $newLabelBarcodeSample,
+                            'status' => 1,
+                            'status_sample' => 1,
+                            'id_plug_sample' => $id,
+                            'id_plug_sample_detail' => $id,
+                            'note_plug_sample' => $noteProduct,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    if ($addNewLabelInUltraviolet) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Save Mix Product',
+                            'content_history' => 'Simpan Mix Product Berhasil - '.$newLabelUltraviolet,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        $UVInLabelProduction = DB::table('ultraviolets')
+                            ->where('ultraviolets.id', $addNewLabelInUltraviolet)
+                            ->where('ultraviolets.id_plug_sample', $id)
+                            ->select('ultraviolets.*')
+                            ->get();
+                        if ($UVInLabelProduction) {
+                            foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                $labelShortened = str_replace(['/'], '.', $UVInLabelProduction->label_ultraviolet);
+                                $labelShortenedArray = explode('.', $labelShortened);
+                                $labelSampleShortened = $labelShortenedArray[0].'.'.$labelShortenedArray[1].'.'.$labelShortenedArray[2].'.'.$labelShortenedArray[3];
+                                $labelSampleShortenedBarcode = $labelShortenedArray[0].$labelShortenedArray[1].$labelShortenedArray[2].$labelShortenedArray[3];
+                                $labelSampleShipment = $labelShortenedArray[1];
+                                $labelSampleShipmentBarcode = $labelShortenedArray[1];
+                                $getDataSHFinish = DB::table('ultraviolets')
+                                    ->where('ultraviolets.no_bagian', '<', $UVInLabelProduction->no_bagian)
+                                    ->where('ultraviolets.produk_bahan_baku', $UVInLabelProduction->produk_bahan_baku)
+                                    ->where('ultraviolets.status_sorting', 1)
+                                    ->where('ultraviolets.status_final', 1)
+                                    ->where('ultraviolets.id_plug_sample', $id)
+                                    ->where('ultraviolets.label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
+                                    ->pluck('ultraviolets.hasil_bagi_karung')
+                                    ->sum();
+                                if ($getDataSHFinish) {
+                                    $sackNumber = $getDataSHFinish;
+                                } else {
+                                    $sackNumber = 0;
+                                }
+                                for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
+                                    $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
+                                        'id_plug_sample' => $addSample,
+                                        'id_ultraviolet' => $UVInLabelProduction->id,
+                                        'label_sample' => $UVInLabelProduction->label_ultraviolet.'/'.$sackLists + $sackNumber + 1,
+                                        'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode.$sackLists + $sackNumber + 1,
+                                        'label_sample_short' => $labelSampleShortened,
+                                        'label_sample_short_barcode' => $labelSampleShortenedBarcode,
+                                        'label_sample_shipment' => $labelSampleShipment,
+                                        'label_sample_shipment_barcode' => $labelSampleShipmentBarcode,
+                                        'no_bagian' => $sackLists + $sackNumber + 1,
+                                        'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
+                                        'sampel' => null,
+                                        'hasil_sampel' => 0,
+                                        'status' => 0,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ]);
+                                }
+                            }
+                            if ($quickAddDetailSample) {
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Save Sample',
+                                    'content_history' => 'Simpan Sample Berhasil - '.$newLabelUltraviolet,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sample '.$newLabelUltraviolet.' dengan Label Baru / Mix Berhasil']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Simpan Sample dengan Label Baru Gagal!']);
+                            }
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Simpan Sample dengan Label Baru Gagal!']);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Simpan Sample dengan Label Baru Gagal!']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Semua Input Label Baru tidak boleh kosong!']);

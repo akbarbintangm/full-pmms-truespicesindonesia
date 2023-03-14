@@ -245,7 +245,7 @@
 								<button class="button-save-sh-rapid-test btn btn-lg btn-primary" data-type-sh="rapid_test" type="submit">Simpan</button>
 							</div>
 						</div>
-						<div class="tab-pane table-responsive-lg" id="uv">
+						<div class="tab-pane table-responsive-lg" id="ultraviolet">
 							<h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
 							<div class="form-group">
 								<label class="form-label" for="default-01">Kode Produk</label>
@@ -442,6 +442,7 @@
 			var token = '{{ Session::token() }}';
 			var id = '{{ $dataSample->id }}';
 			reloadCountSample(id);
+            reloadDataSHSample(id);
 			var table_sample = $('.table').DataTable({
 				autoWidth: true,
 				processing: true,
@@ -519,8 +520,8 @@
 					$('.button-destroy-sample').attr('disabled', 'disabled');
 				}
 			});
-			$('.button-scan-sample').on('click', function(e) {
-				e.preventDefault;
+			/* $('.button-scan-sample').on('click', function(e) {
+				e.preventDefault();
 				var barcode = $('.input-scan-sample').val();
 				var barcode_length = $('.input-scan-sample').val().length;
 				if (barcode != '' || barcode_length != 0) {
@@ -542,6 +543,7 @@
 							if (data.code == 0) {
 								$('.table').DataTable().ajax.reload(null, false);
 								reloadCountSample(id);
+                                reloadDataSHSample(id);
 								$('.input-scan-sample').select().val('').focus();
 								Swal.fire({
 									position: 'top-end',
@@ -556,6 +558,7 @@
 							} else if (data.code == 1) {
 								$('.table').DataTable().ajax.reload(null, false);
 								reloadCountSample(id);
+                                reloadDataSHSample(id);
 								$('.input-scan-sample').select().val('').focus();
 								reloadDotsNotifications();
 								Swal.fire({
@@ -578,50 +581,50 @@
 				}
 			});
 			$('.input-scan-sample').on('input', function() {
-					$('.input-scan-sample').focus();
-				}).on('click', function() {
-					$(this).val('').select();
-					$('.input-scan-sample').focus();
-				}).on('keyup', function() {
-					$('.input-scan-sample')[0].onpaste = e => e.preventDefault();
-					let inputStart, inputStop;
-					var lastInput;
-					let checkValidity = () => {
-						if ($('.input-scan-sample').val().length < 7) {
-							$('.input-scan-sample').val('');
-						} else {}
-						timeout = false;
-					}
-					let timeout = false;
-					$('.input-scan-sample').keypress(function(e) {
-						if (performance.now() - lastInput > 500) {
-							$('.input-scan-sample').val('');
-						}
-						lastInput = performance.now();
-						if (!timeout) {
-							timeout = setTimeout(checkValidity, 500);
-						}
-					});
-				})
-				.on('keypress', function(e) {
-					e.preventDefault;
-					setTimeout(() => {
-						$('.button-scan-sample').click();
-						$('.input-scan-sample').val('');
-					}, 250);
-					if (e.keyCode == "13" || e.key == "13") {
-						$('.button-scan-sample').click();
-					}
-				});
+                $('.input-scan-sample').focus();
+            }).on('click', function() {
+                $(this).val('').select();
+                $('.input-scan-sample').focus();
+            }).on('keyup', function() {
+                $('.input-scan-sample')[0].onpaste = e => e.preventDefault();
+                let inputStart, inputStop;
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.input-scan-sample').val().length < 7) {
+                        $('.input-scan-sample').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false;
+                $('.input-scan-sample').keypress(function(e) {
+                    if (performance.now() - lastInput > 500) {
+                        $('.input-scan-sample').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 500);
+                    }
+                });
+            })
+            .on('keypress', function(e) {
+                e.preventDefault();
+                setTimeout(() => {
+                    $('.button-scan-sample').click();
+                    $('.input-scan-sample').val('');
+                }, 250);
+                if (e.keyCode == "13" || e.key == "13") {
+                    $('.button-scan-sample').click();
+                }
+            }); */
 			$(document).on('change', '.select-status-sample', function(e) {
-				e.preventDefault;
+				e.preventDefault();
 				var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
 				var sample = parseFloat($(this).val()) || 0;
 				calc_sample = sack_weight - sample;
 				$(this).closest('tr').find('.result-detail-sample').html(calc_sample);
 			});
 			$(document).on('click', '.save-detail-sample', function(e) {
-				e.preventDefault;
+				e.preventDefault();
 				var sid = $(this).data('id');
 				var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
 				var sample = parseFloat($(this).closest('tr').find('.select-status-sample').val()) || 0;
@@ -647,6 +650,7 @@
 						if (data.code == 0) {
 							$('.table').DataTable().ajax.reload(null, false);
 							reloadCountSample(id);
+                            reloadDataSHSample(id);
 							Swal.fire({
 								position: 'top-end',
 								icon: 'error',
@@ -660,6 +664,7 @@
 						} else if (data.code == 1) {
 							$('.table').DataTable().ajax.reload(null, false);
 							reloadCountSample(id);
+                            reloadDataSHSample(id);
 							reloadDotsNotifications();
 							Swal.fire({
 								position: 'top-end',
@@ -680,7 +685,7 @@
 				});
 			});
 			$(document).on('click', '.reset-detail-sample', function(e) {
-				e.preventDefault;
+				e.preventDefault();
 				var sid = $(this).data('id');
 				var url_sample = '{{ route('reset-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
 				url_sample = url_sample.replace(':sid', sid);
@@ -710,6 +715,7 @@
 								if (data.code == 0) {
 									$('.table').DataTable().ajax.reload(null, false);
 									reloadCountSample(id);
+                                    reloadDataSHSample(id);
 									Swal.fire({
 										position: 'top-end',
 										icon: 'error',
@@ -723,6 +729,7 @@
 								} else if (data.code == 1) {
 									$('.table').DataTable().ajax.reload(null, false);
 									reloadCountSample(id);
+                                    reloadDataSHSample(id);
 									reloadDotsNotifications();
 									Swal.fire({
 										position: 'top-end',
@@ -781,6 +788,7 @@
 								if (data.code == 0) {
 									$('.table').DataTable().ajax.reload(null, false);
 									reloadCountSample(id);
+                                    reloadDataSHSample(id);
 									Swal.fire({
 										position: 'top-end',
 										icon: 'error',
@@ -794,6 +802,7 @@
 								} else if (data.code == 1) {
 									$('.table').DataTable().ajax.reload(null, false);
 									reloadCountSample(id);
+                                    reloadDataSHSample(id);
 									reloadDotsNotifications();
 									Swal.fire({
 										position: 'top-end',
@@ -815,6 +824,140 @@
 					}
 				})
 
+			});
+            $(document).on('click', '.button-save-sh-ultraviolet', function(e) {
+                // find('') diganti, contoh find('.kode-produk-ultraviolet')
+				e.preventDefault();
+				var type_label = 'ultraviolet';
+                var code_product = $(this).closest('#ultraviolet').find('').val();
+                var name_product = $(this).closest('#ultraviolet').find('').val();
+                var weight_product = $(this).closest('#ultraviolet').find('').val();
+                var sack_weight_product = $(this).closest('#ultraviolet').find('').val();
+                var deviation_sack_product = $(this).closest('#ultraviolet').find('').val();
+                var residual_sack_product = $(this).closest('#ultraviolet').find('').val();
+				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
+				$.ajax({
+					url: url_sample,
+					type: 'GET',
+					_token: token,
+					enctype: 'multipart/form-data',
+					data: {
+						type_label: type_label,
+						code_product: code_product,
+						name_product: name_product,
+                        weight_product: weight_product,
+                        sack_weight_product: sack_weight_product,
+                        deviation_sack_product: deviation_sack_product,
+                        residual_sack_product: residual_sack_product,
+						id: id,
+					},
+					async: true,
+					dataType: 'json',
+					beforeSend: function() {},
+					success: function(data) {
+						if (data.code == 0) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountSample(id);
+                            reloadDataSHSample(id);
+							Swal.fire({
+								position: 'top-end',
+								icon: 'error',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//error.play();
+							//clearconsole();
+						} else if (data.code == 1) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountSample(id);
+                            reloadDataSHSample(id);
+							reloadDotsNotifications();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//success.play();
+							//clearconsole();
+						}
+					},
+					error: function(data, xhr, status, error) {
+						errorMessageToast();
+						//clearconsole();
+					}
+				});
+			});
+            $(document).on('click', '.button-save-sh-rapid-test', function(e) {
+                // find('') diganti, contoh find('.kode-produk-ultraviolet')
+				e.preventDefault();
+				var type_label = 'rapid_test';
+                var code_product = $(this).closest('#rapid-test').find('').val();
+                var name_product = $(this).closest('#rapid-test').find('').val();
+                var weight_product = $(this).closest('#rapid-test').find('').val();
+                var sack_weight_product = $(this).closest('#rapid-test').find('').val();
+                var deviation_sack_product = $(this).closest('#rapid-test').find('').val();
+                var residual_sack_product = $(this).closest('#rapid-test').find('').val();
+				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
+				$.ajax({
+					url: url_sample,
+					type: 'GET',
+					_token: token,
+					enctype: 'multipart/form-data',
+					data: {
+						type_label: type_label,
+						code_product: code_product,
+						name_product: name_product,
+                        weight_product: weight_product,
+                        sack_weight_product: sack_weight_product,
+                        deviation_sack_product: deviation_sack_product,
+                        residual_sack_product: residual_sack_product,
+						id: id,
+					},
+					async: true,
+					dataType: 'json',
+					beforeSend: function() {},
+					success: function(data) {
+						if (data.code == 0) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountSample(id);
+                            reloadDataSHSample(id);
+							Swal.fire({
+								position: 'top-end',
+								icon: 'error',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//error.play();
+							//clearconsole();
+						} else if (data.code == 1) {
+							$('.table').DataTable().ajax.reload(null, false);
+							reloadCountSample(id);
+                            reloadDataSHSample(id);
+							reloadDotsNotifications();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//success.play();
+							//clearconsole();
+						}
+					},
+					error: function(data, xhr, status, error) {
+						errorMessageToast();
+						//clearconsole();
+					}
+				});
 			});
 		});
 	</script>
