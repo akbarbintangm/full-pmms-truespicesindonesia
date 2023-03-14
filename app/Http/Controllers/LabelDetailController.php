@@ -194,14 +194,7 @@ class LabelDetailController extends Controller
                 if (! $getSackWeightBefore) {
                     $sackLists .= '<option disabled="disabled" selected="selected" value="default_option">- Berat Sak (Kg) -</option>';
                     foreach ($listSackWeight as $key => $listSackWeight) {
-                        $sackLists .=
-                        '
-                            <option value="'.
-                        $listSackWeight->sack_weight.
-                        '">'.
-                        $listSackWeight->sack_weight.
-                            ' Kg</option>
-                        ';
+                        $sackLists .= '<option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>';
                     }
                 } else {
                     $sackLists .= '<option disabled="disabled" value="default_option">- Berat Sak Lama (Kg) -</option>';
@@ -351,7 +344,6 @@ class LabelDetailController extends Controller
                         'label_details.label_detail',
                         'label_details.label_detail_barcode',
                         'label_details.status',
-                        /* 'labels.*' */
                     )
                     ->where('label_details.id_label', $id)
                     ->where('labels.id', $id);
@@ -482,6 +474,7 @@ class LabelDetailController extends Controller
     {
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
+                $sackWeight = $request['berat_sak'];
                 $lastID = DB::table('label_details')
                     ->where('id_label', $id)
                     ->latest()
@@ -507,20 +500,37 @@ class LabelDetailController extends Controller
                 $label_detail = $labels.'/'.$newNoBagian;
                 $label_detail_barcode = $labels_barcodes.$newNoBagian;
                 if (! $labels_details_data) {
-                    $add_label_detail = DB::table('label_details')->insert([
-                        'id_label' => $id,
-                        'no_bagian' => $newNoBagian,
-                        'berat_bruto' => '',
-                        'berat_sak' => $request['berat_sak'],
-                        'berat_netto' => '',
-                        'label_detail' => $label_detail,
-                        'label_detail_barcode' => $label_detail_barcode,
-                        'status' => 0,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
+                    if ($sackWeight == null || $sackWeight == 0 || $sackWeight == '' || $sackWeight == ' ') {
+                        $add_label_detail = DB::table('label_details')->insert([
+                            'id_label' => $id,
+                            'no_bagian' => $newNoBagian,
+                            'berat_bruto' => '',
+                            'berat_sak' => '',
+                            'berat_netto' => '',
+                            'label_detail' => $label_detail,
+                            'label_detail_barcode' => $label_detail_barcode,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    } else {
+                        $add_label_detail = DB::table('label_details')->insert([
+                            'id_label' => $id,
+                            'no_bagian' => $newNoBagian,
+                            'berat_bruto' => '',
+                            'berat_sak' => $sackWeight,
+                            'berat_netto' => '',
+                            'label_detail' => $label_detail,
+                            'label_detail_barcode' => $label_detail_barcode,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    }
                     DB::table('histories')->insert([
                         'name_history' => 'Add Detail Label',
                         'content_history' => 'Tambah Detail Label - '.$label_detail,

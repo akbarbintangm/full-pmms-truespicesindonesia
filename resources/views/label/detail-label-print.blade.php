@@ -238,7 +238,7 @@
                                                             <button class="print-selected-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
                                                             <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            <button class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-placement="top" data-toggle="tooltip" disabled="disabled" title="Tambah Label" type="button"><em class="icon ni ni-plus"></em></button>
+                                                            <button class="add-first-row btn btn-info position-fixed z-10 mb-3 mt-10 text-right" data-placement="top" data-toggle="tooltip" title="Tambah Label" type="button"><em class="icon ni ni-plus"></em></button>
                                                         @else
                                                             {{-- <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button> --}}
