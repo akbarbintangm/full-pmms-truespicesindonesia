@@ -151,8 +151,8 @@
 								<td align="center" style="border: 1px solid #000000"></td>
 								<td></td>
 							@else
-								<td align="center" style="border: 1px solid #000000">{{  }}</td>
-								<td align="center" style="border: 1px solid #000000">{{ }}</td>
+								<td align="center" style="border: 1px solid #000000"></td>
+								<td align="center" style="border: 1px solid #000000"></td>
 								<td align="center" style="border: 1px solid #000000"></td>
 								<td></td>
 							@endif
