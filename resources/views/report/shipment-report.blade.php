@@ -131,7 +131,7 @@
 
                 <tr>
                     {{-- @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead) --}}
-                        @foreach ($dataShipmentDetail as $dataShipmentDetailRow)
+                        @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
                             @php
                                 $keyNow = 1;
                             @endphp
