@@ -638,7 +638,7 @@ class RapidTestDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                         }
-                        if ($statusSack == ' ' || $statusSack == '' || empty($statusSack) || ! $statusSack) {
+                        if (/* $statusSack == ' ' || $statusSack == '' || */ empty($statusSack) || ! $statusSack) {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
