@@ -638,12 +638,29 @@ class RapidTestDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                         }
-                        if ($statusSack != '' || $statusSack != ' ' || empty($statusSack) || ! $statusSack) {
+                        if ($statusSack == ' ' || $statusSack == '' || empty($statusSack) || ! $statusSack) {
+                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                                ->where('id', $idDetailRapidTest)
+                                ->update([
+                                    'status_sack' => 0,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                        } elseif($statusSack == 0) {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'sack_weight_to_production' => null,
                                     'sack_weight_after_reprocess' => null,
+                                    'reprocess' => $getDataDetailRapidTest->reprocess + 1,
+                                    'status_sack' => 0,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                        } elseif(/* $statusSack == 10 || */ $statusSack == 1) {
+                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                                ->where('id', $idDetailRapidTest)
+                                ->update([
                                     'reprocess' => $getDataDetailRapidTest->reprocess + 1,
                                     'status_sack' => $statusSack,
                                     'updated_by' => Auth::user()->id,
