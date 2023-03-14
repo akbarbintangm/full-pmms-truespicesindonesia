@@ -105,11 +105,11 @@
             <tbody>
                 @foreach ($dataDetailMetalDetector as $key => $dataDetailMetalDetector)
                     <tr>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $key + 1 }}</td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->label_sample }}</td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;">
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;">{{ $key + 1 }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;">{{ $dataDetailMetalDetector->label_sample }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;">{{ $dataDetailMetalDetector->hasil_sampel }}</td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;">
                             @if ($dataDetailMetalDetector->status_sack != null)
                                 @if ($dataDetailMetalDetector->status_sack == 1)
                                     &#10004;
@@ -120,12 +120,12 @@
                             @else
                             @endif
                         </td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
-                        <td align="center" style="border: 1px solid #000000; font-size: 16px;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
+                        <td align="center" style="border: 1px solid #000000; font-size: 16px; font-weight: bold;"></td>
                     </tr>
                 @endforeach
             </tbody>
@@ -148,7 +148,7 @@
                     <td rowspan="3" colspan="3"><br></td>
                     <td rowspan="3" colspan="2"><br></td>
                     <td rowspan="3" colspan="2"><br></td>
-                    <td rowspan="4" colspan="3" style="border: 1px solid #000000"><br></td>
+                    <td rowspan="4" colspan="2" style="border: 1px solid #000000"><br></td>
                 </tr>
                 <tr>
                     <td></td>
