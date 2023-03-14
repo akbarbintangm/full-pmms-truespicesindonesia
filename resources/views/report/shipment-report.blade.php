@@ -132,7 +132,7 @@
 					@foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
 						<tr>
 							{{-- @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
-                            @if ($dataShipmentDetailRow->label_key == $key+1)
+                            @if ($dataShipmentDetailRow->label_key == $key)
 								<td align="center" style="border: 1px solid #000000">{{ $keyNow++ }}</td>
 								<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->name_pallet_batch . ' - ' . $dataShipmentDetailRow->shipment_label }}</td>
 								<td align="center" style="border: 1px solid #000000"></td>
