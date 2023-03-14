@@ -617,7 +617,7 @@ class RapidTestDetailController extends Controller
                         ->first();
                     if ($action == 'reprocess') {
                         if ($weightSackToProduction != null) {
-                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                            $updateDetailRapidTestWeight = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'sack_weight_to_production' => $weightSackToProduction,
@@ -628,7 +628,7 @@ class RapidTestDetailController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                         }
                         if ($weightSackAfterReprocess != null) {
-                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                            $updateDetailRapidTestReprocess = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'sack_weight_after_reprocess' => $weightSackAfterReprocess,
@@ -639,7 +639,7 @@ class RapidTestDetailController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                         }
                         if($statusSack == '0') {
-                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                            $updateDetailRapidTestStatus = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'sack_weight_to_production' => null,
@@ -649,8 +649,8 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                        } elseif(/* $statusSack == 10 || */ $statusSack == '1') {
-                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                        } elseif(/* $statusSack == 10 || */ $statusSack == '1' || $statusSack == '99' || $statusSack == '98') {
+                            $updateDetailRapidTestStatus = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'reprocess' => $getDataDetailRapidTest->reprocess + 1,
@@ -659,7 +659,7 @@ class RapidTestDetailController extends Controller
                                     'updated_at' => Carbon::now(),
                                 ]);
                         } else {
-                            $updateDetailRapidTest = DB::table('rapid_test_details')
+                            $updateDetailRapidTestStatus = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
                                     'status_sack' => 0,
@@ -667,7 +667,7 @@ class RapidTestDetailController extends Controller
                                     'updated_at' => Carbon::now(),
                                 ]);
                         }
-                        if ($updateDetailRapidTest) {
+                        if ($updateDetailRapidTestWeight || $updateDetailRapidTestReprocess || $updateDetailRapidTestStatus) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Update Detail Reprocess Rapid Test',
                                 'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
