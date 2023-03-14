@@ -638,6 +638,8 @@ class RapidTestDetailController extends Controller
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
+                                    'sack_weight_to_production' => null,
+                                    'sack_weight_after_reprocess' => null,
                                     'reprocess' => $getDataDetailRapidTest->reprocess + 1,
                                     'status_sack' => $statusSack,
                                     'updated_by' => Auth::user()->id,
