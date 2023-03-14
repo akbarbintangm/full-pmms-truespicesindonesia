@@ -128,11 +128,23 @@
 						<th></th>
 					@endforeach
 				</tr>
-				@for ($loopRow = 1; $loopRow <= $getDataShipment->row_excel; $loopRow++)
+				{{-- @for ($loopRow = 1; $loopRow <= $getDataShipment->row_excel; $loopRow++) --}}
 				{{-- <tr> --}}
-				@foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
+
+				{{-- @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
 					<tr>
 						@foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
+							<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
+							<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->name_pallet_batch . ' - ' . $dataShipmentDetailRow->shipment_label }}</td>
+							<td align="center" style="border: 1px solid #000000"></td>
+							<td></td>
+						@endforeach
+					</tr>
+				@endforeach --}}
+                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
+					<tr>
+
+                        @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
 							{{-- @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
 							{{-- @if ($dataShipmentDetailRow->label_key == $key) --}}
 							<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
@@ -143,8 +155,8 @@
 						@endforeach
 					</tr>
 				@endforeach
-				{{-- </tr> --}}
-				@endfor
+				{{-- </tr>
+				@endfor --}}
 			</tbody>
 		</table>
 	</div>
