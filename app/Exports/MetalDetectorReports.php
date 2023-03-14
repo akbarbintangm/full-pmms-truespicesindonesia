@@ -128,7 +128,6 @@ class MetalDetectorReports implements FromView, WithStyles, WithDrawings
             ->setBold(true)
             ->setSize('14');
 
-    
         $dataMetalDetector = DB::table('metal_detectors')
             ->join('shifts', 'shifts.id', 'metal_detectors.shift')
             ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')

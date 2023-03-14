@@ -697,19 +697,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -721,7 +721,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -743,19 +743,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -767,7 +767,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -789,19 +789,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -813,7 +813,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -835,19 +835,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -859,7 +859,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -881,19 +881,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -905,7 +905,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -927,19 +927,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'shipments.date_shipment',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'reference_number',
-                        name: 'reference_number',
+                        name: 'shipments.reference_number',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'passport_number',
-                        name: 'passport_number',
+                        name: 'shipments.passport_number',
                         orderable: true,
                         searchable: true
                     },
@@ -951,7 +951,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
