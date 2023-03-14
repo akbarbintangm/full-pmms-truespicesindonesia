@@ -128,7 +128,7 @@
 						<th></th>
 					@endforeach
 				</tr>
-				@for ($loopRow = 1; $loopRow <= $getDataShipment->row_excel; $loopRow++)
+				{{-- @for ($loopRow = 1; $loopRow <= $getDataShipment->row_excel; $loopRow++) --}}
 					@foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
 						<tr>
 							@foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
@@ -142,7 +142,7 @@
 							@endforeach
 						</tr>
 					@endforeach
-				@endfor
+				{{-- @endfor --}}
 			</tbody>
 		</table>
 	</div>
