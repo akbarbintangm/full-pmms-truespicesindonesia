@@ -129,9 +129,10 @@
                     @endforeach
                 </tr>
 
-                <tr>
+
                     {{-- @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead) --}}
                         @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
+                        <tr>
                             @php
                                 $keyNow = 1;
                             @endphp
@@ -142,8 +143,9 @@
                             <td></td>
                             {{-- @endif --}}
                         @endforeach
+                        </tr>
                     {{-- @endforeach --}}
-                </tr>
+                
             </tbody>
         </table>
     </div>
