@@ -238,7 +238,7 @@ class RapidTestDetailController extends Controller
                     ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                     ->where('rapid_test_details.id_rapid_test', $id)
-                    ->whereIn('rapid_test_details.status_sack', [0])
+                    ->whereIn('rapid_test_details.status_sack', [0,99,98])
                     ->select('ultraviolets.label_ultraviolet', 'rapid_test_details.id', 'rapid_test_details.reprocess', 'rapid_test_details.sack_weight', 'rapid_test_details.sack_weight_to_production', 'rapid_test_details.sack_weight_after_reprocess', 'rapid_test_details.id_plug_sample_detail', 'rapid_test_details.id_rapid_test', 'rapid_test_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'rapid_test_details.status_sack', 'rapid_test_details.status');
 
                 return Datatables::of($dataDetailRapidTest)
