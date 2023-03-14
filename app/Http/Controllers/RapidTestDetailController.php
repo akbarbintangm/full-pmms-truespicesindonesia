@@ -624,25 +624,7 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            if ($updateDetailRapidTest) {
-                                DB::table('histories')->insert([
-                                    'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
-                            } else {
-                                return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
-                            }
-                        }
-                        if ($weightSackAfterReprocess != null) {
+                        } elseif ($weightSackAfterReprocess != null) {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
@@ -650,25 +632,7 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            if ($updateDetailRapidTest) {
-                                DB::table('histories')->insert([
-                                    'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
-                            } else {
-                                return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
-                            }
-                        }
-                        if ($statusSack != '' || $statusSack != ' ') {
+                        } elseif ($statusSack != '' || $statusSack != ' ') {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
@@ -677,26 +641,26 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            if ($updateDetailRapidTest) {
-                                DB::table('histories')->insert([
-                                    'name_history' => 'Update Detail Reprocess Rapid Test',
-                                    'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now(),
-                                ]);
-
-                                return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
-                            } else {
-                                return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
-                            }
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                         }
+                        if ($updateDetailRapidTest) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Update Detail Reprocess Rapid Test',
+                                'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' - Reprocess ke - ',
+                                'alert_history' => 'warning',
+                                'action_history' => 'edit',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
 
-                        return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
+                            return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
+                        }
                     } elseif ($action == 'passed') {
                         if ($statusSack != '' || $statusSack != ' ') {
                             $updateDetailRapidTest = DB::table('rapid_test_details')
