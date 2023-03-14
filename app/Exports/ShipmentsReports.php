@@ -272,7 +272,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
 
         //dd($dataShipmentGoods);
         //dd($getDataPalletOfDetailShipment);
-        dd($dataShipmentDetailPalletBatch);
+        //dd($dataShipmentDetailPalletBatch);
         dd($dataShipmentDetail);
 
         /* return view('report.shipment-report', [
