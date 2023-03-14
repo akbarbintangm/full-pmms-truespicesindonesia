@@ -121,41 +121,28 @@
             </thead>
             <tbody>
                 <tr>
-                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatcHead)
+                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead)
                         <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailPalletBatcHead->name_pallet_batch }}</th>
+                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailPalletBatchHead->name_pallet_batch }}</th>
                         <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
                         <th></th>
                     @endforeach
                 </tr>
 
                 <tr>
-                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatcHead)
-                        @php
-                            $getDataDetailShipmentByPallet = DB::table('shipment_details')
-                                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                                ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
-                                ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
-                                ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-                                ->select('plug_sample_details.label_sample', 'pallet_productions.pallet_code', 'racking_details.id_pallet_production', DB::raw('GROUP_CONCAT(pallet_productions.pallet_code) as pallets, GROUP_CONCAT(plug_sample_details.label_sample) as labels'))
-                                ->where('rackings.id_pallet_production', $dataShipmentDetailPalletBatcHead->id_batch)
-                                ->where('racking_details.id_pallet_production', $dataShipmentDetailPalletBatcHead->id_batch)
-                                ->where('pallet_productions.id', $dataShipmentDetailPalletBatcHead->id_batch)
-                                ->where('shipment_details.id_shipment', $getDataShipment->id)
-                                ->get();
-                        @endphp
+                    {{-- @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead) --}}
                         @foreach ($getDataDetailShipmentByPallet as $dataShipmentDetailRow)
                             @php
                                 $keyNow = 1;
                             @endphp
-                            {{-- @if ($dataShipmentDetailRow->pallet_code == $dataShipmentDetailPalletBatcHead->name_pallet_batch) --}}
+                            @if ($dataShipmentDetailRow->pallet_code == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
                             <td align="center" style="border: 1px solid #000000">{{ $keyNow++ }}</td>
                             <td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->pallet_code . ' - ' . $dataShipmentDetailRow->label_sample }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
-                            {{-- @endif --}}
+                            @endif
                         @endforeach
-                    @endforeach
+                    {{-- @endforeach --}}
                 </tr>
             </tbody>
         </table>
