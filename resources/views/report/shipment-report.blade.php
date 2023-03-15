@@ -124,11 +124,7 @@
 					<tr>
 						@foreach ($data as $value)
 							<td align="center" style="border: 1px solid #000000">{{ $key }}</td>
-							@if ($value == '' || $value == null)
-								<td align="center" style="border: 1px solid #000000"></td>
-							@else
-								<td align="center" style="border: 1px solid #000000">{{ $value }}</td>
-							@endif
+							<td align="center" style="border: 1px solid #000000">{{ $value }}</td>
 							<td align="center" style="border: 1px solid #000000"></td>
 							<td></td>
 						@endforeach
