@@ -289,7 +289,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             if ($getCountDataPalletOfDetailShipments <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                     // $firstReportShipment[] = [];
-                    for ($i = 0; $i < $getCountDataPalletOfDetailShipments; $i++) {
+                    //for ($i = 0; $i < $getCountDataPalletOfDetailShipments; $i++) {
                         $row = array();
                         $row = [
                                 'id_shipment' => $this->id,
@@ -297,10 +297,10 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                                 'number_sack' => $dataShipmentDetailRow['label_key'] + 1,
                             ];
                         for ($j = 1; $j <= $getCountDataPalletOfDetailShipments; $j++) {
-                            $row["kolom_" . $j] = "nilai_" . $j . "_baris_" . $i;
+                            $row["label_pallet_number_" . $j] = "nilai_" . $j . "_baris_" . $i;
                         }
                         $firstReportShipment[] = $row;
-                    }
+                    //}
                     /* for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipments; $numberPallet++) {
                         for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
                             $firstReportShipment[]['label_pallet_number_'.$numberPallets] = $dataShipmentDetailRow['shipment_label'];
