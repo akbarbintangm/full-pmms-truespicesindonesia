@@ -264,7 +264,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ]);
             } */
             for ($keys=0; $keys <= $getDataShipment->row_excel-1; $keys++) {
-                if ($keys == $getCountDetailShipmentByPallet) {
+                if ($keys <= $getCountDetailShipmentByPallet) {
                     array_push($dataShipmentDetail, [
                         'key' => $numberKey++,
                         'label_key' => $keys + 1,
