@@ -232,7 +232,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
-        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), /* $getDataShipment->row_excel */ 0);
         foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
             array_push($dataShipmentDetailPalletBatch, [
                 'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
