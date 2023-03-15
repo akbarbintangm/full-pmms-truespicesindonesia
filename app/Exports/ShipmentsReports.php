@@ -298,6 +298,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                             'label_pallet_number_'.$numberPallet => $filteredPalletShipment,
                         ];
                     }
+
                     /* $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
                     $makeMainReportShipment = DB::table('report_download_shipment')
                         ->insertGetId([
@@ -320,7 +321,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
-        return dd($firstReportShipment);
+        return dd($getCountDataPalletOfDetailShipment);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
