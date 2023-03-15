@@ -869,13 +869,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -915,13 +915,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -961,13 +961,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1007,13 +1007,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1053,13 +1053,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
@@ -1099,13 +1099,13 @@
 				},
 				columns: [{
 						data: 'rack',
-						name: 'rack_code',
+						name: 'pallet_warehouses.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					{
 						data: 'pallet',
-						name: 'pallet_code',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
