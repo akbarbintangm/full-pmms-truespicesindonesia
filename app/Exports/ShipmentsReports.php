@@ -298,7 +298,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                             'label_pallet_number_'.$numberPallet => $dataShipmentDetailRow['shipment_label'],
                         ];
                     }
-                    $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
+                    /* $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
                     $makeMainReportShipment = DB::table('report_download_shipment')
                         ->insertGetId([
                             'id_shipment' => $this->id,
@@ -312,7 +312,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         ]);
                     $updateFirstReportShipment = DB::table('report_download_first_shipments')
                         ->where('id', $makeFirstReportShipment)
-                        ->update(['id_report_shipment' => $makeMainReportShipment]);
+                        ->update(['id_report_shipment' => $makeMainReportShipment]); */
                 }
             } elseif ($getCountDataPalletOfDetailShipment >= 50 && $getCountDataPalletOfDetailShipment <= 100) {
                 // code...
@@ -320,6 +320,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
+        return $firstReportShipment;
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
@@ -334,18 +335,18 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->get();
 
-        return view('report.shipment-report', [
-            'getCountDataPalletOfDetailShipment' => $getCountDataPalletOfDetailShipment,
-            'dataShipmentGoods' => $dataShipmentGoods,
-            'getDataShipment' => $getDataShipment,
-            'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
-            'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
-            'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
-            'dataShipmentDetail' => $dataShipmentDetail,
-            'getDataReportShipmentDetailed' => $getDataReportShipmentDetailed,
-        ])
-            ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
-            ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
-            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
+        // return view('report.shipment-report', [
+        //     'getCountDataPalletOfDetailShipment' => $getCountDataPalletOfDetailShipment,
+        //     'dataShipmentGoods' => $dataShipmentGoods,
+        //     'getDataShipment' => $getDataShipment,
+        //     'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
+        //     'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
+        //     'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
+        //     'dataShipmentDetail' => $dataShipmentDetail,
+        //     'getDataReportShipmentDetailed' => $getDataReportShipmentDetailed,
+        // ])
+        //     ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
+        //     ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
+        //     ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
     }
 }
