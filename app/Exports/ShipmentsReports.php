@@ -293,15 +293,24 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         'id_report_shipment' => null,
                         'number_sack' => $dataShipmentDetailRow['label_key'],
                     ];
-                    for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipments; $numberPallet++) {
-                        for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
-                            $firstReportShipment['label_pallet_number_'.$numberPallets] = $dataShipmentDetailRow['shipment_label'];
+                    for ($i = 0; $i < $getCountDataPalletOfDetailShipments; $i++) {
+                        $row = array();
+                        for ($j = 1; $j <= $getCountDataPalletOfDetailShipments; $j++) {
+                            $row["kolom_" . $j] = "nilai_" . $j . "_baris_" . $i;
                         }
-                        /* $filteredPalletShipment = collect($dataShipmentDetailRow)->where('label_key', '=', $key + 1)->where('pallet_key', '=', $numberPallet);
+                        $firstReportShipment[] = $row;
+                    }
+                    /* for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipments; $numberPallet++) {
+                        for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
+                            $firstReportShipment[]['label_pallet_number_'.$numberPallets] = $dataShipmentDetailRow['shipment_label'];
+                        }
+
+                    } */
+
+                    /* $filteredPalletShipment = collect($dataShipmentDetailRow)->where('label_key', '=', $key + 1)->where('pallet_key', '=', $numberPallet);
                         $firstReportShipment[] = [
                             'label_pallet_number_'.$numberPallet => $filteredPalletShipment,
                         ]; */
-                    }
 
                     /* $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
                     $makeMainReportShipment = DB::table('report_download_shipment')
