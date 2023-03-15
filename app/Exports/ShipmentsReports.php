@@ -294,9 +294,9 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                             'id_report_shipment' => null,
                             'number_sack' => $dataShipmentDetailRow['label_key'] + 1,
                         ];
-                    for ($rowColumns = 1; $rowColumns <= $getCountDataPalletOfDetailShipments; $rowColumns++) {
+                    for ($j = 1; $j <= $getCountDataPalletOfDetailShipments; $j++) {
                         if ($dataShipmentDetailRow['pallet_key'] == $getCountDataPalletOfDetailShipments) {
-                            $row["label_pallet_number_" . $rowColumns] = $dataShipmentDetailRow['shipment_label'];
+                            $row["label_pallet_number_" . $j] = $dataShipmentDetailRow['shipment_label'];
                         }
                     }
                     $firstReportShipment[] = $row;
