@@ -285,6 +285,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 'updated_at' => Carbon::now(),
             ]);
         if($makeMainReportShipment) { */
+            $getCountDataPalletOfDetailShipmentS = 0;
             if ($getCountDataPalletOfDetailShipmentS <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                     $firstReportShipment[] = [
