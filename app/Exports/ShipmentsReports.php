@@ -288,18 +288,18 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         if($makeMainReportShipment) { */
             if ($getCountDataPalletOfDetailShipments <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
-                    // $firstReportShipment[] = [];
-                    //for ($i = 0; $i < $getCountDataPalletOfDetailShipments; $i++) {
-                        $row = array();
-                        $row = [
-                                'id_shipment' => $this->id,
-                                'id_report_shipment' => null,
-                                'number_sack' => $dataShipmentDetailRow['label_key'] + 1,
-                            ];
-                        for ($j = 1; $j <= $getCountDataPalletOfDetailShipments; $j++) {
-                            $row["label_pallet_number_" . $j] = $dataShipmentDetailRow['shipment_label'];
+                    $row = array();
+                    $row = [
+                            'id_shipment' => $this->id,
+                            'id_report_shipment' => null,
+                            'number_sack' => $dataShipmentDetailRow['label_key'] + 1,
+                        ];
+                    for ($rowColumns = 1; $rowColumns <= $getCountDataPalletOfDetailShipments; $rowColumns++) {
+                        if ($dataShipmentDetailRow['pallet_key'] == $getCountDataPalletOfDetailShipments) {
+                            $row["label_pallet_number_" . $rowColumns] = $dataShipmentDetailRow['shipment_label'];
                         }
-                        $firstReportShipment[] = $row;
+                    }
+                    $firstReportShipment[] = $row;
                     //}
                     /* for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipments; $numberPallet++) {
                         for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
