@@ -320,7 +320,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
-        return $firstReportShipment;
+        return dd($firstReportShipment);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
