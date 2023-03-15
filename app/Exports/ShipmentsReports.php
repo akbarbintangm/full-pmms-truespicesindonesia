@@ -285,8 +285,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 'updated_at' => Carbon::now(),
             ]);
         if($makeMainReportShipment) { */
-            $getCountDataPalletOfDetailShipmentS = 0;
-            if ($getCountDataPalletOfDetailShipmentS <= 50) {
+            $getCountDataPalletOfDetailShipmentsss = 0;
+            if ($getCountDataPalletOfDetailShipmentsss <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                     $firstReportShipment[] = [
                         'id_shipment' => $this->id,
@@ -316,9 +316,9 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         ->where('id', $makeFirstReportShipment)
                         ->update(['id_report_shipment' => $makeMainReportShipment]); */
                 }
-            } elseif ($getCountDataPalletOfDetailShipmentS >= 50 && $getCountDataPalletOfDetailShipmentS <= 100) {
+            } elseif ($getCountDataPalletOfDetailShipmentsss >= 50 && $getCountDataPalletOfDetailShipmentsss <= 100) {
                 // code...
-            } elseif ($getCountDataPalletOfDetailShipmentS >= 100 && $getCountDataPalletOfDetailShipmentS <= 150) {
+            } elseif ($getCountDataPalletOfDetailShipmentsss >= 100 && $getCountDataPalletOfDetailShipmentsss <= 150) {
                 // code...
             }
         // }
