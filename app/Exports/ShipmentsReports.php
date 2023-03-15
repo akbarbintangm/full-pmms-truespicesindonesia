@@ -253,7 +253,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ->where('pallet_productions.id', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('shipment_details.id_shipment', $this->id)
                 ->get();
-            $getCountDetailShipmentByPallet = count($getDataDetailShipmentByPallet);
+            $getCountDetailShipmentByPallet = count($getDataDetailShipmentByPallet) - 1;
             /* foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {
                 array_push($dataShipmentDetail, [
                     'key' => $numberKey++,
@@ -263,19 +263,19 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                 ]);
             } */
-            for ($keys=1; $keys <= $getDataShipment->row_excel; $keys++) {
+            for ($keys=0; $keys <= $getDataShipment->row_excel; $keys++) {
                 if (($getDataDetailShipmentByPallet) || ($keys == $getCountDetailShipmentByPallet)) {
                     array_push($dataShipmentDetail, [
                         'key' => $numberKey++,
-                        'label_key' => $keys,
+                        'label_key' => $keys + 1,
                         'pallet_key' => $key + 1,
                         'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
-                        'shipment_label' => $getDataDetailShipmentByPallet[$keys]->label_sample,
+                        'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                     ]);
                 } else {
                     array_push($dataShipmentDetail, [
                         'key' => $numberKey++,
-                        'label_key' => $keys,
+                        'label_key' => $keys + 1,
                         'pallet_key' => '',
                         'name_pallet_batch' => '',
                         'shipment_label' => '',
