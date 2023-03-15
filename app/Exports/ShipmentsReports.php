@@ -263,8 +263,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                 ]);
             } */
-            for ($keys=0; $keys <= $getDataShipment->row_excel; $keys++) {
-                if (/* ($getDataDetailShipmentByPallet) ||  */($keys == $getCountDetailShipmentByPallet)) {
+            for ($keys=0; $keys <= $getDataShipment->row_excel-1; $keys++) {
+                if ($keys == $getCountDetailShipmentByPallet) {
                     array_push($dataShipmentDetail, [
                         'key' => $numberKey++,
                         'label_key' => $keys + 1,
