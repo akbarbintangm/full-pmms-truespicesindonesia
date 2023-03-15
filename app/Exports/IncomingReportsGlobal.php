@@ -40,12 +40,12 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('A5')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('F7')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('C6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('E6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('F6')->getFont()->setBold(true)->setSize('12');
         // $sheet->getStyle('G7')->getFont()->setBold(true)->setSize('12');
         foreach (range('A', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
