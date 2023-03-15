@@ -230,7 +230,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getCountDataPalletOfDetailShipments = $getCountDataPalletOfDetailShipment->count(); 
+        $getCountDataPalletOfDetailShipments = $getCountDataPalletOfDetailShipment->count();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
@@ -286,19 +286,25 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 'updated_at' => Carbon::now(),
             ]);
         if($makeMainReportShipment) { */
-            $getCountDataPalletOfDetailShipmentsss = 0;
-            if ($getCountDataPalletOfDetailShipmentsss <= 50) {
+            if ($getCountDataPalletOfDetailShipments <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                     $firstReportShipment[] = [
                         'id_shipment' => $this->id,
                         'id_report_shipment' => null,
                         'number_sack' => $dataShipmentDetailRow['label_key'],
                     ];
-                    for($numberPallet = 1; $numberPallet <= 3; $numberPallet++) {
-                        $filteredPalletShipment = collect($dataShipmentDetailRow)->where('label_key', '=', $key + 1)->where('pallet_key', '=', $numberPallet);
+                    for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipments; $numberPallet++) {
+                        for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
+                            $firstReportShipment['label_pallet_number_'.$numberPallets] = $dataShipmentDetail['shipment_label'];
+                        }
+
+
+
+
+                        /* $filteredPalletShipment = collect($dataShipmentDetailRow)->where('label_key', '=', $key + 1)->where('pallet_key', '=', $numberPallet);
                         $firstReportShipment[] = [
                             'label_pallet_number_'.$numberPallet => $filteredPalletShipment,
-                        ];
+                        ]; */
                     }
 
                     /* $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
@@ -317,13 +323,13 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         ->where('id', $makeFirstReportShipment)
                         ->update(['id_report_shipment' => $makeMainReportShipment]); */
                 }
-            } elseif ($getCountDataPalletOfDetailShipmentsss >= 50 && $getCountDataPalletOfDetailShipmentsss <= 100) {
+            } elseif ($getCountDataPalletOfDetailShipments >= 50 && $getCountDataPalletOfDetailShipments <= 100) {
                 // code...
-            } elseif ($getCountDataPalletOfDetailShipmentsss >= 100 && $getCountDataPalletOfDetailShipmentsss <= 150) {
+            } elseif ($getCountDataPalletOfDetailShipments >= 100 && $getCountDataPalletOfDetailShipments <= 150) {
                 // code...
             }
         // }
-        return dd($getCountDataPalletOfDetailShipments);
+        return dd($firstReportShipment);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
@@ -339,7 +345,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->get();
 
         // return view('report.shipment-report', [
-        //     'getCountDataPalletOfDetailShipment' => $getCountDataPalletOfDetailShipment,
+        //     'getCountDataPalletOfDetailShipments' => $getCountDataPalletOfDetailShipments,
         //     'dataShipmentGoods' => $dataShipmentGoods,
         //     'getDataShipment' => $getDataShipment,
         //     'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
