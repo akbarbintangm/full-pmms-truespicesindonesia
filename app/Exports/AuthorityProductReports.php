@@ -97,11 +97,12 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             ->select('racking_details.id_pallet_production')
             ->where('authority_product_details.id_authority_product', $this->id)
             ->groupBy('racking_details.id_pallet_production')
-            ->count();
+            ->get();
+        $getCountDataPalletOfDetailAuthorityProducts = $getCountDataPalletOfDetailAuthorityProduct->count();
         $dataAuthorityProductDetailPalletBatch = [];
         $dataAuthorityProductDetailPalletBatch = array_fill_keys(array_keys($dataAuthorityProductDetailPalletBatch), 0);
         $dataAuthorityProductDetail = [];
-        $dataAuthorityProductDetail = array_fill_keys(array_keys($dataAuthorityProductDetail), /* $getDataAuthorityProduct->row_excel */ 0);
+        $dataAuthorityProductDetail = array_fill_keys(array_keys($dataAuthorityProductDetail), $getDataAuthorityProduct->row_excel - 1);
         foreach ($getDataPalletOfDetailAuthorityProduct as $key => $getDataPalletOfDetailAuthorityProduct) {
             array_push($dataAuthorityProductDetailPalletBatch, [
                 'id_batch' => $getDataPalletOfDetailAuthorityProduct->id_pallet_production,
@@ -122,7 +123,8 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                 ->where('pallet_productions.id', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('authority_product_details.id_authority_product', $this->id)
                 ->get();
-            foreach ($getDataDetailAuthorityProductByPallet as $keys => $getDataDetailAuthorityProductByPallet) {
+            $getCountDetailAuthorityProductByPallet = count($getDataDetailAuthorityProductByPallet) - 1;
+            /*  foreach ($getDataDetailAuthorityProductByPallet as $keys => $getDataDetailAuthorityProductByPallet) {
                 array_push($dataAuthorityProductDetail, [
                     'key' => $numberKey++,
                     'label_key' => $keys,
@@ -130,6 +132,35 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                     'name_pallet_batch' => $dataAuthorityProductDetailPalletBatchValue['name_pallet_batch'],
                     'authority_product_label' => $getDataDetailAuthorityProductByPallet->label_sample,
                 ]);
+            } */
+            for ($keys = 0; $keys <= $getDataAuthorityProduct->row_excel - 1; $keys++) {
+                if ($keys <= $getCountDetailAuthorityProductByPallet) {
+                    array_push($dataAuthorityProductDetail, [
+                        'key' => $numberKey++,
+                        'label_key' => $keys + 1,
+                        'pallet_key' => $key + 1,
+                        'name_pallet_batch' => $dataAuthorityProductDetailPalletBatchValue['name_pallet_batch'],
+                        'authority_product_label' => $getDataDetailAuthorityProductByPallet[$keys]->label_sample,
+                    ]);
+                } else {
+                    array_push($dataAuthorityProductDetail, [
+                        'key' => $numberKey++,
+                        'label_key' => $keys + 1,
+                        'pallet_key' => '',
+                        'name_pallet_batch' => '',
+                        'authority_product_label' => '',
+                    ]);
+                }
+            }
+        }
+        $columnValues = array_unique(array_column($dataAuthorityProductDetail, 'name_pallet_batch'));
+        $newDataShipmentDetail = [];
+        foreach ($dataAuthorityProductDetail as $row) {
+            $rowKey = $row['label_key'];
+            foreach ($columnValues as $columnValue) {
+                if ($row['name_pallet_batch'] == $columnValue) {
+                    $newDataShipmentDetail[$rowKey][$columnValue] = $row['authority_product_label'];
+                }
             }
         }
         $getDataAuthorityProductDetail = DB::table('authority_product_details')
@@ -145,8 +176,9 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             'getCodePalletOfDetailAuthorityProduct' => $getCodePalletOfDetailAuthorityProduct,
             'getDataPalletOfDetailAuthorityProduct' => $getDataPalletOfDetailAuthorityProduct,
             'dataAuthorityProductDetailPalletBatch' => $dataAuthorityProductDetailPalletBatch,
-            'dataAuthorityProductDetail' => $dataAuthorityProductDetail,
+            'newDataAuthorityProductDetail' => $newDataAuthorityProductDetail,
         ])
+            ->with('newDataAuthorityProductDetail', json_encode($newDataAuthorityProductDetail, true))
             ->with('dataAuthorityProductDetailPalletBatch', json_encode($dataAuthorityProductDetailPalletBatch, true))
             ->with('dataAuthorityProductDetail', json_encode($dataAuthorityProductDetail, true));
     }

@@ -2,151 +2,137 @@
 <html class="js" lang="zxx">
 
 <head>
-    <base href="{{ url('/') }}">
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    {{-- CSRF Token --}}
-    <meta content="{{ csrf_token() }}" name="csrf-token">
-    <title>{{ config('app.name', 'TruSpices Indonesia') }}</title>
-    {{-- <title>TruSpices Indonesia</title> --}}
-    {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
-    {{-- Fonts --}}
-    <link href="//fonts.gstatic.com" rel="dns-prefetch">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-    {{-- StyleSheets --}}
-    {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
+	<base href="{{ url('/') }}">
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+	{{-- CSRF Token --}}
+	<meta content="{{ csrf_token() }}" name="csrf-token">
+	<title>{{ config('app.name', 'TruSpices Indonesia') }}</title>
+	{{-- <title>TruSpices Indonesia</title> --}}
+	{{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
+	{{-- Fonts --}}
+	<link href="//fonts.gstatic.com" rel="dns-prefetch">
+	<link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+	{{-- StyleSheets --}}
+	{{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
     <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}"> --}}
 </head>
 
 <body class="bg-white p-1">
-    <div class="table-responsive my-5 px-5">
-        <table class="table-borderless">
-            <thead class="text-left">
-                <tr>
-                    <td colspan="5"></td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                </tr>
-                <tr>
-                    <th align="center" colspan="3" style="border: 1px solid #000000">WAREHOUSE</th>
-                    <td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000">FORM</td>
-                    <td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000"></td>
-                </tr>
-                <tr>
-                    <th align="left" colspan="3" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">NO : </th>
-                    <td align="center" colspan="4" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">FG LOADING MAP AND CHECKLIST</td>
-                    <td align="left" colspan="4" style="font-style: bold; border: 1px solid #000000">Effective : </td>
-                </tr>
-                <tr>
-                    <th align="left" colspan="4" style="font-style: bold; border: 1px solid #000000">Rev : 00</th>
-                </tr>
-            </thead>
-        </table>
-    </div>
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    <th align="left" style="border: 1px solid #000000">Tanggal</th>
-                    <td align="left" colspan="6" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataAuthorityProduct->date_authority_product)) }}</td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
-                </tr>
-                <tr>
-                    <th align="left" style="border: 1px solid #000000">Pallet Number</th>
-                    <td align="left" colspan="6" style="border: 1px solid #000000">:
-                        @foreach ($getCodePalletOfDetailAuthorityProduct as $key => $getCodePalletOfDetailAuthorityProduct)
-                            {{ $getCodePalletOfDetailAuthorityProduct->pallet_code }},
-                        @endforeach
-                    </td>
-                    <td align="left" colspan="4" style="border: 1px solid #000000"></td>
-                </tr>
-            </thead>
-        </table>
-    </div>
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchTop)
-                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
-                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
-                        <th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
-                        <th></th>
-                    @endforeach
-                </tr>
-                {{-- <tr>
-                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchHead)
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataAuthorityProductDetailPalletBatchHead->name_pallet_batch }}</th>
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th></th>
-                    @endforeach
-                </tr> --}}
-            </thead>
-            <tbody>
-                <tr>
-                    @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatcHead)
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataAuthorityProductDetailPalletBatcHead->name_pallet_batch }}</th>
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th></th>
-                    @endforeach
-                </tr>
-                @foreach (json_decode($dataAuthorityProductDetail) as $keys => $dataAuthorityProductDetailRow)
-                    <tr>
-                        @foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchRow)
-                            @php
-                                $keyNow = $keys + $getDataAuthorityProduct->row_excel;
-                            @endphp
-                            {{-- @if ($dataAuthorityProductDetailRow->label_key == $keys && $dataAuthorityProductDetailRow->pallet_key == $key && $dataAuthorityProductDetailPalletBatchRow->name_pallet_batch == $dataAuthorityProductDetailRow->name_pallet_batch) --}}
-                            <td align="center" style="border: 1px solid #000000">{{ $dataAuthorityProductDetailRow->label_key + 1 }}</td>
-                            <td align="center" style="border: 1px solid #000000">
-                                {{ $dataAuthorityProductDetailRow->name_pallet_batch . ' ' . $dataAuthorityProductDetailRow->authority_product_label }}
-                            </td>
-                            <td align="center" style="border: 1px solid #000000"></td>
-                            <td></td>
-                            {{-- @endif --}}
-                        @endforeach
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    <td align="center" colspan="3" style="font-weight: bold">Created,</td>
-                    <td align="center" colspan="4" style="font-weight: bold">Checked By,</td>
-                    <td align="center" colspan="4" style="font-weight: bold">Checked,</td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><br></td>
-                </tr>
-                <tr>
-                    <td><br></td>
-                </tr>
-                <tr>
-                    <td><br></td>
-                </tr>
-                <tr>
-                    <td align="center" colspan="3">(Warehouse Operator)</td>
-                    <td align="center" colspan="4">(QC/Process Control)</td>
-                    <td align="center" colspan="4">(Export Dept.)</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+	<div class="table-responsive my-5 px-5">
+		<table class="table-borderless">
+			<thead class="text-left">
+				<tr>
+					<td colspan="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5"></td>
+				</tr>
+				<tr>
+					<th align="center" colspan="3" style="border: 1px solid #000000">WAREHOUSE</th>
+					<td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000">FORM</td>
+					<td align="center" colspan="4" style="font-style: bold; border: 1px solid #000000"></td>
+				</tr>
+				<tr>
+					<th align="left" colspan="3" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">NO : </th>
+					<td align="center" colspan="4" rowspan="2" style="font-style: bold; border: 1px solid #000000; vertical-align: center;">FG LOADING MAP AND CHECKLIST</td>
+					<td align="left" colspan="4" style="font-style: bold; border: 1px solid #000000">Effective : </td>
+				</tr>
+				<tr>
+					<th align="left" colspan="4" style="font-style: bold; border: 1px solid #000000">Rev : 00</th>
+				</tr>
+			</thead>
+		</table>
+	</div>
+	<div>
+		<table>
+			<thead>
+				<tr>
+					<th align="left" style="border: 1px solid #000000">Tanggal</th>
+					<td align="left" colspan="6" style="border: 1px solid #000000">: {{ date('l, d M Y', strtotime($getDataAuthorityProduct->date_authority_product)) }}</td>
+					<td align="left" colspan="4" style="border: 1px solid #000000"></td>
+				</tr>
+				<tr>
+					<th align="left" style="border: 1px solid #000000">Pallet Number</th>
+					<td align="left" colspan="6" style="border: 1px solid #000000">:
+						@foreach ($getCodePalletOfDetailAuthorityProduct as $key => $getCodePalletOfDetailAuthorityProduct)
+							{{ $getCodePalletOfDetailAuthorityProduct->pallet_code }},
+						@endforeach
+					</td>
+					<td align="left" colspan="4" style="border: 1px solid #000000"></td>
+				</tr>
+			</thead>
+		</table>
+	</div>
+	<div>
+		<table>
+			<thead>
+				<tr>
+					@foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchTop)
+						<th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">No</th>
+						<th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Batch Number</th>
+						<th align="center" style="background-color: #D9D9D9; font-weight: bold; border: 1px solid #000000">Row No</th>
+						<th></th>
+					@endforeach
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					@foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchHead)
+						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+						<th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">
+							{{ $dataAuthorityProductDetailPalletBatchHead->name_pallet_batch }}</th>
+						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
+						<th></th>
+					@endforeach
+				</tr>
+				@foreach (json_decode($newDataAuthorityProductDetail) as $key => $data)
+					<tr>
+						@foreach ($data as $value)
+							<td align="center" style="border: 1px solid #000000">{{ $key }}</td>
+							<td align="center" style="border: 1px solid #000000">{{ $value }}</td>
+							<td align="center" style="border: 1px solid #000000"></td>
+							<td></td>
+						@endforeach
+					</tr>
+				@endforeach
+			</tbody>
+		</table>
+	</div>
+	<div>
+		<table>
+			<thead>
+				<tr>
+					<td align="center" colspan="3" style="font-weight: bold">Created,</td>
+					<td align="center" colspan="4" style="font-weight: bold">Checked By,</td>
+					<td align="center" colspan="4" style="font-weight: bold">Checked,</td>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><br></td>
+				</tr>
+				<tr>
+					<td><br></td>
+				</tr>
+				<tr>
+					<td><br></td>
+				</tr>
+				<tr>
+					<td align="center" colspan="3">(Warehouse Operator)</td>
+					<td align="center" colspan="4">(QC/Process Control)</td>
+					<td align="center" colspan="4">(Export Dept.)</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
 </body>
 
 </html>

@@ -115,7 +115,7 @@
 				<tr>
 					@foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead)
 						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-						<th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailPalletBatchHead->name_pallet_batch }}</th>
+						<th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailHead->name_pallet_batch }}</th>
 						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
 						<th></th>
 					@endforeach

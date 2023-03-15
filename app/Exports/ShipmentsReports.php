@@ -232,7 +232,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
-        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel-1);
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel - 1);
         foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
             array_push($dataShipmentDetailPalletBatch, [
                 'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
@@ -263,7 +263,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                 ]);
             } */
-            for ($keys=0; $keys <= $getDataShipment->row_excel-1; $keys++) {
+            for ($keys = 0; $keys <= $getDataShipment->row_excel - 1; $keys++) {
                 if ($keys <= $getCountDetailShipmentByPallet) {
                     array_push($dataShipmentDetail, [
                         'key' => $numberKey++,
@@ -302,18 +302,15 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->get();
 
         return view('report.shipment-report', [
-            'getCountDataPalletOfDetailShipments' => $getCountDataPalletOfDetailShipments,
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
             'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
             'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
             'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
-            'dataShipmentDetail' => $dataShipmentDetail,
             'newDataShipmentDetail' => $newDataShipmentDetail,
         ])
-            ->with('newDataShipmentDetail', json_encode($newDataShipmentDetail, true))
             ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
             ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
-            ->with('dataShipmentDetail', json_encode($dataShipmentDetail, true));
+            ->with('newDataShipmentDetail', json_encode($newDataShipmentDetail, true));
     }
 }
