@@ -145,9 +145,9 @@
 						@endforeach
 					</tr>
 				@endforeach --}}
-                {{-- @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
+				{{-- @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
                     <tr>
-                        @for($loopPallet = 1; $loopPallet <= $getCountDataPalletOfDetailShipments; $loopPallet++)
+                        @for ($loopPallet = 1; $loopPallet <= $getCountDataPalletOfDetailShipments; $loopPallet++)
                             <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->number_sack }}</td>
                             <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->label_pallet_number_ . $loopPallet }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
@@ -155,22 +155,26 @@
                         @endfor
                     </tr>
                 @endforeach --}}
-                @foreach (json_decode($newDataShipmentDetail) as $key => $data)
-                    <tr>
-                        {{-- @foreach (array_unique(array_column($data, 'name_pallet_batch')) as $name_pallet_batch)
+				@foreach (json_decode($newDataShipmentDetail) as $key => $data)
+					<tr>
+						{{-- @foreach (array_unique(array_column($data, 'name_pallet_batch')) as $name_pallet_batch)
                             <td align="center" style="border: 1px solid #000000">{{$key + 1}}</td>
                             <td align="center" style="border: 1px solid #000000">{{ $data[$row['label_key']][$name_pallet_batch] ?? '' }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
                         @endforeach --}}
-                        @foreach($data as $value)
-                            <td align="center" style="border: 1px solid #000000">{{ $key }}</td>
-                            <td align="center" style="border: 1px solid #000000">{{ $value ?? '' }}</td>
-                            <td align="center" style="border: 1px solid #000000"></td>
-                            <td></td>
-                        @endforeach
-                    </tr>
-                @endforeach
+						@foreach ($data as $value)
+							<td align="center" style="border: 1px solid #000000">{{ $key }}</td>
+							@if ($value == '' || $value == null)
+								<td align="center" style="border: 1px solid #000000"></td>
+							@else
+								<td align="center" style="border: 1px solid #000000">{{ $value }}</td>
+							@endif
+							<td align="center" style="border: 1px solid #000000"></td>
+							<td></td>
+						@endforeach
+					</tr>
+				@endforeach
 			</tbody>
 		</table>
 	</div>
