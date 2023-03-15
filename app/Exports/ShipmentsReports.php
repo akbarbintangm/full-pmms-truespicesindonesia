@@ -297,10 +297,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         for($numberPallets = 1; $numberPallets <= $getCountDataPalletOfDetailShipments; $numberPallets) {
                             $firstReportShipment['label_pallet_number_'.$numberPallets] = $dataShipmentDetailRow['shipment_label'];
                         }
-
-
-
-
                         /* $filteredPalletShipment = collect($dataShipmentDetailRow)->where('label_key', '=', $key + 1)->where('pallet_key', '=', $numberPallet);
                         $firstReportShipment[] = [
                             'label_pallet_number_'.$numberPallet => $filteredPalletShipment,
