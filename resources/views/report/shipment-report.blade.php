@@ -110,14 +110,6 @@
 						<th></th>
 					@endforeach
 				</tr>
-				{{-- <tr>
-                    @foreach (json_decode($dataShipmentDetailPalletBatch) as $key => $dataShipmentDetailPalletBatchHead)
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">{{ $dataShipmentDetailPalletBatchHead->name_pallet_batch }}</th>
-                        <th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-                        <th></th>
-                    @endforeach
-                </tr> --}}
 			</thead>
 			<tbody>
 				<tr>
@@ -128,41 +120,8 @@
 						<th></th>
 					@endforeach
 				</tr>
-				{{-- @foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
-					<tr>
-						@foreach (json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead)
-							@if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch)
-								<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
-								<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->name_pallet_batch . ' - ' . $dataShipmentDetailRow->shipment_label }}</td>
-								<td align="center" style="border: 1px solid #000000"></td>
-								<td></td>
-							@else
-								<td align="center" style="border: 1px solid #000000">.</td>
-								<td align="center" style="border: 1px solid #000000">.</td>
-								<td align="center" style="border: 1px solid #000000">.</td>
-								<td></td>
-							@endif
-						@endforeach
-					</tr>
-				@endforeach --}}
-				{{-- @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
-                    <tr>
-                        @for ($loopPallet = 1; $loopPallet <= $getCountDataPalletOfDetailShipments; $loopPallet++)
-                            <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->number_sack }}</td>
-                            <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->label_pallet_number_ . $loopPallet }}</td>
-                            <td align="center" style="border: 1px solid #000000"></td>
-                            <td></td>
-                        @endfor
-                    </tr>
-                @endforeach --}}
 				@foreach (json_decode($newDataShipmentDetail) as $key => $data)
 					<tr>
-						{{-- @foreach (array_unique(array_column($data, 'name_pallet_batch')) as $name_pallet_batch)
-                            <td align="center" style="border: 1px solid #000000">{{$key + 1}}</td>
-                            <td align="center" style="border: 1px solid #000000">{{ $data[$row['label_key']][$name_pallet_batch] ?? '' }}</td>
-                            <td align="center" style="border: 1px solid #000000"></td>
-                            <td></td>
-                        @endforeach --}}
 						@foreach ($data as $value)
 							<td align="center" style="border: 1px solid #000000">{{ $key }}</td>
 							@if ($value == '' || $value == null)
