@@ -232,7 +232,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
-        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), /* $getDataShipment->row_excel */ 0);
+        $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel);
         foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
             array_push($dataShipmentDetailPalletBatch, [
                 'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
@@ -270,6 +270,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             foreach ($columnValues as $columnValue) {
                 if ($row['name_pallet_batch'] == $columnValue) {
                     $newDataShipmentDetail[$rowKey][$columnValue] = $row['shipment_label'];
+                } else {
+                    $newDataShipmentDetail[$rowKey][$columnValue] = null;
                 }
             }
         }
