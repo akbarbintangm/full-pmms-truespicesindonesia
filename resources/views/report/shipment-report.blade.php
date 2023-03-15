@@ -145,7 +145,7 @@
 						@endforeach
 					</tr>
 				@endforeach --}}
-                @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
+                {{-- @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
                     <tr>
                         @for($loopPallet = 1; $loopPallet <= $getCountDataPalletOfDetailShipments; $loopPallet++)
                             <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->number_sack }}</td>
@@ -153,6 +153,16 @@
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
                         @endfor
+                    </tr>
+                @endforeach --}}
+                @foreach ($newDataShipmentDetail as $key => $newDataShipmentDetail)
+                    <tr>
+                        @foreach ($columnValues as $columnValue)
+                            <td align="center" style="border: 1px solid #000000">{{$key + 1}}</td>
+                            <td align="center" style="border: 1px solid #000000">{{ $newDataShipmentDetail[$columnValue] ?? '' }}</td>
+                            <td align="center" style="border: 1px solid #000000"></td>
+                            <td></td>
+                        @endforeach
                     </tr>
                 @endforeach
 			</tbody>
