@@ -143,7 +143,7 @@
 				@endforeach --}}
 				@foreach (json_decode($dataShipmentDetail) as $key => $dataShipmentDetailRow)
 					<tr>
-						@foreach (json_decode($dataShipmentDetailPalletBatch)->filter(function ($dataShipmentDetailPalletBatchHead) { return strpos(strtolower($dataShipmentDetailPalletBatchHead->name_pallet_batch), strtolower($dataShipmentDetailPalletBatchHead->name_pallet_batch)) !== false; }) as $dataShipmentDetailPalletBatchHead)
+						@foreach (json_decode($dataShipmentDetailPalletBatch)->where('name_pallet_batch', '=', $dataShipmentDetailRow->name_pallet_batch) as $dataShipmentDetailPalletBatchHead)
                             {{-- json_decode($dataShipmentDetailPalletBatch) as $keys => $dataShipmentDetailPalletBatchHead --}}
 							{{-- @if ($dataShipmentDetailRow->name_pallet_batch == $dataShipmentDetailPalletBatchHead->name_pallet_batch) --}}
 								<td align="center" style="border: 1px solid #000000">{{ $dataShipmentDetailRow->label_key + 1 }}</td>
