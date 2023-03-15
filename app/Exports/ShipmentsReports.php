@@ -258,13 +258,37 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {
                 array_push($dataShipmentDetail, [
                     'key' => $numberKey++,
-                    'label_key' => $keys,
-                    'pallet_key' => $key,
+                    'label_key' => $keys+1,
+                    'pallet_key' => $key+1,
                     'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                 ]);
             }
         }
+
+        $columnValues = array_unique(array_column($dataShipmentDetail, 'name_pallet_batch'));
+        $newDataShipmentDetail = [];
+        foreach ($dataShipmentDetail as $row) {
+            $rowKey = $row['label_key'];
+            foreach ($columnValues as $columnValue) {
+                if ($row['name_pallet_batch'] == $columnValue) {
+                    $newDataShipmentDetail[$rowKey][$columnValue] = $row['shipment_label'];
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
         $checkDataReportBefore = DB::table('report_download_shipments')
             ->where('id_shipment', $this->id)
             ->select('*')
@@ -351,7 +375,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
-        return dd($dataShipmentDetail);
+        return dd($newDataShipmentDetail);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
