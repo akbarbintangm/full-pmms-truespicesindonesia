@@ -284,9 +284,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             foreach ($columnValues as $columnValue) {
                 if ($row['name_pallet_batch'] == $columnValue) {
                     $newDataShipmentDetail[$rowKey][$columnValue] = $row['shipment_label'];
-                } /* elseif(array_key_exists($row['name_pallet_batch'], $columnValue)) {
-                    $newDataShipmentDetail[$rowKey][$columnValue] = null;
-                } */ else {
+                } elseif($row['name_pallet_batch'] == null) {
                     $newDataShipmentDetail[$rowKey][$columnValue] = null;
                 }
             }
