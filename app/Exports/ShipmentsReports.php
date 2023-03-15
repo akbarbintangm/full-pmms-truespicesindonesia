@@ -291,7 +291,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             'dataShipmentDetail' => $dataShipmentDetail,
             'newDataShipmentDetail' => $newDataShipmentDetail,
         ])
-            ->with('columnValues', json_encode($columnValues, true))
             ->with('newDataShipmentDetail', json_encode($newDataShipmentDetail, true))
             ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
             ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))

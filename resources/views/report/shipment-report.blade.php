@@ -155,11 +155,11 @@
                         @endfor
                     </tr>
                 @endforeach --}}
-                @foreach (json_decode($newDataShipmentDetail) as $key => $newDataShipmentDetail)
+                @foreach (json_decode($newDataShipmentDetail) as $key => $data)
                     <tr>
-                        @foreach (json_decode($columnValues) as $columnValue)
+                        @foreach (array_unique(array_column($data, 'name_pallet_batch')) as $name_pallet_batch)
                             <td align="center" style="border: 1px solid #000000">{{$key + 1}}</td>
-                            <td align="center" style="border: 1px solid #000000">{{ $newDataShipmentDetail[$columnValue] ?? '' }}</td>
+                            <td align="center" style="border: 1px solid #000000">{{ $data[$row['label_key']][$name_pallet_batch] ?? '' }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
                         @endforeach
