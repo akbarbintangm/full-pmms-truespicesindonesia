@@ -353,7 +353,7 @@
             lastID();
             reloadCountUser();
             $('.role-select').select2({
-                placeholder: 'Pilih Label',
+                placeholder: 'Pilih Role',
                 ajax: {
                     url: '{{ route('role-user') }}',
                     method: 'GET',
@@ -476,7 +476,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('#role_user_update').val('- Pilih Role -');
+                            $('#role_user_update').val('').trigger('change');
                             $('#name_user_update').val('');
                             $('#email_user_update').val('');
                             $('#phone_user_update').val('');
@@ -765,7 +765,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('#role_user').val('- Pilih Role -');
+                            $('#role_user').val('').trigger('change');
                             $('#name_user').val('');
                             $('#email_user').val('');
                             $('#phone_user').val('');
