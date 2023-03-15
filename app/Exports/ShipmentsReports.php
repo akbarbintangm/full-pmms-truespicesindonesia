@@ -290,6 +290,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     $firstReportShipment[] = [
                         'id_shipment' => $this->id,
                         'id_report_shipment' => $makeMainReportShipment,
+                        'number_sack' => $dataShipmentDetailRow['label_key'],
                     ];
                     for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
                         $firstReportShipment[] = array_pad($firstReportShipment, 'label_pallet_number_'.$numberPallet, $dataShipmentDetailRow['shipment_label']);
@@ -328,6 +329,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->get();
 
         return view('report.shipment-report', [
+            'getCountDataPalletOfDetailShipment' => $getCountDataPalletOfDetailShipment,
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
             'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,

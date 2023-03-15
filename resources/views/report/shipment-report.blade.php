@@ -145,7 +145,16 @@
 						@endforeach
 					</tr>
 				@endforeach --}}
-                
+                @foreach ($getDataReportShipmentDetailed as $key => $getDataReportShipmentDetailed)
+                    <tr>
+                        @for($loopPallet = 1; $loopPallet <= $getCountDataPalletOfDetailShipment; $loopPallet++)
+                            <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->number_sack }}</td>
+                            <td align="center" style="border: 1px solid #000000">{{ $getDataReportShipmentDetailed->label_pallet_number_ . $loopPallet }}</td>
+                            <td align="center" style="border: 1px solid #000000"></td>
+                            <td></td>
+                        @endfor
+                    </tr>
+                @endforeach
 			</tbody>
 		</table>
 	</div>
