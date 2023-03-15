@@ -286,8 +286,9 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ]);
         if($makeMainReportShipment) { */
             if ($getCountDataPalletOfDetailShipment <= 50) {
-                foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
-                    for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
+
+                for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
+                    foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                         $firstReportShipment[] = [
                             'id_shipment' => $this->id,
                             'id_report_shipment' => null,
