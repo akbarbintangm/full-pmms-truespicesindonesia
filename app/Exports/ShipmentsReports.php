@@ -263,7 +263,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ->where('shipment_details.id_shipment', $this->id)
                 ->get();
             foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {
-                array_push($dataShipmentDetail[$keys], [
+                array_push($dataShipmentDetail, [
                     'key' => $numberKey++,
                     'label_key' => $keys + 1,
                     'pallet_key' => $key + 1,
