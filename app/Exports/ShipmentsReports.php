@@ -229,7 +229,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->select('racking_details.id_pallet_production')
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
-            ->get();
+            ->get()->toArray();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
