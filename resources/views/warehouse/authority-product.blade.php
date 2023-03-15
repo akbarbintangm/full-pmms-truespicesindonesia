@@ -499,7 +499,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -517,7 +517,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -539,7 +539,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -557,7 +557,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -579,7 +579,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -597,7 +597,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -619,7 +619,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -637,7 +637,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -659,7 +659,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -677,7 +677,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },
@@ -699,7 +699,7 @@
                 },
                 columns: [{
                         data: 'date',
-                        name: 'date',
+                        name: 'authority_products.date_authority_product',
                         orderable: true,
                         searchable: true
                     },
@@ -717,7 +717,7 @@
                     },
                     {
                         data: 'created',
-                        name: 'created',
+                        name: 'created_by',
                         orderable: true,
                         searchable: true
                     },

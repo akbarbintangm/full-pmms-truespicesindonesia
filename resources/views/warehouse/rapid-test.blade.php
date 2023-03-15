@@ -586,15 +586,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					    data: 'shift',
-					    name: 'shift',
-					    orderable: true,
-					    searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -604,7 +604,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -616,7 +616,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -638,15 +638,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					data: 'shift',
-					name: 'shift',
-					orderable: true,
-					searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -656,7 +656,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -668,7 +668,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -690,15 +690,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					data: 'shift',
-					name: 'shift',
-					orderable: true,
-					searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -708,7 +708,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -720,7 +720,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -742,15 +742,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					data: 'shift',
-					name: 'shift',
-					orderable: true,
-					searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -760,7 +760,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -772,7 +772,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -794,15 +794,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					data: 'shift',
-					name: 'shift',
-					orderable: true,
-					searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -812,7 +812,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -824,7 +824,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},
@@ -846,15 +846,15 @@
 				},
 				columns: [{
 						data: 'pallet',
-						name: 'pallet',
+						name: 'pallet_productions.pallet_code',
 						orderable: true,
 						searchable: true
 					},
 					/* {
-					data: 'shift',
-					name: 'shift',
-					orderable: true,
-					searchable: true
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
 					}, */
 					{
 						data: 'total',
@@ -864,7 +864,7 @@
 					},
 					{
 						data: 'date',
-						name: 'date',
+						name: 'rapid_tests.date_rapid_test',
 						orderable: true,
 						searchable: true
 					},
@@ -876,7 +876,7 @@
 					},
 					{
 						data: 'created',
-						name: 'created',
+						name: 'created_by',
 						orderable: true,
 						searchable: true
 					},

@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('report_download_third_shipments', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->bigInteger('id_shipment');
+            $table->bigInteger('id_report_shipment');
+            $table->bigInteger('number_sack');
+            for ($palletNumber = 101; $palletNumber <= 150; $palletNumber++) {
+                $table->string('label_pallet_number_'.$palletNumber)->nullable();
+            }
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('report_download_third_shipments');
+    }
+};

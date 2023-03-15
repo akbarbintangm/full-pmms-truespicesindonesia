@@ -459,7 +459,7 @@
 					},
 					{
 						data: 'label',
-						name: 'label',
+						name: 'plug_sample_details.label_sample',
 						orderable: true,
 						searchable: true
 					},
