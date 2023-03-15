@@ -223,13 +223,14 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getCountDataPalletOfDetailShipment = DB::table('racking_details')
+        $getDataPalletOfDetailShipment = DB::table('racking_details')
             ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
             ->select('racking_details.id_pallet_production')
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
-            ->get()->toArray();
+            ->get();
+        $getCountDataPalletOfDetailShipments = $getDataPalletOfDetailShipment->count();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
@@ -322,7 +323,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
-        return dd($getCountDataPalletOfDetailShipment);
+        return dd($getCountDataPalletOfDetailShipments);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
