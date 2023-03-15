@@ -270,14 +270,19 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
                 ]); */
-                $dataShipmentDetailNew = [
+                /* $dataShipmentDetailNew = [
                     'key' => $numberKey++,
                     'label_key' => $keys + 1,
                     'pallet_key' => $key + 1,
                     'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
                     'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
-                ];
-                array_push($dataShipmentDetail[$keys], $dataShipmentDetailNew);
+                ]; */
+                // array_push($dataShipmentDetail[$keys], $dataShipmentDetailNew);
+                $dataShipmentDetail[$keys]['key'] = $numberKey++;
+                $dataShipmentDetail[$keys]['label_key'] = $keys + 1;
+                $dataShipmentDetail[$keys]['pallet_key'] = $key + 1;
+                $dataShipmentDetail[$keys]['name_pallet_batch'] = $dataShipmentDetailPalletBatchValue['name_pallet_batch'];
+                $dataShipmentDetail[$keys]['shipment_label'] = $getDataDetailShipmentByPallet->label_sample;
             }
         }
         $columnValues = array_unique(array_column($dataShipmentDetail, 'name_pallet_batch'));
