@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromView;
@@ -262,6 +263,61 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ]);
             }
         }
+        $checkDataReportBefore = DB::table('report_download_shipments')
+            ->where('id_shipment', $this->id)
+            ->select('*')
+            ->get();
+        if ($checkDataReportBefore) {
+            $deleteDataReportBefore = DB::table('report_download_shipments')
+                ->where('id_shipment', $this->id)
+                ->delete('*');
+        }
+        /* $makeMainReportShipment = DB::table('report_download_shipment')
+            ->insertGetId([
+                'id_shipment' => $this->id,
+                'id_report_first_shipment' => null,
+                'id_report_second_shipment' => null,
+                'id_report_third_shipment' => null,
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now(),
+            ]);
+        if($makeMainReportShipment) { */
+            if ($getCountDataPalletOfDetailShipment <= 50) {
+                foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
+                    $firstReportShipment[] = [
+                        'id_shipment' => $this->id,
+                        'id_report_shipment' => $makeMainReportShipment,
+                    ];
+                    for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
+                        $firstReportShipment[] = array_pad($firstReportShipment, 'label_pallet_number_'.$numberPallet, $dataShipmentDetailRow['shipment_label']);
+                    }
+                    $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
+                    $makeMainReportShipment = DB::table('report_download_shipment')
+                        ->insertGetId([
+                            'id_shipment' => $this->id,
+                            'id_report_first_shipment' => $makeFirstReportShipment,
+                            'id_report_second_shipment' => null,
+                            'id_report_third_shipment' => null,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                }
+            } elseif ($getCountDataPalletOfDetailShipment >= 50 && $getCountDataPalletOfDetailShipment <= 100) {
+                // code...
+            } elseif ($getCountDataPalletOfDetailShipment >= 100 && $getCountDataPalletOfDetailShipment <= 150) {
+                // code...
+            }
+        // }
+        $getDataReportShipmentDetailed = DB::table('report_download_shipments')
+            ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
+            ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
+            ->join('report_download_third_shipments', 'report_download_third_shipments.id', 'report_download_shipments.id_report_third_shipment')
+            ->select('report_download_shipment.*', 'report_download_first_shipments.*', 'report_download_second_shipments.*', 'report_download_third_shipments.*')
+            ->get();
         $getDataShipmentDetail = DB::table('shipment_details')
             ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
             ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
@@ -277,6 +333,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
             'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
             'dataShipmentDetail' => $dataShipmentDetail,
+            'getDataReportShipmentDetailed' => $getDataReportShipmentDetailed,
         ])
             ->with('dataShipmentGoods', json_encode($dataShipmentGoods, true))
             ->with('dataShipmentDetailPalletBatch', json_encode($dataShipmentDetailPalletBatch, true))
