@@ -154,12 +154,12 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             }
         }
         $columnValues = array_unique(array_column($dataAuthorityProductDetail, 'name_pallet_batch'));
-        $newDataShipmentDetail = [];
+        $newDataAuthorityProductDetail = [];
         foreach ($dataAuthorityProductDetail as $row) {
             $rowKey = $row['label_key'];
             foreach ($columnValues as $columnValue) {
                 if ($row['name_pallet_batch'] == $columnValue) {
-                    $newDataShipmentDetail[$rowKey][$columnValue] = $row['authority_product_label'];
+                    $newDataAuthorityProductDetail[$rowKey][$columnValue] = $row['authority_product_label'];
                 }
             }
         }
