@@ -287,7 +287,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ]);
         if($makeMainReportShipment) { */
             if ($getCountDataPalletOfDetailShipments <= 50) {
-                foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
+                //foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
                     // $firstReportShipment[] = [];
                     /* for ($i = 1; $i < $getCountDataPalletOfDetailShipments; $i++) {
                         $row = array();
@@ -344,10 +344,10 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                     $updateFirstReportShipment = DB::table('report_download_first_shipments')
                         ->where('id', $makeFirstReportShipment)
                         ->update(['id_report_shipment' => $makeMainReportShipment]); */
-                }
-            } elseif ($getCountDataPalletOfDetailShipments >= 50 && $getCountDataPalletOfDetailShipments <= 100) {
+                //}
+            //} elseif ($getCountDataPalletOfDetailShipments >= 50 && $getCountDataPalletOfDetailShipments <= 100) {
                 // code...
-            } elseif ($getCountDataPalletOfDetailShipments >= 100 && $getCountDataPalletOfDetailShipments <= 150) {
+            //} elseif ($getCountDataPalletOfDetailShipments >= 100 && $getCountDataPalletOfDetailShipments <= 150) {
                 // code...
             }
         // }
