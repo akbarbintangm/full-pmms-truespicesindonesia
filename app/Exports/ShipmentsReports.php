@@ -287,14 +287,11 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         if($makeMainReportShipment) { */
             if ($getCountDataPalletOfDetailShipment <= 50) {
                 foreach($dataShipmentDetail as $key => $dataShipmentDetailRow) {
-                    $firstReportShipment[] = [
-                        'id_shipment' => $this->id,
-                        'id_report_shipment' => null,
-                        'number_sack' => $dataShipmentDetailRow['label_key'],
-                    ];
                     for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
-                        // $firstReportShipment[] = array_pad($firstReportShipment, 'label_pallet_number_'.$numberPallet, $dataShipmentDetailRow['shipment_label']);
                         $firstReportShipment[] = [
+                            'id_shipment' => $this->id,
+                            'id_report_shipment' => null,
+                            'number_sack' => $dataShipmentDetailRow['label_key'],
                             'label_pallet_number_'.$numberPallet => $dataShipmentDetailRow['shipment_label'],
                         ];
                     }
@@ -320,7 +317,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 // code...
             }
         // }
-        return dd($firstReportShipment); 
+        return dd($firstReportShipment);
         $getDataReportShipmentDetailed = DB::table('report_download_shipments')
             ->join('report_download_first_shipments', 'report_download_first_shipments.id', 'report_download_shipments.id_report_first_shipment')
             ->join('report_download_second_shipments', 'report_download_second_shipments.id', 'report_download_shipments.id_report_second_shipment')
