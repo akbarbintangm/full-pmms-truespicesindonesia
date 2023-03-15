@@ -164,7 +164,7 @@
                             <td></td>
                         @endforeach --}}
                         @foreach($data as $value)
-                            <td align="center" style="border: 1px solid #000000">{{$key + 1}}</td>
+                            <td align="center" style="border: 1px solid #000000">{{ $key }}</td>
                             <td align="center" style="border: 1px solid #000000">{{ $value }}</td>
                             <td align="center" style="border: 1px solid #000000"></td>
                             <td></td>
