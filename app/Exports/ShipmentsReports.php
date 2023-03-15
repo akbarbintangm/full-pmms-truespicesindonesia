@@ -293,7 +293,10 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                         'number_sack' => $dataShipmentDetailRow['label_key'],
                     ];
                     for($numberPallet = 1; $numberPallet <= $getCountDataPalletOfDetailShipment; $numberPallet++) {
-                        $firstReportShipment[] = array_pad($firstReportShipment, 'label_pallet_number_'.$numberPallet, $dataShipmentDetailRow['shipment_label']);
+                        // $firstReportShipment[] = array_pad($firstReportShipment, 'label_pallet_number_'.$numberPallet, $dataShipmentDetailRow['shipment_label']);
+                        $firstReportShipment[] = [
+                            'label_pallet_number_'.$numberPallet => $dataShipmentDetailRow['shipment_label'],
+                        ];
                     }
                     $makeFirstReportShipment = DB::table('report_download_first_shipments')->insertGetId($firstReportShipment);
                     $makeMainReportShipment = DB::table('report_download_shipment')
