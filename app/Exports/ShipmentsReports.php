@@ -18,7 +18,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
     public function id(int $id)
     {
         $this->id = $id;
-
         return $this;
     }
 
@@ -29,6 +28,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $sheet->getColumnDimension('I')->setWidth(13);
         $sheet->getColumnDimension('D')->setWidth(1);
         $sheet->getColumnDimension('H')->setWidth(1);
+        $sheet->getColumnDimension('L')->setWidth(1);
+
         foreach (range('B', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
@@ -38,11 +39,12 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         foreach (range('J', 'K') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
+
         $dataAuthorityProduct = DB::table('shipments')
             ->select('shipments.*')
             ->where('shipments.id', $this->id)
             ->first();
-        $sheet->setTitle('Shipment ('.$dataAuthorityProduct->passport_number.')');
+        $sheet->setTitle('Shipment (' . $dataAuthorityProduct->passport_number . ')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -57,7 +59,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
 
     public function drawings()
     {
-        $drawing = new Drawing;
+        $drawing = new Drawing();
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/logo-a.png'));
