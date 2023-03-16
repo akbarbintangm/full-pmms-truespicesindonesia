@@ -340,7 +340,7 @@ class PlugSampleDetailController extends Controller
                                 }
                                 for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
                                     $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
-                                        'id_plug_sample' => $addSample,
+                                        'id_plug_sample' => $id,
                                         'id_ultraviolet' => $UVInLabelProduction->id,
                                         'label_sample' => $UVInLabelProduction->label_ultraviolet.'/'.$sackLists + $sackNumber + 1,
                                         'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode.$sackLists + $sackNumber + 1,
