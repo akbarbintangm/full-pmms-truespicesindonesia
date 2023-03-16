@@ -562,16 +562,12 @@ class PlugSampleDetailController extends Controller
                             $checkSampleInUV = DB::table('ultraviolets')
                                 ->where('id', $arrayData)
                                 ->where('id_plug_sample', $id)
-                                ->where('status', 1)
-                                ->where('status_sample', 1)
                                 ->select('*')
                                 ->get();
                             if ($checkSampleInUV) {
                                 $deleteSampleInUV = DB::table('ultraviolets')
                                     ->where('id', $arrayData)
                                     ->where('id_plug_sample', $id)
-                                    ->where('status', 1)
-                                    ->where('status_sample', 1)
                                     ->delete();
                             }
                             $deleteDataDetailSample = DB::table('plug_sample_details')
