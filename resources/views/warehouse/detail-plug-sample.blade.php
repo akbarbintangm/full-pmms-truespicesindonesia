@@ -833,7 +833,7 @@
                 var weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
                 var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
                 var deviation_sack_product = parseInt($(this).closest('#ultraviolet').find('.deviation-product-ultraviolet').val()) || 0;
-                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-ultraviolet').html()) || 0;
+                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-rapid-test').html()) || 0;
                 var note_product = $(this).closest('#ultraviolet').find('.note-product-ultraviolet').val();
 				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
 				$.ajax({
