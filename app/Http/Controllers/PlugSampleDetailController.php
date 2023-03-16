@@ -559,6 +559,21 @@ class PlugSampleDetailController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
+                            $checkSampleInUV = DB::table('ultraviolets')
+                                ->where('id', $arrayData)
+                                ->where('id_plug_sample', $id)
+                                ->where('status', 1)
+                                ->where('status_sample', 1)
+                                ->select('*')
+                                ->get();
+                            if ($checkSampleInUV) {
+                                $deleteSampleInUV = DB::table('ultraviolets')
+                                    ->where('id', $arrayData)
+                                    ->where('id_plug_sample', $id)
+                                    ->where('status', 1)
+                                    ->where('status_sample', 1)
+                                    ->delete();
+                            }
                             $deleteDataDetailSample = DB::table('plug_sample_details')
                                 ->where('id_ultraviolet', $arrayData)
                                 ->delete();

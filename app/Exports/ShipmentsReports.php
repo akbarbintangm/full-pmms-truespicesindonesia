@@ -18,6 +18,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
     public function id(int $id)
     {
         $this->id = $id;
+
         return $this;
     }
 
@@ -44,7 +45,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->select('shipments.*')
             ->where('shipments.id', $this->id)
             ->first();
-        $sheet->setTitle('Shipment (' . $dataAuthorityProduct->passport_number . ')');
+        $sheet->setTitle('Shipment ('.$dataAuthorityProduct->passport_number.')');
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -59,7 +60,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
 
     public function drawings()
     {
-        $drawing = new Drawing();
+        $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setDescription('TrueSpices Indonesia');
         $drawing->setPath(public_path('lib/images/logo-a.png'));
