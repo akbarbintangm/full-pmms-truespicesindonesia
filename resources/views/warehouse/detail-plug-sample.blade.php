@@ -830,8 +830,8 @@
 				var type_label = 'ultraviolet';
                 var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val();
                 var name_product = $(this).closest('#ultraviolet').find('.name-product-ultraviolet').val();
-                var weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
-                var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
+                var weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
+                var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
                 var deviation_sack_product = parseInt($(this).closest('#ultraviolet').find('.deviation-product-ultraviolet').val()) || 0;
                 var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-ultraviolet').html()) || 0;
                 var note_product = $(this).closest('#ultraviolet').find('.note-product-ultraviolet').val();
@@ -898,8 +898,8 @@
 				var type_label = 'rapid_test';
                 var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val();
                 var name_product = $(this).closest('#rapid-test').find('.name-product-rapid-test').val();
-                var weight_product = parseFloat($(this).closest('#rapid-test').find('.sack-select-rapid-test').val()) || 0;
-                var sack_weight_product = parseFloat($(this).closest('#rapid-test').find('.weight-product-rapid-test').val()) || 0;
+                var weight_product = parseFloat($(this).closest('#rapid-test').find('.weight-product-rapid-test').val()) || 0;
+                var sack_weight_product = parseFloat($(this).closest('#rapid-test').find('.sack-select-rapid-test').val()) || 0;
                 var deviation_sack_product = parseInt($(this).closest('#rapid-test').find('.deviation-product-rapid-test').val()) || 0;
                 var residual_sack_product = parseFloat($(this).closest('#rapid-test').find('.residual-product-rapid-test').html()) || 0;
                 var note_product = $(this).closest('#rapid-test').find('.note-product-rapid-test').val();
