@@ -164,7 +164,7 @@
 					</ul>
 					<div class="tab-content">
 						<div class="tab-pane table-responsive-lg active" id="rapid-test">
-							<h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
+							<h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4>
 							<div class="form-group">
 								<label class="form-label" for="default-01">Kode Produk</label>
 								<div class="form-control-wrap">
@@ -246,7 +246,7 @@
 							</div>
 						</div>
 						<div class="tab-pane table-responsive-lg" id="ultraviolet">
-							<h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA</em></h4>
+							<h4><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4>
 							<div class="form-group">
 								<label class="form-label" for="default-01">Kode Produk</label>
 								<div class="form-control-wrap">
@@ -833,7 +833,7 @@
                 var weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
                 var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
                 var deviation_sack_product = parseInt($(this).closest('#ultraviolet').find('.deviation-product-ultraviolet').val()) || 0;
-                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-rapid-test').html()) || 0;
+                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-ultraviolet').html()) || 0;
                 var note_product = $(this).closest('#ultraviolet').find('.note-product-ultraviolet').val();
 				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
 				$.ajax({
