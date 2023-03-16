@@ -54,7 +54,7 @@
 														</div>
 													</li>
 													<li class="nk-block-tools-opt">
-														<button class="btn btn-dark" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Penggabungan Sisa Hasil</span></button>
+														<button class="btn btn-dark button-modal-sh-rapid-uv" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Penggabungan Sisa Hasil</span></button>
 													</li>
 												</ul>
 											</div>
@@ -347,6 +347,48 @@
 			$(".input-scan-sample").focus();
 		}
 
+        function disabledForm() {
+            $('.code-product-rapid-test').attr('readonly','readonly');
+            $('.name-product-rapid-test').attr('readonly','readonly');
+            $('.weight-product-rapid-test').attr('readonly','readonly');
+            // $('.sack-select-rapid-test').val(null).trigger("change");
+            $('.sack-select-rapid-test').attr('readonly','readonly');
+            // $('.deviation-product-rapid-test').attr('readonly','readonly');
+            $('.residual-product-rapid-test').html(0);
+            $('.note-product-rapid-test').attr('readonly','readonly');
+            $('.button-save-sh-rapid-test').removeAttr();
+            $('.code-product-ultraviolet').attr('readonly','readonly');
+            $('.name-product-ultraviolet').attr('readonly','readonly');
+            $('.weight-product-ultraviolet').attr('readonly','readonly');
+            // $('.sack-select-ultraviolet').val(null).trigger("change");
+            $('.sack-select-ultraviolet').attr('readonly','readonly');
+            // $('.deviation-product-ultraviolet').attr('readonly','readonly');
+            $('.residual-product-ultraviolet').html(0)
+            $('.note-product-ultraviolet').attr('readonly','readonly');
+            $('.button-save-sh-ultraviolet').removeAttr();
+        }
+
+        function resetForm() {
+            $('.code-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.name-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.weight-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.sack-select-rapid-test').val(null).trigger("change");
+            $('.sack-select-rapid-test').removeAttr('readonly','readonly');
+            // $('.deviation-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.residual-product-rapid-test').html(0);
+            $('.note-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.button-save-sh-rapid-test').removeAttr();
+            $('.code-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.name-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.weight-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.sack-select-ultraviolet').val(null).trigger("change");
+            $('.sack-select-ultraviolet').removeAttr('readonly','readonly');
+            // $('.deviation-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.residual-product-ultraviolet').html(0)
+            $('.note-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.button-save-sh-ultraviolet').removeAttr();
+        }
+
 		function reloadDataSHSample(data) {
 			$.ajaxSetup({
 				headers: {
@@ -364,50 +406,31 @@
 				async: true,
 				dataType: 'json',
 				beforeSend: function() {
-					// Semua input value pada modal Sisa Hasil dikosongkan, remove readonly kecuali input hasil pembagian, dan button submit + reset diaktifkan
+                    resetForm();
 				},
 				success: function(data) {
 					if (data.type_product != null) {
-						// jika tidak ada data (ambil saja data.type_product), maka semua input value diaktifkan, jika sebaliknya, readonly, jangan disabled.
-						if (data.type_product == 90) {
-                            // code-product-rapid-test
-                            // name-product-rapid-test
-                            // weight-product-rapid-test
-                            // sack-select-rapid-test
-                            // deviation-product-rapid-test
-                            // residual-product-rapid-test
-                            // note-product-rapid-test
-
-							// data sini untuk sisa hasil rapid test
-							// data.type_product untuk type sisa hasil, 90 adalah tab aktif Rapid test, dan 91 adalah tab aktif Ultraviolet
-							// data.code_product untuk label / kode produk
-							// data.name_product untuk nama produk bahan baku
-							// data.weight_productviolet untuk berat bahan baku
-							// data.sack_weight_product untuk ketentuan karung, jika ada value, select option langsung selected yang ada valuenya.
-							// data.deviation_product untuk hasil pembagian
-							// data.residual_product untuk sisa hasil pembagian
-							// data.note_product untuk catatan penggabungan sisa hasil
+                        if (data.type_product == 90) {
+                            $('.code-product-rapid-test').val(data.code_product);
+                            $('.name-product-rapid-test').val(data.name_product);
+                            $('.weight-product-rapid-test').val(data.weight_product);
+                            $('.sack-select-rapid-test').val(data.sack_weight_product);
+                            $('.deviation-product-rapid-test').val(data.deviation_sack_product);
+                            $('.residual-product-rapid-test').html(data.residual_sack_product);
+                            $('.note-product-rapid-test').val(data.note_product);
+                            disabledForm();
 						} else if (data.type_product == 91) {
-                            // code-product-ultraviolet
-                            // name-product-ultraviolet
-                            // weight-product-ultraviolet
-                            // sack-select-ultraviolet
-                            // deviation-product-ultraviolet
-                            // residual-product-ultraviolet
-                            // note-product-ultraviolet
-
-							// data sini untuk sisa hasil ultraviolet
-							// data.type_product untuk type sisa hasil, 90 adalah tab aktif Rapid test, dan 91 adalah tab aktif Ultraviolet
-							// data.code_product untuk label / kode produk
-							// data.name_product untuk nama produk bahan baku
-							// data.weight_productviolet untuk berat bahan baku
-							// data.sack_weight_product untuk ketentuan karung, jika ada value, select option langsung selected yang ada valuenya.
-							// data.deviation_product untuk hasil pembagian
-							// data.residual_product untuk sisa hasil pembagian
-							// data.note_product untuk catatan penggabungan sisa hasil
+                            $('.code-product-ultraviolet').val(data.code_product);
+                            $('.name-product-ultraviolet').val(data.name_product);
+                            $('.weight-product-ultraviolet').val(data.weight_product);
+                            $('.sack-select-ultraviolet').val(data.sack_weight_product);
+                            $('.deviation-product-ultraviolet').val(data.deviation_sack_product);
+                            $('.residual-product-ultraviolet').html(data.residual_sack_product);
+                            $('.note-product-ultraviolet').val(data.note_product);
+                            disabledForm();
 						}
 					} else {
-						// Semua input value pada modal Sisa Hasil dikosongkan, remove readonly kecuali input hasil pembagian, dan button submit + reset diaktifkan
+						resetForm();
 					}
 				},
 				error: function(data, xhr, status, error) {
@@ -632,6 +655,11 @@
                     $('.button-scan-sample').click();
                 }
             }); */
+            $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
+                e.preventDefault();
+                resetForm();
+                reloadDataSHSample(id);
+            });
 			$(document).on('change', '.select-status-sample', function(e) {
 				e.preventDefault();
 				var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
@@ -891,6 +919,7 @@
 							reloadCountSample(id);
                             reloadDataSHSample(id);
 							reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
 							Swal.fire({
 								position: 'top-end',
 								icon: 'success',
@@ -959,6 +988,7 @@
 							reloadCountSample(id);
                             reloadDataSHSample(id);
 							reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
 							Swal.fire({
 								position: 'top-end',
 								icon: 'success',
