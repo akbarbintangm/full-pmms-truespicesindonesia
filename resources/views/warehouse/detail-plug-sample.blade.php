@@ -168,7 +168,7 @@
 							<div class="form-group">
 								<label class="form-label" for="default-01">Kode Produk</label>
 								<div class="form-control-wrap">
-									<input class="form-control" id="default-01" placeholder="" type="text">
+									<input class="form-control code-product-rapid-test" id="default-01" placeholder="" type="text">
 								</div>
 							</div>
 							<div class="row">
@@ -176,13 +176,13 @@
 									<div class="form-group">
 										<label class="form-label" for="default-01">Produk Bahan Baku UV</label>
 										<div class="form-control-wrap">
-											<input class="form-control" id="default-01" placeholder="" type="text">
+											<input class="form-control name-product-rapid-test" id="default-01" placeholder="" type="text">
 										</div>
 									</div>
 									<div class="form-group">
 										<label class="form-label" for="default-01">Ketentuan Karung</label>
 										<div class="form-control-wrap">
-											<select class="form-select form-control sack-select-not-ultraviolet" data-search="on" id="">
+											<select class="form-select form-control sack-select-rapid-test" data-search="on" id="">
 												<option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
 												<optgroup label="Tanpa Karung"></optgroup>
 												<option value="0.00">0 Kg</option>
@@ -203,14 +203,14 @@
 									<div class="form-group">
 										<label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
 										<div class="form-control-wrap">
-											<input class="form-control" id="default-01" placeholder="" type="number">
+											<input class="form-control weight-product-rapid-test" id="default-01" placeholder="" type="number">
 										</div>
 									</div>
 									<div class="form-group">
 										<label class="form-label" for="default-01">Hasil Pembagian</label>
 										<div class="form-control-wrap">
 											<div class="input-group">
-												<input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control" readonly type="number">
+												<input aria-describedby="inputGroup-sizing-default deviation-product-rapid-test" aria-label="Default" class="form-control" {{-- readonly --}} type="number">
 												<div class="input-group-append">
 													<span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
 												</div>
@@ -225,7 +225,7 @@
 								<div class="card card-preview text-light bg-transparent">
 									<div class="card-inner text-light text-center">
 										<h3 class="text-light">
-											<span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
+											<span class="h4 text-secondary labelDisabled"><b class="residual-product-rapid-test">0</b> Kg</span>
 										</h3>
 									</div>
 								</div>
@@ -233,7 +233,7 @@
 							<br>
 							<div class="form-control-wrap">
 								<div class="input-group">
-									<textarea class="form-control input-notes" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+									<textarea class="form-control input-notes note-product-rapid-test" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
 									<div class="input-group-append">
 										<button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
 									</div>
@@ -826,15 +826,15 @@
 
 			});
             $(document).on('click', '.button-save-sh-ultraviolet', function(e) {
-                // find('') diganti, contoh find('.kode-produk-ultraviolet')
 				e.preventDefault();
 				var type_label = 'ultraviolet';
-                var code_product = $(this).closest('#ultraviolet').find('').val();
-                var name_product = $(this).closest('#ultraviolet').find('').val();
-                var weight_product = $(this).closest('#ultraviolet').find('').val();
-                var sack_weight_product = $(this).closest('#ultraviolet').find('').val();
-                var deviation_sack_product = $(this).closest('#ultraviolet').find('').val();
-                var residual_sack_product = $(this).closest('#ultraviolet').find('').val();
+                var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val();
+                var name_product = $(this).closest('#ultraviolet').find('.name-product-ultraviolet').val();
+                var weight_product = $(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val();
+                var sack_weight_product = $(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val();
+                var deviation_sack_product = $(this).closest('#ultraviolet').find('.deviation-product-ultraviolet').val();
+                var residual_sack_product = $(this).closest('#ultraviolet').find('.residual-product-ultraviolet').val();
+                var note_product = $(this).closest('#ultraviolet').find('.note-product-ultraviolet').val();
 				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
 				$.ajax({
 					url: url_sample,
@@ -849,6 +849,7 @@
                         sack_weight_product: sack_weight_product,
                         deviation_sack_product: deviation_sack_product,
                         residual_sack_product: residual_sack_product,
+                        note_product: note_product,
 						id: id,
 					},
 					async: true,
@@ -893,15 +894,15 @@
 				});
 			});
             $(document).on('click', '.button-save-sh-rapid-test', function(e) {
-                // find('') diganti, contoh find('.kode-produk-ultraviolet')
 				e.preventDefault();
 				var type_label = 'rapid_test';
-                var code_product = $(this).closest('#rapid-test').find('').val();
-                var name_product = $(this).closest('#rapid-test').find('').val();
-                var weight_product = $(this).closest('#rapid-test').find('').val();
-                var sack_weight_product = $(this).closest('#rapid-test').find('').val();
-                var deviation_sack_product = $(this).closest('#rapid-test').find('').val();
-                var residual_sack_product = $(this).closest('#rapid-test').find('').val();
+                var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val();
+                var name_product = $(this).closest('#rapid-test').find('.name-product-rapid-test').val();
+                var weight_product = $(this).closest('#rapid-test').find('.sack-select-rapid-test').val();
+                var sack_weight_product = $(this).closest('#rapid-test').find('.weight-product-rapid-test').val();
+                var deviation_sack_product = $(this).closest('#rapid-test').find('.deviation-product-rapid-test').val();
+                var residual_sack_product = $(this).closest('#rapid-test').find('.residual-product-rapid-test').val();
+                var note_product = $(this).closest('#rapid-test').find('.note-product-rapid-test').val();
 				var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
 				$.ajax({
 					url: url_sample,
@@ -916,6 +917,7 @@
                         sack_weight_product: sack_weight_product,
                         deviation_sack_product: deviation_sack_product,
                         residual_sack_product: residual_sack_product,
+                        note_product: note_product,
 						id: id,
 					},
 					async: true,
