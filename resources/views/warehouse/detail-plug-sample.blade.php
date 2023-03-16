@@ -250,7 +250,7 @@
 							<div class="form-group">
 								<label class="form-label" for="default-01">Kode Produk</label>
 								<div class="form-control-wrap">
-									<input class="form-control" id="default-01" placeholder="" type="text">
+									<input class="form-control code-product-ultraviolet" id="default-01" placeholder="" type="text">
 								</div>
 							</div>
 							<div class="row">
@@ -258,13 +258,13 @@
 									<div class="form-group">
 										<label class="form-label" for="default-01">Produk Bahan Baku UV</label>
 										<div class="form-control-wrap">
-											<input class="form-control" id="default-01" placeholder="" type="text">
+											<input class="form-control name-product-ultraviolet" id="default-01" placeholder="" type="text">
 										</div>
 									</div>
 									<div class="form-group">
 										<label class="form-label" for="default-01">Ketentuan Karung</label>
 										<div class="form-control-wrap">
-											<select class="form-select form-control sack-select-not-ultraviolet" data-search="on" id="">
+											<select class="form-select form-control sack-select-ultraviolet" data-search="on" id="">
 												<option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
 												<optgroup label="Tanpa Karung"></optgroup>
 												<option value="0.00">0 Kg</option>
@@ -285,14 +285,14 @@
 									<div class="form-group">
 										<label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
 										<div class="form-control-wrap">
-											<input class="form-control" id="default-01" placeholder="" type="number">
+											<input class="form-control weight-product-ultraviolet" id="default-01" placeholder="" type="number">
 										</div>
 									</div>
 									<div class="form-group">
 										<label class="form-label" for="default-01">Hasil Pembagian</label>
 										<div class="form-control-wrap">
 											<div class="input-group">
-												<input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control" readonly type="number">
+												<input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-ultraviolet" {{-- readonly --}} type="number">
 												<div class="input-group-append">
 													<span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
 												</div>
@@ -307,7 +307,7 @@
 								<div class="card card-preview text-light bg-transparent">
 									<div class="card-inner text-light text-center">
 										<h3 class="text-light">
-											<span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
+											<span class="h4 text-secondary labelDisabled"><b class="residual-product-ultraviolet">0</b> Kg</span>
 										</h3>
 									</div>
 								</div>
@@ -315,7 +315,7 @@
 							<br>
 							<div class="form-control-wrap">
 								<div class="input-group">
-									<textarea class="form-control input-notes" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+									<textarea class="form-control input-notes note-product-ultraviolet" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
 									<div class="input-group-append">
 										<button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
 									</div>
@@ -370,6 +370,14 @@
 					if (data.type_product != null) {
 						// jika tidak ada data (ambil saja data.type_product), maka semua input value diaktifkan, jika sebaliknya, readonly, jangan disabled.
 						if (data.type_product == 90) {
+                            // code-product-rapid-test
+                            // name-product-rapid-test
+                            // weight-product-rapid-test
+                            // sack-select-rapid-test
+                            // deviation-product-rapid-test
+                            // residual-product-rapid-test
+                            // note-product-rapid-test
+
 							// data sini untuk sisa hasil rapid test
 							// data.type_product untuk type sisa hasil, 90 adalah tab aktif Rapid test, dan 91 adalah tab aktif Ultraviolet
 							// data.code_product untuk label / kode produk
@@ -380,6 +388,14 @@
 							// data.residual_product untuk sisa hasil pembagian
 							// data.note_product untuk catatan penggabungan sisa hasil
 						} else if (data.type_product == 91) {
+                            // code-product-ultraviolet
+                            // name-product-ultraviolet
+                            // weight-product-ultraviolet
+                            // sack-select-ultraviolet
+                            // deviation-product-ultraviolet
+                            // residual-product-ultraviolet
+                            // note-product-ultraviolet
+
 							// data sini untuk sisa hasil ultraviolet
 							// data.type_product untuk type sisa hasil, 90 adalah tab aktif Rapid test, dan 91 adalah tab aktif Ultraviolet
 							// data.code_product untuk label / kode produk
