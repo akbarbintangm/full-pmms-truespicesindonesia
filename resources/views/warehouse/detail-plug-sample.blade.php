@@ -210,7 +210,7 @@
 										<label class="form-label" for="default-01">Hasil Pembagian</label>
 										<div class="form-control-wrap">
 											<div class="input-group">
-												<input aria-describedby="inputGroup-sizing-default deviation-product-rapid-test" aria-label="Default" class="form-control" {{-- readonly --}} type="number">
+												<input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-rapid-test" {{-- readonly --}} type="number">
 												<div class="input-group-append">
 													<span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
 												</div>
