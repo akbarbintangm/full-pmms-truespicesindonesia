@@ -24,21 +24,21 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
 
     public function styles(Worksheet $sheet)
     {
-        $sheet->getColumnDimension('A')->setWidth(13);
-        $sheet->getColumnDimension('E')->setWidth(13);
-        $sheet->getColumnDimension('I')->setWidth(13);
-        $sheet->getColumnDimension('D')->setWidth(1);
-        $sheet->getColumnDimension('H')->setWidth(1);
+       // $sheet->getColumnDimension('A')->setWidth(13);
+    //    $sheet->getColumnDimension('E')->setWidth(13);
+    //    $sheet->getColumnDimension('I')->setWidth(13);
+   //     $sheet->getColumnDimension('D')->setWidth(1);
+    //    $sheet->getColumnDimension('H')->setWidth(1);
         // Table TTD
-        foreach (range('B', 'C') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
-        }
-        foreach (range('F', 'G') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
-        }
-        foreach (range('J', 'K') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
-        }
+    //    foreach (range('B', 'C') as $column) {
+   //         $sheet->getColumnDimension($column)->setAutoSize(true);
+   //     }
+   //     foreach (range('F', 'G') as $column) {
+     //       $sheet->getColumnDimension($column)->setAutoSize(true);
+   //     }
+  //      foreach (range('J', 'K') as $column) {
+   //         $sheet->getColumnDimension($column)->setAutoSize(true);
+  //      }
         // set judul sheet
         $dataAuthorityProduct = DB::table('authority_products')
             ->select('authority_products.*')

@@ -86,20 +86,20 @@
 			<tbody>
 				<tr>
 					@foreach (json_decode($dataAuthorityProductDetailPalletBatch) as $key => $dataAuthorityProductDetailPalletBatchHead)
-						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-						<th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000">
+						<th align="center" style="font-weight: bold; border: 1px solid #000000; width: 120px"></th>
+						<th align="center" style="background-color: #92D050; font-weight: bold; border: 1px solid #000000; width: 340px;">
 							{{ $dataAuthorityProductDetailPalletBatchHead->name_pallet_batch }}</th>
-						<th align="center" style="font-weight: bold; border: 1px solid #000000"></th>
-						<th></th>
+						<th align="center" style="font-weight: bold; border: 1px solid #000000; width: 75px;"></th>
+						<th style="width: 10px"></th>
 					@endforeach
 				</tr>
 				@foreach (json_decode($newDataAuthorityProductDetail) as $key => $data)
 					<tr>
 						@foreach ($data as $value)
-							<td align="center" style="border: 1px solid #000000">{{ $key }}</td>
-							<td align="center" style="border: 1px solid #000000">{{ $value }}</td>
-							<td align="center" style="border: 1px solid #000000"></td>
-							<td></td>
+							<td align="center" style="border: 1px solid #000000; width: 120px;">{{ $key }}</td>
+							<td align="center" style="border: 1px solid #000000; width: 340px;">{{ $value }}</td>
+							<td align="center" style="border: 1px solid #000000; width: 75px"></td>
+							<td style="width: 10px"></td>
 						@endforeach
 					</tr>
 				@endforeach
