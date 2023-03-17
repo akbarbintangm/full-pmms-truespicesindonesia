@@ -80,35 +80,23 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
         $getCodePalletOfDetailAuthorityProduct = DB::table('racking_details')
             ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code')
+            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', DB::raw('pallet_productions.*, SUBSTR(pallet_productions.pallet_code, 1, 2) AS prefix, CAST(SUBSTR(pallet_productions.pallet_code, 3) AS UNSIGNED) AS number'))
             ->where('authority_product_details.id_authority_product', $this->id)
+            ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
+            ->orderBy('prefix')
+            ->orderBy('number')
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getCountDataPalletOfDetailAuthorityProduct = DB::table('racking_details')
-            ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('racking_details.id_pallet_production')
-            ->where('authority_product_details.id_authority_product', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->get();
-        $getCountDataPalletOfDetailAuthorityProducts = $getCountDataPalletOfDetailAuthorityProduct->count();
-        $getDataPalletOfDetailAuthorityProduct = DB::table('racking_details')
-            ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
-            ->where('authority_product_details.id_authority_product', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->orderBy('pallet_productions.pallet_code', 'ASC')
-            ->get();
+        $getCountDataPalletOfDetailAuthorityProducts = $getCodePalletOfDetailAuthorityProduct->count();
         $dataAuthorityProductDetailPalletBatch = [];
         $dataAuthorityProductDetailPalletBatch = array_fill_keys(array_keys($dataAuthorityProductDetailPalletBatch), 0);
         $dataAuthorityProductDetail = [];
         $dataAuthorityProductDetail = array_fill_keys(array_keys($dataAuthorityProductDetail), $getDataAuthorityProduct->row_excel - 1);
-        foreach ($getDataPalletOfDetailAuthorityProduct as $key => $getDataPalletOfDetailAuthorityProduct) {
+        foreach ($getCodePalletOfDetailAuthorityProduct as $key => $getCodePalletOfDetailAuthorityProducts) {
             array_push($dataAuthorityProductDetailPalletBatch, [
-                'id_batch' => $getDataPalletOfDetailAuthorityProduct->id_pallet_production,
+                'id_batch' => $getCodePalletOfDetailAuthorityProducts->id_pallet_production,
                 'pallet_key' => $key,
-                'name_pallet_batch' => $getDataPalletOfDetailAuthorityProduct->pallet_code,
+                'name_pallet_batch' => $getCodePalletOfDetailAuthorityProducts->pallet_code,
             ]);
         }
         $numberKey = 0;
@@ -118,24 +106,17 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                 ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
                 ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
                 ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-                ->select('plug_sample_details.label_sample')
+                ->select('plug_sample_details.label_sample', DB::raw('pallet_productions.*, SUBSTR(pallet_productions.pallet_code, 1, 2) AS prefix, CAST(SUBSTR(pallet_productions.pallet_code, 3) AS UNSIGNED) AS number'))
                 ->where('rackings.id_pallet_production', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('racking_details.id_pallet_production', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('pallet_productions.id', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('authority_product_details.id_authority_product', $this->id)
-                ->orderBy('pallet_productions.pallet_code', 'ASC')
                 ->orderBy('plug_sample_details.label_sample', 'ASC')
+                ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
+                ->orderBy('prefix')
+                ->orderBy('number')
                 ->get();
             $getCountDetailAuthorityProductByPallet = count($getDataDetailAuthorityProductByPallet) - 1;
-            /*  foreach ($getDataDetailAuthorityProductByPallet as $keys => $getDataDetailAuthorityProductByPallet) {
-                array_push($dataAuthorityProductDetail, [
-                    'key' => $numberKey++,
-                    'label_key' => $keys,
-                    'pallet_key' => $key,
-                    'name_pallet_batch' => $dataAuthorityProductDetailPalletBatchValue['name_pallet_batch'],
-                    'authority_product_label' => $getDataDetailAuthorityProductByPallet->label_sample,
-                ]);
-            } */
             for ($keys = 0; $keys <= $getDataAuthorityProduct->row_excel - 1; $keys++) {
                 if ($keys <= $getCountDetailAuthorityProductByPallet) {
                     array_push($dataAuthorityProductDetail, [
@@ -177,7 +158,6 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
         return view('report.authority-product-report', [
             'getDataAuthorityProduct' => $getDataAuthorityProduct,
             'getCodePalletOfDetailAuthorityProduct' => $getCodePalletOfDetailAuthorityProduct,
-            'getDataPalletOfDetailAuthorityProduct' => $getDataPalletOfDetailAuthorityProduct,
             'dataAuthorityProductDetailPalletBatch' => $dataAuthorityProductDetailPalletBatch,
             'newDataAuthorityProductDetail' => $newDataAuthorityProductDetail,
         ])
