@@ -84,13 +84,6 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             ->where('authority_product_details.id_authority_product', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getDataPalletOfDetailAuthorityProduct = DB::table('racking_details')
-            ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
-            ->where('authority_product_details.id_authority_product', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->get();
         $getCountDataPalletOfDetailAuthorityProduct = DB::table('racking_details')
             ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
@@ -99,6 +92,14 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
             ->groupBy('racking_details.id_pallet_production')
             ->get();
         $getCountDataPalletOfDetailAuthorityProducts = $getCountDataPalletOfDetailAuthorityProduct->count();
+        $getDataPalletOfDetailAuthorityProduct = DB::table('racking_details')
+            ->join('authority_product_details', 'authority_product_details.id_racking_detail', 'racking_details.id')
+            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
+            ->where('authority_product_details.id_authority_product', $this->id)
+            ->groupBy('racking_details.id_pallet_production')
+            ->orderBy('pallet_productions.pallet_code', 'ASC')
+            ->get();
         $dataAuthorityProductDetailPalletBatch = [];
         $dataAuthorityProductDetailPalletBatch = array_fill_keys(array_keys($dataAuthorityProductDetailPalletBatch), 0);
         $dataAuthorityProductDetail = [];
@@ -122,6 +123,8 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                 ->where('racking_details.id_pallet_production', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('pallet_productions.id', $dataAuthorityProductDetailPalletBatchValue['id_batch'])
                 ->where('authority_product_details.id_authority_product', $this->id)
+                ->orderBy('pallet_productions.pallet_code', 'ASC')
+                ->orderBy('plug_sample_details.label_sample', 'ASC')
                 ->get();
             $getCountDetailAuthorityProductByPallet = count($getDataDetailAuthorityProductByPallet) - 1;
             /*  foreach ($getDataDetailAuthorityProductByPallet as $keys => $getDataDetailAuthorityProductByPallet) {

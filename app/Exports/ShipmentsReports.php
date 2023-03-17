@@ -217,13 +217,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->where('shipment_details.id_shipment', $this->id)
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getDataPalletOfDetailShipment = DB::table('racking_details')
-            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
-            ->where('shipment_details.id_shipment', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->get();
         $getCountDataPalletOfDetailShipment = DB::table('racking_details')
             ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
@@ -232,6 +225,14 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->groupBy('racking_details.id_pallet_production')
             ->get();
         $getCountDataPalletOfDetailShipments = $getCountDataPalletOfDetailShipment->count();
+        $getDataPalletOfDetailShipment = DB::table('racking_details')
+            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
+            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
+            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
+            ->where('shipment_details.id_shipment', $this->id)
+            ->groupBy('racking_details.id_pallet_production')
+            ->orderBy('pallet_productions.pallet_code', 'ASC')
+            ->get();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
@@ -255,6 +256,8 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ->where('racking_details.id_pallet_production', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('pallet_productions.id', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('shipment_details.id_shipment', $this->id)
+                ->orderBy('pallet_productions.pallet_code', 'ASC')
+                ->orderBy('plug_sample_details.label_sample', 'ASC')
                 ->get();
             $getCountDetailShipmentByPallet = count($getDataDetailShipmentByPallet) - 1;
             /* foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {

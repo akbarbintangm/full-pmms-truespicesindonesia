@@ -11,7 +11,7 @@
                 <div class="nk-sidebar-content" data-simplebar>
                     <div class="nk-sidebar-menu">
                         <ul class="nk-menu apps-menu">
-                            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP')
+                            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP')
                                 <li class="nk-menu-item @yield('dashboard-menu-item')">
                                     <a class="nk-menu-link nk-menu-switch" data-target="navDashboards" href="#" title="Main Dashboard">
                                         <span class="nk-menu-icon"><em class="icon ni ni-dashboard"></em></span>
