@@ -60,7 +60,7 @@
                 </tr>
                 <tr>
                     <th align="left">Goods Name</th>
-                    <td align="left">: {{ $dataLabel->nama_bahan_baku }}</td>
+                    <td align="left">: {{ $dataLabelNameRaw }}</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>

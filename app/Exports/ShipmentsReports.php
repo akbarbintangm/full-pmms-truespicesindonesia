@@ -39,7 +39,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
    //     }
    //     foreach (range('J', 'K') as $column) {
     //        $sheet->getColumnDimension($column//)->setAutoSize(true);
-   //     } 
+   //     }
 
         $dataAuthorityProduct = DB::table('shipments')
             ->select('shipments.*')

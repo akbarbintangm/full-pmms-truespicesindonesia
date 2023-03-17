@@ -137,7 +137,7 @@
 												</div>
 												<div class="card-footer border-top text-muted">
 													<div class="row">
-														<div class="col-xl-4">
+														{{-- <div class="col-xl-4">
 															<div class="form-control-wrap">
 																<label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat
 																	Sak (Kg)</label>
@@ -172,8 +172,8 @@
 																	@endif
 																</div>
 															</div>
-														</div>
-														<div class="col-xl-4">
+														</div> --}}
+														<div class="col-xl">
 															<label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Pengambilan Berat Sample (Kg)</label>
 															<div class="form-control-wrap">
 																<div class="input-group">
@@ -191,7 +191,7 @@
 																</div>
 															</div>
 														</div>
-														<div class="col-xl-4">
+														<div class="col-xl">
 															<label for=""><em class="ni ni-notes mr-1"></em>Notes</label>
 															<div class="form-control-wrap">
 																<div class="input-group">
@@ -1052,7 +1052,7 @@
 			});
 			$(document).on('click', '.add-first-row', function(e) {
 				e.preventDefault();
-				var berat_sak = $('.sak-select').val();
+				// var berat_sak = $('.sak-select').val();
 				var idp = '{{ $dataLabel->id }}';
 				var url_add = '{{ route('add-detail-label-print', ':id') }}';
 				url_add = url_add.replace(':id', idp);
@@ -1063,7 +1063,7 @@
 					enctype: 'multipart/form-data',
 					data: {
 						id: idp,
-						berat_sak: berat_sak
+						// berat_sak: berat_sak
 					},
 					async: true,
 					dataType: 'json',
