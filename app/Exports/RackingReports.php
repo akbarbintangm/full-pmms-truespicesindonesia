@@ -126,14 +126,13 @@ class RackingReports implements FromView, WithStyles
             ->where('ultraviolets.id', $getFirstDataDetailRacking->id_ultraviolet)
             ->select('ultraviolets.*')
             ->first();
-        $dataLabel = DB::table('labels')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-            ->where('labels.id', $dataProduct->id_label)
-            ->pluck('raw_materials.nama_bahan_baku')
-            ->first();
-        if($dataLabel) {
-            $dataLabelNameRaw = $dataLabel;
+        if($dataProduct->id_label != null) {
+            $dataLabelNameRaw = DB::table('labels')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+                ->where('labels.id', $dataProduct->id_label)
+                ->pluck('raw_materials.nama_bahan_baku')
+                ->first();
         } else {
             $dataLabelNameRaw = DB::table('ultraviolets')
             ->where('ultraviolets.id', $getFirstDataDetailRacking->id_ultraviolet)
