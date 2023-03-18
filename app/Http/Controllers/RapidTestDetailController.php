@@ -29,7 +29,7 @@ class RapidTestDetailController extends Controller
         if (Auth::user()->role == 'SA' || Auth::user()->role == 'DU' || Auth::user()->role == 'FIN' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH') {
             return 'grant';
         } elseif (Auth::user()->role == 'AP') {
-            return 'grant';
+            return 'redirect';
         } elseif (Auth::user()->role == 'KP' /* || Auth::user()->role == 'SP' */) {
             return 'grant';
         } elseif (Auth::user()->role == 'SP') {

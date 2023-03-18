@@ -165,14 +165,19 @@
 											<div class="row">
 												<div class="col-lg-4 mt-2 mb-2 text-left">
 												</div>
-												<div class="col-lg-4 mt-2 mb-2 text-center">
-													<button class="button-finish-rapid-test btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
-												</div>
 												@if (Auth::user()->role == 'KP')
+													<div class="col-lg-4 mt-2 mb-2 text-center">
+														<button class="button-finish-rapid-test btn btn-primary btn-lg btn-block btn-disabled disabled" disabled><i class="ni ni-check mr-2"></i>
+															Selesaikan</button>
+													</div>
 													<div class="col-lg-4 mt-2 mb-2 text-right">
 														<button class="btn btn-danger btn-lg btn-block btn-disabled disabled" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
 													</div>
 												@else
+													<div class="col-lg-4 mt-2 mb-2 text-center">
+														<button class="button-finish-rapid-test btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i>
+															Selesaikan</button>
+													</div>
 													<div class="col-lg-4 mt-2 mb-2 text-right">
 														<button class="button-destroy-rapid-test btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Karung</button>
 													</div>

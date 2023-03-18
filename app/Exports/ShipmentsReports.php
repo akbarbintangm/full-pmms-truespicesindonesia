@@ -39,7 +39,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
    //     }
    //     foreach (range('J', 'K') as $column) {
     //        $sheet->getColumnDimension($column//)->setAutoSize(true);
-   //     } 
+   //     }
 
         $dataAuthorityProduct = DB::table('shipments')
             ->select('shipments.*')
@@ -213,34 +213,23 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
         $getCodePalletOfDetailShipment = DB::table('racking_details')
             ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
             ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code')
+            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production', DB::raw('pallet_productions.*, SUBSTR(pallet_productions.pallet_code, 1, 2) AS prefix, CAST(SUBSTR(pallet_productions.pallet_code, 3) AS UNSIGNED) AS number'))
             ->where('shipment_details.id_shipment', $this->id)
+            ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
+            ->orderBy('prefix')
+            ->orderBy('number')
             ->groupBy('racking_details.id_pallet_production')
             ->get();
-        $getDataPalletOfDetailShipment = DB::table('racking_details')
-            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('pallet_productions.pallet_code', 'racking_details.id_pallet_production')
-            ->where('shipment_details.id_shipment', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->get();
-        $getCountDataPalletOfDetailShipment = DB::table('racking_details')
-            ->join('shipment_details', 'shipment_details.id_racking_detail', 'racking_details.id')
-            ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-            ->select('racking_details.id_pallet_production')
-            ->where('shipment_details.id_shipment', $this->id)
-            ->groupBy('racking_details.id_pallet_production')
-            ->get();
-        $getCountDataPalletOfDetailShipments = $getCountDataPalletOfDetailShipment->count();
+        $getCountDataPalletOfDetailShipments = $getCodePalletOfDetailShipment->count();
         $dataShipmentDetailPalletBatch = [];
         $dataShipmentDetailPalletBatch = array_fill_keys(array_keys($dataShipmentDetailPalletBatch), 0);
         $dataShipmentDetail = [];
         $dataShipmentDetail = array_fill_keys(array_keys($dataShipmentDetail), $getDataShipment->row_excel - 1);
-        foreach ($getDataPalletOfDetailShipment as $key => $getDataPalletOfDetailShipment) {
+        foreach ($getCodePalletOfDetailShipment as $key => $getCodePalletOfDetailShipments) {
             array_push($dataShipmentDetailPalletBatch, [
-                'id_batch' => $getDataPalletOfDetailShipment->id_pallet_production,
+                'id_batch' => $getCodePalletOfDetailShipments->id_pallet_production,
                 'pallet_key' => $key,
-                'name_pallet_batch' => $getDataPalletOfDetailShipment->pallet_code,
+                'name_pallet_batch' => $getCodePalletOfDetailShipments->pallet_code,
             ]);
         }
         $numberKey = 0;
@@ -250,22 +239,17 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
                 ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                 ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
                 ->join('pallet_productions', 'pallet_productions.id', 'racking_details.id_pallet_production')
-                ->select('plug_sample_details.label_sample')
+                ->select('plug_sample_details.label_sample', DB::raw('pallet_productions.*, SUBSTR(pallet_productions.pallet_code, 1, 2) AS prefix, CAST(SUBSTR(pallet_productions.pallet_code, 3) AS UNSIGNED) AS number'))
                 ->where('rackings.id_pallet_production', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('racking_details.id_pallet_production', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('pallet_productions.id', $dataShipmentDetailPalletBatchValue['id_batch'])
                 ->where('shipment_details.id_shipment', $this->id)
+                ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
+                ->orderBy('plug_sample_details.label_sample', 'ASC')
+                ->orderBy('prefix')
+                ->orderBy('number')
                 ->get();
             $getCountDetailShipmentByPallet = count($getDataDetailShipmentByPallet) - 1;
-            /* foreach ($getDataDetailShipmentByPallet as $keys => $getDataDetailShipmentByPallet) {
-                array_push($dataShipmentDetail, [
-                    'key' => $numberKey++,
-                    'label_key' => $keys + 1,
-                    'pallet_key' => $key + 1,
-                    'name_pallet_batch' => $dataShipmentDetailPalletBatchValue['name_pallet_batch'],
-                    'shipment_label' => $getDataDetailShipmentByPallet->label_sample,
-                ]);
-            } */
             for ($keys = 0; $keys <= $getDataShipment->row_excel - 1; $keys++) {
                 if ($keys <= $getCountDetailShipmentByPallet) {
                     array_push($dataShipmentDetail, [
@@ -308,7 +292,6 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             'dataShipmentGoods' => $dataShipmentGoods,
             'getDataShipment' => $getDataShipment,
             'getCodePalletOfDetailShipment' => $getCodePalletOfDetailShipment,
-            'getDataPalletOfDetailShipment' => $getDataPalletOfDetailShipment,
             'dataShipmentDetailPalletBatch' => $dataShipmentDetailPalletBatch,
             'newDataShipmentDetail' => $newDataShipmentDetail,
         ])

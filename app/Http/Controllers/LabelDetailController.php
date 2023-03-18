@@ -474,7 +474,8 @@ class LabelDetailController extends Controller
     {
         if ($this->role() == 'grant') {
             if ($request->ajax()) {
-                $sackWeight = $request['berat_sak'];
+                // $sackWeight = $request['berat_sak'];
+                $sackWeight = 0;
                 $lastID = DB::table('label_details')
                     ->where('id_label', $id)
                     ->latest()
