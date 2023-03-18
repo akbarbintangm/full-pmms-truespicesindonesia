@@ -36,7 +36,7 @@ class LabelX implements FromView, WithStyles
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Label X - '.$fetchLabel);
+        $sheet->setTitle('Label X');
 
         return $sheet;
     }
