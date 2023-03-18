@@ -38,7 +38,7 @@
                                         <span class="nk-menu-icon"><em class="icon ni ni-cmd"></em></span>
                                     </a>
                                 </li>
-                                @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD')
+                                @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD')
                                     <li class="nk-menu-item @yield('users-menu-item')">
                                         <a class="nk-menu-link nk-menu-switch" data-target="navUser" href="#" title="User">
                                             <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
@@ -112,7 +112,7 @@
     </div>
     <div class="nk-sidebar-main is-light">
         <div class="nk-sidebar-inner" data-simplebar>
-            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP')
+            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC' || Auth::user()->role == 'KP' || Auth::user()->role == 'SP')
                 <div class="nk-menu-content @yield('dashboard-menu-content')" data-content="navDashboards">
                     <h5 class="title">Overview</h5>
                     <ul class="nk-menu @yield('dashboard-menu')">
@@ -301,7 +301,7 @@
                                 <span class="nk-menu-text">Racking</span>
                             </a>
                         </li>
-                        @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH'|| Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
+                        @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH'|| Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
                             <li class="nk-menu-item @yield('ap-menu-item')">
                                 <a class="nk-menu-link" href="{{ route('authority-product') }}">
                                     <span class="nk-menu-icon"><em class="icon ni ni-link-group"></em></span>
@@ -309,7 +309,7 @@
                                 </a>
                             </li>
                         @endif
-                        @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH')
+                        @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH')
                             <li class="nk-menu-item @yield('sp-menu-item')">
                                 <a class="nk-menu-link" href="{{ route('shipment') }}">
                                     <span class="nk-menu-icon"><em class="icon ni ni-truck"></em></span>
@@ -436,7 +436,7 @@
                     </ul>
                 </div>
             @endif
-            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role() == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD')
+            @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD')
                 <div class="nk-menu-content @yield('user-menu-content')" data-content="navUser">
                     <h5 class="title">User</h5>
                     <ul class="nk-menu @yield('user-menu')">
