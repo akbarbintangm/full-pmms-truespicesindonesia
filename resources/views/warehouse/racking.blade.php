@@ -605,6 +605,7 @@
 					// disini di isi untuk remove semua elemen sebelum meminta diserver, biar ga ketumpuk sama data lawas, karena di dashboard auto-reload setiap 2 menit sekali
 					// atau juga bisa nge create elemen div div nya disini
 					$('#owl-racking').html('');
+                    $('#owl-racking').owlCarousel('destroy');
 				},
 				success: function(data) {
 					var html = '';
@@ -620,8 +621,6 @@
 							// hapus semua komen ini jika sudah dicoding
 							html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm"><h3>' + item.label + '</h3><div class="row"><span class="ml-3"><h6><em class="icon ni ni-bag mr-2"></em>' + item.code_raw + ' - ' + item.name_raw + '</h6></span> <span class="mx-5"><h6><em class="icon ni ni-users mr-2"></em>' + item.code_supplier + ' - ' + item.name_supplier + '</h6></span></div></div></div><div class="card-tools d-none d-sm-block shrink-0"></div> </div> <div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-1"><div class="analytic-data analytic-ov-data"><div class="title mx-4"> <em class="icon ni ni-archived mr-1"></em>Total Karung </div> <div class="amount mx-4 mb-3">' + item.total_sack + ' Karung </div> </div> <div class="analytic-data analytic-ov-data"><div class="title mx-4"> <em class="icon ni ni-card-view mr-1"> </em>Total Berat Aktual </div> <div class="amount mx-4 mb-3">' + item.total_weight + ' Kg</div> </div> </div> </div> </div> </div> </div> </div> ';
 						} else if (item.code == 0) {
-							// disini jika tidak ada label harian, alias kosong
-							// langsung tambahkan carousel tidak ada harian (seperti produktivitas)
 							html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
 						}
 					});
