@@ -498,7 +498,7 @@ class RackingDetailController extends Controller
                         if ($updateDetailRacking) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Move Racking',
-                                'content_history' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_2.' ke '.$getNewDetailRacking->pallet_1,
+                                'content_history' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_1.' ke '.$getNewDetailRacking->pallet_2,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -508,7 +508,7 @@ class RackingDetailController extends Controller
                                 'updated_at' => Carbon::now(),
                             ]);
 
-                            return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_2.' ke '.$getNewDetailRacking->pallet_1]);
+                            return json_encode(['code' => 1, 'message' => 'Pemindahan Racking Berhasil '.$getNewDetailRacking->label_sample.' dari '.$getNewDetailRacking->pallet_1.' ke '.$getNewDetailRacking->pallet_2]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
                         }
