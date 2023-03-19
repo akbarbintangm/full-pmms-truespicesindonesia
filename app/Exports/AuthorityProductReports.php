@@ -114,8 +114,9 @@ class AuthorityProductReports implements FromView, WithStyles, WithDrawings
                 ->where('authority_product_details.id_authority_product', $this->id)
                 ->orderBy('plug_sample_details.label_sample', 'ASC')
                 ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
-                ->orderBy('prefix')
-                ->orderBy('number')
+                // ->orderBy('prefix')
+                // ->orderBy('number')
+                ->orderBy('authority_product_details.created_at', 'asc')
                 ->get();
             $getCountDetailAuthorityProductByPallet = count($getDataDetailAuthorityProductByPallet) - 1;
             for ($keys = 0; $keys <= $getDataAuthorityProduct->row_excel - 1; $keys++) {

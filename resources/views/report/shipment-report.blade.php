@@ -90,9 +90,9 @@
 				<tr>
 					<th align="left" style="border: 1px solid #000000">Pallet Number</th>
 					<td align="left" colspan="6" style="border: 1px solid #000000">:
-						{{-- @foreach ($getCodePalletOfDetailShipment as $key => $getCodePalletOfDetailShipment)
-							{{ $getCodePalletOfDetailShipment->pallet_code }},
-						@endforeach --}}
+						<!-- @foreach ($getCodePalletOfDetailShipment as $key => $getCodePalletOfDetailShipment)-->
+						<!--	{{ $getCodePalletOfDetailShipment->pallet_code }},-->
+						<!--@endforeach-->
 					</td>
 					<td align="left" colspan="4" style="border: 1px solid #000000"></td>
 				</tr>
