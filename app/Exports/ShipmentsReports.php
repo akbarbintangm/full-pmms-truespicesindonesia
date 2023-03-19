@@ -218,7 +218,7 @@ class ShipmentsReports implements FromView, WithStyles, WithDrawings
             ->whereRaw("pallet_productions.pallet_code LIKE 'P/%'")
             // ->orderBy('prefix')
             // ->orderBy('number')
-            ->orderBy('shipment_details.created_at', 'asc')
+            ->orderBy('shipment_details.created_at', 'desc')
             ->groupBy('racking_details.id_pallet_production')
             ->get();
         $getCountDataPalletOfDetailShipments = $getCodePalletOfDetailShipment->count();
