@@ -486,6 +486,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                stateSave: true,
                 ajax: '{{ route('all-detail-plug-sample', ['id' => $dataSample->id]) }}',
                 headers: {
                     'CSRFToken': token
@@ -693,7 +694,7 @@
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
+                            // $('.table').DataTable().ajax.reload(null, false);
                             reloadCountSample(id);
                             reloadDataSHSample(id);
                             Swal.fire({
@@ -707,7 +708,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
+                            // $('.table').DataTable().ajax.reload(null, false);
                             reloadCountSample(id);
                             reloadDataSHSample(id);
                             reloadDotsNotifications();
@@ -758,7 +759,7 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
+                                    // $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountSample(id);
                                     reloadDataSHSample(id);
                                     Swal.fire({
@@ -772,7 +773,7 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
+                                    // $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountSample(id);
                                     reloadDataSHSample(id);
                                     reloadDotsNotifications();
