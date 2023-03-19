@@ -484,7 +484,7 @@ class RackingDetailController extends Controller
                             ->update([
                                 'id_pallet_production' => $fetchFormRackingForPallet->id_pallet_production,
                                 'id_racking' => $fetchFormRackingForPallet->id,
-                                'id_merger_from_pallet' => $pallet,
+                                'id_merger_from_pallet' => $getFormRackingForPallet->id_pallet_production,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);

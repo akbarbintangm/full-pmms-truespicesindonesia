@@ -175,7 +175,10 @@ class AuthorityProductController extends Controller
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
-                        $dataAuthorityProduct['status'] = $row->status;
+                        $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                            ->where('id_authority_product', $row->id)
+                            ->pluck('status_sack')
+                            ->first();
 
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
@@ -242,7 +245,10 @@ class AuthorityProductController extends Controller
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
-                        $dataAuthorityProduct['status'] = $row->status;
+                        $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                            ->where('id_authority_product', $row->id)
+                            ->pluck('status_sack')
+                            ->first();
 
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
@@ -309,7 +315,10 @@ class AuthorityProductController extends Controller
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
-                        $dataAuthorityProduct['status'] = $row->status;
+                        $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                            ->where('id_authority_product', $row->id)
+                            ->pluck('status_sack')
+                            ->first();
 
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
@@ -376,7 +385,10 @@ class AuthorityProductController extends Controller
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
-                        $dataAuthorityProduct['status'] = $row->status;
+                        $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                            ->where('id_authority_product', $row->id)
+                            ->pluck('status_sack')
+                            ->first();
 
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
@@ -443,7 +455,10 @@ class AuthorityProductController extends Controller
                     })
                     ->addColumn('status', function ($row) {
                         $dataAuthorityProduct['id'] = $row->id;
-                        $dataAuthorityProduct['status'] = $row->status;
+                        $dataAuthorityProduct['status'] = DB::table('authority_product_details')
+                            ->where('id_authority_product', $row->id)
+                            ->pluck('status_sack')
+                            ->first();
 
                         return view('components.warehouse.authority-product.status', $dataAuthorityProduct);
                     })
