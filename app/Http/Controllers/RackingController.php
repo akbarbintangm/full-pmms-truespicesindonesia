@@ -60,15 +60,17 @@ class RackingController extends Controller
                     ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                    ->whereNot('racking_details.status', [1, 2])
                     ->select('rackings.id', 'rackings.id_pallet_production', 'rackings.id_pallet_warehouse', 'plug_sample_details.label_sample', 'plug_sample_details.label_sample_short', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'racking_details.created_at')
-                // ->groupBy('rackings.id_pallet_production')
-                // ->groupBy('rackings.id_pallet_warehouse')
+                    // ->groupBy('rackings.id_pallet_production')
+                    // ->groupBy('rackings.id_pallet_warehouse')
                     ->groupBy('plug_sample_details.label_sample_short')
                     ->get();
                 if ($dataHome) {
                     foreach ($dataHome as $keys => $dataHome) {
                         $getDataForCarousel = DB::table('racking_details')
                             ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
+                            ->whereNot('racking_details.status', [1, 2])
                             ->where('plug_sample_details.label_sample_short', $dataHome->label_sample_short);
                         $countTotalSack = $getDataForCarousel->select('plug_sample_details.label_sample_short')->count('plug_sample_details.label_sample_short');
                         $countTotalWeight = null;
@@ -82,10 +84,31 @@ class RackingController extends Controller
                             ->where('ultraviolets.id', $getFirstDetailRacking->id_ultraviolet)
                             ->select('raw_materials.kode_bahan_baku', 'raw_materials.nama_bahan_baku', 'suppliers.kode_supplier', 'suppliers.nama_supplier')
                             ->first();
-                        $codeRaw = $getDetailShareLines->kode_bahan_baku;
-                        $nameRaw = $getDetailShareLines->nama_bahan_baku;
-                        $codeSupplier = $getDetailShareLines->kode_supplier;
-                        $nameSupplier = $getDetailShareLines->nama_supplier;
+                        $getDetailMixLabel = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            ->where('ultraviolets.id', $getFirstDetailRacking->id_ultraviolet)
+                            ->whereNotNull('ultraviolets.id_plug_sample')
+                            ->select('ultraviolets.*')
+                            ->first();
+                        if ($getDetailShareLines) {
+                            $codeRaw = $getDetailShareLines->kode_bahan_baku;
+                            $nameRaw = $getDetailShareLines->nama_bahan_baku;
+                            $codeSupplier = $getDetailShareLines->kode_supplier;
+                            $nameSupplier = $getDetailShareLines->nama_supplier;
+                        } elseif ($getDetailMixLabel) {
+                            $getDetailMixLabel->label_ultraviolet;
+                            $replaceLabel = str_replace(['/'], '.', $codeProduct);
+                            $explodedLabel = explode('.', $replaceLabel);
+                            $codeRaw = $getDetailMixLabel->produk_bahan_baku;
+                            $nameRaw = $explodedLabel[1];
+                            $codeSupplier = 'MIX';
+                            $nameSupplier = 'Mix';
+                        } else {
+                            $codeRaw = null;
+                            $nameRaw = null;
+                            $codeSupplier = null;
+                            $nameSupplier = null;
+                        }
                         foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
                             if ($getDataDetailRacking->id_rapid_test_detail != null) {
                                 $dataRapidDetails = DB::table('rapid_test_details')

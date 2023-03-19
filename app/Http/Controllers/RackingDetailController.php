@@ -477,13 +477,12 @@ class RackingDetailController extends Controller
                         ->where('rackings.status', 0)
                         ->whereNot('rackings.id', $id)
                         ->first();
-                    // if ($pallet == $getFormRackingForPallet->id_pallet_production) {
                     if ($fetchFormRackingForPallet) {
                         $updateDetailRacking = DB::table('racking_details')
                             ->where('id', $sid)
                             ->where('id_racking', $id)
                             ->update([
-                                //'id_pallet_production' => $fetchFormRackingForPallet->id_pallet_production,
+                                'id_pallet_production' => $fetchFormRackingForPallet->id_pallet_production,
                                 'id_racking' => $fetchFormRackingForPallet->id,
                                 'id_merger_from_pallet' => $pallet,
                                 'updated_by' => Auth::user()->id,
@@ -513,9 +512,6 @@ class RackingDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
                         }
-                    // } else {
-                        //     return json_encode(['code' => 0, 'message' => 'Pemindahan Racking gagal disimpan!']);
-                    // }
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Pemindahan Pallet harus beda Code Pallet!']);
                     }
