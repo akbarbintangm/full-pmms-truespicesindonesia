@@ -293,20 +293,42 @@ class HomeController extends Controller
                     ]);
                 } elseif ($finishCarousel) {
                     foreach ($finishCarousel as $key => $finishCarousel) {
-                        $sumNetto = DB::table('ultraviolets')
+                        $sumNetto = $finishCarousel->last_netto;
+                        $getDataShipment = DB::table('shipment_details')
+                            ->join('ultraviolets', 'ultraviolets.id', 'shipment_details.id_ultraviolet')
                             ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
-                            ->where('ultraviolets.status_sorting', 1)
-                            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
-                        // ->where('ultraviolets.created_at', '>=', Carbon::now()->today())
-                            ->select('ultraviolets.berat_netto_ultraviolet')
-                            ->sum('ultraviolets.berat_netto_ultraviolet');
-                        $sumNettoNumbered = number_format($sumNetto, 2);
+                            ->select('shipment_details.*')
+                            ->get();
+                        $countTotalWeight = number_format(0, 2);
+                        if($getDataShipment) {
+                            foreach ($getDataShipment as $key => $getDataShipment) {
+                                if ($getDataShipment->id_rapid_test_detail != null) {
+                                    $dataRapidDetails = DB::table('rapid_test_details')
+                                        ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                                        ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
+                                        ->select('rapid_test_details.*')
+                                        ->first();
+                                    if ($dataRapidDetails->sack_weight_after_reprocess != null) {
+                                        $countTotalWeight += number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
+                                    } else {
+                                        $countTotalWeight += number_format($dataRapidDetails->sack_weight, 2);
+                                    }
+                                } else {
+                                    $pluckWeightSample = DB::table('plug_sample_details')
+                                        ->where('plug_sample_details.id', $getDataShipment->id_plug_sample_detail)
+                                        ->pluck('plug_sample_details.hasil_sampel')
+                                        ->first();
+                                    $countTotalWeight += number_format($pluckWeightSample, 2);
+                                }
+                            }
+                        }
+                        $sumNettoNumbered = $sumNetto - $countTotalWeight;
                         array_push($dataArrayCarouselFinish, [
                             'index' => $key + 1,
                             'code_raw' => null,
                             'name_raw' => $finishCarousel->produk_bahan_baku,
                             'created' => date('l, d F Y', strtotime(Carbon::now()->today())),
-                            'last_netto' => number_format($finishCarousel->last_netto, 2),
+                            'last_netto' => number_format($sumNettoNumbered, 2),
                             'code' => 1,
                         ]);
                     }
