@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('metal_detectors', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('id_pallet_production');
-            $table->date('date_rapid_test');
+            $table->date('date_metal_detector');
             $table->bigInteger('id_supervisor');
             $table->bigInteger('shift');
             $table->integer('status');
