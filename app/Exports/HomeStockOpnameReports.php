@@ -321,8 +321,15 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('production_details.berat_netto_tf')
                 ->sum('production_details.berat_netto_tf');
             // ->orderBy(floatval('production_details.created_at'), 'desc');
+            // $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
             $nettoTransferYesterday = $sumNettoTransferYesterday;
-            $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
+            $getDateIncoming = date('Y-m-d', strtotime($dataIncoming->created_at));
+            // $getDateIncomingMinusOne = date('Y-m-d', strtotime($getDateIncoming.'- 1 day'));
+            if ($dateNow == $getDateIncoming || $dateNow >= $getDateIncoming) {
+                $lastNettoRawYesterday = /* $sumNettoAfterSampleBefore - $nettoTransferYesterday */ 0;
+            } else if ($dateYesterday <= $getDateIncoming && $dateNow <= $getDateIncoming) {
+                $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
+            }
             $sumNettoToday = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -392,8 +399,8 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->sum('ultraviolets.berat_netto_ultraviolet');
             $checkUltravioletInShipment = DB::table('shipment_details')
                 ->where('id_ultraviolet', $dataUltraviolet->id)
-                ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
-                ->whereNot(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                // ->whereNot(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('*')
                 ->first();
             $countTotalWeight = number_format(0, 2);
@@ -428,10 +435,21 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->pluck('plug_sample_details.hasil_sampel')
                             ->first();
                     }
+                    $sumShipmentToday = $countTotalWeight;
+                    $getDateRacking = date('Y-m-d', strtotime($getDataRackingForShipment->created_at));
+                    if ($dateNow == $getDateRacking) {
+                        $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
+                        $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
+                    } else if ($dateNow >= $getDateRacking){
+                        $sumShipmentToday = 0;
+                        $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday - $countTotalWeight;
+                        $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
+                    } else if ($dateNow <= $getDateRacking){
+                        $sumShipmentToday = 0;
+                        $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
+                        $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
+                    }
                 }
-                $sumShipmentToday = $countTotalWeight;
-                $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday - $sumShipmentToday;
-                $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
             } else {
                 $sumShipmentToday = 0;
                 $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
