@@ -81,9 +81,8 @@ class PlugSampleDetailController extends Controller
                     ->where('ultraviolets.id_plug_sample', $id)
                     ->first();
                 $dataSHProductSample = [];
-                $dataSHProductSample = array_fill_keys(array_keys($dataSHProductSample), 0);
                 if ($dataSHSample) {
-                    array_push($dataSHProductSample, [
+                    $dataSHProductSample = [
                         'code_product' => $dataSHSample->label_ultraviolet,
                         'name_product' => $dataSHSample->produk_bahan_baku,
                         'weight_product' => $dataSHSample->berat_netto_ultraviolet,
@@ -92,11 +91,12 @@ class PlugSampleDetailController extends Controller
                         'residual_product' => $dataSHSample->sisa_hasil_berat,
                         'note_product' => $dataSHSample->note_plug_sample,
                         'type_product' => $dataSHSample->status_ultraviolet,
-                    ]);
+                        'code' => 1,
+                    ];
 
-                    return json_encode(['code' => 1, 'data' => $dataSHProductSample]);
+                    return json_encode($dataSHProductSample);
                 } else {
-                    array_push($dataSHProductSample, [
+                    $dataSHProductSample = [
                         'code_product' => null,
                         'name_product' => null,
                         'weight_product' => null,
@@ -105,9 +105,10 @@ class PlugSampleDetailController extends Controller
                         'residual_product' => null,
                         'note_product' => null,
                         'type_product' => null,
-                    ]);
+                        'code' => 1,
+                    ];
 
-                    return json_encode(['code' => 0, 'data' => $dataSHProductSample]);
+                    return json_encode($dataSHProductSample);
                 }
             } else {
                 return redirect()

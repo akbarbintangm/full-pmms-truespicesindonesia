@@ -354,7 +354,7 @@
             // $('.sack-select-rapid-test').val(null).trigger("change");
             $('.sack-select-rapid-test').attr('readonly', 'readonly');
             // $('.deviation-product-rapid-test').attr('readonly','readonly');
-            $('.residual-product-rapid-test').html(0);
+            // $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').attr('readonly', 'readonly');
             $('.button-save-sh-rapid-test').removeAttr();
             $('.code-product-ultraviolet').attr('readonly', 'readonly');
@@ -363,7 +363,7 @@
             // $('.sack-select-ultraviolet').val(null).trigger("change");
             $('.sack-select-ultraviolet').attr('readonly', 'readonly');
             // $('.deviation-product-ultraviolet').attr('readonly','readonly');
-            $('.residual-product-ultraviolet').html(0)
+            // $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').attr('readonly', 'readonly');
             $('.button-save-sh-ultraviolet').removeAttr();
         }
@@ -409,28 +409,32 @@
                     resetForm();
                 },
                 success: function(data) {
-                    if (data.type_product != null) {
-                        if (data.type_product == 90) {
-                            $('.code-product-rapid-test').val(data.code_product);
-                            $('.name-product-rapid-test').val(data.name_product);
-                            $('.weight-product-rapid-test').val(data.weight_product);
-                            $('.sack-select-rapid-test').val(data.sack_weight_product);
-                            $('.deviation-product-rapid-test').val(data.deviation_sack_product);
-                            $('.residual-product-rapid-test').html(data.residual_sack_product);
-                            $('.note-product-rapid-test').val(data.note_product);
-                            disabledForm();
-                        } else if (data.type_product == 91) {
-                            $('.code-product-ultraviolet').val(data.code_product);
-                            $('.name-product-ultraviolet').val(data.name_product);
-                            $('.weight-product-ultraviolet').val(data.weight_product);
-                            $('.sack-select-ultraviolet').val(data.sack_weight_product);
-                            $('.deviation-product-ultraviolet').val(data.deviation_sack_product);
-                            $('.residual-product-ultraviolet').html(data.residual_sack_product);
-                            $('.note-product-ultraviolet').val(data.note_product);
-                            disabledForm();
+                    if(data.code == 1) {
+                        if (data.type_product != null) {
+                            if (data.type_product == 90) {
+                                $('.code-product-rapid-test').val(data.code_product);
+                                $('.name-product-rapid-test').val(data.name_product);
+                                $('.weight-product-rapid-test').val(data.weight_product);
+                                $('.sack-select-rapid-test').val(data.sack_weight_product);
+                                $('.deviation-product-rapid-test').val(data.deviation_product);
+                                $('.residual-product-rapid-test').html(data.residual_product);
+                                $('.note-product-rapid-test').val(data.note_product);
+                                disabledForm();
+                            } else if (data.type_product == 91) {
+                                $('.code-product-ultraviolet').val(data.code_product);
+                                $('.name-product-ultraviolet').val(data.name_product);
+                                $('.weight-product-ultraviolet').val(data.weight_product);
+                                $('.sack-select-ultraviolet').val(data.sack_weight_product);
+                                $('.deviation-product-ultraviolet').val(data.deviation_product);
+                                $('.residual-product-ultraviolet').html(data.residual_product);
+                                $('.note-product-ultraviolet').val(data.note_product);
+                                disabledForm();
+                            } else {
+                                resetForm();
+                            }
+                        } else {
+                            resetForm();
                         }
-                    } else {
-                        resetForm();
                     }
                 },
                 error: function(data, xhr, status, error) {
@@ -482,6 +486,9 @@
             var id = '{{ $dataSample->id }}';
             reloadCountSample(id);
             reloadDataSHSample(id);
+            $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
+                reloadDataSHSample(id);
+            });
             var table_sample = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

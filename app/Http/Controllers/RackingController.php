@@ -513,7 +513,8 @@ class RackingController extends Controller
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                     ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
                     ->select('rackings.id', 'rackings.date_movement', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by')
-                    ->where('rackings.status', 0);
+                    ->where('rackings.status', 0)
+                    ->orderBy('rackings.created_at', 'ASC');
 
                 return Datatables::of($dataRacking)
                     ->addIndexColumn()

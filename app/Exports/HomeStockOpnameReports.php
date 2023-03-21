@@ -297,39 +297,19 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
-                ->whereNot(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
-            // ->orderBy(floatval('label_details.created_at'), 'desc');
             $sumSampleBefore = DB::table('labels')
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<', $dateNow)
-                ->select('berat_sampel')
-                ->sum('berat_sampel');
-            $sumNettoAfterSampleBefore = $sumNettoBefore;
-            $sumNettoYesterday = DB::table('label_details')
-                ->join('labels', 'labels.id', 'label_details.id_label')
-                ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateYesterday)
-                ->select('label_details.berat_netto')
-                ->sum('label_details.berat_netto');
-            // ->orderBy('label_details.created_at', 'desc');
-            $sumNettoTransferYesterday = DB::table('production_details')
+                ->pluck('berat_sampel')
+                ->first();
+            $sumNettoTransferBefore = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '<', $dateYesterday)
                 ->select('production_details.berat_netto_tf')
                 ->sum('production_details.berat_netto_tf');
-            // ->orderBy(floatval('production_details.created_at'), 'desc');
-            // $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
-            $nettoTransferYesterday = $sumNettoTransferYesterday;
-            $getDateIncoming = date('Y-m-d', strtotime($dataIncoming->created_at));
-            // $getDateIncomingMinusOne = date('Y-m-d', strtotime($getDateIncoming.'- 1 day'));
-            if ($dateNow == $getDateIncoming || $dateNow >= $getDateIncoming) {
-                $lastNettoRawYesterday = /* $sumNettoAfterSampleBefore - $nettoTransferYesterday */ 0;
-            } else if ($dateYesterday <= $getDateIncoming && $dateNow <= $getDateIncoming) {
-                $lastNettoRawYesterday = $sumNettoAfterSampleBefore - $nettoTransferYesterday;
-            }
             $sumNettoToday = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -339,40 +319,63 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $sumSampleToday = DB::table('labels')
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateNow)
-                ->select('berat_sampel')
-                ->sum('berat_sampel');
-            $sumNettoAfterSampleToday = $sumNettoToday;
+                ->pluck('berat_sampel')
+                ->first();
             $sumNettoTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.berat_netto_tf')
                 ->sum('production_details.berat_netto_tf');
-            $nettoTransferToday = $sumNettoTransferToday;
             $sumShrinkTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.susut')
                 ->sum('production_details.susut');
-            $shrinkTransferToday = $sumShrinkTransferToday;
             $sumNettoCleanTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('production_details.berat_bersih')
                 ->sum('production_details.berat_bersih');
-            $nettoCleanTransferToday = $sumNettoCleanTransferToday;
-            $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumNettoAfterSampleToday - $nettoTransferToday;
+            $getDateIncoming = date('Y-m-d', strtotime($dataIncoming->created_at));
+            $sumNettoAfterSampleToday = number_format(0, 2);
+            $lastNettoRawBefore = number_format(0, 2);
+            $lastNettoRawToday = number_format(0, 2);
+            $sumNettoAfterSampleBefore = $sumNettoBefore - $sumSampleBefore;
+            $sumCalcNettoAfterSampleToday = $sumNettoToday - $sumSampleToday;
+            // $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferToday;
+            // $lastNettoRawBefore = $sumNettoAfterSampleBefore - $sumNettoTransferBefore;
+            // $sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday;
+            if ($dateNow == $getDateIncoming) {
+                $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferToday;
+                $lastNettoRawBefore = $sumNettoAfterSampleBefore - $sumNettoTransferBefore;
+                $sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday;
+            } else if ($dateNow >= $getDateIncoming) {
+                $sumNettoTransferBeforeOld = DB::table('production_details')
+                    ->join('labels', 'labels.id', 'production_details.id_label')
+                    ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
+                    ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                    ->select('production_details.berat_netto_tf')
+                    ->sum('production_details.berat_netto_tf');
+                $lastNettoRawBefore = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferBeforeOld;
+                $sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday;
+                $lastNettoRawToday = $lastNettoRawBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferBeforeOld;
+            } else if ($dateNow <= $getDateIncoming) {
+                $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferToday;
+                $lastNettoRawBefore = $lastNettoRawToday + $sumNettoTransferToday;
+                $$sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday + $sumNettoTransferToday;
+            }
             $totalAllRaw += $lastNettoRawToday;
             array_push($dataArrayLabelRaw, [
                 'key' => $keys + 1,
                 'product' => $dataIncoming->nama_bahan_baku,
-                'stock_netto_incoming_before' => floatval($lastNettoRawYesterday),
+                'stock_netto_incoming_before' => floatval($lastNettoRawBefore),
                 'stock_netto_incoming_today' => floatval($sumNettoAfterSampleToday),
-                'netto_transfer_today' => floatval($nettoTransferToday),
-                'shrink_transfer_today' => floatval($shrinkTransferToday),
-                'netto_clean_transfer_today' => floatval($nettoCleanTransferToday),
+                'netto_transfer_today' => floatval($sumNettoTransferToday),
+                'shrink_transfer_today' => floatval($sumShrinkTransferToday),
+                'netto_clean_transfer_today' => floatval($sumNettoCleanTransferToday),
                 'finish_goods_ultraviolet_today' => 0,
                 'reject_ultraviolet_today' => 0,
                 'shrink_ultraviolet_today' => 0,
@@ -440,11 +443,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                     if ($dateNow == $getDateRacking) {
                         $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
                         $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
-                    } else if ($dateNow >= $getDateRacking){
+                    } else if ($dateNow >= $getDateRacking) {
                         $sumShipmentToday = 0;
                         $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday - $countTotalWeight;
                         $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
-                    } else if ($dateNow <= $getDateRacking){
+                    } else if ($dateNow <= $getDateRacking) {
                         $sumShipmentToday = 0;
                         $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
                         $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;

@@ -320,7 +320,8 @@ class MetalDetectorController extends Controller
                     ->join('shifts', 'shifts.id', 'metal_detectors.shift')
                     ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
                     ->select('users2.name as supervisor', 'metal_detectors.date_metal_detector', 'metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
-                    ->where('metal_detectors.status', 0);
+                    ->where('metal_detectors.status', 0)
+                    ->orderBy('metal_detectors.created_at', 'ASC');
 
                 return Datatables::of($dataMetalDetector)
                     ->addIndexColumn()
