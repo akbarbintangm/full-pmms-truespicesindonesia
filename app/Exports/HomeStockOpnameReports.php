@@ -297,6 +297,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                ->whereNot(DB::raw("DATE_FORMAT(label_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
             // ->orderBy(floatval('label_details.created_at'), 'desc');
@@ -316,7 +317,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $sumNettoTransferYesterday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '<=', $dateYesterday)
+                ->where(DB::raw("DATE_FORMAT(production_details.created_at, '%Y-%m-%d')"), '<', $dateYesterday)
                 ->select('production_details.berat_netto_tf')
                 ->sum('production_details.berat_netto_tf');
             // ->orderBy(floatval('production_details.created_at'), 'desc');
@@ -377,31 +378,32 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ]);
         }
         foreach ($dataUltraviolet as $keys => $dataUltraviolet) {
-            $sumNettoUltravioletYesterday = DB::table('ultraviolets')
+            $getSumNettoUltravioletYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                ->whereNot(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
             $sumFinishGoodsToday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->whereNot(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
             $checkUltravioletInShipment = DB::table('shipment_details')
                 ->where('id_ultraviolet', $dataUltraviolet->id)
+                ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                ->whereNot(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('*')
                 ->first();
+            $countTotalWeight = number_format(0, 2);
+            $sumNettoUltravioletYesterday = number_format(0, 2);
+            $lastNettoUltravioletToday = number_format(0, 2);
             if ($checkUltravioletInShipment) {
-                /* $getDataRackingForShipment = DB::table('racking_details')
-                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
-                    ->join('plug_sample_details', 'plug_sample_details.id', 'racking_details.id_plug_sample_detail')
-                    ->join('shipment_details', 'shipment_details.id_racking_details', 'racking_details.id')
-                    ->select('racking_details.*')
-                    ->where('shipment_details.id_ultraviolet', $dataUltraviolet->id)
-                    ->get(); */
                 $getDataRackingForShipment = DB::table('shipment_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'shipment_details.id_ultraviolet')
                     ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
+                    // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                     ->select('shipment_details.*')
                     ->get();
                 foreach ($getDataRackingForShipment as $key => $getDataRackingForShipment) {
@@ -410,6 +412,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                             ->where('rapid_test_details.id', $getDataRackingForShipment->id_rapid_test_detail)
                             ->where('rapid_test_details.id_ultraviolet', $getDataRackingForShipment->id_ultraviolet)
+                            // ->where(DB::raw("DATE_FORMAT(rapid_test_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                             ->select('rapid_test_details.*')
                             ->first();
                         if ($dataRapidDetails->sack_weight_after_reprocess != null) {
@@ -421,15 +424,19 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                         $countTotalWeight += DB::table('plug_sample_details')
                             ->where('plug_sample_details.id', $getDataRackingForShipment->id_plug_sample_detail)
                             ->where('plug_sample_details.id_ultraviolet', $getDataRackingForShipment->id_ultraviolet)
+                            // ->where(DB::raw("DATE_FORMAT(plug_sample_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                             ->pluck('plug_sample_details.hasil_sampel')
                             ->first();
                     }
                 }
                 $sumShipmentToday = $countTotalWeight;
+                $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday - $sumShipmentToday;
+                $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
             } else {
                 $sumShipmentToday = 0;
+                $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
+                $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
             }
-            $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
             $totalAllUltraviolet += $lastNettoUltravioletToday;
             array_push($dataArrayUltraviolet, [
                 'key' => $keys + 1,
