@@ -354,19 +354,21 @@
             $('.weight-product-rapid-test').attr('readonly', 'readonly');
             // $('.sack-select-rapid-test').val(null).trigger("change");
             $('.sack-select-rapid-test').attr('readonly', 'readonly');
-            // $('.deviation-product-rapid-test').attr('readonly','readonly');
+            $('.deviation-product-rapid-test').attr('readonly','readonly');
             // $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').attr('readonly', 'readonly');
             $('.button-save-sh-rapid-test').removeAttr();
+            $('.button-print-sh-rapid-test').removeAttr();
             $('.code-product-ultraviolet').attr('readonly', 'readonly');
             $('.name-product-ultraviolet').attr('readonly', 'readonly');
             $('.weight-product-ultraviolet').attr('readonly', 'readonly');
             // $('.sack-select-ultraviolet').val(null).trigger("change");
             $('.sack-select-ultraviolet').attr('readonly', 'readonly');
-            // $('.deviation-product-ultraviolet').attr('readonly','readonly');
+            $('.deviation-product-ultraviolet').attr('readonly','readonly');
             // $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').attr('readonly', 'readonly');
             $('.button-save-sh-ultraviolet').removeAttr();
+            $('.button-print-sh-ultraviolet').removeAttr();
         }
 
         function resetForm() {
@@ -375,19 +377,21 @@
             $('.weight-product-rapid-test').val('').removeAttr('readonly', 'readonly');
             $('.sack-select-rapid-test').val(0.00).trigger("change");
             $('.sack-select-rapid-test').removeAttr('readonly', 'readonly');
-            // $('.deviation-product-rapid-test').val('').removeAttr('readonly','readonly');
+            $('.deviation-product-rapid-test').val('');
             $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').val('').removeAttr('readonly', 'readonly');
             $('.button-save-sh-rapid-test').removeAttr();
+            $('.button-print-sh-rapid-test').removeAttr();
             $('.code-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.name-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.weight-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.sack-select-ultraviolet').val(0.00).trigger("change");
             $('.sack-select-ultraviolet').removeAttr('readonly', 'readonly');
-            // $('.deviation-product-ultraviolet').val('').removeAttr('readonly','readonly');
+            $('.deviation-product-ultraviolet').val('');
             $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.button-save-sh-ultraviolet').removeAttr();
+            $('.button-print-sh-ultraviolet').removeAttr();
         }
 
         function reloadDataSHSample(data) {
@@ -420,6 +424,8 @@
                                 $('.deviation-product-rapid-test').val(data.deviation_product);
                                 $('.residual-product-rapid-test').html(data.residual_product);
                                 $('.note-product-rapid-test').val(data.note_product);
+                                $('.button-print-sh-rapid-test').attr('data-id', data.id_plug_sample);
+                                $('.button-print-sh-rapid-test').attr('data-id-ultraviolet', data.id_ultraviolet);
                                 disabledForm();
                             } else if (data.type_product == 91) {
                                 $('.code-product-ultraviolet').val(data.code_product);
@@ -429,6 +435,8 @@
                                 $('.deviation-product-ultraviolet').val(data.deviation_product);
                                 $('.residual-product-ultraviolet').html(data.residual_product);
                                 $('.note-product-ultraviolet').val(data.note_product);
+                                $('.button-print-sh-ultraviolet').attr('data-id', data.id_plug_sample);
+                                $('.button-print-sh-ultraviolet').attr('data-id-ultraviolet', data.id_ultraviolet);
                                 disabledForm();
                             } else {
                                 resetForm();
