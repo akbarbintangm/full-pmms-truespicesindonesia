@@ -413,7 +413,7 @@
                             <br>
                             <div class="form-control-wrap">
                                 <div class="input-group">
-                                    <textarea class="form-control input-notes note-product-rapid-test" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+                                    <textarea class="form-control input-notes note-product-view" readonly cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
                                     </div>
