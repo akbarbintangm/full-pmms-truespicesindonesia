@@ -73,14 +73,14 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
 
         $sheet->getRowDimension($dataIncoming + 10)->setRowHeight(43);
 
-        for ($c = $dataIncoming + 12; $c <= $dataUltraviolet + 31; $c++) {
+        for ($c = $dataIncoming + 12; $c <= $dataIncoming + $dataUltraviolet + 12 ; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
-        $sheet->setCellValue('B'.$dataUltraviolet + 32, '=SUM(B'.$dataIncoming + 12 .':B'.$dataUltraviolet + 31 .')');
-        $sheet->setCellValue('G'.$dataUltraviolet + 32, '=SUM(G'.$dataIncoming + 12 .':G'.$dataUltraviolet + 31 .')');
-        $sheet->setCellValue('J'.$dataUltraviolet + 32, '=SUM(J'.$dataIncoming + 12 .':J'.$dataUltraviolet + 31 .')');
-        $sheet->setCellValue('K'.$dataUltraviolet + 32, '=SUM(K'.$dataIncoming + 12 .':K'.$dataUltraviolet + 31 .')');
-        $sheet->setCellValue('N'.$dataUltraviolet + 32, '=SUM(N'.$dataIncoming + 12 .':N'.$dataUltraviolet + 31 .')');
+        $sheet->setCellValue('B'.$dataIncoming + $dataUltraviolet + 12, '=SUM(B'.$dataIncoming + 12 .':B'.$dataIncoming + $dataUltraviolet + 11 .')');
+        $sheet->setCellValue('G'.$dataIncoming + $dataUltraviolet + 12, '=SUM(G'.$dataIncoming + 12 .':G'.$dataIncoming + $dataUltraviolet + 11 .')');
+        $sheet->setCellValue('J'.$dataIncoming + $dataUltraviolet + 12, '=SUM(J'.$dataIncoming + 12 .':J'.$dataIncoming + $dataUltraviolet + 11 .')');
+        $sheet->setCellValue('K'.$dataIncoming + $dataUltraviolet + 12, '=SUM(K'.$dataIncoming + 12 .':K'.$dataIncoming + $dataUltraviolet + 11 .')');
+        $sheet->setCellValue('N'.$dataIncoming + $dataUltraviolet + 12, '=SUM(N'.$dataIncoming + 12 .':N'.$dataIncoming + $dataUltraviolet + 11 .')');
 
         // Formula Sum Data Reject UV
         $dataRejectSorting = DB::table('ultraviolets')
@@ -92,7 +92,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->get()
             ->count();
 
-        for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataRejectSorting + 49; $c++) {
+        for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
 
@@ -105,13 +105,13 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->get()
             ->count();
 
-        for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataRejectSorting + $dataRejectUV + 48; $c++) {
+        for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
-        $sheet->setCellValue('B'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(B'.$dataIncoming + $dataUltraviolet + 16 .':B'.$dataRejectSorting + $dataRejectUV + 48 .')');
-        $sheet->setCellValue('H'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(H'.$dataIncoming + $dataUltraviolet + 16 .':H'.$dataRejectSorting + $dataRejectUV + 48 .')');
-        $sheet->setCellValue('J'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(J'.$dataIncoming + $dataUltraviolet + 16 .':J'.$dataRejectSorting + $dataRejectUV + 48 .')');
-        $sheet->setCellValue('N'.$dataRejectSorting + $dataRejectUV + 49, '=SUM(N'.$dataIncoming + $dataUltraviolet + 16 .':N'.$dataRejectSorting + $dataRejectUV + 48 .')');
+        $sheet->setCellValue('B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
+        $sheet->setCellValue('H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
+        $sheet->setCellValue('J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
+        $sheet->setCellValue('N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
 
         $sheet
             ->fromArray([], null, 'B6', false, false)
