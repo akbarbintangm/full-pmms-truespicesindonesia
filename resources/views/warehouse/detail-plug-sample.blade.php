@@ -336,6 +336,101 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="modal-sh-view">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Penggabungan Sisa Hasil</h5>
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs">
+
+                        <li class="nav-item">
+                            <a class="nav-link active all tab-view" data-toggle="tab" href="#rapid-test"></a>
+                        </li>
+
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane table-responsive-lg active" id="rapid-test">
+                            {{-- <h4 class="code-label-rt"><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4> --}}
+                            <div class="form-group">
+                                <label class="form-label" for="default-01">Kode Produk</label>
+                                <div class="form-control-wrap">
+                                    <input class="form-control code-product-view" readonly placeholder="" type="text">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
+                                        <div class="form-control-wrap">
+                                            <input class="form-control name-product-view" readonly placeholder="" type="text">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Ketentuan Karung</label>
+                                        <div class="form-control-wrap">
+                                            <input class="form-control sack-select-view" readonly placeholder="" type="text">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
+                                        <div class="form-control-wrap">
+                                            <input class="form-control weight-product-view" readonly placeholder="Cth: 10" type="number">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="default-01">Hasil Pembagian</label>
+                                        <div class="form-control-wrap">
+                                            <div class="input-group">
+                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-view" readonly type="number">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-group">
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <div class="card card-preview text-light bg-transparent">
+                                    <div class="card-inner text-light text-center">
+                                        <h3 class="text-light">
+                                            <span class="h4 text-secondary labelDisabled"><b class="residual-product-view">0</b> Kg</span>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-control-wrap">
+                                <div class="input-group">
+                                    <textarea class="form-control input-notes note-product-rapid-test" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3 text-right">
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Tutup</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -354,7 +449,7 @@
             $('.weight-product-rapid-test').attr('readonly', 'readonly');
             // $('.sack-select-rapid-test').val(null).trigger("change");
             $('.sack-select-rapid-test').attr('readonly', 'readonly');
-            $('.deviation-product-rapid-test').attr('readonly','readonly');
+            $('.deviation-product-rapid-test').attr('readonly', 'readonly');
             // $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').attr('readonly', 'readonly');
             // $('.button-save-sh-rapid-test').removeAttr();
@@ -364,7 +459,7 @@
             $('.weight-product-ultraviolet').attr('readonly', 'readonly');
             // $('.sack-select-ultraviolet').val(null).trigger("change");
             $('.sack-select-ultraviolet').attr('readonly', 'readonly');
-            $('.deviation-product-ultraviolet').attr('readonly','readonly');
+            $('.deviation-product-ultraviolet').attr('readonly', 'readonly');
             // $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').attr('readonly', 'readonly');
             // $('.button-save-sh-ultraviolet').removeAttr();
@@ -414,29 +509,53 @@
                     resetForm();
                 },
                 success: function(data) {
-                    if(data.code == 1) {
+                    if (data.code == 1) {
                         if (data.type_product != null) {
                             if (data.type_product == 90) {
                                 $('.code-product-rapid-test').val(data.code_product);
                                 $('.name-product-rapid-test').val(data.name_product);
                                 $('.weight-product-rapid-test').val(data.weight_product);
-                                $('.sack-select-rapid-test').val(data.sack_weight_product);
+                                $('.sack-select-rapid-test').val(data.sack_weight_product).trigger('change');
                                 $('.deviation-product-rapid-test').val(data.deviation_product);
                                 $('.residual-product-rapid-test').html(data.residual_product);
                                 $('.note-product-rapid-test').val(data.note_product);
                                 $('.button-print-sh-rapid-test').attr('data-id', data.id_plug_sample);
                                 $('.button-print-sh-rapid-test').attr('data-id-ultraviolet', data.id_ultraviolet);
+
+                                // Modal View
+                                $('.tab-view').html('Rapid Test');
+                                $('.code-product-view').val(data.code_product);
+                                $('.name-product-view').val(data.name_product);
+                                $('.weight-product-view').val(data.weight_product);
+                                $('.sack-select-view').val(data.sack_weight_product).trigger('change');
+                                $('.deviation-product-view').val(data.deviation_product);
+                                $('.residual-product-view').html(data.residual_product);
+                                $('.note-product-view').val(data.note_product);
+                                $('.button-print-sh-view').attr('data-id', data.id_plug_sample);
+                                $('.button-print-sh-view').attr('data-id-ultraviolet', data.id_ultraviolet);
                                 disabledForm();
                             } else if (data.type_product == 91) {
                                 $('.code-product-ultraviolet').val(data.code_product);
                                 $('.name-product-ultraviolet').val(data.name_product);
                                 $('.weight-product-ultraviolet').val(data.weight_product);
-                                $('.sack-select-ultraviolet').val(data.sack_weight_product);
+                                $('.sack-select-ultraviolet').val(data.sack_weight_product).trigger('change');
                                 $('.deviation-product-ultraviolet').val(data.deviation_product);
                                 $('.residual-product-ultraviolet').html(data.residual_product);
                                 $('.note-product-ultraviolet').val(data.note_product);
                                 $('.button-print-sh-ultraviolet').attr('data-id', data.id_plug_sample);
                                 $('.button-print-sh-ultraviolet').attr('data-id-ultraviolet', data.id_ultraviolet);
+
+                                // Modal View
+                                $('.tab-view').html('Ultraviolet');
+                                $('.code-product-view').val(data.code_product);
+                                $('.name-product-view').val(data.name_product);
+                                $('.weight-product-view').val(data.weight_product);
+                                $('.sack-select-view').val(data.sack_weight_product).trigger('change');
+                                $('.deviation-product-view').val(data.deviation_product);
+                                $('.residual-product-view').html(data.residual_product);
+                                $('.note-product-view').val(data.note_product);
+                                $('.button-print-sh-view').attr('data-id', data.id_plug_sample);
+                                $('.button-print-sh-view').attr('data-id-ultraviolet', data.id_ultraviolet);
                                 disabledForm();
                             } else {
                                 resetForm();
@@ -496,6 +615,9 @@
             reloadCountSample(id);
             reloadDataSHSample(id);
             $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
+                // reloadDataSHSample(id);
+            });
+            $(document).on('click', '.button-modal-sh-view', function(e) {
                 reloadDataSHSample(id);
             });
             var table_sample = $('.table').DataTable({
@@ -585,7 +707,7 @@
             $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
                 e.preventDefault();
                 resetForm();
-                reloadDataSHSample(id);
+                // reloadDataSHSample(id);
             });
             $(document).on('change', '.select-status-sample', function(e) {
                 e.preventDefault();
@@ -823,9 +945,11 @@
                 resetForm();
             });
             $(document).on('keyup', '.code-product-ultraviolet', function() {
+                $(this).val($(this).val().toUpperCase());
                 var label_product = $(this).val().toUpperCase();
                 $('.code-label-ultraviolet').html(label_product);
             });
+
             function calcSisaHasilUV() {
                 var weight_ultraviolet = parseFloat($('.weight-product-ultraviolet').val()) || 0;
                 var sak_select_ultraviolet = $('.sack-select-ultraviolet').val() || 0;
@@ -932,9 +1056,11 @@
                 });
             });
             $(document).on('keyup', '.code-product-rapid-test', function() {
+                $(this).val($(this).val().toUpperCase());
                 var label_product = $(this).val().toUpperCase();
                 $('.code-label-rt').html(label_product);
             });
+
             function calcSisaHasilRapidTest() {
                 var weight_rt = parseFloat($('.weight-product-rapid-test').val()) || 0;
                 var sak_select_rt = $('.sack-select-rapid-test').val() || 0;
