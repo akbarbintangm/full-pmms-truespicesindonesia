@@ -357,8 +357,8 @@
             $('.deviation-product-rapid-test').attr('readonly','readonly');
             // $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').attr('readonly', 'readonly');
-            $('.button-save-sh-rapid-test').removeAttr();
-            $('.button-print-sh-rapid-test').removeAttr();
+            // $('.button-save-sh-rapid-test').removeAttr();
+            // $('.button-print-sh-rapid-test').removeAttr();
             $('.code-product-ultraviolet').attr('readonly', 'readonly');
             $('.name-product-ultraviolet').attr('readonly', 'readonly');
             $('.weight-product-ultraviolet').attr('readonly', 'readonly');
@@ -367,8 +367,8 @@
             $('.deviation-product-ultraviolet').attr('readonly','readonly');
             // $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').attr('readonly', 'readonly');
-            $('.button-save-sh-ultraviolet').removeAttr();
-            $('.button-print-sh-ultraviolet').removeAttr();
+            // $('.button-save-sh-ultraviolet').removeAttr();
+            // $('.button-print-sh-ultraviolet').removeAttr();
         }
 
         function resetForm() {
@@ -380,8 +380,8 @@
             $('.deviation-product-rapid-test').val('');
             $('.residual-product-rapid-test').html(0);
             $('.note-product-rapid-test').val('').removeAttr('readonly', 'readonly');
-            $('.button-save-sh-rapid-test').removeAttr();
-            $('.button-print-sh-rapid-test').removeAttr();
+            $('.button-save-sh-rapid-test').removeAttr('data-*');
+            $('.button-print-sh-rapid-test').removeAttr('data-*');
             $('.code-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.name-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.weight-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
@@ -390,8 +390,8 @@
             $('.deviation-product-ultraviolet').val('');
             $('.residual-product-ultraviolet').html(0)
             $('.note-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
-            $('.button-save-sh-ultraviolet').removeAttr();
-            $('.button-print-sh-ultraviolet').removeAttr();
+            $('.button-save-sh-ultraviolet').removeAttr('data-*');
+            $('.button-print-sh-ultraviolet').removeAttr('data-*');
         }
 
         function reloadDataSHSample(data) {
