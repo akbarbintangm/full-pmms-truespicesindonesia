@@ -811,32 +811,48 @@
                 })
 
             });
-
             $('.button-close-modal').on('click', function() {
                 resetForm();
             });
-
             $(document).on('keyup', '.code-product-ultraviolet', function() {
                 var label_product = $(this).val().toUpperCase();
                 $('.code-label-ultraviolet').html(label_product);
             });
-
             function calcSisaHasilUV() {
                 var weight_ultraviolet = parseFloat($('.weight-product-ultraviolet').val()) || 0;
                 var sak_select_ultraviolet = $('.sack-select-ultraviolet').val() || 0;
-
                 var deviation_ultraviolet = ~~(weight_ultraviolet / sak_select_ultraviolet);
                 var residual_ultraviolet = weight_ultraviolet % sak_select_ultraviolet;
-
                 $('.deviation-product-ultraviolet').val(deviation_ultraviolet.toFixed(2));
                 $('.residual-product-ultraviolet').html(residual_ultraviolet.toFixed(2));
             }
             $(document).on('change', '.sack-select-ultraviolet', function() {
                 calcSisaHasilUV();
             });
-
             $(document).on('keyup', '.weight-product-rapid-test', function() {
                 calcSisaHasilUV();
+            });
+            $(document).on('click', '.button-print-sh-ultraviolet', function(e) {
+                e.preventDefault();
+                var sid = $(this).data('id');
+                var idv = $(this).data('id-ultraviolet');
+                var url_sample = '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
+                url_sample = url_sample.replace(':data', idv);
+                centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
+                // $('.table').DataTable().ajax.reload(null, false);
+                reloadCountSample(id);
+                reloadDataSHSample(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+                //success.play();
+                //clearconsole();
             });
             $(document).on('click', '.button-save-sh-ultraviolet', function(e) {
                 e.preventDefault();
@@ -907,30 +923,46 @@
                     }
                 });
             });
-
             $(document).on('keyup', '.code-product-rapid-test', function() {
                 var label_product = $(this).val().toUpperCase();
                 $('.code-label-rt').html(label_product);
             });
-
             function calcSisaHasilRapidTest() {
                 var weight_rt = parseFloat($('.weight-product-rapid-test').val()) || 0;
                 var sak_select_rt = $('.sack-select-rapid-test').val() || 0;
-
                 var deviation_rt = ~~(weight_rt / sak_select_rt);
                 var residual_rt = weight_rt % sak_select_rt;
-
                 $('.deviation-product-rapid-test').val(deviation_rt.toFixed(2));
                 $('.residual-product-rapid-test').html(residual_rt.toFixed(2));
             }
             $(document).on('change', '.sack-select-rapid-test', function() {
                 calcSisaHasilRapidTest();
             });
-
             $(document).on('keyup', '.weight-product-rapid-test', function() {
                 calcSisaHasilRapidTest();
             });
-
+            $(document).on('click', '.button-print-sh-rapid-test', function(e) {
+                e.preventDefault();
+                var sid = $(this).data('id');
+                var idv = $(this).data('id-ultraviolet');
+                var url_sample = '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
+                url_sample = url_sample.replace(':data', idv);
+                centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
+                // $('.table').DataTable().ajax.reload(null, false);
+                reloadCountSample(id);
+                reloadDataSHSample(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+                //success.play();
+                //clearconsole();
+            });
             $(document).on('click', '.button-save-sh-rapid-test', function(e) {
                 e.preventDefault();
                 var type_label = 'rapid_test';

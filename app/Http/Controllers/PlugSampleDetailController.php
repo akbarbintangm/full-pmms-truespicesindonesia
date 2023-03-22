@@ -183,6 +183,8 @@ class PlugSampleDetailController extends Controller
                         'residual_product' => $dataSHSample->sisa_hasil_berat,
                         'note_product' => $dataSHSample->note_plug_sample,
                         'type_product' => $dataSHSample->status_ultraviolet,
+                        'id_ultraviolet' => $dataSHSample->id,
+                        'id_plug_sample' => $dataSHSample->id_plug_sample,
                         'code' => 1,
                     ];
 
@@ -197,6 +199,8 @@ class PlugSampleDetailController extends Controller
                         'residual_product' => null,
                         'note_product' => null,
                         'type_product' => null,
+                        'id_ultraviolet' => null,
+                        'id_plug_sample' => null,
                         'code' => 1,
                     ];
 
