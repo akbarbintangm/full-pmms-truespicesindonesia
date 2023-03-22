@@ -72,6 +72,98 @@ class PlugSampleDetailController extends Controller
         }
     }
 
+    public function print_finish_sh_plug_sample(Request $request, $id, $data)
+    {
+        $arrayData = $data;
+        $printAllFinishLabel = DB::table('ultraviolets')
+            ->select('ultraviolets.*')
+            ->where('ultraviolets.id_plug_sample', $id)
+            ->where('ultraviolets.status_sorting', 1)
+            ->whereIn('ultraviolets.id', [$arrayData])
+            ->first();
+        $updateHistoryPrint[] = [
+            'name_history' => 'Print Finish Mix Ultraviolet',
+            'content_history' => 'Print Finish Mix Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabel->label_ultraviolet.', '.$printAllFinishLabel->hasil_bagi_karung.' Karung.',
+            'alert_history' => 'info',
+            'action_history' => 'printer-fill',
+            'status' => 1,
+            'created_by' => Auth::user()->id,
+            'created_at' => Carbon::now(),
+            'updated_by' => Auth::user()->id,
+            'updated_at' => Carbon::now(),
+        ];
+        for ($value = 0; $value < $printAllFinishLabel->hasil_bagi_karung; $value++) {
+            $explodedLabelNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_plug_sample', $id)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData)
+                ->pluck('ultraviolets.label_ultraviolet')
+                ->first();
+            $explodedLabelBarcodeNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_plug_sample', $id)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData)
+                ->pluck('ultraviolets.label_ultraviolet_barcode')
+                ->first();
+            $explodedProductNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_plug_sample', $id)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $explodedWeightNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_plug_sample', $id)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData)
+                ->pluck('ultraviolets.ketentuan_karung')
+                ->first();
+            $dataReturnLabel[] = [
+                'produk_bahan_baku' => $explodedProductNew,
+                'ketentuan_karung' => number_format($explodedWeightNew, 0),
+                'label_ultraviolet' => $explodedLabelNew.'/'.$value + 1,
+                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value + 1,
+            ];
+        }
+        DB::table('histories')->insert($updateHistoryPrint);
+
+        return view('produksi/share-line/print-semua-finish-ultraviolet', compact('printAllFinishLabel'))->with('dataReturnLabel', json_encode($dataReturnLabel, true));
+    }
+
+    public function print_finish_sh_detail_plug_sample(Request $request, $id, $data, $sid)
+    {
+        $printAllFinishLabel = DB::table('ultraviolets')
+            ->select('ultraviolets.*')
+            ->where('ultraviolets.id_plug_sample', $id)
+            ->where('ultraviolets.status_sorting', 1)
+            ->where('ultraviolets.id', $data)
+            ->first();
+        $printAllFinishLabelPlugSample = DB::table('plug_sample_details')
+            ->select('plug_sample_details.*')
+            ->where('plug_sample_details.id_plug_sample', $id)
+            ->where('plug_sample_details.id', $sid)
+            ->first();
+        $updateHistoryPrint[] = [
+            'name_history' => 'Print Finish Mix Ultraviolet',
+            'content_history' => 'Print Finish Mix Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabelPlugSample->label_sample,
+            'alert_history' => 'info',
+            'action_history' => 'printer-fill',
+            'status' => 1,
+            'created_by' => Auth::user()->id,
+            'created_at' => Carbon::now(),
+            'updated_by' => Auth::user()->id,
+            'updated_at' => Carbon::now(),
+        ];
+        $dataReturnLabel[] = [
+            'produk_bahan_baku' => $printAllFinishLabel->produk_bahan_baku,
+            'ketentuan_karung' => number_format($printAllFinishLabel->ketentuan_karung, 0),
+            'label_ultraviolet' => $printAllFinishLabelPlugSample->label_sample,
+            'label_ultraviolet_barcode' => $printAllFinishLabelPlugSample->label_sample_barcode,
+        ];
+        DB::table('histories')->insert($updateHistoryPrint);
+
+        return view('produksi/share-line/print-semua-finish-ultraviolet', compact('printAllFinishLabel'))->with('dataReturnLabel', json_encode($dataReturnLabel, true));
+    }
+
     public function get_sh_detail_plug_sample(Request $request, $id)
     {
         if ($this->role() == 'grant') {
@@ -217,6 +309,20 @@ class PlugSampleDetailController extends Controller
 
                         return view('components.warehouse.plug-sample.detail.button-save', $dataDetailSample);
                     })
+                    ->addColumn('print', function ($row) {
+                        $dataDetailSample['id'] = $row->id;
+                        $dataDetailSample['id_ultraviolet'] = $row->id_ultraviolet;
+                        $dataDetailSample['sampel'] = $row->sampel;
+                        $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
+                        $dataDetailSample['status'] = $row->status;
+                        $checkUltravioletId = DB::table('ultraviolets')
+                            ->where('id', $row->id_ultraviolet)
+                            ->pluck('id_plug_sample')
+                            ->first();
+                        $dataDetailSample['id_plug_sample_in_ultraviolet'] = $checkUltravioletId;
+
+                        return view('components.warehouse.plug-sample.detail.button-print', $dataDetailSample);
+                    })
                     ->addColumn('reset', function ($row) {
                         $dataDetailSample['id'] = $row->id;
                         $dataDetailSample['sampel'] = $row->sampel;
@@ -225,7 +331,7 @@ class PlugSampleDetailController extends Controller
 
                         return view('components.warehouse.plug-sample.detail.button-delete', $dataDetailSample);
                     })
-                    ->rawColumns(['check', 'label', 'sack_weight', 'status_sample', 'sample_result', 'status', 'save', 'reset'])
+                    ->rawColumns(['check', 'label', 'sack_weight', 'status_sample', 'sample_result', 'status', 'save', 'print', 'reset'])
                     ->escapeColumns([])
                     ->make();
             } else {

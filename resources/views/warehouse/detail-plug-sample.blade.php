@@ -126,6 +126,7 @@
                                                             <th>Hasil Sample Karung (Kg)</th>
                                                             <th>Status</th>
                                                             <th>Save</th>
+                                                            <th>Print</th>
                                                             <th>Reset</th>
                                                         </tr>
                                                     </thead>
@@ -541,6 +542,12 @@
                         searchable: false
                     },
                     {
+                        data: 'print',
+                        name: 'print',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
                         data: 'reset',
                         name: 'reset',
                         orderable: false,
@@ -567,103 +574,6 @@
                     $('.button-destroy-sample').attr('disabled', 'disabled');
                 }
             });
-            /* $('.button-scan-sample').on('click', function(e) {
-            				e.preventDefault();
-            				var barcode = $('.input-scan-sample').val();
-            				var barcode_length = $('.input-scan-sample').val().length;
-            				if (barcode != '' || barcode_length != 0) {
-            					var url_barcode =
-            						'{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
-            					$.ajax({
-            						url: url_barcode,
-            						type: 'GET',
-            						_token: token,
-            						enctype: 'multipart/form-data',
-            						data: {
-            							barcode: barcode,
-            							id: id,
-            						},
-            						async: true,
-            						dataType: 'json',
-            						beforeSend: function() {},
-            						success: function(data) {
-            							if (data.code == 0) {
-            								$('.table').DataTable().ajax.reload(null, false);
-            								reloadCountSample(id);
-                                            reloadDataSHSample(id);
-            								$('.input-scan-sample').select().val('').focus();
-            								Swal.fire({
-            									position: 'top-end',
-            									icon: 'error',
-            									title: data.message,
-            									showConfirmButton: false,
-            									timer: 3000,
-            									toast: true
-            								});
-            								//error.play();
-            								//clearconsole();
-            							} else if (data.code == 1) {
-            								$('.table').DataTable().ajax.reload(null, false);
-            								reloadCountSample(id);
-                                            reloadDataSHSample(id);
-            								$('.input-scan-sample').select().val('').focus();
-            								reloadDotsNotifications();
-            								Swal.fire({
-            									position: 'top-end',
-            									icon: 'success',
-            									title: data.message,
-            									showConfirmButton: false,
-            									timer: 3000,
-            									toast: true
-            								});
-            								//success.play();
-            								//clearconsole();
-            							}
-            						},
-            						error: function(data, xhr, status, error) {
-            							errorMessageToast();
-            							//clearconsole();
-            						}
-            					});
-            				}
-            			});
-            			$('.input-scan-sample').on('input', function() {
-                            $('.input-scan-sample').focus();
-                        }).on('click', function() {
-                            $(this).val('').select();
-                            $('.input-scan-sample').focus();
-                        }).on('keyup', function() {
-                            $('.input-scan-sample')[0].onpaste = e => e.preventDefault();
-                            let inputStart, inputStop;
-                            var lastInput;
-                            let checkValidity = () => {
-                                if ($('.input-scan-sample').val().length < 7) {
-                                    $('.input-scan-sample').val('');
-                                } else {}
-                                timeout = false;
-                            }
-                            let timeout = false;
-                            $('.input-scan-sample').keypress(function(e) {
-                                if (performance.now() - lastInput > 500) {
-                                    $('.input-scan-sample').val('');
-                                }
-                                lastInput = performance.now();
-                                if (!timeout) {
-                                    timeout = setTimeout(checkValidity, 500);
-                                }
-                            });
-                        })
-                        .on('keypress', function(e) {
-                            e.preventDefault();
-                            setTimeout(() => {
-                                $('.button-scan-sample').click();
-                                $('.input-scan-sample').val('');
-                            }, 250);
-                            if (e.keyCode == "13" || e.key == "13") {
-                                $('.button-scan-sample').click();
-                            }
-                        }); */
-
             $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
                 e.preventDefault();
                 resetForm();
@@ -675,6 +585,29 @@
                 var sample = parseFloat($(this).val()) || 0;
                 calc_sample = sack_weight - sample;
                 $(this).closest('tr').find('.result-detail-sample').html(calc_sample);
+            });
+            $(document).on('click', '.print-detail-sample', function(e) {
+                e.preventDefault();
+                var sid = $(this).data('id');
+                var idv = $(this).data('id-ultraviolet');
+                var url_sample = '{{ route('print-finish-sh-detail-plug-sample', ['id' => $dataSample->id, 'data' => ':data', 'sid' => ':sid']) }}';
+                url_sample = url_sample.replace(':data', idv);
+                url_sample = url_sample.replace(':sid', sid);
+                centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
+                // $('.table').DataTable().ajax.reload(null, false);
+                reloadCountSample(id);
+                reloadDataSHSample(id);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+                //success.play();
+                //clearconsole();
             });
             $(document).on('click', '.save-detail-sample', function(e) {
                 e.preventDefault();
