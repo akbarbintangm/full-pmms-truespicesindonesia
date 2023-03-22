@@ -157,10 +157,10 @@
                 <div class="modal-body">
                     <ul class="nav nav-tabs">
                         <li class="nav-item">
-                            <a class="nav-link active all tab-rapid-test" data-toggle="tab" href="#rapid-test">Rapid Test</a>
+                            <a class="nav-link active tab-rapid-test" data-toggle="tab" href="#rapid-test">Rapid Test</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link today tab-uv" data-toggle="tab" href="#uv">Ultraviolet</a>
+                            <a class="nav-link tab-uv" data-toggle="tab" href="#uv">Ultraviolet</a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -246,7 +246,7 @@
                                 <button class="button-save-sh-rapid-test btn btn-lg btn-primary" data-type-sh="rapid_test" type="submit">Simpan</button>
                             </div>
                         </div>
-                        <div class="tab-pane table-responsive-lg" id="ultraviolet">
+                        <div class="tab-pane table-responsive-lg" id="uv">
                             <h4 class="code-label-ultraviolet"><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4>
                             <div class="form-group">
                                 <label class="form-label" for="default-01">Kode Produk</label>
@@ -952,7 +952,7 @@
 
             function calcSisaHasilUV() {
                 var weight_ultraviolet = parseFloat($('.weight-product-ultraviolet').val()) || 0;
-                var sak_select_ultraviolet = $('.sack-select-ultraviolet').val() || 0;
+                var sak_select_ultraviolet = parseFloat($('.sack-select-ultraviolet').val()) || 0;
                 var deviation_ultraviolet = ~~(weight_ultraviolet / sak_select_ultraviolet);
                 var residual_ultraviolet = weight_ultraviolet % sak_select_ultraviolet;
                 $('.deviation-product-ultraviolet').val(deviation_ultraviolet.toFixed(2));
@@ -961,7 +961,7 @@
             $(document).on('change', '.sack-select-ultraviolet', function() {
                 calcSisaHasilUV();
             });
-            $(document).on('keyup', '.weight-product-rapid-test', function() {
+            $(document).on('keyup', '.weight-product-ultraviolet', function() {
                 calcSisaHasilUV();
             });
             $(document).on('click', '.button-print-sh-ultraviolet', function(e) {
@@ -989,7 +989,7 @@
             $(document).on('click', '.button-save-sh-ultraviolet', function(e) {
                 e.preventDefault();
                 var type_label = 'ultraviolet';
-                var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val();
+                var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val().toUpperCase();
                 var name_product = $(this).closest('#ultraviolet').find('.name-product-ultraviolet').val();
                 var weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
                 var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
@@ -1063,7 +1063,7 @@
 
             function calcSisaHasilRapidTest() {
                 var weight_rt = parseFloat($('.weight-product-rapid-test').val()) || 0;
-                var sak_select_rt = $('.sack-select-rapid-test').val() || 0;
+                var sak_select_rt = parseFloat($('.sack-select-rapid-test').val()) || 0;
                 var deviation_rt = ~~(weight_rt / sak_select_rt);
                 var residual_rt = weight_rt % sak_select_rt;
                 $('.deviation-product-rapid-test').val(deviation_rt.toFixed(2));
@@ -1071,6 +1071,7 @@
             }
             $(document).on('change', '.sack-select-rapid-test', function() {
                 calcSisaHasilRapidTest();
+
             });
             $(document).on('keyup', '.weight-product-rapid-test', function() {
                 calcSisaHasilRapidTest();
@@ -1100,7 +1101,7 @@
             $(document).on('click', '.button-save-sh-rapid-test', function(e) {
                 e.preventDefault();
                 var type_label = 'rapid_test';
-                var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val();
+                var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val().toUpperCase();
                 var name_product = $(this).closest('#rapid-test').find('.name-product-rapid-test').val();
                 var weight_product = parseFloat($(this).closest('#rapid-test').find('.weight-product-rapid-test').val()) || 0;
                 var sack_weight_product = parseFloat($(this).closest('#rapid-test').find('.sack-select-rapid-test').val()) || 0;
