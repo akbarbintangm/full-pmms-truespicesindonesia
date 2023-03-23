@@ -1,4 +1,4 @@
-{{-- @if ($status != 0)
+@if ($status != 0)
 	<button class="btn btn-dark btn-lg btn-disabled" disabled><i class="ni ni-printer-fill"></i></button>
 @else
 	@if ($id_plug_sample_in_ultraviolet == $id || $id_plug_sample_in_ultraviolet != null)
@@ -6,9 +6,9 @@
 	@else
 		<button class="print-detail-sample btn btn-dark btn-lg btn-disabled" disabled><i class="ni ni-printer-fill"></i></button>
 	@endif
-@endif --}}
+@endif
 
-<li>
+{{-- <li>
     <div class="drodown">
         <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="icon ni ni-menu-alt-r"></em></a>
         <div class="dropdown-menu dropdown-menu-right">
@@ -20,7 +20,7 @@
                 @else
                     @if ($id_plug_sample_in_ultraviolet == $id || $id_plug_sample_in_ultraviolet != null)
                         <li>
-                            <a class="justify" data-id-ultraviolet="{{ $id_ultraviolet }}" data-id="{{ $id }}" data-toggle="modal" data-target="#modal-sh-view"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                            <a class="justify" data-id-ultraviolet="{{ $id_ultraviolet }}" data-id="{{ $id }}" data-toggle="modal" data-target="#modal-sh-rapid-uv"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
                         </li>
                         <li>
                             <a class="print-detail-sample justify" data-id-ultraviolet="{{ $id_ultraviolet }}" data-id="{{ $id }}"><span><em class="icon ni ni-printer mr-2" ></em>Print</span></a>
@@ -34,4 +34,4 @@
             </ul>
         </div>
     </div>
-</li>
+</li> --}}
