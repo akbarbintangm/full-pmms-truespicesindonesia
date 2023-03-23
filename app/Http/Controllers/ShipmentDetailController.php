@@ -414,8 +414,8 @@ class ShipmentDetailController extends Controller
                             ];
                             $addDetailShipmentWithRapidTestFromAuthorityProduct = [
                                 'id_shipment' => $getDataShipment->id,
-                                'id_authority_product' => null,
-                                'id_authority_product_detail' => null,
+                                'id_authority_product' => $getDataAuthorityProductDetail->id_authority_product,
+                                'id_authority_product_detail' => $getDataAuthorityProductDetail->id,
                                 'id_racking' => $getDataAuthorityProductDetail->id_racking,
                                 'id_racking_detail' => $getDataAuthorityProductDetail->id_racking_detail,
                                 'id_rapid_test' => null,
@@ -1244,32 +1244,66 @@ class ShipmentDetailController extends Controller
             if ($request->ajax()) {
                 $pid = $request['pid'];
                 if ($pid != null) {
-                    $updateAuthorityProductInShipment = DB::table('authority_product_details')
-                        ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
-                        ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                    $getDataAuthorityProduct = DB::table('shipment_details')
+                        ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
+                        ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->where('shipment_details.id_shipment', $id)
+                        ->whereNotNull('shipment_details.id_authority_product')
                         ->where('pallet_productions.id', $pid)
                         ->where('rackings.id_pallet_production', $pid)
                         ->where('racking_details.id_pallet_production', $pid)
-                        ->where('authority_product_details.status_sack', 1)
-                        ->where('authority_product_details.status', 1)
-                        ->update([
-                            'authority_product_details.status' => 0,
-                            'authority_product_details.updated_by' => Auth::user()->id,
-                            'authority_product_details.updated_at' => Carbon::now(),
-                        ]);
-                    $updateRackingInShipment = DB::table('racking_details')
-                        ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                        ->select('shipment_details.id_authority_product')
+                        ->groupBy('shipment_details.id_authority_product')
+                        ->get();
+                    $getDataRacking = DB::table('shipment_details')
+                        ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
+                        ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->where('id_shipment', $id)
+                        ->whereNotNull('id_racking')
                         ->where('pallet_productions.id', $pid)
                         ->where('rackings.id_pallet_production', $pid)
                         ->where('racking_details.id_pallet_production', $pid)
-                        ->where('racking_details.status', 2)
-                        ->update([
-                            'racking_details.status' => 0,
-                            'racking_details.updated_by' => Auth::user()->id,
-                            'racking_details.updated_at' => Carbon::now(),
-                        ]);
+                        ->select('id_racking')
+                        ->groupBy('id_racking')
+                        ->get();
+                    if ($getDataAuthorityProduct) {
+                        foreach($getDataAuthorityProduct as $key => $getDataAuthorityProduct) {
+                            $updateAuthorityProductInShipment = DB::table('authority_product_details')
+                                ->join('rackings', 'rackings.id', 'authority_product_details.id_racking')
+                                ->join('racking_details', 'racking_details.id', 'authority_product_details.id_racking_detail')
+                                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                ->where('pallet_productions.id', $pid)
+                                ->where('rackings.id_pallet_production', $pid)
+                                ->where('racking_details.id_pallet_production', $pid)
+                                ->where('authority_product_details.status_sack', 1)
+                                ->where('authority_product_details.status', 1)
+                                ->where('authority_product_details.id_authority_product', $getDataAuthorityProduct->id_authority_product)
+                                ->update([
+                                    'authority_product_details.status' => 0,
+                                    'authority_product_details.updated_by' => Auth::user()->id,
+                                    'authority_product_details.updated_at' => Carbon::now(),
+                                ]);
+                        }
+                    }
+                    if ($getDataRacking) {
+                        foreach($getDataRacking as $key => $getDataRacking) {
+                            $updateRackingInShipment = DB::table('racking_details')
+                                ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                                ->where('pallet_productions.id', $pid)
+                                ->where('rackings.id_pallet_production', $pid)
+                                ->where('racking_details.id_pallet_production', $pid)
+                                ->where('racking_details.status', 2)
+                                ->where('racking_details.id_racking', $getDataRacking->id_racking)
+                                ->update([
+                                    'racking_details.status' => 0,
+                                    'racking_details.updated_by' => Auth::user()->id,
+                                    'racking_details.updated_at' => Carbon::now(),
+                                ]);
+                        }
+                    }
                     $getPalletCode = DB::table('pallet_productions')
                         ->where('id', $pid)
                         ->select('*')
@@ -1291,6 +1325,7 @@ class ShipmentDetailController extends Controller
                             ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
                             ->where('pallet_productions.id', $pid)
                             ->where('rackings.id_pallet_production', $pid)
+                            ->where('shipment_details.id_shipment', $id)
                             ->delete();
 
                         return json_encode(['code' => 1, 'message' => 'Hapus Shipment Berhasil!']);

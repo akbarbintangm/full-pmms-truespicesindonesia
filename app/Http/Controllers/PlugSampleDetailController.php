@@ -378,8 +378,8 @@ class PlugSampleDetailController extends Controller
                     }
                     $replaceLabel = str_replace(['/'], '.', $codeProduct);
                     $explodedLabel = explode('.', $replaceLabel);
-                    $newLabelUltraviolet = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$explodedLabel[4].'/'.$explodedLabel[5].'.'.$explodedLabel[6];
-                    $newLabelBarcodeUltraviolet = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$explodedLabel[4].$explodedLabel[5].$explodedLabel[6];
+                    $newLabelUltraviolet = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$explodedLabel[4].'/'.$explodedLabel[5];
+                    $newLabelBarcodeUltraviolet = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$explodedLabel[4].$explodedLabel[5];
                     $newLabelBarcodeSample = $explodedLabel[0].$explodedLabel[1].$explodedLabel[2].$explodedLabel[3];
                     $addNewLabelInUltraviolet = DB::table('ultraviolets')
                         ->insertGetId([
