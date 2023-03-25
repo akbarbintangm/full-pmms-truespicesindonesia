@@ -43,11 +43,10 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         foreach (range('B', 'N') as $column) {
             $sheet->getColumnDimension($column)->setWidth(12);
         }
-
         $dataIncoming = DB::table('labels')
             ->join('label_details', 'label_details.id_label', 'labels.id')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('labels.id', 'labels.id_bahan_baku', 'labels.created_at', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku')
+            ->select('labels.id')
             ->groupBy('labels.id_bahan_baku')
             ->get()
             ->count();
@@ -61,18 +60,15 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet->setCellValue('E'.$dataIncoming + 8, '=SUM(E8:E'.$dataIncoming + 7 .')');
         $sheet->setCellValue('F'.$dataIncoming + 8, '=SUM(F8:F'.$dataIncoming + 7 .')');
         $sheet->setCellValue('N'.$dataIncoming + 8, '=SUM(N8:N'.$dataIncoming + 7 .')');
-
         // Formula Finish Goods
         $dataUltraviolet = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->select('ultraviolets.id')
             ->where('ultraviolets.status_sorting', 1)
             ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
             ->groupBy('ultraviolets.produk_bahan_baku')
             ->get()
             ->count();
-
         $sheet->getRowDimension($dataIncoming + 10)->setRowHeight(43);
-
         for ($c = $dataIncoming + 12; $c <= $dataIncoming + $dataUltraviolet + 12 ; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
         }
@@ -81,38 +77,44 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet->setCellValue('J'.$dataIncoming + $dataUltraviolet + 12, '=SUM(J'.$dataIncoming + 12 .':J'.$dataIncoming + $dataUltraviolet + 11 .')');
         $sheet->setCellValue('K'.$dataIncoming + $dataUltraviolet + 12, '=SUM(K'.$dataIncoming + 12 .':K'.$dataIncoming + $dataUltraviolet + 11 .')');
         $sheet->setCellValue('N'.$dataIncoming + $dataUltraviolet + 12, '=SUM(N'.$dataIncoming + 12 .':N'.$dataIncoming + $dataUltraviolet + 11 .')');
-
         // Formula Sum Data Reject UV
-        $dataRejectSorting = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+        /* $dataRejectSorting = DB::table('ultraviolets')
+            ->select('ultraviolets.id')
             ->where('ultraviolets.status_sorting', 0)
             ->where('ultraviolets.status_final', 0)
-            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+            ->whereNotIn('ultraviolets.status_ultraviolet', [90, 91, 92, 93, 94, 95, 96, 97, 98, 99])
             ->groupBy('ultraviolets.produk_bahan_baku')
             ->get()
-            ->count();
-
-        for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c++) {
+            ->count(); */
+        /* for ($c = $dataIncoming + $dataUltraviolet + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
-        }
-
-        $dataRejectUV = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+        } */
+        /* $dataRejectUV = DB::table('ultraviolets')
+            ->select('ultraviolets.id')
             ->where('ultraviolets.status_sorting', 0)
             ->where('ultraviolets.status_final', 1)
-            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+            ->whereNotIn('ultraviolets.status_ultraviolet', [90, 91, 92, 93, 94, 95, 96, 97, 98, 99])
             ->groupBy('ultraviolets.produk_bahan_baku')
             ->get()
-            ->count();
-
-        for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16; $c++) {
+            ->count(); */
+        /* for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16; $c++) {
             $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
-        }
-        $sheet->setCellValue('B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
-        $sheet->setCellValue('H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
-        $sheet->setCellValue('J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
-        $sheet->setCellValue('N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 16, '=SUM(N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + 16 .':N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + 15 .')');
-
+        } */
+        /* $dataRejectNotUV = DB::table('ultraviolets')
+            ->select('ultraviolets.id')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 1)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [95])
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get()
+            ->count(); */
+        /* for ($c = $dataIncoming + $dataUltraviolet + $dataRejectSorting + 16; $c <= $dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16; $c++) {
+            $sheet->setCellValue('N'.$c, '=B'.$c.'+'.'J'.$c.'-'.'K'.$c.'');
+        } */
+        // $sheet->setCellValue('B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16, '=SUM(B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16 .':B'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 15 .')');
+        // $sheet->setCellValue('H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16, '=SUM(H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16 .':H'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 15 .')');
+        // $sheet->setCellValue('J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16, '=SUM(J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16 .':J'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 15 .')');
+        // $sheet->setCellValue('N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16, '=SUM(N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 16 .':N'.$dataIncoming + $dataUltraviolet + $dataRejectSorting + $dataRejectUV + $dataRejectNotUV + 15 .')');
         $sheet
             ->fromArray([], null, 'B6', false, false)
             ->getStyle('B6')
@@ -168,7 +170,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('F7')
             ->getAlignment()
             ->setWrapText(true);
-
         // Wrap Text Finish Goods
         $sheet
             ->fromArray([], null, 'B'.$dataIncoming + 10, false, false)
@@ -205,7 +206,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('N'.$dataIncoming + 10)
             ->getAlignment()
             ->setWrapText(true);
-
         // Wrap Text By Product
         $sheet
             ->fromArray([], null, 'B'.$dataIncoming + $dataUltraviolet + 14, false, false)
@@ -242,7 +242,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->getStyle('N'.$dataIncoming + $dataUltraviolet + 14)
             ->getAlignment()
             ->setWrapText(true);
-
         $sheet->setTitle('DAILY SO ('.date('d-m-Y', strtotime($this->date)).')');
 
         return $sheet;
@@ -262,6 +261,8 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $dataArrayRejectSorting = array_fill_keys(array_keys($dataArrayRejectSorting), 0);
         $dataArrayRejectUV = [];
         $dataArrayRejectUV = array_fill_keys(array_keys($dataArrayRejectUV), 0);
+        $dataArrayRejectNotUV = [];
+        $dataArrayRejectNotUV = array_fill_keys(array_keys($dataArrayRejectNotUV), 0);
         $dataIncoming = DB::table('labels')
             ->join('label_details', 'label_details.id_label', 'labels.id')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -269,29 +270,9 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             // ->where(DB::raw("DATE_FORMAT(labels.created_at, '%Y-%m-%d')"), '=', $dateNow)
             ->groupBy('labels.id_bahan_baku')
             ->get();
-        $dataUltraviolet = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku', DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
-            ->where('ultraviolets.status_sorting', 1)
-            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, /* 90, 91, */ 92, 93, 95])
-            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
-            ->groupBy('ultraviolets.produk_bahan_baku')
-            ->get();
-        $dataRejectSorting = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
-            ->where('ultraviolets.status_sorting', 0)
-            ->where('ultraviolets.status_final', 0)
-            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
-            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
-            ->groupBy('ultraviolets.produk_bahan_baku')
-            ->get();
-        $dataRejectUV = DB::table('ultraviolets')
-            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
-            ->where('ultraviolets.status_sorting', 0)
-            ->where('ultraviolets.status_final', 1)
-            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
-            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
-            ->groupBy('ultraviolets.produk_bahan_baku')
-            ->get();
+        // $sumAllNettoAfterSampleToday = number_format(0, 2);
+        // $lastAllNettoRawBefore = number_format(0, 2);
+        // $lastAllNettoRawToday = number_format(0, 2);
         foreach ($dataIncoming as $keys => $dataIncoming) {
             $sumNettoBefore = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
@@ -340,14 +321,14 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('production_details.berat_bersih')
                 ->sum('production_details.berat_bersih');
             $getDateIncoming = date('Y-m-d', strtotime($dataIncoming->created_at));
-            $sumNettoAfterSampleToday = number_format(0, 2);
-            $lastNettoRawBefore = number_format(0, 2);
-            $lastNettoRawToday = number_format(0, 2);
             $sumNettoAfterSampleBefore = $sumNettoBefore - $sumSampleBefore;
             $sumCalcNettoAfterSampleToday = $sumNettoToday - $sumSampleToday;
             // $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferToday;
             // $lastNettoRawBefore = $sumNettoAfterSampleBefore - $sumNettoTransferBefore;
             // $sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday;
+            $sumNettoAfterSampleToday = number_format(0, 2);
+            $lastNettoRawBefore = number_format(0, 2);
+            $lastNettoRawToday = number_format(0, 2);
             if ($dateNow == $getDateIncoming) {
                 $lastNettoRawToday = $sumNettoAfterSampleBefore + $sumCalcNettoAfterSampleToday - $sumNettoTransferToday;
                 $lastNettoRawBefore = $sumNettoAfterSampleBefore - $sumNettoTransferBefore;
@@ -367,7 +348,9 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 $lastNettoRawBefore = $lastNettoRawToday + $sumNettoTransferToday;
                 $$sumNettoAfterSampleToday = $sumCalcNettoAfterSampleToday + $sumNettoTransferToday;
             }
-            $totalAllRaw += $lastNettoRawToday;
+            // $sumAllNettoAfterSampleToday += $sumNettoAfterSampleToday;
+            // $lastAllNettoRawBefore += $lastNettoRawBefore;
+            // $lastAllNettoRawToday += $lastNettoRawToday;
             array_push($dataArrayLabelRaw, [
                 'key' => $keys + 1,
                 'product' => $dataIncoming->nama_bahan_baku,
@@ -387,6 +370,16 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 'code' => 1,
             ]);
         }
+        $dataUltraviolet = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku', DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
+            ->where('ultraviolets.status_sorting', 1)
+            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, /* 90, 91, */ 92, 93, 95])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get();
+        // $countAllTotalWeight = number_format(0, 2);
+        // $sumAllNettoUltravioletYesterday = number_format(0, 2);
+        // $lastAllNettoUltravioletToday = number_format(0, 2);
         foreach ($dataUltraviolet as $keys => $dataUltraviolet) {
             $getSumNettoUltravioletYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
@@ -458,7 +451,9 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 $sumNettoUltravioletYesterday = $getSumNettoUltravioletYesterday;
                 $lastNettoUltravioletToday = $sumNettoUltravioletYesterday - $sumFinishGoodsToday - $sumShipmentToday;
             }
-            $totalAllUltraviolet += $lastNettoUltravioletToday;
+            // $countAllTotalWeight += $countTotalWeight;
+            // $sumAllNettoUltravioletYesterday += $sumNettoUltravioletYesterday;
+            // $lastAllNettoUltravioletToday += $lastNettoUltravioletToday;
             array_push($dataArrayUltraviolet, [
                 'key' => $keys + 1,
                 'product' => $dataUltraviolet->produk_bahan_baku,
@@ -478,6 +473,33 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 'code' => 1,
             ]);
         }
+        $dataRejectSorting = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 0)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [90, 91, 92, 93, 94, 95, 96, 97, 98, 99])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get();
+        $dataRejectUV = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 1)
+            ->whereNotIn('ultraviolets.status_ultraviolet', [90, 91, 92, 93, 94, 95, 96, 97, 98, 99])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get();
+        $dataRejectNotUV = DB::table('ultraviolets')
+            ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku')
+            ->where('ultraviolets.status_sorting', 0)
+            ->where('ultraviolets.status_final', 1)
+            ->whereIn('ultraviolets.status_ultraviolet', [95])
+            // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+            ->groupBy('ultraviolets.produk_bahan_baku')
+            ->get();
+        $countAllTotalWeightReject = number_format(0, 2);
+        $countAllTotalWeightRejectToday = number_format(0, 2);
+        $sumLastAllTotalWeightRejectToday = number_format(0, 2);
         foreach ($dataRejectSorting as $keys => $dataRejectSorting) {
             $sumNettoRejectSortingYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataRejectSorting->produk_bahan_baku)
@@ -489,6 +511,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
+            $lastNettoRejectToday = number_format(0, 2);
+            $lastNettoRejectToday = $sumNettoRejectSortingYesterday + $sumRejectSortingToday;
+            $countAllTotalWeightReject += $sumNettoRejectSortingYesterday;
+            $countAllTotalWeightRejectToday += $sumRejectSortingToday;
+            $sumLastAllTotalWeightRejectToday += $lastNettoRejectToday;
             array_push($dataArrayRejectSorting, [
                 'key' => $keys + 1,
                 'product' => $dataRejectSorting->produk_bahan_baku,
@@ -504,11 +531,10 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 'in_shipment_today' => 0,
                 'shrink_shipment_today' => 0,
                 'total_shipment_today' => 0,
-                'last_netto_today' => 0,
+                'last_netto_today' => floatval($lastNettoRejectToday),
                 'code' => 1,
             ]);
         }
-
         foreach ($dataRejectUV as $keys => $dataRejectUV) {
             $sumNettoRejectUVYesterday = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $dataRejectUV->produk_bahan_baku)
@@ -520,6 +546,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->sum('ultraviolets.berat_netto_ultraviolet');
+            $lastNettoRejectToday = number_format(0, 2);
+            $lastNettoRejectToday = $sumNettoRejectUVYesterday + $sumRejectUVToday;
+            $countAllTotalWeightReject += $sumNettoRejectUVYesterday;
+            $countAllTotalWeightRejectToday += $sumRejectUVToday;
+            $sumLastAllTotalWeightRejectToday += $lastNettoRejectToday;
             array_push($dataArrayRejectUV, [
                 'key' => $keys + 1,
                 'product' => $dataRejectUV->produk_bahan_baku,
@@ -535,15 +566,51 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 'in_shipment_today' => 0,
                 'shrink_shipment_today' => 0,
                 'total_shipment_today' => 0,
-                'last_netto_today' => 0,
+                'last_netto_today' => floatval($lastNettoRejectToday),
+                'code' => 1,
+            ]);
+        }
+        foreach ($dataRejectNotUV as $keys => $dataRejectNotUV) {
+            $sumNettoRejectNotUVYesterday = DB::table('ultraviolets')
+                ->where('ultraviolets.produk_bahan_baku', $dataRejectNotUV->produk_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                ->select('ultraviolets.berat_netto_ultraviolet')
+                ->sum('ultraviolets.berat_netto_ultraviolet');
+            $sumRejectNotUVToday = DB::table('ultraviolets')
+                ->where('ultraviolets.produk_bahan_baku', $dataRejectNotUV->produk_bahan_baku)
+                ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('ultraviolets.berat_netto_ultraviolet')
+                ->sum('ultraviolets.berat_netto_ultraviolet');
+            $lastNettoRejectToday = number_format(0, 2);
+            $lastNettoRejectToday = $sumNettoRejectNotUVYesterday + $sumRejectNotUVToday;
+            $countAllTotalWeightReject += $sumNettoRejectNotUVYesterday;
+            $countAllTotalWeightRejectToday += $sumRejectNotUVToday;
+            $sumLastAllTotalWeightRejectToday += $lastNettoRejectToday;
+            array_push($dataArrayRejectNotUV, [
+                'key' => $keys + 1,
+                'product' => $dataRejectNotUV->produk_bahan_baku,
+                'stock_netto_incoming_before' => floatval($sumNettoRejectNotUVYesterday),
+                'stock_netto_incoming_today' => 0,
+                'netto_transfer_today' => 0,
+                'shrink_transfer_today' => 0,
+                'netto_clean_transfer_today' => 0,
+                'reject_not_ultraviolet_today' => floatval($sumRejectNotUVToday),
+                'reject_not_ultraviolet_today' => 0,
+                'shrink_not_ultraviolet_today' => 0,
+                'total_reject_not_ultraviolet_today' => floatval($sumRejectNotUVToday),
+                'in_shipment_today' => 0,
+                'shrink_shipment_today' => 0,
+                'total_shipment_today' => 0,
+                'last_netto_today' => floatval($lastNettoRejectToday),
                 'code' => 1,
             ]);
         }
 
         return view('report.home-stock-opname', [
             'date' => $dateNow,
-            'totalAllRaw' => number_format($totalAllRaw, 2),
-            'totalAllUltraviolet' => number_format($totalAllUltraviolet, 2),
+            'countAllTotalWeightReject' => number_format($countAllTotalWeightReject, 2),
+            'countAllTotalWeightRejectToday' => number_format($countAllTotalWeightRejectToday, 2),
+            'sumLastAllTotalWeightRejectToday' => number_format($sumLastAllTotalWeightRejectToday, 2),
             'dataArrayLabelRaw' => $dataArrayLabelRaw,
             'dataArrayUltraviolet' => $dataArrayUltraviolet,
             'dataArrayRejectSorting' => $dataArrayRejectSorting,
@@ -552,6 +619,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->with('dataArrayLabelRaw', json_encode($dataArrayLabelRaw, true))
             ->with('dataArrayRejectSorting', json_encode($dataArrayRejectSorting, true))
             ->with('dataArrayRejectUV', json_encode($dataArrayRejectUV, true))
+            ->with('dataArrayRejectNotUV', json_encode($dataArrayRejectNotUV, true))
             ->with('dataArrayUltraviolet', json_encode($dataArrayUltraviolet, true));
     }
 }
