@@ -164,6 +164,7 @@ class RapidTestDetailController extends Controller
                     ->addColumn('check', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+                        $dataDetailRapidTest['status'] = $row->status;
 
                         return view('components.warehouse.rapid-test.detail.all.check', $dataDetailRapidTest);
                     })
@@ -245,6 +246,13 @@ class RapidTestDetailController extends Controller
 
                 return Datatables::of($dataDetailRapidTest)
                     ->addIndexColumn()
+                    ->addColumn('check', function ($row) {
+                        $dataDetailRapidTest['id'] = $row->id;
+                        $dataDetailRapidTest['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+                        $dataDetailRapidTest['status'] = $row->status;
+
+                        return view('components.warehouse.rapid-test.detail.reprocess.check', $dataDetailRapidTest);
+                    })
                     ->addColumn('label', function ($row) {
                         $dataDetailRapidTest['id'] = $row->id;
                         $dataDetailRapidTest['label_ultraviolet'] = $row->label_ultraviolet;

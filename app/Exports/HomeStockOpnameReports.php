@@ -272,7 +272,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $dataUltraviolet = DB::table('ultraviolets')
             ->select('ultraviolets.id', 'ultraviolets.created_at', 'ultraviolets.produk_bahan_baku', DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
             ->where('ultraviolets.status_sorting', 1)
-            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 90, 91, 92, 93, 95])
+            ->whereIn('ultraviolets.status_ultraviolet', [0, 1, /* 90, 91, */ 92, 93, 95])
             // ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dateNow)
             ->groupBy('ultraviolets.produk_bahan_baku')
             ->get();

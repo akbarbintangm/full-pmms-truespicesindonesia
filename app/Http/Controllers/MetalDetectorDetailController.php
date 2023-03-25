@@ -116,7 +116,8 @@ class MetalDetectorDetailController extends Controller
                     ->addColumn('check', function ($row) {
                         $dataDetailMetalDetector['id'] = $row->id;
                         $dataDetailMetalDetector['id_plug_sample_detail'] = $row->id_plug_sample_detail;
-
+                        $dataDetailMetalDetector['status'] = $row->status;
+                        
                         return view('components.warehouse.metal-detector.detail.check', $dataDetailMetalDetector);
                     })
                     ->addColumn('label', function ($row) {
