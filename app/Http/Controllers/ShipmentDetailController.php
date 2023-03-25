@@ -1260,13 +1260,13 @@ class ShipmentDetailController extends Controller
                         ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
                         ->join('racking_details', 'racking_details.id', 'shipment_details.id_racking_detail')
                         ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                        ->where('id_shipment', $id)
-                        ->whereNotNull('id_racking')
+                        ->where('shipment_details.id_shipment', $id)
+                        ->whereNotNull('shipment_details.id_racking')
                         ->where('pallet_productions.id', $pid)
                         ->where('rackings.id_pallet_production', $pid)
                         ->where('racking_details.id_pallet_production', $pid)
-                        ->select('id_racking')
-                        ->groupBy('id_racking')
+                        ->select('shipment_details.id_racking')
+                        ->groupBy('shipment_details.id_racking')
                         ->get();
                     if ($getDataAuthorityProduct) {
                         foreach($getDataAuthorityProduct as $key => $getDataAuthorityProduct) {
