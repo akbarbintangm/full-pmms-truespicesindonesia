@@ -247,7 +247,7 @@
                                 <button class="button-print-sh-rapid-test btn btn-lg btn-dark" data-type-sh="rapid_test" type="button">Print</button>
                             </div>
                         </div>
-                        <div class="tab-pane table-responsive-lg" id="uv">
+                        <div class="tab-pane table-responsive-lg" id="ultraviolet">
                             <h4 class="code-label-ultraviolet"><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4>
                             <div class="form-group">
                                 <label class="form-label" for="default-01">Kode Produk</label>
