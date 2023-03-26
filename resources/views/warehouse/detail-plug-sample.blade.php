@@ -260,7 +260,7 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control name-product-ultraviolet" id="default-01" placeholder="Cth: 10" type="number">
+                                            <input class="form-control name-product-ultraviolet" id="default-01" placeholder="" type="text">
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -287,7 +287,7 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control weight-product-ultraviolet" id="default-01" placeholder="" type="number">
+                                            <input class="form-control weight-product-ultraviolet" id="default-01" placeholder="Cth: 10" type="number">
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -326,8 +326,8 @@
                             <div class="form-group mt-3 text-right">
                                 <button class="button-reset-sh-ultraviolet btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                                 <button class="button-reset-sh-ultraviolet btn btn-lg btn-dark" type="reset">Reset</button>
-                                <button class="button-save-sh-ultraviolet btn btn-lg btn-primary" data-type-sh="ultraviolet" type="submit">Simpan</button>
-                                <button class="button-print-sh-ultraviolet btn btn-lg btn-primary" data-type-sh="ultraviolet" type="button">Print</button>
+                                <button class="button-save-sh-ultraviolet btn btn-lg btn-primary z-10" data-type-sh="ultraviolet" type="submit">Simpan</button>
+                                <button class="button-print-sh-ultraviolet btn btn-lg btn-secondary" data-type-sh="ultraviolet" type="button">Print</button>
                             </div>
                         </div>
                     </div>
@@ -596,7 +596,7 @@
             $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
                 e.preventDefault();
                 resetForm();
-                // reloadDataSHSample(id);
+                reloadDataSHSample(id);
             });
             $(document).on('change', '.select-status-sample', function(e) {
                 e.preventDefault();

@@ -282,7 +282,8 @@ class RapidTestController extends Controller
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                     ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
                     ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */'rapid_tests.created_at', 'users1.name as created_by')
-                    ->where('rapid_tests.status', 0);
+                    ->where('rapid_tests.status', 0)
+                    ->orderBy('rapid_tests.created_at', 'ASC');
 
                 return Datatables::of($dataRapidTest)
                     ->addIndexColumn()
