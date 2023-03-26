@@ -160,7 +160,7 @@
                             <a class="nav-link tab-rapid-test" data-toggle="tab" href="#rapid-test">Rapid Test</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link tab-uv" data-toggle="tab" href="#uv">Ultraviolet</a>
+                            <a class="nav-link tab-uv" data-toggle="tab" href="#ultraviolet">Ultraviolet</a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -294,7 +294,7 @@
                                         <label class="form-label" for="default-01">Hasil Pembagian</label>
                                         <div class="form-control-wrap">
                                             <div class="input-group">
-                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-ultraviolet" {{-- readonly --}} type="number">
+                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-ultraviolet"  readonly type="number">
                                                 <div class="input-group-append">
                                                     <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
                                                 </div>
