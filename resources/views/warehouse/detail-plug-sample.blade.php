@@ -39,22 +39,31 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('plug-sample') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('plug-sample') }}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Sample QC
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-dark button-modal-sh-rapid-uv" data-target="#modal-sh-rapid-uv" data-toggle="modal" type="button"><em class="icon ni ni-package"></em><span>Penggabungan Sisa Hasil</span></button>
+                                                        <button class="btn btn-dark button-modal-sh-rapid-uv"
+                                                            data-target="#modal-sh-rapid-uv" data-toggle="modal"
+                                                            type="button"><em
+                                                                class="icon ni ni-package"></em><span>Penggabungan Sisa
+                                                                Hasil</span></button>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -71,12 +80,18 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">{{ date('l, d/m/Y', strtotime($dataSample->date_sample)) }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataSample->shift }}</p>
+                                                                <h5 class="card-title">
+                                                                    {{ date('l, d/m/Y', strtotime($dataSample->date_sample)) }}
+                                                                </h5>
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-clock mr-2"></em>{{ $dataSample->shift }}
+                                                                </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="count-total-detail-sample">{{ $countDataDetailSample }}</b> Karung
+                                                                    <b
+                                                                        class="count-total-detail-sample">{{ $countDataDetailSample }}</b>
+                                                                    Karung
                                                                 </h5>
                                                             </div>
                                                         </div>
@@ -88,8 +103,11 @@
                                                         </div>
                                                         <div class="col-xl-8">
                                                             <p class="card-text my-1 text-right">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataSample->created_by }}
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }} WIB
+                                                                <em
+                                                                    class="icon ni ni-user-alt mr-2"></em>{{ $dataSample->created_by }}
+                                                                <br><em
+                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }}
+                                                                WIB
                                                             </p>
                                                         </div>
                                                     </div>
@@ -107,7 +125,8 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-sample btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Sample</button>
+                                                    <button class="button-destroy-sample btn btn-danger btn-lg btn-block"
+                                                        disabled><i class="ni ni-trash mr-2"></i> Hapus Sample</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -115,9 +134,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
+                                                                <div
+                                                                    class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off"
+                                                                        class="custom-control-input check-all form-control"
+                                                                        id="check-all" type="checkbox">
+                                                                    <label class="custom-control-label"
+                                                                        for="check-all"></label>
                                                                 </div>
                                                             </th>
                                                             <th>Label</th>
@@ -169,7 +192,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="default-01">Kode Produk</label>
                                 <div class="form-control-wrap">
-                                    <input class="form-control code-product-rapid-test" id="default-01" placeholder="" type="text">
+                                    <input class="form-control code-product-rapid-test" id="default-01" placeholder=""
+                                        type="text">
                                 </div>
                             </div>
                             <div class="row">
@@ -177,14 +201,16 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control name-product-rapid-test" id="default-01" placeholder="" type="text">
+                                            <input class="form-control name-product-rapid-test" id="default-01"
+                                                placeholder="" type="text">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Ketentuan Karung</label>
                                         <div class="form-control-wrap">
-                                            <select class="form-select form-control sack-select-rapid-test" data-search="on" id="">
-                                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
+                                            <select class="form-select form-control sack-select-rapid-test"
+                                                data-search="on" id="">
+                                                <option disabled selected value="">- Pilih Berat Karung - </option>
                                                 <optgroup label="Tanpa Karung"></optgroup>
                                                 <option value="0.00">0 Kg</option>
                                                 <optgroup label="Bunga Pala / Mace"></optgroup>
@@ -204,16 +230,20 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control weight-product-rapid-test" id="default-01" placeholder="Cth: 10" type="number">
+                                            <input class="form-control weight-product-rapid-test" id="default-01"
+                                                placeholder="Cth: 10" type="number">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Hasil Pembagian</label>
                                         <div class="form-control-wrap">
                                             <div class="input-group">
-                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-rapid-test" readonly type="number">
+                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default"
+                                                    class="form-control deviation-product-rapid-test" readonly
+                                                    type="number">
                                                 <div class="input-group-append">
-                                                    <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
+                                                    <span class="input-group-text"
+                                                        id="inputGroup-sizing-default">Karung</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -222,11 +252,13 @@
                             </div>
                             <br>
                             <div class="form-group">
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info"
+                                            data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
                                 <div class="card card-preview text-light bg-transparent">
                                     <div class="card-inner text-light text-center">
                                         <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled"><b class="residual-product-rapid-test">0</b> Kg</span>
+                                            <span class="h4 text-secondary labelDisabled"><b
+                                                    class="residual-product-rapid-test">0</b> Kg</span>
                                         </h3>
                                     </div>
                                 </div>
@@ -234,25 +266,33 @@
                             <br>
                             <div class="form-control-wrap">
                                 <div class="input-group">
-                                    <textarea class="form-control input-notes note-product-rapid-test" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+                                    <textarea class="form-control input-notes note-product-rapid-test" cols="3"
+                                        placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
                                     <div class="input-group-append">
-                                        <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
+                                        <button class="btn btn-outline-primary btn-dim save-notes"><em
+                                                class="ni ni-check"></em></button>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group mt-3 text-right">
-                                <button class="button-reset-sh-rapid-test btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                                <button class="button-reset-sh-rapid-test btn btn-lg btn-dark" type="reset">Reset</button>
-                                <button class="button-save-sh-rapid-test btn btn-lg btn-primary" data-type-sh="rapid_test" type="submit">Simpan</button>
-                                <button class="button-print-sh-rapid-test btn btn-lg btn-dark" data-type-sh="rapid_test" type="button">Print</button>
+                                <button class="button-cancel-sh-rapid-test btn btn-lg btn-outline-dark"
+                                    data-dismiss="modal" type="button">Batal</button>
+                                <button class="button-reset-sh-rapid-test btn btn-lg btn-dark"
+                                    type="reset">Reset</button>
+                                <button class="button-save-sh-rapid-test btn btn-lg btn-primary" data-type-sh="rapid_test"
+                                    type="submit">Simpan</button>
+                                <button class="button-print-sh-rapid-test btn btn-lg btn-dark" data-type-sh="rapid_test"
+                                    type="button">Print</button>
                             </div>
                         </div>
                         <div class="tab-pane table-responsive-lg" id="ultraviolet">
-                            <h4 class="code-label-ultraviolet"><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em></h4>
+                            <h4 class="code-label-ultraviolet"><em class="ni ni-scan mr-2"> Y.NMSAB.OK.BLABLABLA </em>
+                            </h4>
                             <div class="form-group">
                                 <label class="form-label" for="default-01">Kode Produk</label>
                                 <div class="form-control-wrap">
-                                    <input class="form-control code-product-ultraviolet" id="default-01" placeholder="" type="text">
+                                    <input class="form-control code-product-ultraviolet" id="default-01" placeholder=""
+                                        type="text">
                                 </div>
                             </div>
                             <div class="row">
@@ -260,14 +300,16 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Produk Bahan Baku UV</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control name-product-ultraviolet" id="default-01" placeholder="" type="text">
+                                            <input class="form-control name-product-ultraviolet" id="default-01"
+                                                placeholder="" type="text">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Ketentuan Karung</label>
                                         <div class="form-control-wrap">
-                                            <select class="form-select form-control sack-select-ultraviolet" data-search="on" id="">
-                                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
+                                            <select class="form-select form-control sack-select-ultraviolet"
+                                                data-search="on" id="">
+                                                <option disabled selected value="">- Pilih Berat Karung - </option>
                                                 <optgroup label="Tanpa Karung"></optgroup>
                                                 <option value="0.00">0 Kg</option>
                                                 <optgroup label="Bunga Pala / Mace"></optgroup>
@@ -287,16 +329,20 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Berat Bahan Baku UV (Kg)</label>
                                         <div class="form-control-wrap">
-                                            <input class="form-control weight-product-ultraviolet" id="default-01" placeholder="Cth: 10" type="number">
+                                            <input class="form-control weight-product-ultraviolet" id="default-01"
+                                                placeholder="Cth: 10" type="number">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="default-01">Hasil Pembagian</label>
                                         <div class="form-control-wrap">
                                             <div class="input-group">
-                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default" class="form-control deviation-product-ultraviolet"  readonly type="number">
+                                                <input aria-describedby="inputGroup-sizing-default" aria-label="Default"
+                                                    class="form-control deviation-product-ultraviolet" readonly
+                                                    type="number">
                                                 <div class="input-group-append">
-                                                    <span class="input-group-text" id="inputGroup-sizing-default">Karung</span>
+                                                    <span class="input-group-text"
+                                                        id="inputGroup-sizing-default">Karung</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -305,11 +351,13 @@
                             </div>
                             <br>
                             <div class="form-group">
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info"
+                                            data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
                                 <div class="card card-preview text-light bg-transparent">
                                     <div class="card-inner text-light text-center">
                                         <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled"><b class="residual-product-ultraviolet">0</b> Kg</span>
+                                            <span class="h4 text-secondary labelDisabled"><b
+                                                    class="residual-product-ultraviolet">0</b> Kg</span>
                                         </h3>
                                     </div>
                                 </div>
@@ -317,17 +365,23 @@
                             <br>
                             <div class="form-control-wrap">
                                 <div class="input-group">
-                                    <textarea class="form-control input-notes note-product-ultraviolet" cols="3" placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
+                                    <textarea class="form-control input-notes note-product-ultraviolet" cols="3"
+                                        placeholder="Tambahkan catatan saat penggabungan sisa hasil.." rows="5" type="text"></textarea>
                                     <div class="input-group-append">
-                                        <button class="btn btn-outline-primary btn-dim save-notes"><em class="ni ni-check"></em></button>
+                                        <button class="btn btn-outline-primary btn-dim save-notes"><em
+                                                class="ni ni-check"></em></button>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group mt-3 text-right">
-                                <button class="button-reset-sh-ultraviolet btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
-                                <button class="button-reset-sh-ultraviolet btn btn-lg btn-dark" type="reset">Reset</button>
-                                <button class="button-save-sh-ultraviolet btn btn-lg btn-primary z-10" data-type-sh="ultraviolet" type="submit">Simpan</button>
-                                <button class="button-print-sh-ultraviolet btn btn-lg btn-secondary" data-type-sh="ultraviolet" type="button">Print</button>
+                                <button class="button-cancel-sh-ultraviolet btn btn-lg btn-outline-dark"
+                                    data-dismiss="modal" type="button">Batal</button>
+                                <button class="button-reset-sh-ultraviolet btn btn-lg btn-dark"
+                                    type="reset">Reset</button>
+                                <button class="button-save-sh-ultraviolet btn btn-lg btn-primary z-10"
+                                    data-type-sh="ultraviolet" type="submit">Simpan</button>
+                                <button class="button-print-sh-ultraviolet btn btn-lg btn-secondary"
+                                    data-type-sh="ultraviolet" type="button">Print</button>
                             </div>
                         </div>
                     </div>
@@ -377,7 +431,7 @@
             $('.code-product-rapid-test').val('').removeAttr('readonly', 'readonly');
             $('.name-product-rapid-test').val('').removeAttr('readonly', 'readonly');
             $('.weight-product-rapid-test').val('').removeAttr('readonly', 'readonly');
-            $('.sack-select-rapid-test').val(0.00).trigger("change");
+            $('.sack-select-rapid-test').val(0.00).trigger('change');
             $('.sack-select-rapid-test').removeAttr('readonly', 'readonly');
             $('.deviation-product-rapid-test').val('');
             $('.residual-product-rapid-test').html(0);
@@ -387,7 +441,7 @@
             $('.code-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.name-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
             $('.weight-product-ultraviolet').val('').removeAttr('readonly', 'readonly');
-            $('.sack-select-ultraviolet').val(0.00).trigger("change");
+            $('.sack-select-ultraviolet').val(0.00).trigger('change');
             $('.sack-select-ultraviolet').removeAttr('readonly', 'readonly');
             $('.deviation-product-ultraviolet').val('');
             $('.residual-product-ultraviolet').html(0)
@@ -429,7 +483,8 @@
                                 $('.residual-product-rapid-test').html(data.residual_product);
                                 $('.note-product-rapid-test').val(data.note_product);
                                 $('.button-print-sh-rapid-test').attr('data-id', data.id_plug_sample);
-                                $('.button-print-sh-rapid-test').attr('data-id-ultraviolet', data.id_ultraviolet);
+                                $('.button-print-sh-rapid-test').attr('data-id-ultraviolet', data
+                                    .id_ultraviolet);
                                 $('.tab-rapid-test').addClass('active');
                                 $('.tab-uv').removeClass('active');
                                 disabledForm();
@@ -442,7 +497,8 @@
                                 $('.residual-product-ultraviolet').html(data.residual_product);
                                 $('.note-product-ultraviolet').val(data.note_product);
                                 $('.button-print-sh-ultraviolet').attr('data-id', data.id_plug_sample);
-                                $('.button-print-sh-ultraviolet').attr('data-id-ultraviolet', data.id_ultraviolet);
+                                $('.button-print-sh-ultraviolet').attr('data-id-ultraviolet', data
+                                    .id_ultraviolet);
                                 $('.tab-rapid-test').removeClass('active');
                                 $('.tab-uv').addClass('active');
                                 disabledForm();
@@ -506,9 +562,12 @@
             $(document).on('click', '.button-modal-sh-rapid-uv', function(e) {
                 reloadDataSHSample(id);
             });
-            /* $(document).on('click', '.button-modal-sh-view', function(e) {
-                reloadDataSHSample(id);
-            }); */
+            $(document).on('click', '.button-reset-sh-rapid-test', function(e) {
+                resetForm();
+            });
+            $(document).on('click', '.button-reset-sh-ultraviolet', function(e) {
+                resetForm();
+            });
             var table_sample = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -609,7 +668,8 @@
                 e.preventDefault();
                 var sid = $(this).data('id');
                 var idv = $(this).data('id-ultraviolet');
-                var url_sample = '{{ route('print-finish-sh-detail-plug-sample', ['id' => $dataSample->id, 'data' => ':data', 'sid' => ':sid']) }}';
+                var url_sample =
+                    '{{ route('print-finish-sh-detail-plug-sample', ['id' => $dataSample->id, 'data' => ':data', 'sid' => ':sid']) }}';
                 url_sample = url_sample.replace(':data', idv);
                 url_sample = url_sample.replace(':sid', sid);
                 centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
@@ -633,8 +693,10 @@
                 var sid = $(this).data('id');
                 var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
                 var sample = parseFloat($(this).closest('tr').find('.select-status-sample').val()) || 0;
-                var sample_result = parseFloat($(this).closest('tr').find('.result-detail-sample').html()) || 0;
-                var url_sample = '{{ route('update-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
+                var sample_result = parseFloat($(this).closest('tr').find('.result-detail-sample')
+                    .html()) || 0;
+                var url_sample =
+                    '{{ route('update-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
                 url_sample = url_sample.replace(':sid', sid);
                 $.ajax({
                     url: url_sample,
@@ -692,7 +754,8 @@
             $(document).on('click', '.reset-detail-sample', function(e) {
                 e.preventDefault();
                 var sid = $(this).data('id');
-                var url_sample = '{{ route('reset-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
+                var url_sample =
+                    '{{ route('reset-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
                 url_sample = url_sample.replace(':sid', sid);
                 Swal.fire({
                     title: 'Delete Row',
@@ -857,7 +920,8 @@
                 e.preventDefault();
                 var sid = $(this).data('id');
                 var idv = $(this).data('id-ultraviolet');
-                var url_sample = '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
+                var url_sample =
+                    '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
                 url_sample = url_sample.replace(':data', idv);
                 centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
                 // $('.table').DataTable().ajax.reload(null, false);
@@ -878,12 +942,17 @@
             $(document).on('click', '.button-save-sh-ultraviolet', function(e) {
                 e.preventDefault();
                 var type_label = 'ultraviolet';
-                var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val().toUpperCase();
+                var code_product = $(this).closest('#ultraviolet').find('.code-product-ultraviolet').val()
+                    .toUpperCase();
                 var name_product = $(this).closest('#ultraviolet').find('.name-product-ultraviolet').val();
-                var weight_product = parseFloat($(this).closest('#ultraviolet').find('.weight-product-ultraviolet').val()) || 0;
-                var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find('.sack-select-ultraviolet').val()) || 0;
-                var deviation_sack_product = parseInt($(this).closest('#ultraviolet').find('.deviation-product-ultraviolet').val()) || 0;
-                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find('.residual-product-ultraviolet').html()) || 0;
+                var weight_product = parseFloat($(this).closest('#ultraviolet').find(
+                    '.weight-product-ultraviolet').val()) || 0;
+                var sack_weight_product = parseFloat($(this).closest('#ultraviolet').find(
+                    '.sack-select-ultraviolet').val()) || 0;
+                var deviation_sack_product = parseInt($(this).closest('#ultraviolet').find(
+                    '.deviation-product-ultraviolet').val()) || 0;
+                var residual_sack_product = parseFloat($(this).closest('#ultraviolet').find(
+                    '.residual-product-ultraviolet').html()) || 0;
                 var note_product = $(this).closest('#ultraviolet').find('.note-product-ultraviolet').val();
                 var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
                 $.ajax({
@@ -969,7 +1038,8 @@
                 e.preventDefault();
                 var sid = $(this).data('id');
                 var idv = $(this).data('id-ultraviolet');
-                var url_sample = '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
+                var url_sample =
+                    '{{ route('print-finish-sh-plug-sample', ['id' => $dataSample->id, 'data' => ':data']) }}';
                 url_sample = url_sample.replace(':data', idv);
                 centeredPopup(url_sample, 'myWindow', '1024', '600', 'yes');
                 // $('.table').DataTable().ajax.reload(null, false);
@@ -990,12 +1060,17 @@
             $(document).on('click', '.button-save-sh-rapid-test', function(e) {
                 e.preventDefault();
                 var type_label = 'rapid_test';
-                var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val().toUpperCase();
+                var code_product = $(this).closest('#rapid-test').find('.code-product-rapid-test').val()
+                    .toUpperCase();
                 var name_product = $(this).closest('#rapid-test').find('.name-product-rapid-test').val();
-                var weight_product = parseFloat($(this).closest('#rapid-test').find('.weight-product-rapid-test').val()) || 0;
-                var sack_weight_product = parseFloat($(this).closest('#rapid-test').find('.sack-select-rapid-test').val()) || 0;
-                var deviation_sack_product = parseInt($(this).closest('#rapid-test').find('.deviation-product-rapid-test').val()) || 0;
-                var residual_sack_product = parseFloat($(this).closest('#rapid-test').find('.residual-product-rapid-test').html()) || 0;
+                var weight_product = parseFloat($(this).closest('#rapid-test').find(
+                    '.weight-product-rapid-test').val()) || 0;
+                var sack_weight_product = parseFloat($(this).closest('#rapid-test').find(
+                    '.sack-select-rapid-test').val()) || 0;
+                var deviation_sack_product = parseInt($(this).closest('#rapid-test').find(
+                    '.deviation-product-rapid-test').val()) || 0;
+                var residual_sack_product = parseFloat($(this).closest('#rapid-test').find(
+                    '.residual-product-rapid-test').html()) || 0;
                 var note_product = $(this).closest('#rapid-test').find('.note-product-rapid-test').val();
                 var url_sample = '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
                 $.ajax({
