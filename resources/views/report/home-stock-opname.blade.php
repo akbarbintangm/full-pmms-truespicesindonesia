@@ -16,16 +16,16 @@
 		<table>
 			<thead>
 				<tr>
-					<td colspan="4"></td>
+					<th colspan="4"></th>
 				</tr>
 				<tr>
-					<td colspan="4"></td>
+					<th colspan="4"></th>
 				</tr>
 				<tr>
-					<td colspan="4"></td>
+					<th colspan="4"></th>
 				</tr>
 				<tr>
-					<td colspan="4"></td>
+					<th colspan="4"></th>
 				</tr>
 				<tr>
 					<th align="center" style="border: 1px solid #000000; font-weight: bold;">STOCK OPNAME HARIAN</th>
@@ -61,10 +61,10 @@
 			<tbody>
 				@foreach (json_decode($dataArrayLabelRaw) as $key => $dataArrayLabelRaw)
 					<tr>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->product }}</td>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->stock_netto_incoming_before }}</td>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->stock_netto_incoming_today }}</td>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->netto_transfer_today }}</td>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->product }}</th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->stock_netto_incoming_before }}</th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->stock_netto_incoming_today }}</th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->netto_transfer_today }}</th>
 						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->shrink_transfer_today }}</th>
 						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->netto_clean_transfer_today }}</th>
 						<th align="center" style="border: 1px solid #000000"></th>
@@ -74,14 +74,16 @@
 						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000"></th>
-						<th align="center" style="border: 1px solid #000000"></th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayLabelRaw->last_netto_today }}</th>
 					</tr>
 				@endforeach
 				<tr>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"> {{ $lastAllNettoRawBefore }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"> {{ $sumAllNettoAfterSampleToday }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"> {{ $sumAllNettoTransferToday }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"> {{ $sumAllNettoTransferShrinkToday }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"> {{ $sumAllNettoTransferAcceptProductionToday }}</th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
@@ -89,9 +91,7 @@
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
-					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
-					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
-					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $lastAllNettoRawToday }}</th>
 				</tr>
 			</tbody>
 		</table>
@@ -123,10 +123,10 @@
 			<tbody>
 				@foreach (json_decode($dataArrayUltraviolet) as $key => $dataArrayUltraviolet)
 					<tr>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->product }}</td>
-						<td align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->stock_netto_incoming_before }}</td>
-						<td align="center" style="border: 1px solid #000000"></td>
-						<td align="center" style="border: 1px solid #000000"></td>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->product }}</th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->stock_netto_incoming_before }}</th>
+						<th align="center" style="border: 1px solid #000000"></th>
+						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->finish_goods_ultraviolet_today }}</th>
@@ -136,24 +136,24 @@
 						<th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->in_shipment_today }}</th>
 						<th align="center" style="border: 1px solid #000000"></th>
 						<th align="center" style="border: 1px solid #000000"></th>
-						<th align="center" style="border: 1px solid #000000"></th>
+						<th align="center" style="border: 1px solid #000000">{{ $dataArrayUltraviolet->last_netto_today }}</th>
 					</tr>
 				@endforeach
 				<tr>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $countAllTotalWeight }}</th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $sumAllNettoUltravioletToday }}</th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $sumAllNettoUltravioletToday }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $sumAllNettoShipmentToday }}</th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
-					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
-					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $sumAllLastNettoUltravioletToday }}</th>
 				</tr>
 			</tbody>
 		</table>
@@ -185,10 +185,10 @@
 			<tbody>
 				@foreach (json_decode($dataArrayRejectSorting) as $key => $dataArrayRejectSorting)
 					<tr>
-						<td align="center" style="border: 1px solid #000000; color: blue">{{ $dataArrayRejectSorting->product }}</td>
-						<td align="center" style="border: 1px solid #000000; color: blue">{{ $dataArrayRejectSorting->stock_netto_incoming_before }}</td>
-						<td align="center" style="border: 1px solid #000000; color: blue"></td>
-						<td align="center" style="border: 1px solid #000000; color: blue"></td>
+						<th align="center" style="border: 1px solid #000000; color: blue">{{ $dataArrayRejectSorting->product }}</th>
+						<th align="center" style="border: 1px solid #000000; color: blue">{{ $dataArrayRejectSorting->stock_netto_incoming_before }}</th>
+						<th align="center" style="border: 1px solid #000000; color: blue"></th>
+						<th align="center" style="border: 1px solid #000000; color: blue"></th>
 						<th align="center" style="border: 1px solid #000000; color: blue"></th>
 						<th align="center" style="border: 1px solid #000000; color: blue"></th>
 						<th align="center" style="border: 1px solid #000000; color: blue"></th>
@@ -203,10 +203,10 @@
 				@endforeach
 				@foreach (json_decode($dataArrayRejectUV) as $key => $dataArrayRejectUV)
 					<tr>
-						<td align="center" style="border: 1px solid #000000; color: black">{{ $dataArrayRejectUV->product }}</td>
-						<td align="center" style="border: 1px solid #000000; color: black">{{ $dataArrayRejectUV->stock_netto_incoming_before }}</td>
-						<td align="center" style="border: 1px solid #000000; color: black"></td>
-						<td align="center" style="border: 1px solid #000000; color: black"></td>
+						<th align="center" style="border: 1px solid #000000; color: black">{{ $dataArrayRejectUV->product }}</th>
+						<th align="center" style="border: 1px solid #000000; color: black">{{ $dataArrayRejectUV->stock_netto_incoming_before }}</th>
+						<th align="center" style="border: 1px solid #000000; color: black"></th>
+						<th align="center" style="border: 1px solid #000000; color: black"></th>
 						<th align="center" style="border: 1px solid #000000; color: black"></th>
 						<th align="center" style="border: 1px solid #000000; color: black"></th>
 						<th align="center" style="border: 1px solid #000000; color: black"></th>
@@ -219,12 +219,12 @@
 						<th align="center" style="border: 1px solid #000000; color: black">{{ $dataArrayRejectUV->last_netto_today }}</th>
 					</tr>
 				@endforeach
-                @foreach (json_decode($dataArrayRejectNotUV) as $key => $dataArrayRejectNotUV)
+				@foreach (json_decode($dataArrayRejectNotUV) as $key => $dataArrayRejectNotUV)
 					<tr>
-						<td align="center" style="border: 1px solid #000000; color: red">{{ $dataArrayRejectNotUV->product }}</td>
-						<td align="center" style="border: 1px solid #000000; color: red">{{ $dataArrayRejectNotUV->stock_netto_incoming_before }}</td>
-						<td align="center" style="border: 1px solid #000000; color: red"></td>
-						<td align="center" style="border: 1px solid #000000; color: red"></td>
+						<th align="center" style="border: 1px solid #000000; color: red">{{ $dataArrayRejectNotUV->product }}</th>
+						<th align="center" style="border: 1px solid #000000; color: red">{{ $dataArrayRejectNotUV->stock_netto_incoming_before }}</th>
+						<th align="center" style="border: 1px solid #000000; color: red"></th>
+						<th align="center" style="border: 1px solid #000000; color: red"></th>
 						<th align="center" style="border: 1px solid #000000; color: red"></th>
 						<th align="center" style="border: 1px solid #000000; color: red"></th>
 						<th align="center" style="border: 1px solid #000000; color: red"></th>
@@ -238,10 +238,10 @@
 					</tr>
 				@endforeach
 				<tr>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000">{{ $countAllTotalWeightReject }}</td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
-					<td align="center" style="background-color: yellow; border: 1px solid #000000"></td>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000; font-weight: bold;">Total</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000">{{ $countAllTotalWeightReject }}</th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
+					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
 					<th align="center" style="background-color: yellow; border: 1px solid #000000"></th>
