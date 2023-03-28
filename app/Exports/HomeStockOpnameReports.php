@@ -442,78 +442,15 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                     ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                     ->select('shipment_details.*')
                     ->get();
-                if ($getDataShipmentYesterday) {
-                    $getDateShipmentYesterday = date('Y-m-d', strtotime($getDataShipmentYesterday->created_at));
-                    foreach ($getDataShipmentYesterday as $key => $getDataShipmentYesterday) {
-                        if ($getDataShipmentYesterday->id_rapid_test_detail != null) {
+                if($getDataShipmentToday) {
+                    foreach ($getDataShipmentToday as $key => $getDataShipment) {
+                        if ($getDataShipment->id_rapid_test_detail != null) {
                             $dataRapidDetails = DB::table('shipment_details')
                                 ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
-                                ->where('shipment_details.id_rapid_test_detail', $getDataShipmentYesterday->id_rapid_test_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
-                                ->where('rapid_test_details.id', $getDataShipmentYesterday->id_rapid_test_detail)
-                                ->where('rapid_test_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
-                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                                ->select('rapid_test_details.*')
-                                ->first();
-                            if ($dataRapidDetails->sack_weight_after_reprocess != null) {
-                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight_after_reprocess;
-                            } else {
-                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight;
-                            }
-                        } else {
-                            $countTotalWeightYesterday += DB::table('shipment_details')
-                                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                                ->where('shipment_details.id_plug_sample_detail', $getDataShipmentYesterday->id_plug_sample_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
-                                ->where('plug_sample_details.id', $getDataShipmentYesterday->id_plug_sample_detail)
-                                ->where('plug_sample_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
-                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                                ->pluck('plug_sample_details.hasil_sampel')
-                                ->first();
-                        }
-                    }
-                    $getWeightShipmentToday = $countTotalWeightYesterday;
-                } else if ($getDataShipmentBeforeToday) {
-                    // $getDateShipmentToday = date('Y-m-d', strtotime($getDataShipmentBeforeToday->created_at));
-                    foreach ($getDataShipmentBeforeToday as $key => $getDataShipmentBeforeToday) {
-                        if ($getDataShipmentBeforeToday->id_rapid_test_detail != null) {
-                            $dataRapidDetails = DB::table('shipment_details')
-                                ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
-                                ->where('shipment_details.id_rapid_test_detail', $getDataShipmentBeforeToday->id_rapid_test_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
-                                ->where('rapid_test_details.id', $getDataShipmentBeforeToday->id_rapid_test_detail)
-                                ->where('rapid_test_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
-                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                                ->select('rapid_test_details.*')
-                                ->first();
-                            if ($dataRapidDetails->sack_weight_after_reprocess != null) {
-                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight_after_reprocess;
-                            } else {
-                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight;
-                            }
-                        } else {
-                            $countTotalWeightBeforeToday += DB::table('shipment_details')
-                                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                                ->where('shipment_details.id_plug_sample_detail', $getDataShipmentBeforeToday->id_plug_sample_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
-                                ->where('plug_sample_details.id', $getDataShipmentBeforeToday->id_plug_sample_detail)
-                                ->where('plug_sample_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
-                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                                ->pluck('plug_sample_details.hasil_sampel')
-                                ->first();
-                        }
-                    }
-                    $getWeightShipmentToday = $countTotalWeightBeforeToday;
-                } else if($getDataShipmentToday) {
-                    // $getDateShipmentToday = date('Y-m-d', strtotime($getDataShipmentToday->created_at));
-                    foreach ($getDataShipmentToday as $key => $getDataShipmentToday) {
-                        if ($getDataShipmentToday->id_rapid_test_detail != null) {
-                            $dataRapidDetails = DB::table('shipment_details')
-                                ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
-                                ->where('shipment_details.id_rapid_test_detail', $getDataShipmentToday->id_rapid_test_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
-                                ->where('rapid_test_details.id', $getDataShipmentToday->id_rapid_test_detail)
-                                ->where('rapid_test_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
+                                ->where('shipment_details.id_rapid_test_detail', $getDataShipment->id_rapid_test_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
+                                ->where('rapid_test_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
                                 // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                                 ->select('rapid_test_details.*')
                                 ->first();
@@ -525,10 +462,10 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                         } else {
                             $countTotalWeightToday += DB::table('shipment_details')
                                 ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                                ->where('shipment_details.id_plug_sample_detail', $getDataShipmentToday->id_plug_sample_detail)
-                                ->where('shipment_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
-                                ->where('plug_sample_details.id', $getDataShipmentToday->id_plug_sample_detail)
-                                ->where('plug_sample_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
+                                ->where('shipment_details.id_plug_sample_detail', $getDataShipment->id_plug_sample_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('plug_sample_details.id', $getDataShipment->id_plug_sample_detail)
+                                ->where('plug_sample_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
                                 // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                                 ->pluck('plug_sample_details.hasil_sampel')
                                 ->first();
@@ -536,31 +473,80 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                     }
                     $getWeightShipmentToday = $countTotalWeightToday;
                 }
-                if ($dateNow == $getDateShipment) {
-                    $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
-                } else if ($dateNow >= $getDateShipment) {
-                    $sumNettoYesterday = $getNettoUltravioletToday - $getWeightShipmentToday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
-                } else if ($dateNow <= $getDateShipment) {
-                    $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+                if($getDataShipmentYesterday) {
+                    foreach ($getDataShipmentYesterday as $key => $getDataShipment) {
+                        if ($getDataShipment->id_rapid_test_detail != null) {
+                            $dataRapidDetails = DB::table('shipment_details')
+                                ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
+                                ->where('shipment_details.id_rapid_test_detail', $getDataShipment->id_rapid_test_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
+                                ->where('rapid_test_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                                ->select('rapid_test_details.*')
+                                ->first();
+                            if ($dataRapidDetails->sack_weight_after_reprocess != null) {
+                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight_after_reprocess;
+                            } else {
+                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight;
+                            }
+                        } else {
+                            $countTotalWeightYesterday += DB::table('shipment_details')
+                                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
+                                ->where('shipment_details.id_plug_sample_detail', $getDataShipment->id_plug_sample_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('plug_sample_details.id', $getDataShipment->id_plug_sample_detail)
+                                ->where('plug_sample_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                                ->pluck('plug_sample_details.hasil_sampel')
+                                ->first();
+                        }
+                    }
+                    $getWeightShipmentYesterday = $countTotalWeightYesterday;
                 }
-            } else {
-                $getDateUltraviolet = date('Y-m-d', strtotime($dataUltraviolet->created_at));
-                if ($dateNow == $getDateUltraviolet) {
-                    $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
-                } else if ($dateNow >= $getDateUltraviolet) {
-                    $sumNettoYesterday = $getNettoUltravioletToday - $getWeightShipmentToday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
-                } else if ($dateNow <= $getDateUltraviolet) {
-                    $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday;
-                    $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+                if($getDataShipmentBeforeToday) {
+                    foreach ($getDataShipmentBeforeToday as $key => $getDataShipment) {
+                        if ($getDataShipment->id_rapid_test_detail != null) {
+                            $dataRapidDetails = DB::table('shipment_details')
+                                ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
+                                ->where('shipment_details.id_rapid_test_detail', $getDataShipment->id_rapid_test_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
+                                ->where('rapid_test_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                                ->select('rapid_test_details.*')
+                                ->first();
+                            if ($dataRapidDetails->sack_weight_after_reprocess != null) {
+                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight_after_reprocess;
+                            } else {
+                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight;
+                            }
+                        } else {
+                            $countTotalWeightBeforeToday += DB::table('shipment_details')
+                                ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
+                                ->where('shipment_details.id_plug_sample_detail', $getDataShipment->id_plug_sample_detail)
+                                ->where('shipment_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                ->where('plug_sample_details.id', $getDataShipment->id_plug_sample_detail)
+                                ->where('plug_sample_details.id_ultraviolet', $getDataShipment->id_ultraviolet)
+                                // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                                ->pluck('plug_sample_details.hasil_sampel')
+                                ->first();
+                        }
+                    }
+                    $getWeightShipmentBeforeToday = $countTotalWeightBeforeToday;
                 }
             }
-            // $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday;
-            // $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+            $getDateUltraviolet = date('Y-m-d', strtotime($dataUltraviolet->created_at));
+            if ($dateNow == $getDateUltraviolet) {
+                $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentYesterday;
+                $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+            } else if ($dateNow >= $getDateUltraviolet) {
+                $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday;
+                $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+            } else if ($dateNow <= $getDateUltraviolet) {
+                $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday;
+                $sumNettoToday =  $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+            }
             $countAllTotalWeight += $sumNettoYesterday;
             $sumAllNettoUltravioletToday += $getNettoUltravioletToday;
             $sumAllNettoShipmentToday += $getWeightShipmentToday;
