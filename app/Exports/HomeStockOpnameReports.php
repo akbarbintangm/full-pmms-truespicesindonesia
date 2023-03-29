@@ -284,10 +284,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
             $sumSampleAllYesterday = DB::table('labels')
+                // ->where('id', $dataIncoming->id)
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<', $dateYesterday)
-                ->pluck('berat_sampel')
-                ->first();
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
             $sumNettoBefore = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -295,10 +296,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
             $sumSampleBefore = DB::table('labels')
+                // ->where('id', $dataIncoming->id)
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '<', $dateNow)
-                ->pluck('berat_sampel')
-                ->first();
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
             $sumNettoTransferBefore = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
@@ -312,10 +314,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('label_details.berat_netto')
                 ->sum('label_details.berat_netto');
             $sumSampleToday = DB::table('labels')
+                // ->where('id', $dataIncoming->id)
                 ->where('id_bahan_baku', $dataIncoming->id_bahan_baku)
                 ->where(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), '=', $dateNow)
-                ->pluck('berat_sampel')
-                ->first();
+                ->select('berat_sampel')
+                ->sum('berat_sampel');
             $sumNettoTransferToday = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
                 ->where('labels.id_bahan_baku', $dataIncoming->id_bahan_baku)
