@@ -548,6 +548,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/action-list', 'action_list_detail_rapid_test')->name('action-list-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/sample_in/get', 'get_sample_in_detail_rapid_test')->name('sample-in-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/sample_out/get', 'get_sample_out_detail_rapid_test')->name('sample-out-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/sample_in/save', 'save_sample_in_detail_rapid_test')->name('save-sample-in-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/sample_out/save', 'save_sample_out_detail_rapid_test')->name('save-sample-out-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/finish', 'finish_detail_rapid_test')->name('finish-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/all', 'all_detail_rapid_test')->name('all-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/reprocesses', 'reprocesses_detail_rapid_test')->name('reprocesses-detail-rapid-test');

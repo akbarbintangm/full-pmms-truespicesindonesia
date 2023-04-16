@@ -96,6 +96,36 @@
 														</div>
 													</div>
 												</div>
+												<div class="card-footer border-top text-muted">
+													<div class="row">
+														<div class="col-xl">
+															<div class="form-control-wrap">
+																<label for="input-sample-in"><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Ambil Sampel (Kg)</label>
+																<div class="input-group form-control-select">
+																	<input {{-- value="{{ $dataSampleInRapidTest ? $dataSampleInRapidTest : 0.0 }}" --}} class="form-control input-sample-in" id="input-sample-in" placeholder="Cth : 0.1 Kg" type="number">
+																	<div class="input-group-append">
+																		<div class="input-group-append">
+																			<button class="btn btn-outline-primary btn-dim save-sample-in" id="button-sample-in"><em class="ni ni-check"></em></button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<div class="col-xl">
+															<div class="form-control-wrap">
+																<label for="input-sample-out"><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Keluar Sampel (Kg)</label>
+																<div class="input-group form-control-select">
+																	<input {{-- value="{{ $dataSampleOutRapidTest ? $dataSampleOutRapidTest : 0.0 }}" --}} class="form-control input-sample-out" id="input-sample-out" placeholder="Cth : 0.1 Kg" type="number">
+																	<div class="input-group-append">
+																		<div class="input-group-append">
+																			<button class="btn btn-outline-primary btn-dim save-sample-out" id="button-sample-out"><em class="ni ni-check"></em></button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -351,6 +381,98 @@
 			$(".input-scan-rapid-test").focus();
 		}
 
+		function reloadTotalSampleInRapidTest(data) {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			var url = '{{ route('sample-in-detail-rapid-test', ['id' => ':data']) }}';
+			url = url.replace(':data', data);
+			$.ajax({
+				url: url,
+				method: 'GET',
+				_token: token,
+				data: {},
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {
+					$('.input-sample-in').val(0.0).removeAttr('readonly', 'readonly');
+					$('#button-sample-in').removeClass('reset-sample-in').addClass('save-sample-in').html('<em class="ni ni-check"></em>');
+				},
+				success: function(data) {
+					if (data.count != null) {
+						$('.input-sample-in').val(data.count).attr('readonly', 'readonly');
+						$('#button-sample-in').addClass('reset-sample-in').removeClass('save-sample-in').html('<em class="ni ni-reload"></em>');
+					} else {
+						$('.input-sample-in').val('').removeAttr('readonly', 'readonly');
+						$('#button-sample-in').removeClass('reset-sample-in').addClass('save-sample-in').html('<em class="ni ni-check"></em>');
+					}
+				},
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					//error.play();
+					//clearconsole();
+				}
+			});
+			return data;
+		}
+
+		function reloadTotalSampleOutRapidTest(data) {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			var url = '{{ route('sample-out-detail-rapid-test', ['id' => ':data']) }}';
+			url = url.replace(':data', data);
+			$.ajax({
+				url: url,
+				method: 'GET',
+				_token: token,
+				data: {},
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {
+					$('.input-sample-out').val(0.0).removeAttr('readonly', 'readonly');
+					$('#button-sample-out').removeClass('reset-sample-out').addClass('save-sample-out').html('<em class="ni ni-check"></em>');
+				},
+				success: function(data) {
+					if (data.count != null) {
+						$('.input-sample-out').val(data.count).attr('readonly', 'readonly');
+						$('#button-sample-out').addClass('reset-sample-out').removeClass('save-sample-out').html('<em class="ni ni-reload"></em>');
+					} else {
+						$('.input-sample-out').val('').removeAttr('readonly', 'readonly');
+						$('#button-sample-out').removeClass('reset-sample-out').addClass('save-sample-out').html('<em class="ni ni-check"></em>');
+					}
+				},
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					//error.play();
+					//clearconsole();
+				}
+			});
+			return data;
+		}
+
+		function inputSample() {
+			var sampleIn = $('.input-sample-in');
+			var sampleOut = $('.input-sample-out');
+			if (sampleIn.val() < sampleOut.val() || sampleOut.val() > sampleIn.val()) {
+                $('#button-sample-out').attr('disabled', 'disabled');
+                $('#button-sample-in').attr('disabled', 'disabled');
+                sampleIn.addClass('is-invalid');
+                sampleOut.addClass('is-invalid');
+			} else {
+                $('#button-sample-out').removeAttr('disabled', 'disabled');
+                $('#button-sample-in').removeAttr('disabled', 'disabled');
+                sampleIn.removeClass('is-invalid');
+                sampleOut.removeClass('is-invalid');
+            }
+		}
+
 		function reloadCountRapidTest(data) {
 			$.ajaxSetup({
 				headers: {
@@ -391,6 +513,8 @@
 			var token = '{{ Session::token() }}';
 			var id = '{{ $dataRapidTest->id }}';
 			reloadCountRapidTest(id);
+			reloadTotalSampleInRapidTest(id);
+			reloadTotalSampleOutRapidTest(id);
 			$('.action-list-select').select2({
 				placeholder: 'Pilih Status',
 				ajax: {
@@ -537,6 +661,8 @@
 				$('.table-main').DataTable().ajax.reload(null, false);
 				$('.table-reprocess').DataTable().ajax.reload(null, false);
 				reloadCountRapidTest(id);
+				reloadTotalSampleInRapidTest(id);
+				reloadTotalSampleOutRapidTest(id);
 				$('.check-all').prop('checked', false);
 			});
 			$(document).on('click', '.tab-reprocess', function(e) {
@@ -544,6 +670,8 @@
 				$('.table-main').DataTable().ajax.reload(null, false);
 				$('.table-reprocess').DataTable().ajax.reload(null, false);
 				reloadCountRapidTest(id);
+				reloadTotalSampleInRapidTest(id);
+				reloadTotalSampleOutRapidTest(id);
 				$('.check-all').prop('checked', false);
 			});
 			$('.table tbody').on('click', '.checker', function() {
@@ -563,6 +691,138 @@
 					$('.checker').prop('checked', false);
 					$('.button-destroy-rapid-test').attr('disabled', 'disabled');
 				}
+			});
+			$(document).on('keyup', '.input-sample-in', function() {
+				inputSample();
+			});
+			$(document).on('keyup', '.input-sample-out', function() {
+				inputSample();
+			});
+			$(document).on('click', '.reset-sample-in', function(e) {
+				e.preventDefault();
+				$('.input-sample-in').val('').removeAttr('readonly', 'readonly');
+				$('#button-sample-in').removeClass('reset-sample-in').addClass('save-sample-in').html('<em class="ni ni-check"></em>');
+			});
+			$(document).on('click', '.reset-sample-out', function(e) {
+				e.preventDefault();
+				$('.input-sample-out').val('').removeAttr('readonly', 'readonly');
+				$('#button-sample-out').removeClass('reset-sample-out').addClass('save-sample-out').html('<em class="ni ni-check"></em>');
+			});
+			$(document).on('click', '.save-sample-in', function(e) {
+				e.preventDefault();
+				var inputSampleIn = $('.input-sample-in').val();
+				var url = '{{ route('save-sample-in-detail-rapid-test', ['id' => ':id']) }}';
+				url = url.replace(':id', id);
+				$.ajax({
+					url: url,
+					method: 'GET',
+					_token: token,
+					data: {
+						sample_in: inputSampleIn,
+					},
+					async: true,
+					dataType: 'json',
+					beforeSend: function() {},
+					success: function(data) {
+						if (data.code == 0) {
+							$('.table-main').DataTable().ajax.reload(null, false);
+							$('.table-reprocess').DataTable().ajax.reload(null, false);
+							reloadCountRapidTest(id);
+							// reloadTotalSampleInRapidTest(id);
+							// reloadTotalSampleOutRapidTest(id);
+							Swal.fire({
+								position: 'top-end',
+								icon: 'error',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//error.play();
+							//clearconsole();
+						} else if (data.code == 1) {
+							$('.table-main').DataTable().ajax.reload(null, false);
+							$('.table-reprocess').DataTable().ajax.reload(null, false);
+							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
+							reloadDotsNotifications();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//success.play();
+							//clearconsole();
+						}
+					},
+					error: function(data, xhr, status, error) {
+						errorMessageToast();
+						//error.play();
+						//clearconsole();
+					}
+				});
+			});
+			$(document).on('click', '.save-sample-out', function(e) {
+				e.preventDefault();
+				var inputSampleOut = $('.input-sample-out').val();
+				var url = '{{ route('save-sample-out-detail-rapid-test', ['id' => ':id']) }}';
+				url = url.replace(':id', id);
+				$.ajax({
+					url: url,
+					method: 'GET',
+					_token: token,
+					data: {
+						sample_out: inputSampleOut,
+					},
+					async: true,
+					dataType: 'json',
+					beforeSend: function() {},
+					success: function(data) {
+						if (data.code == 0) {
+							$('.table-main').DataTable().ajax.reload(null, false);
+							$('.table-reprocess').DataTable().ajax.reload(null, false);
+							reloadCountRapidTest(id);
+							// reloadTotalSampleInRapidTest(id);
+							// reloadTotalSampleOutRapidTest(id);
+							Swal.fire({
+								position: 'top-end',
+								icon: 'error',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//error.play();
+							//clearconsole();
+						} else if (data.code == 1) {
+							$('.table-main').DataTable().ajax.reload(null, false);
+							$('.table-reprocess').DataTable().ajax.reload(null, false);
+							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
+							reloadDotsNotifications();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+							//success.play();
+							//clearconsole();
+						}
+					},
+					error: function(data, xhr, status, error) {
+						errorMessageToast();
+						//error.play();
+						//clearconsole();
+					}
+				});
 			});
 			$('.button-scan-rapid-test').on('click', function(e) {
 				e.preventDefault;
@@ -588,6 +848,8 @@
 								$('.table-main').DataTable().ajax.reload(null, false);
 								$('.table-reprocess').DataTable().ajax.reload(null, false);
 								reloadCountRapidTest(id);
+								reloadTotalSampleInRapidTest(id);
+								reloadTotalSampleOutRapidTest(id);
 								$('.input-scan-rapid-test').select().val('').focus();
 								Swal.fire({
 									position: 'top-end',
@@ -603,6 +865,8 @@
 								$('.table-main').DataTable().ajax.reload(null, false);
 								$('.table-reprocess').DataTable().ajax.reload(null, false);
 								reloadCountRapidTest(id);
+								reloadTotalSampleInRapidTest(id);
+								reloadTotalSampleOutRapidTest(id);
 								reloadDotsNotifications();
 								$('.input-scan-rapid-test').select().val('').focus();
 								Swal.fire({
@@ -680,6 +944,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							Swal.fire({
 								position: 'top-end',
 								icon: 'error',
@@ -694,6 +960,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							reloadDotsNotifications();
 							//$('.status-action-rapid-test').val(null).trigger('change');
 							$('.status-action-rapid-test').attr('disabled', 'disabled');
@@ -734,6 +1002,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							Swal.fire({
 								position: 'top-end',
 								icon: 'error',
@@ -748,6 +1018,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							reloadDotsNotifications();
 							//$('.status-action-rapid-test').val(null).trigger('change');
 							$('.status-action-rapid-test').removeAttr('disabled', 'disabled');
@@ -803,6 +1075,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							Swal.fire({
 								position: 'top-end',
 								icon: 'error',
@@ -817,6 +1091,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							reloadDotsNotifications();
 							Swal.fire({
 								position: 'top-end',
@@ -860,6 +1136,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							Swal.fire({
 								position: 'top-end',
 								icon: 'error',
@@ -874,6 +1152,8 @@
 							$('.table-main').DataTable().ajax.reload(null, false);
 							$('.table-reprocess').DataTable().ajax.reload(null, false);
 							reloadCountRapidTest(id);
+							reloadTotalSampleInRapidTest(id);
+							reloadTotalSampleOutRapidTest(id);
 							reloadDotsNotifications();
 							Swal.fire({
 								position: 'top-end',
@@ -927,6 +1207,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									Swal.fire({
 										position: 'top-end',
 										icon: 'error',
@@ -941,6 +1223,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									reloadDotsNotifications();
 									Swal.fire({
 										position: 'top-end',
@@ -1000,6 +1284,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									Swal.fire({
 										position: 'top-end',
 										icon: 'error',
@@ -1014,6 +1300,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									reloadDotsNotifications();
 									Swal.fire({
 										position: 'top-end',
@@ -1062,6 +1350,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									Swal.fire({
 										position: 'top-end',
 										icon: 'error',
@@ -1076,6 +1366,8 @@
 									$('.table-main').DataTable().ajax.reload(null, false);
 									$('.table-reprocess').DataTable().ajax.reload(null, false);
 									reloadCountRapidTest(id);
+									reloadTotalSampleInRapidTest(id);
+									reloadTotalSampleOutRapidTest(id);
 									reloadDotsNotifications();
 									location.href = url_back_rapid_test;
 									Swal.fire({
@@ -1097,6 +1389,8 @@
 						});
 					} else if (result.isDenied) {
 						reloadCountRapidTest(id);
+						reloadTotalSampleInRapidTest(id);
+						reloadTotalSampleOutRapidTest(id);
 						Swal.fire({
 							position: 'top-end',
 							icon: 'error',
@@ -1117,6 +1411,8 @@
 				$('.table-all').DataTable().ajax.reload(null, false);
 				$('.table-today').DataTable().ajax.reload(null, false);
 				reloadCountRapidTest(id);
+				reloadTotalSampleInRapidTest(id);
+				reloadTotalSampleOutRapidTest(id);
 				reloadDotsNotifications();
 				Swal.fire({
 					position: 'top-end',
@@ -1136,6 +1432,8 @@
 				$('.table-main').DataTable().ajax.reload(null, false);
 				$('.table-reproses').DataTable().ajax.reload(null, false);
 				reloadCountRapidTest(id);
+				reloadTotalSampleInRapidTest(id);
+				reloadTotalSampleOutRapidTest(id);
 				reloadDotsNotifications();
 				Swal.fire({
 					position: 'top-end',

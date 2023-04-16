@@ -63,13 +63,21 @@ class RapidTestDetailController extends Controller
                 ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', /* 'shifts.shift', */'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
                 ->where('rapid_tests.id', $id)
                 ->first();
+            /* $dataSampleInRapidTest = DB::table('rapid_tests')
+                ->where('rapid_tests.id', $id)
+                ->pluck('rapid_tests.sample_in')
+                ->first();
+            $dataSampleOutRapidTest = DB::table('rapid_tests')
+                ->where('rapid_tests.id', $id)
+                ->pluck('rapid_tests.sample_out')
+                ->first(); */
             $dataDetailRapidTest = DB::table('rapid_test_details')
                 ->join('rapid_tests', 'rapid_tests.id', 'rapid_test_details.id_rapid_test')
                 ->select('*')
                 ->where('id_rapid_test', $id)
                 ->get();
 
-            return view('warehouse/detail-rapid-test', compact('firstName', 'lastName', 'checkStatusDataDetailRapidTest', 'countDataDetailRapidTest', 'dataRapidTest', 'dataDetailRapidTest'));
+            return view('warehouse/detail-rapid-test', compact('firstName', 'lastName', /* 'dataSampleInRapidTest', 'dataSampleOutRapidTest', */ 'checkStatusDataDetailRapidTest', 'countDataDetailRapidTest', 'dataRapidTest', 'dataDetailRapidTest'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
                 ->route('dashboard')
@@ -99,6 +107,168 @@ class RapidTestDetailController extends Controller
                 $formatted_tags[] = ['id' => 1, 'text' => 'Lolos'];
 
                 return response()->json($formatted_tags);
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function get_sample_in_detail_rapid_test(Request $request, $id)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $pluckSampleWeightRapidTest = DB::table('rapid_tests')
+                    ->where('rapid_tests.id', $id)
+                    ->pluck('rapid_tests.sample_in')
+                    ->first();
+                if ($pluckSampleWeightRapidTest) {
+                    return json_encode(['code' => 1, 'count' => $pluckSampleWeightRapidTest]);
+                } else {
+                    return json_encode(['code' => 0, 'count' => null]);
+                }
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function get_sample_out_detail_rapid_test(Request $request, $id)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $pluckSampleWeightRapidTest = DB::table('rapid_tests')
+                    ->where('rapid_tests.id', $id)
+                    ->pluck('rapid_tests.sample_out')
+                    ->first();
+                if ($pluckSampleWeightRapidTest) {
+                    return json_encode(['code' => 1, 'count' => $pluckSampleWeightRapidTest]);
+                } else {
+                    return json_encode(['code' => 0, 'count' => null]);
+                }
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function save_sample_in_detail_rapid_test(Request $request, $id)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $sampleIn = $request['sample_in'];
+                if ($sampleIn != null) {
+                    $updateSampleInRapidTest = DB::table('rapid_tests')
+                        ->where('id', $id)
+                        ->update([
+                            'sample_in' => $sampleIn,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    if ($updateSampleInRapidTest) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Update Sample In Rapid Test',
+                            'content_history' => 'Update Sample In Rapid Test Berhasil',
+                            'alert_history' => 'success',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Berhasil simpan ambil berat Sampel In!']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Gagal simpan ambil berat Sampel In!']);
+                    }
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Input tidak boleh kosong!']);
+                }
+            } else {
+                return redirect()
+                    ->back()
+                    ->with('danger', 'Akses tidak diijinkan!');
+            }
+        } elseif ($this->role() == 'redirect') {
+            return redirect()
+                ->route('dashboard')
+                ->with('warning', 'Anda tidak diperbolehkan masuk ke Rapid Test!');
+        } else {
+            Auth::Logout();
+
+            return redirect()
+                ->route('auth-login')
+                ->with('info', 'Akun Anda tidak diperbolehkan masuk kedalam sistem.');
+        }
+    }
+
+    public function save_sample_out_detail_rapid_test(Request $request, $id)
+    {
+        if ($this->role() == 'grant') {
+            if ($request->ajax()) {
+                $sampleOut = $request['sample_out'];
+                if ($sampleOut != null) {
+                    $updateSampleOutRapidTest = DB::table('rapid_tests')
+                        ->where('id', $id)
+                        ->update([
+                            'sample_out' => $sampleOut,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    if ($updateSampleOutRapidTest) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Update Sample Out Rapid Test',
+                            'content_history' => 'Update Sample Out Rapid Test Berhasil',
+                            'alert_history' => 'success',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Berhasil simpan ambil berat Sampel Out!']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Gagal simpan ambil berat Sampel Out!']);
+                    }
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Input tidak boleh kosong!']);
+                }
             } else {
                 return redirect()
                     ->back()

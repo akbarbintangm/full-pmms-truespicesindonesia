@@ -17,6 +17,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('id_pallet_production');
             $table->bigInteger('shift')->nullable();
+            $table->float('sample_in', 10, 2)->nullable();
+            $table->float('sample_out', 10, 2)->nullable();
             $table->date('date_rapid_test');
             $table->integer('status_rapid_test')->nullable();
             $table->integer('status');
