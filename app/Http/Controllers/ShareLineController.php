@@ -2759,8 +2759,7 @@ class ShareLineController extends Controller
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                        //->where('status_sample', $getDataSH->status_sample)
-                        //->where('status', $getDataSH->status)
+                            ->where('id', $getDataSH->id)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {
@@ -2779,8 +2778,7 @@ class ShareLineController extends Controller
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                        //->where('status_sample', $getDataSH->status_sample)
-                        //->where('status', $getDataSH->status)
+                            ->where('id', $getDataSH->id)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {
@@ -2798,8 +2796,7 @@ class ShareLineController extends Controller
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                        //->where('status_sample', $getDataSH->status_sample)
-                        //->where('status', $getDataSH->status)
+                            ->where('id', $getDataSH->id)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {
@@ -2815,11 +2812,11 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
                     ->where('ultraviolets.status_ultraviolet', 94)
                     ->delete();
-                $deleteOldDataSH = DB::table('ultraviolets')
+                /* $deleteOldDataSH = DB::table('ultraviolets')
                     ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
                     ->where('ultraviolets.status_ultraviolet', $statusUV)
                     ->whereNot('ultraviolets.id', $id)
-                    ->delete();
+                    ->delete(); */
                 $deleteDataSH = DB::table('ultraviolets')
                     ->where('ultraviolets.id', $id)
                     ->delete();

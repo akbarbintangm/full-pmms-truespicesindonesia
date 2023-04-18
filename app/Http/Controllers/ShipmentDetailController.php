@@ -1308,28 +1308,26 @@ class ShipmentDetailController extends Controller
                         ->where('id', $pid)
                         ->select('*')
                         ->first();
-                    if ($updateAuthorityProductInShipment || $updateRackingInShipment) {
-                        DB::table('histories')->insert([
-                            'name_history' => 'Delete Detail Shipment',
-                            'content_history' => 'Hapus Detail Shipment Berhasil - '.$getPalletCode->pallet_code,
-                            'alert_history' => 'danger',
-                            'action_history' => 'trash',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                        $deleteDataDetailRacking = DB::table('shipment_details')
-                            ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
-                            ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                            ->where('pallet_productions.id', $pid)
-                            ->where('rackings.id_pallet_production', $pid)
-                            ->where('shipment_details.id_shipment', $id)
-                            ->delete();
+                    DB::table('histories')->insert([
+                        'name_history' => 'Delete Detail Shipment',
+                        'content_history' => 'Hapus Detail Shipment Berhasil - '.$getPalletCode->pallet_code,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                    $deleteDataDetailRacking = DB::table('shipment_details')
+                        ->join('rackings', 'rackings.id', 'shipment_details.id_racking')
+                        ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                        ->where('pallet_productions.id', $pid)
+                        ->where('rackings.id_pallet_production', $pid)
+                        ->where('shipment_details.id_shipment', $id)
+                        ->delete();
 
-                        return json_encode(['code' => 1, 'message' => 'Hapus Shipment Berhasil!']);
-                    }
+                    return json_encode(['code' => 1, 'message' => 'Hapus Shipment Berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Hapus Shipment Gagal!']);
                 }

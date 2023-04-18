@@ -6,7 +6,7 @@
 			<button class="btn btn-danger btn-lg btn-disabled" disabled><i class="ni ni-undo"></i></button>
 		@elseif ($status_sack == 99 || $status_sack == 0)
 			<button class="reset-detail-rapid-test btn btn-danger btn-lg disabled btn-disabled" data-action="reprocess" data-id="{{ $id }}" disabled><i class="ni ni-undo"></i></button>
-		@elseif ($status_sack == 98)
+		@elseif ($status_sack == 98 || $status_sack == 96)
 			<button class="reset-detail-rapid-test btn btn-danger btn-lg disabled btn-disabled" data-action="reprocess" data-id="{{ $id }}" disabled><i class="ni ni-undo"></i></button>
 		@endif
 	@endif
@@ -18,8 +18,8 @@
 			<button class="btn btn-danger btn-lg disabled btn-disabled" disabled><i class="ni ni-undo"></i></button>
 		@elseif ($status_sack == 99 || $status_sack == 0)
 			<button class="reset-detail-rapid-test btn btn-danger btn-lg" data-action="reprocess" data-id="{{ $id }}"><i class="ni ni-undo"></i></button>
-		@elseif ($status_sack == 98)
-			<button class="reset-detail-rapid-test btn btn-danger btn-lg disabled btn-disabled" data-action="reprocess" data-id="{{ $id }}" disabled><i class="ni ni-undo"></i></button>
+		@elseif ($status_sack == 98 || $status_sack == 96)
+			<button class="reset-detail-rapid-test btn btn-danger btn-lg" data-action="reprocess" data-id="{{ $id }}"><i class="ni ni-undo"></i></button>
 		@endif
 	@endif
 @endif

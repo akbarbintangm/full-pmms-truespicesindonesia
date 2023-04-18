@@ -38,6 +38,7 @@ use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WorkInProgressController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 /*
 |--------------------------------------------------------------------------

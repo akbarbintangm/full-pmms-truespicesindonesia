@@ -63,17 +63,5 @@ class UserSeeder extends Seeder
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ]);
-
-        DB::table('users')->insert([
-            'name' => 'Akbar Bintang Mahendra',
-            'status' => 1,
-            'role' => /* 'NMAB' */ 'SA',
-            'email' => 'akbarbintangmahendra@gmail.com',
-            'password' => Hash::make('akbarbintangm'),
-            'created_by' => 5,
-            'updated_by' => 5,
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ]);
     }
 }

@@ -272,14 +272,14 @@ class HomeController extends Controller
                 // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                     ->first();
                 $finishCarousel = DB::table('ultraviolets')
-                    ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                    ->join('productions', 'productions.id', 'share_lines.id_production')
-                    ->join('labels', 'labels.id', 'share_lines.id_label')
-                    ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                    ->select('ultraviolets.produk_bahan_baku', 'ultraviolets.created_at', 'share_lines.id', 'labels.label', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
+                    // ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                    // ->join('productions', 'productions.id', 'share_lines.id_production')
+                    // ->join('labels', 'labels.id', 'share_lines.id_label')
+                    // ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                    ->select('ultraviolets.produk_bahan_baku', 'ultraviolets.created_at', /* 'share_lines.id', 'labels.label', 'raw_materials.nama_bahan_baku', 'raw_materials.kode_bahan_baku', */ DB::raw('SUM(ultraviolets.berat_netto_ultraviolet) AS last_netto'))
                     ->where('ultraviolets.status_sorting', 1)
                     ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
-                // ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                    // ->where('share_lines.created_at', '>=', Carbon::now()->today())
                     ->groupBy('ultraviolets.produk_bahan_baku')
                     ->get();
                 if (! $checkFinishCarouselToday) {
@@ -306,6 +306,7 @@ class HomeController extends Controller
                                     $dataRapidDetails = DB::table('rapid_test_details')
                                         ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                                         ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
+                                        // ditambahi where not 0, 99, 98, 97, 96
                                         ->select('rapid_test_details.*')
                                         ->first();
                                     if ($dataRapidDetails->sack_weight_after_reprocess != null) {
@@ -323,6 +324,7 @@ class HomeController extends Controller
                             }
                         }
                         $sumNettoNumbered = $sumNetto - $countTotalWeight;
+                        /* ditambahi kalkulasi sample in dan sample out */
                         array_push($dataArrayCarouselFinish, [
                             'index' => $key + 1,
                             'code_raw' => null,
