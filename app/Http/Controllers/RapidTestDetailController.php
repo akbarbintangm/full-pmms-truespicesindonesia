@@ -62,7 +62,7 @@ class RapidTestDetailController extends Controller
                 ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
             /* ->join('shifts', 'shifts.id', 'rapid_tests.shift') */
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', /* 'shifts.shift', */'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
+                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_sack', 'rapid_tests.status', /* 'shifts.shift', */'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
                 ->where('rapid_tests.id', $id)
                 ->first();
             /* $dataSampleInRapidTest = DB::table('rapid_tests')
@@ -541,10 +541,10 @@ class RapidTestDetailController extends Controller
                 if ($action != '') {
                     $updateStatusRapidTest = DB::table('rapid_tests')
                         ->where('id', $id)
-                        ->where('status_rapid_test', null)
-                        ->orWhere('status_rapid_test', 10)
+                        ->where('status_sack', null)
+                        ->orWhere('status_sack', 10)
                         ->update([
-                            'status_rapid_test' => $action,
+                            'status_sack' => $action,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
@@ -608,18 +608,11 @@ class RapidTestDetailController extends Controller
                     ->where('rapid_test_details.id_rapid_test', $id)
                     ->get();
                 foreach ($dataDetailRapidTest as $key => $dataDetailRapidTest) {
-                    /* $updateStatusRapidTest = DB::table('rapid_tests')
-                    ->where('id', $id)
-                    ->update([
-                    'status_rapid_test' => 10,
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now(),
-                    ]); */
                     $updateBulkStatusRapidTest = DB::table('rapid_test_details')
                         ->where('rapid_test_details.id_rapid_test', $id)
-                        ->whereIn('status_sack', [1, 99, 10])
+                        ->whereIn('status_sack', [1, 99, 97, 10])
                         ->update([
-                            'status_rapid_test' => 10,
+                            'status_sack' => 10,
                             'reprocess' => 0,
                             'sack_weight_to_production' => null,
                             'sack_weight_after_reprocess' => null,
@@ -831,7 +824,7 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                        } elseif($statusSack == '1' || $statusSack == '99' || $statusSack == '98') {
+                        } elseif($statusSack == '1' || $statusSack == '99' || $statusSack == '98' || $statusSack == '97' || $statusSack == '96') {
                             if ($statusSack == '1') {
                                 $updateDetailRapidTestStatus = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
@@ -841,7 +834,7 @@ class RapidTestDetailController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now(),
                                 ]);
-                            } elseif($statusSack == '99' || $statusSack == '98') {
+                            } elseif($statusSack == '99' || $statusSack == '98' || $statusSack == '97' || $statusSack == '96') {
                                 $updateDetailRapidTestStatus = DB::table('rapid_test_details')
                                 ->where('id', $idDetailRapidTest)
                                 ->update([
@@ -951,19 +944,29 @@ class RapidTestDetailController extends Controller
                         ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                         ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                         ->where('rapid_test_details.id', $idDetailRapidTest)
-                        ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
+                        ->select('rapid_test_details.status_sack', 'plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                         ->first();
-                    $updateDetailRapidTest = DB::table('rapid_test_details')
-                        ->where('id', $idDetailRapidTest)
-                        ->update([
-                            'status_sack' => 98,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
+                    if ($getDataDetailRapidTest->status_sack == 99) {
+                        $updateDetailRapidTest = DB::table('rapid_test_details')
+                            ->where('id', $idDetailRapidTest)
+                            ->update([
+                                'status_sack' => 98,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    } elseif($getDataDetailRapidTest->status_sack == 97) {
+                        $updateDetailRapidTest = DB::table('rapid_test_details')
+                            ->where('id', $idDetailRapidTest)
+                            ->update([
+                                'status_sack' => 96,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    }
                     if ($updateDetailRapidTest) {
                         DB::table('histories')->insert([
-                            'name_history' => 'Pindah ke Sisa Hasil Detail Rapid Test',
-                            'content_history' => 'Pindah ke Sisa Hasil Detail Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/ '.$getDataDetailRapidTest->no_bagian,
+                            'name_history' => 'Pindah Detail Rapid Test',
+                            'content_history' => 'Pindah Detail Rapid Test Berhasil - '.$getDataDetailRapidTest->label_ultraviolet.'/ '.$getDataDetailRapidTest->no_bagian,
                             'alert_history' => 'warning',
                             'action_history' => 'edit',
                             'status' => 1,
@@ -973,9 +976,9 @@ class RapidTestDetailController extends Controller
                             'updated_at' => Carbon::now(),
                         ]);
 
-                        return json_encode(['code' => 1, 'message' => 'Pindah ke Sisa Hasil Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
+                        return json_encode(['code' => 1, 'message' => 'Pindah Rapid Test '.$getDataDetailRapidTest->label_ultraviolet.'/'.$getDataDetailRapidTest->no_bagian.' berhasil!']);
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Pindah ke Sisa Hasil Rapid Test gagal disimpan!']);
+                        return json_encode(['code' => 0, 'message' => 'Pindah Rapid Test gagal disimpan!']);
                     }
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Input Status Rapid Test tidak boleh kosong!']);
@@ -1174,7 +1177,7 @@ class RapidTestDetailController extends Controller
                 $updatePalletProductionCode = DB::table('pallet_productions')
                     ->where('id', $getDataRapidTest->id_pallet_production)
                     ->update([
-                        'status_rapid_test' => 1,
+                        'status_sack' => 1,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);

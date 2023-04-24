@@ -2756,10 +2756,11 @@ class ShareLineController extends Controller
                     $statusUV = 93;
                     foreach ($getDataSH as $key => $getDataSH) {
                         $getDataUVForUpdate = DB::table('ultraviolets')
+                            // ->whereNot('status_ultraviolet', [90, 91, 92, 93, 94])
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                            ->where('id', $getDataSH->id)
+                            ->where('id_label', $getDataSH->id_label)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {
@@ -2778,7 +2779,7 @@ class ShareLineController extends Controller
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                            ->where('id', $getDataSH->id)
+                            ->where('id_label', $getDataSH->id_label)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {
@@ -2793,10 +2794,11 @@ class ShareLineController extends Controller
                     $statusUV = 93;
                     foreach ($getDataSH as $key => $getDataSH) {
                         $getDataUVForUpdate = DB::table('ultraviolets')
+                            // ->whereNot('status_ultraviolet', [90, 91, 92, 93, 94])
                             ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                             ->where('status_sorting', $getDataSH->status_sorting)
                             ->where('status_final', $getDataSH->status_final)
-                            ->where('id', $getDataSH->id)
+                            ->where('id_label', $getDataSH->id_label)
                             ->select('ultraviolets.*')
                             ->get();
                         foreach ($getDataUVForUpdate as $key => $getDataUVForUpdate) {

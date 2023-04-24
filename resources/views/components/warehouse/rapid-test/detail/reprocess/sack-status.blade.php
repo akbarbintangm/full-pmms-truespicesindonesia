@@ -10,4 +10,6 @@
     <span class="badge badge-success">Lolos</span>
 @elseif ($status_sack == 99 || $status_sack == 98)
     <span class="badge badge-success">Lolos (Sisa Hasil)</span>
+@elseif ($status_sack == 97 || $status_sack == 96)
+<span class="badge badge-success">Menjadi Jamur</span>
 @endif
