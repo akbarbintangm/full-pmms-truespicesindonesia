@@ -102,12 +102,16 @@
 															<div class="form-control-wrap">
 																<label for="input-sample-in"><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Ambil Sampel (Kg)</label>
 																<div class="input-group form-control-select">
-																	<input {{-- value="{{ $dataSampleInRapidTest ? $dataSampleInRapidTest : 0.0 }}" --}} class="form-control input-sample-in" id="input-sample-in" placeholder="Cth : 0.1 Kg" type="number">
-																	<div class="input-group-append">
-																		<div class="input-group-append">
-																			<button class="btn btn-outline-primary btn-dim save-sample-in" id="button-sample-in"><em class="ni ni-check"></em></button>
-																		</div>
-																	</div>
+                                                                    @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
+                                                                        <input {{-- value="{{ $dataSampleInRapidTest ? $dataSampleInRapidTest : 0.0 }}" --}} class="form-control input-sample-in" id="input-sample-in" placeholder="Cth : 0.1 Kg" type="number">
+                                                                        <div class="input-group-append">
+                                                                            <div class="input-group-append">
+                                                                                <button class="btn btn-outline-primary btn-dim save-sample-in" id="button-sample-in"><em class="ni ni-check"></em></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    @else
+                                                                        <input class="form-control input-sample-in" id="input-sample-in" placeholder="Cth : 0.1 Kg" type="number" readonly>
+                                                                    @endif
 																</div>
 															</div>
 														</div>
@@ -115,12 +119,16 @@
 															<div class="form-control-wrap">
 																<label for="input-sample-out"><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Keluar Sampel (Kg)</label>
 																<div class="input-group form-control-select">
-																	<input {{-- value="{{ $dataSampleOutRapidTest ? $dataSampleOutRapidTest : 0.0 }}" --}} class="form-control input-sample-out" id="input-sample-out" placeholder="Cth : 0.1 Kg" type="number">
-																	<div class="input-group-append">
-																		<div class="input-group-append">
-																			<button class="btn btn-outline-primary btn-dim save-sample-out" id="button-sample-out"><em class="ni ni-check"></em></button>
-																		</div>
-																	</div>
+																	@if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH' || Auth::user()->role == 'KQC' || Auth::user()->role == 'QC')
+                                                                        <input {{-- value="{{ $dataSampleOutRapidTest ? $dataSampleOutRapidTest : 0.0 }}" --}} class="form-control input-sample-out" id="input-sample-out" placeholder="Cth : 0.1 Kg" type="number">
+                                                                        <div class="input-group-append">
+                                                                            <div class="input-group-append">
+                                                                                <button class="btn btn-outline-primary btn-dim save-sample-out" id="button-sample-out"><em class="ni ni-check"></em></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    @else
+                                                                        <input class="form-control input-sample-out" id="input-sample-out" placeholder="Cth : 0.1 Kg" type="number" readonly>
+                                                                    @endif
 																</div>
 															</div>
 														</div>
