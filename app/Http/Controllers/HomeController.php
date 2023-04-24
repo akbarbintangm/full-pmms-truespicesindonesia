@@ -306,11 +306,15 @@ class HomeController extends Controller
                                     $dataRapidDetails = DB::table('rapid_test_details')
                                         ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                                         ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
-                                        // ditambahi where not 0, 99, 98, 97, 96
+                                        // ->whereNotIn('rapid_test_details.status_sack', [0, 99, 98, 97, 96])
                                         ->select('rapid_test_details.*')
                                         ->first();
                                     if ($dataRapidDetails->sack_weight_after_reprocess != null) {
-                                        $countTotalWeight += number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
+                                        if ($dataRapidDetails->status_sack == 99 || $dataRapidDetails->status_sack == 98) {
+                                            $countTotalWeight += number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
+                                        } elseif($dataRapidDetails->status_sack == 97 || $dataRapidDetails->status_sack == 96) {
+                                            $countTotalWeight -= number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
+                                        }
                                     } else {
                                         $countTotalWeight += number_format($dataRapidDetails->sack_weight, 2);
                                     }
@@ -323,8 +327,30 @@ class HomeController extends Controller
                                 }
                             }
                         }
-                        $sumNettoNumbered = $sumNetto - $countTotalWeight;
-                        /* ditambahi kalkulasi sample in dan sample out */
+                        $getDataRapidTest = DB::table('rapid_test_details')
+                            ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                            ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
+                            ->select('rapid_test_details.*')
+                            ->groupBy('rapid_test_details.id_rapid_test')
+                            ->get();
+                        $dataSampleIn = number_format(0, 2);
+                        $dataSampleOut = number_format(0, 2);
+                        if ($getDataRapidTest) {
+                            foreach($getDataRapidTest as $key => $dataRapidTest) {
+                                $getSampleIn = DB::table('rapid_tests')
+                                    ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                                    ->pluck('rapid_tests.sample_in')
+                                    ->first();
+                                $dataSampleIn += number_format($getSampleIn, 2);
+                                $getSampleOut = DB::table('rapid_tests')
+                                    ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                                    ->pluck('rapid_tests.sample_out')
+                                    ->first();
+                                $dataSampleOut += number_format($getSampleOut, 2);
+                            }
+                        }
+                        $dataSampling = $dataSampleIn - $dataSampleOut;
+                        $sumNettoNumbered = $sumNetto - $countTotalWeight - $dataSampling;
                         array_push($dataArrayCarouselFinish, [
                             'index' => $key + 1,
                             'code_raw' => null,

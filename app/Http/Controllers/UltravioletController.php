@@ -2709,7 +2709,7 @@ class UltravioletController extends Controller
                         'ultraviolets.produk_awal',
                         'ultraviolets.produk_akhir',
                         'ultraviolets.metode',
-                        'ultraviolets.created_at',
+                        'ultraviolets.created_at'
                         /* 'produk_awal.produk_bahan_baku',
                          'produk_akhir.produk_bahan_baku' */
                     )
