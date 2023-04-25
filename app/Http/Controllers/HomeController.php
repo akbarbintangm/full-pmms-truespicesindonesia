@@ -338,12 +338,12 @@ class HomeController extends Controller
                         if ($getDataRapidTest) {
                             foreach($getDataRapidTest as $key => $dataRapidTest) {
                                 $getSampleIn = DB::table('rapid_tests')
-                                    ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                                    ->where('rapid_tests.id', $dataRapidTest->id_rapid_test)
                                     ->pluck('rapid_tests.sample_in')
                                     ->first();
                                 $dataSampleIn += number_format($getSampleIn, 2);
                                 $getSampleOut = DB::table('rapid_tests')
-                                    ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                                    ->where('rapid_tests.id', $dataRapidTest->id_rapid_test)
                                     ->pluck('rapid_tests.sample_out')
                                     ->first();
                                 $dataSampleOut += number_format($getSampleOut, 2);
@@ -463,6 +463,7 @@ class HomeController extends Controller
                             $sumNetto = DB::table('ultraviolets')
                                 ->where('ultraviolets.produk_bahan_baku', $dataHome->produk_bahan_baku)
                                 ->where(DB::raw("DATE_FORMAT(ultraviolets.created_at, '%Y-%m-%d')"), '=', $dataHome->date)
+                                ->whereIn('ultraviolets.status_ultraviolet', [0, 1, 92, 93, 95])
                                 ->select('ultraviolets.berat_netto_ultraviolet')
                                 ->sum('ultraviolets.berat_netto_ultraviolet');
                             $dataHomeFinish['netto'] = number_format($sumNetto, 2);

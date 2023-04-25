@@ -512,12 +512,12 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             if ($getDataRapidTest) {
                 foreach($getDataRapidTest as $key => $dataRapidTest) {
                     $getSampleIn = DB::table('rapid_tests')
-                        ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                        ->where('rapid_tests.id', $dataRapidTest->id_rapid_test)
                         ->pluck('rapid_tests.sample_in')
                         ->first();
                     $dataSampleIn += number_format($getSampleIn, 2);
                     $getSampleOut = DB::table('rapid_tests')
-                        ->where('rapid_tests.id', $getDataRapidTest->id_rapid_test)
+                        ->where('rapid_tests.id', $dataRapidTest->id_rapid_test)
                         ->pluck('rapid_tests.sample_out')
                         ->first();
                     $dataSampleOut += number_format($getSampleOut, 2);
