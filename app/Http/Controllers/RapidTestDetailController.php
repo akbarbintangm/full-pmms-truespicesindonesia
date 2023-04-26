@@ -62,7 +62,7 @@ class RapidTestDetailController extends Controller
                 ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
             /* ->join('shifts', 'shifts.id', 'rapid_tests.shift') */
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_sack', 'rapid_tests.status', /* 'shifts.shift', */'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
+                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status', /* 'shifts.shift', */'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
                 ->where('rapid_tests.id', $id)
                 ->first();
             /* $dataSampleInRapidTest = DB::table('rapid_tests')
