@@ -294,30 +294,34 @@ class HomeController extends Controller
                 } elseif ($finishCarousel) {
                     foreach ($finishCarousel as $key => $finishCarousel) {
                         $sumNetto = $finishCarousel->last_netto;
+                        $countTotalWeight = number_format(0, 2);
+                        $minusCountWeight = number_format(0, 2);
+                        $dataRapidDetails = DB::table('rapid_test_details')
+                            ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                            ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                            ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
+                            ->whereIn('rapid_test_details.status_sack', [/* 99, 98, */ 97, 96])
+                            ->select('rapid_test_details.*')
+                            ->get();
+                        foreach ($dataRapidDetails as $key => $dataRapidDetails) {
+                            $minusCountWeight += number_format($countTotalWeight - $dataRapidDetails->sack_weight_after_reprocess, 2);
+                        }
+                        $countTotalWeight -= $minusCountWeight;
                         $getDataShipment = DB::table('shipment_details')
                             ->join('ultraviolets', 'ultraviolets.id', 'shipment_details.id_ultraviolet')
                             ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
                             ->select('shipment_details.*')
                             ->get();
-                        $countTotalWeight = number_format(0, 2);
                         if($getDataShipment) {
                             foreach ($getDataShipment as $key => $getDataShipment) {
                                 if ($getDataShipment->id_rapid_test_detail != null) {
                                     $dataRapidDetails = DB::table('rapid_test_details')
                                         ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                                         ->where('rapid_test_details.id', $getDataShipment->id_rapid_test_detail)
-                                        // ->whereNotIn('rapid_test_details.status_sack', [0, 99, 98, 97, 96])
+                                        ->whereNotIn('rapid_test_details.status_sack', [0, 99, 98, 97, 96])
                                         ->select('rapid_test_details.*')
                                         ->first();
-                                    if ($dataRapidDetails->sack_weight_after_reprocess != null) {
-                                        if ($dataRapidDetails->status_sack == 99 || $dataRapidDetails->status_sack == 98) {
-                                            $countTotalWeight += number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
-                                        } elseif($dataRapidDetails->status_sack == 97 || $dataRapidDetails->status_sack == 96) {
-                                            $countTotalWeight -= number_format($dataRapidDetails->sack_weight_after_reprocess, 2);
-                                        }
-                                    } else {
-                                        $countTotalWeight += number_format($dataRapidDetails->sack_weight, 2);
-                                    }
+                                    $countTotalWeight += number_format($dataRapidDetails->sack_weight, 2);
                                 } else {
                                     $pluckWeightSample = DB::table('plug_sample_details')
                                         ->where('plug_sample_details.id', $getDataShipment->id_plug_sample_detail)
