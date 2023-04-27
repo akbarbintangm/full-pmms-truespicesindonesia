@@ -374,7 +374,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $dataRapidDetails = DB::table('rapid_test_details')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
-                ->where('ultraviolets.produk_bahan_baku', $finishCarousel->produk_bahan_baku)
+                ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->whereIn('rapid_test_details.status_sack', [/* 99, 98, */ 97, 96])
                 ->select('rapid_test_details.*')
                 ->get();
