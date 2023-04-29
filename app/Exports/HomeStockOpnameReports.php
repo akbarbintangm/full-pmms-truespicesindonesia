@@ -370,7 +370,9 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $countTotalWeightYesterday = number_format(0, 2);
             $countTotalWeightBeforeToday = number_format(0, 2);
             $countTotalWeightToday = number_format(0, 2);
-            $minusCountWeight = number_format(0, 2);
+            $minusCountWeightYesterday = number_format(0, 2);
+            $minusCountWeightBeforeToday = number_format(0, 2);
+            $minusCountWeightToday = number_format(0, 2);
             $dataRapidDetails = DB::table('rapid_test_details')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
@@ -379,11 +381,13 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->select('rapid_test_details.*')
                 ->get();
             foreach ($dataRapidDetails as $key => $dataRapidDetails) {
-                $minusCountWeight += number_format($countTotalWeight - $dataRapidDetails->sack_weight_after_reprocess, 2);
+                $minusCountWeightYesterday += number_format($countTotalWeightYesterday - $dataRapidDetails->sack_weight_after_reprocess, 2);
+                $minusCountWeightBeforeToday += number_format($countTotalWeightBeforeToday - $dataRapidDetails->sack_weight_after_reprocess, 2);
+                $minusCountWeightToday += number_format($countTotalWeightYesterday - $dataRapidDetails->sack_weight_after_reprocess, 2);
             }
-            $countTotalWeightToday -= $minusCountWeight;
-            $countTotalWeightBeforeToday -= $minusCountWeight;
-            $countTotalWeightYesterday -= $minusCountWeight;
+            $countTotalWeightToday -= $minusCountWeightYesterday;
+            $countTotalWeightBeforeToday -= $minusCountWeightBeforeToday;
+            $countTotalWeightYesterday -= $minusCountWeightToday;
             $getDataShipmentYesterday = DB::table('shipment_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'shipment_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
