@@ -60,35 +60,47 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="add-form btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button class="add-form btn btn-primary" data-target="#modal-add"
+                                                            data-toggle="modal" type="button"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-target="#modal-print" data-toggle="modal"><span>All Summary</span></a>
+                                                                    <li><a data-target="#modal-print"
+                                                                            data-toggle="modal"><span>All Summary</span></a>
                                                                     </li>
-                                                                    <li><a data-target="#modal-print-po" data-toggle="modal"><span>Summary (PO Number)</span></a>
+                                                                    <li><a data-target="#modal-print-po"
+                                                                            data-toggle="modal"><span>Summary (PO
+                                                                                Number)</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="add-form btn btn-outline-secondary" data-target="#modal-sh" data-toggle="modal" type="button"><em class="icon ni ni-globe"></em><span>Sisa Hasil Global</span>
+                                                        <button class="add-form btn btn-outline-secondary"
+                                                            data-target="#modal-sh" data-toggle="modal" type="button"><em
+                                                                class="icon ni ni-globe"></em><span>Sisa Hasil Global</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -99,31 +111,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
@@ -142,7 +159,8 @@
                                                         <div class="data-group">
                                                             <div class="amount total-production"></div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -155,19 +173,24 @@
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all-shareline" data-toggle="tab" href="#all-shareline">All</a>
+                                                        <a class="nav-link active all-shareline" data-toggle="tab"
+                                                            href="#all-shareline">All</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link today-shareline" data-toggle="tab" href="#today-shareline">Today</a>
+                                                        <a class="nav-link today-shareline" data-toggle="tab"
+                                                            href="#today-shareline">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday-shareline" data-toggle="tab" href="#yesterday-shareline">Yesterday</a>
+                                                        <a class="nav-link yesterday-shareline" data-toggle="tab"
+                                                            href="#yesterday-shareline">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly-shareline" data-toggle="tab" href="#weekly-shareline">Weekly</a>
+                                                        <a class="nav-link weekly-shareline" data-toggle="tab"
+                                                            href="#weekly-shareline">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly-shareline" data-toggle="tab" href="#monthly-shareline">Monthly</a>
+                                                        <a class="nav-link monthly-shareline" data-toggle="tab"
+                                                            href="#monthly-shareline">Monthly</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -299,7 +322,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Leader</label>
                                 <div class="form-control-wrap">
-                                    <select aria-hidden="true" class="leader-select form-control form-control-lg" data-search="on">
+                                    <select aria-hidden="true" class="leader-select form-control form-control-lg"
+                                        data-search="on">
                                         <option disabled value="default_option">- Pilih Team Lead -</option>
                                     </select>
                                 </div>
@@ -309,7 +333,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="default-07">Anggota Line</label>
                                 <div class="form-control-wrap">
-                                    <select class="user-select form-control form-control-lg" data-placeholder="Pilih Anggota" data-search="on" multiple="">
+                                    <select class="user-select form-control form-control-lg"
+                                        data-placeholder="Pilih Anggota" data-search="on" multiple="">
                                         <option disabled value="option_select0">- Pilih Anggota -</option>
                                     </select>
                                 </div>
@@ -319,7 +344,8 @@
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Jam Kerja</label>
                         <div class="form-control-wrap">
-                            <select class="shift-select form-control form-control-lg" data-search="on" id="shift" name="shifts">
+                            <select class="shift-select form-control form-control-lg" data-search="on" id="shift"
+                                name="shifts">
                                 <option disabled selected value="default_option">- Pilih Shift -</option>
                             </select>
                         </div>
@@ -357,35 +383,43 @@
                             <h4>Data Lama</h4>
                             <div class="form-group">
                                 <label class="form-label">Label</label>
-                                <input autocomplete="off" class="old-label-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-label-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Line</label>
-                                <input autocomplete="off" class="old-line-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-line-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Leader</label>
-                                <input autocomplete="off" class="old-leader-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-leader-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Anggota Line</label>
-                                <input autocomplete="off" class="old-lines-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-lines-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jam Kerja</label>
-                                <input autocomplete="off" class="old-work-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-work-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Supervisor</label>
-                                <input autocomplete="off" class="old-supervisor-update form-control form-control-lg" disabled="disabled" style="cursor: pointer;" type="text">
+                                <input autocomplete="off" class="old-supervisor-update form-control form-control-lg"
+                                    disabled="disabled" style="cursor: pointer;" type="text">
                             </div>
                         </div>
                         <div class="col-lg-8">
                             <h4>Data Baru</h4>
-                            <input autocomplete="off" class="form-control" hidden id="id" name="id" type="number">
+                            <input autocomplete="off" class="form-control" hidden id="id" name="id"
+                                type="number">
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
-                                <select class="label-select label-select-update form-control form-control-lg" style="cursor: pointer;">
+                                <select class="label-select label-select-update form-control form-control-lg"
+                                    style="cursor: pointer;">
                                     <option disabled selected value="default_option">- Cari Label -</option>
                                 </select>
                             </div>
@@ -402,7 +436,9 @@
                                     <div class="form-group">
                                         <label class="form-label" for="email-address">Leader</label>
                                         <div class="form-control-wrap">
-                                            <select aria-hidden="true" class="leader-select leader-select-update form-control form-control-lg" data-search="on">
+                                            <select aria-hidden="true"
+                                                class="leader-select leader-select-update form-control form-control-lg"
+                                                data-search="on">
                                                 <option disabled value="default_option">- Pilih Team Lead -</option>
                                             </select>
                                         </div>
@@ -412,7 +448,8 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-07">Anggota Line</label>
                                         <div class="form-control-wrap">
-                                            <select class="user-select user-select-update form-control form-control-lg" data-placeholder="Pilih Anggota" data-search="on" multiple="">
+                                            <select class="user-select user-select-update form-control form-control-lg"
+                                                data-placeholder="Pilih Anggota" data-search="on" multiple="">
                                                 <option disabled value="option_select0">- Pilih Anggota -</option>
                                             </select>
                                         </div>
@@ -422,7 +459,8 @@
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Jam Kerja</label>
                                 <div class="form-control-wrap">
-                                    <select class="shift-select shift-select-update form-control form-control-lg" data-search="on" id="shift_update" name="shifts">
+                                    <select class="shift-select shift-select-update form-control form-control-lg"
+                                        data-search="on" id="shift_update" name="shifts">
                                         <option disabled selected value="default_option">- Pilih Shift -</option>
                                     </select>
                                 </div>
@@ -430,7 +468,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Supervisor</label>
                                 <div class="form-control-wrap">
-                                    <select class="supervisor-select supervisor-select-update form-control form-control-lg" data-search="on">
+                                    <select class="supervisor-select supervisor-select-update form-control form-control-lg"
+                                        data-search="on">
                                         <option disabled value="default_option">- Pilih Supervisor -</option>
                                     </select>
                                 </div>
@@ -482,7 +521,8 @@
                         <div class="row text-right">
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -515,7 +555,8 @@
                         <div class="row text-right">
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print-po btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-summary-print-po btn btn-lg btn-success" type="submit"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -548,7 +589,9 @@
                         <div class="row text-right">
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="sh-next btn btn-lg btn-primary" data-dismiss="modal" data-target="#modal-sh-next" data-toggle="modal" type="button"><em class="icon ni ni-arrow-from-right mr-2"></em>Next</button>
+                                    <button class="sh-next btn btn-lg btn-primary" data-dismiss="modal"
+                                        data-target="#modal-sh-next" data-toggle="modal" type="button"><em
+                                            class="icon ni ni-arrow-from-right mr-2"></em>Next</button>
                                 </div>
                             </div>
                         </div>
@@ -577,23 +620,29 @@
                                 <div class="alert alert-pro alert-danger mb-3" role="alert">
                                     <div class="alert-text">
                                         <h6>Attention</h6>
-                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Pastikan data yang disimpan adalah <strong style="font-style: italic">data final</strong>.</small> <br>
-                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Data yang telah disimpan
+                                        <small class="text-secondary"><em
+                                                class="icon ni ni-bullet-fill mr-1"></em>Pastikan data yang disimpan adalah
+                                            <strong style="font-style: italic">data final</strong>.</small> <br>
+                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em>Data
+                                            yang telah disimpan
                                             <strong style="font-style: italic">tidak dapat dihapus</strong></small>
                                     </div>
                                 </div>
                                 <ul class="nav nav-tabs">
                                     <li class="nav-item">
-                                        <a class="nav-link active tab-sh-finish-toggler" data-toggle="tab" href="#tab-sh-finish">Finish Goods</a>
+                                        <a class="nav-link active tab-sh-finish-toggler" data-toggle="tab"
+                                            href="#tab-sh-finish">Finish Goods</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link tab-sh-reject-toggler" data-toggle="tab" href="#tab-sh-reject">Reject</a>
+                                        <a class="nav-link tab-sh-reject-toggler" data-toggle="tab"
+                                            href="#tab-sh-reject">Reject</a>
                                     </li>
                                     {{-- <li class="nav-item">
                                         <a class="nav-link tab-sh-history-toggler" data-toggle="tab" href="#tab-sh-history">History</a>
                                     </li> --}}
                                     <li class="nav-item">
-                                        <a class="nav-link tab-sh-packing-toggler" data-toggle="tab" href="#tab-sh-packing">Packing</a>
+                                        <a class="nav-link tab-sh-packing-toggler" data-toggle="tab"
+                                            href="#tab-sh-packing">Packing</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
@@ -622,10 +671,12 @@
                                     <div class="tab-pane" id="tab-sh-reject">
                                         <ul class="nav nav-tabs">
                                             <li class="nav-item">
-                                                <a class="nav-link active tab-sh-sorting-cutting-toggler" data-toggle="tab" href="#tab-sh-sorting-cutting">Sortir / Cutting</a>
+                                                <a class="nav-link active tab-sh-sorting-cutting-toggler"
+                                                    data-toggle="tab" href="#tab-sh-sorting-cutting">Sortir / Cutting</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link tab-sh-ultraviolet-toggler" data-toggle="tab" href="#tab-sh-ultraviolet">Ultraviolet</a>
+                                                <a class="nav-link tab-sh-ultraviolet-toggler" data-toggle="tab"
+                                                    href="#tab-sh-ultraviolet">Ultraviolet</a>
                                             </li>
                                         </ul>
                                         <div class="tab-content">
@@ -765,7 +816,9 @@
                         <div class="row text-right">
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="sh-back btn btn-lg btn-primary" data-dismiss="modal" data-target="#modal-sh" data-toggle="modal" type="button"><em class="icon ni ni-arrow-from-left mr-2"></em>Kembali</button>
+                                    <button class="sh-back btn btn-lg btn-primary" data-dismiss="modal"
+                                        data-target="#modal-sh" data-toggle="modal" type="button"><em
+                                            class="icon ni ni-arrow-from-left mr-2"></em>Kembali</button>
                                 </div>
                             </div>
                         </div>
@@ -1990,11 +2043,16 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
@@ -2021,11 +2079,16 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     reloadDotsNotifications();
                                     resetInputForm();
@@ -2330,7 +2393,8 @@
                 $(this).closest('tr').find('.save-sh-finish').removeAttr('disabled', 'disabled');
             });
             $(document).on('keyup', '.remaining-result', function() {
-                var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
+                var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) ||
+                0;
                 var final_weight = parseFloat($(this).closest('tr').find('.result').html()) || 0;
                 var find_sack_value = $(this).closest('tr').find('.sack-deviation-select');
                 var find_final_weight = $(this).closest('tr').find('.result').html();
@@ -2349,7 +2413,8 @@
                 e.preventDefault();
                 var status = $(this).data('status');
                 var product = $(this).data('product');
-                var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
+                var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) ||
+                0;
                 var total_weight = parseFloat($(this).closest('tr').find('.remaining-result').val()) || 0;
                 var result_weight = parseFloat($(this).closest('tr').find('.result').html()) || 0;
                 var id_production = $(this).closest('#modal-sh-next').data('id-production');
@@ -2384,11 +2449,16 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
@@ -2402,11 +2472,16 @@
                                     //clearconsole();
                                 } else if (data.code == 1) {
                                     //centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     reloadTableFinishUV(id_production, id_label);
                                     reloadTableRejectSCUV(id_production, id_label);
@@ -2464,7 +2539,7 @@
                 Swal.fire({
                     title: 'Apakah Anda ingin menyimpan Sisa Hasil ini? Mohon cek kembali jika ada yang salah.',
                     showDenyButton: true,
-                    confirmButtonText: 'Hapus',
+                    confirmButtonText: 'Simpan',
                     denyButtonText: 'Tidak',
                 }).then((result) => {
                     if (result.isConfirmed) {
@@ -2483,11 +2558,16 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
@@ -2500,12 +2580,18 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    centeredPopup(print, 'myWindow', '1024', '600',
+                                        'yes');
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     reloadTableFinishUV(id_production, id_label);
                                     reloadTableRejectSCUV(id_production, id_label);
@@ -2583,11 +2669,16 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
@@ -2600,12 +2691,18 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    centeredPopup(print, 'myWindow', '1024', '600',
+                                        'yes');
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     reloadTableFinishUV(id_production, id_label);
                                     reloadTableRejectSCUV(id_production, id_label);
@@ -2676,11 +2773,16 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
@@ -2693,11 +2795,16 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-share-all').DataTable().ajax.reload(null, false);
-                                    $('.table-share-today').DataTable().ajax.reload(null, false);
-                                    $('.table-share-yesterday').DataTable().ajax.reload(null, false);
-                                    $('.table-share-weekly').DataTable().ajax.reload(null, false);
-                                    $('.table-share-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-share-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-share-today').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-yesterday').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-weekly').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-share-monthly').DataTable().ajax.reload(
+                                        null, false);
                                     reloadCountShareLine();
                                     reloadTableFinishUV(id_production, id_label);
                                     reloadTableRejectSCUV(id_production, id_label);
@@ -2787,7 +2894,8 @@
                 var label = $(this).closest('#modal-print').find('.label-select').val();
                 var shift = $(this).closest('#modal-print').find('.shift-select').val();
                 var supervisor = $(this).closest('#modal-print').find('.supervisor-select').val();
-                var url = '{{ route('production-summary') }}?label=:label&shift=:shift&supervisor=:supervisor';
+                var url =
+                    '{{ route('production-summary') }}?label=:label&shift=:shift&supervisor=:supervisor';
                 url = url.replace(':label', label);
                 url = url.replace(':shift', shift);
                 url = url.replace(':supervisor', supervisor);
@@ -2818,7 +2926,8 @@
                 var shift = $(this).data('id-shift');
                 var label = $(this).data('id-label');
                 var supervisor = $(this).data('id-supervisor');
-                var url = '{{ route('production-line') }}?share_line=:share_line&production=:production&label=:label&shift=:shift&supervisor=:supervisor&line=:line';
+                var url =
+                    '{{ route('production-line') }}?share_line=:share_line&production=:production&label=:label&shift=:shift&supervisor=:supervisor&line=:line';
                 url = url.replace(':share_line', share_line);
                 url = url.replace(':production', production);
                 url = url.replace(':label', label);
@@ -2896,9 +3005,11 @@
                 $('.button-save').prop('disabled', true);
 
                 function btnAddEnabled() {
-                    var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val().trim() === '' ||
+                    var buttonDisabled = $('.label-select').val().trim() === '' || $('.leader-select').val()
+                        .trim() === '' ||
                         // $('.user-select').val().trim() === '' ||
-                        $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() === '';
+                        $('.shift-select').val().trim() === '' || $('.supervisor-select').val().trim() ===
+                        '';
                     $('.button-save').prop('disabled', buttonDisabled);
                 }
                 // change form add

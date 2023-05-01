@@ -30,17 +30,22 @@
             font-family: Arial, Helvetica, sans-serif
         }
 
+        .netto-name {
+            font-size: 3mm;
+            font-weight: 500;
+            line-height: 0.5mm;
+        }
+
         .good-name {
-            font-size: 5mm;
-            font-weight: 900;
-            line-height: 1mm;
+            font-size: 4.5mm;
+            font-weight: 850;
+            line-height: 0.5mm;
         }
 
         .lot-number {
-            font-size: 4mm;
+            font-size: 3.5mm;
             font-weight: 500;
-            line-height: 6.5mm;
-            padding: 3mm 0;
+            line-height: 7mm;
 
         }
 
@@ -68,12 +73,12 @@
                 <div class="card-label">
                     <small class="good-name">{{ $dataReturnLabel->produk_bahan_baku }}</small><br>
                     @if ($dataReturnLabel->ketentuan_karung != null)
-                        <small class="lot-number">{{ number_format($dataReturnLabel->ketentuan_karung,0) }} Kg</small>
+                        <small class="netto-name">{{ number_format($dataReturnLabel->ketentuan_karung, 0) }} Kg</small>
                     @else
-                        <small class="lot-number">.</small>
+                        <small class="netto-name">Berat Netto : {{ $dataReturnLabel->sisa_hasil_berat_sh }} Kg</small>
                     @endif
                     <hr>
-                    <small class="lot-number"><b>Lot Number :</b> {{ $dataReturnLabel->label_ultraviolet }}</small>
+                    <small class="lot-number">{{ $dataReturnLabel->label_ultraviolet }}</small>
                     <div class="code">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.0, 70) !!}</div>
                 </div>
             </section>

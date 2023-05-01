@@ -43,25 +43,33 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown" href="#"><em class="icon ni ni-printer mr-2"></em>Export</a>
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a class="justify" href="#"><span><em class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
+                                                                        <a class="justify" href="#"><span><em
+                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a class="justify" href="#">
-                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em
+                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -76,31 +84,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
@@ -119,7 +132,8 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-pallet">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -140,7 +154,8 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-rack">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -153,17 +168,24 @@
                                             <div class="card-inner">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-pallet-toggler" data-toggle="tab" href="#tab-pallet">Pallet</a>
+                                                        <a class="nav-link active tab-pallet-toggler" data-toggle="tab"
+                                                            href="#tab-pallet">Pallet</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-warehouse-toggler" data-toggle="tab" href="#tab-rak">Rack</a>
+                                                        <a class="nav-link tab-warehouse-toggler" data-toggle="tab"
+                                                            href="#tab-rak">Rack</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-pallet">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button class="add-data-pallet btn btn-primary float-lg-right mb-3" data-target="#modal-add-pallet" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Tambah Pallet</span>
+                                                                <button
+                                                                    class="add-data-pallet btn btn-primary float-lg-right mb-3"
+                                                                    data-target="#modal-add-pallet" data-toggle="modal"
+                                                                    type="button"><em
+                                                                        class="icon ni ni-plus-c"></em><span>Tambah
+                                                                        Pallet</span>
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -184,7 +206,12 @@
                                                     <div class="tab-pane" id="tab-rak">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button class="add-data-rack btn btn-primary float-lg-right mb-3" data-target="#modal-add-rack" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Tambah Rack</span>
+                                                                <button
+                                                                    class="add-data-rack btn btn-primary float-lg-right mb-3"
+                                                                    data-target="#modal-add-rack" data-toggle="modal"
+                                                                    type="button"><em
+                                                                        class="icon ni ni-plus-c"></em><span>Tambah
+                                                                        Rack</span>
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -233,7 +260,8 @@
                                     <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                     </span>
                                 </div>
-                                <input autocomplete="off" class="form-control" id="pallet_code" name="pallet_code" placeholder="P/01" type="text">
+                                <input autocomplete="off" class="form-control" id="pallet_code" name="pallet_code"
+                                    placeholder="P/01" type="text">
                             </div>
                         </div>
                     </div>
@@ -265,7 +293,8 @@
                                     <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                     </span>
                                 </div>
-                                <input autocomplete="off" class="form-control" id="pallet_code_rack" name="pallet_code_rack" placeholder="I-A1" type="text">
+                                <input autocomplete="off" class="form-control" id="pallet_code_rack"
+                                    name="pallet_code_rack" placeholder="I-A1" type="text">
                             </div>
                         </div>
                     </div>
@@ -387,7 +416,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('all-pallet') }}",
+                ajax: '{{ route('all-pallet') }}',
                 headers: {
                     'CSRFToken': token
                 },
@@ -395,25 +424,25 @@
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         orderable: false,
-                        searchable: false
+                        searchable: false,
                     },
                     {
                         data: 'pallet_code',
                         name: 'pallet_code',
                         orderable: true,
-                        searchable: true
+                        searchable: true,
                     },
                     {
                         data: 'keterangan',
                         name: 'keterangan',
                         orderable: true,
-                        searchable: false
+                        searchable: true,
                     },
                     {
                         data: 'action',
                         name: 'action',
                         orderable: false,
-                        searchable: false
+                        searchable: false,
                     }
                 ]
             });
@@ -421,7 +450,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('all-pallet-warehouse') }}",
+                ajax: '{{ route('all-pallet-warehouse') }}',
                 headers: {
                     'CSRFToken': token
                 },
@@ -484,8 +513,10 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     Swal.fire({
@@ -499,8 +530,10 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 2) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     Swal.fire({
@@ -514,8 +547,10 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     reloadDotsNotifications();
@@ -668,8 +703,10 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     Swal.fire({
@@ -683,8 +720,10 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 2) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     Swal.fire({
@@ -698,8 +737,10 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-pallet').DataTable().ajax.reload(null, false);
-                                    $('.table-warehouse').DataTable().ajax.reload(null, false);
+                                    $('.table-pallet').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-warehouse').DataTable().ajax.reload(null,
+                                        false);
                                     reloadCountPallet();
                                     reloadCountRack();
                                     reloadDotsNotifications();
