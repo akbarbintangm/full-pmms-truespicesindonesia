@@ -61,9 +61,9 @@ class PalletWarehouseController extends Controller
                 return Datatables::of($dataRack)
                     ->addIndexColumn()
                     ->addColumn('pallet_code', function ($row) {
-                        $dataRack['pallet_code'] = $row->pallet_code;
-
-                        return view('components.master.rack.code', $dataRack);
+                        // $dataRack['pallet_code'] = $row->pallet_code;
+                        return $row->pallet_code;
+                        // return view('components.master.rack.code', $dataRack);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataRack['created_by'] = $row->created_by;

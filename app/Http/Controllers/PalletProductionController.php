@@ -122,9 +122,9 @@ class PalletProductionController extends Controller
                 return Datatables::of($dataPallet)
                     ->addIndexColumn()
                     ->addColumn('pallet_code', function ($row) {
-                        $dataPallet['pallet_code'] = $row->pallet_code;
-
-                        return view('components.master.pallet.code', $dataPallet);
+                        // $dataPallet['pallet_code'] = $row->pallet_code;
+                        return $row->pallet_code;
+                        // return view('components.master.pallet.code', $dataPallet);
                     })
                     ->addColumn('keterangan', function ($row) {
                         $dataPallet['created_by'] = $row->created_by;
