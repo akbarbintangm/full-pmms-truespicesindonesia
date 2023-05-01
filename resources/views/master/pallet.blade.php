@@ -427,8 +427,8 @@
                         searchable: false,
                     },
                     {
-                        data: 'pallet_code',
-                        name: 'pallet_code',
+                        data: 'pallet_productions.pallet_code',
+                        name: 'pallet_productions.pallet_code',
                         orderable: true,
                         searchable: true,
                     },
@@ -461,8 +461,8 @@
                         searchable: false
                     },
                     {
-                        data: 'pallet_code',
-                        name: 'pallet_code',
+                        data: 'pallet_warehouses.pallet_code',
+                        name: 'pallet_warehouses.pallet_code',
                         orderable: true,
                         searchable: true
                     },
