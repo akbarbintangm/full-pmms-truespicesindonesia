@@ -335,6 +335,8 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             ->get();
         $countAllTotalWeight = number_format(0, 2);
         $sumAllNettoUltravioletToday = number_format(0, 2);
+        $sumAllNettoSampleToday = number_format(0, 2);
+        $sumAllNettoMushroomToday = number_format(0, 2);
         $sumAllNettoShipmentToday = number_format(0, 2);
         $sumAllLastNettoUltravioletToday = number_format(0, 2);
         foreach ($dataUltraviolet as $keys => $dataUltraviolet) {
@@ -373,6 +375,8 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $minusCountWeightYesterday = number_format(0, 2);
             $minusCountWeightBeforeToday = number_format(0, 2);
             $minusCountWeightToday = number_format(0, 2);
+            $countTotalWeightMushroomToday = number_format(0, 2);
+            $getWeightMushroomToday = number_format(0, 2);
             $dataRapidDetails = DB::table('rapid_test_details')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
@@ -415,7 +419,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->where('shipment_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
                             ->where('rapid_test_details.id', $getDataShipmentToday->id_rapid_test_detail)
                             ->where('rapid_test_details.id_ultraviolet', $getDataShipmentToday->id_ultraviolet)
-                            ->whereIn('rapid_test_details.status_sack', [1])
+                            ->whereNotIn('rapid_test_details.status_sack', [0, 96, 97, 98, 99])
                             // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
                             ->select('rapid_test_details.*')
                             ->first();
@@ -443,7 +447,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->where('shipment_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
                             ->where('rapid_test_details.id', $getDataShipmentYesterday->id_rapid_test_detail)
                             ->where('rapid_test_details.id_ultraviolet', $getDataShipmentYesterday->id_ultraviolet)
-                            ->whereIn('rapid_test_details.status_sack', [1])
+                            ->whereNotIn('rapid_test_details.status_sack', [0, 96, 97, 98, 99])
                             //->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '<', $dateYesterday)
                             ->select('rapid_test_details.*')
                             ->first();
@@ -471,7 +475,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->where('shipment_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
                             ->where('rapid_test_details.id', $getDataShipmentBeforeToday->id_rapid_test_detail)
                             ->where('rapid_test_details.id_ultraviolet', $getDataShipmentBeforeToday->id_ultraviolet)
-                            ->whereNotIn('rapid_test_details.status_sack', [1])
+                            ->whereNotIn('rapid_test_details.status_sack', [0, 96, 97, 98, 99])
                             //->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
                             ->select('rapid_test_details.*')
                             ->first();
@@ -515,41 +519,26 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 }
             }
             $dataSampling = $dataSampleIn - $dataSampleOut;
-
-            // Become Mushroom
-            $getDataMushroomToday = DB::table('shipment_details')
-                ->join('ultraviolets', 'ultraviolets.id', 'shipment_details.id_ultraviolet')
+            $getDataMushroomToday = DB::table('rapid_test_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
-                ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                ->select('shipment_details.*')
+                ->whereIn('rapid_test_details.status_sack', [96, 97])
+                ->where(DB::raw("DATE_FORMAT(rapid_test_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->select('rapid_test_details.*')
                 ->get();
             if ($getDataMushroomToday) {
                 foreach ($getDataMushroomToday as $key => $getDataMushroomToday) {
-                    if ($getDataMushroomToday->id_rapid_test_detail != null) {
-                        $dataRapidDetails = DB::table('shipment_details')
-                            ->join('rapid_test_details', 'rapid_test_details.id', 'shipment_details.id_rapid_test_detail')
-                            ->where('shipment_details.id_rapid_test_detail', $getDataMushroomToday->id_rapid_test_detail)
-                            ->where('shipment_details.id_ultraviolet', $getDataMushroomToday->id_ultraviolet)
-                            ->where('rapid_test_details.id', $getDataMushroomToday->id_rapid_test_detail)
-                            ->where('rapid_test_details.id_ultraviolet', $getDataMushroomToday->id_ultraviolet)
-                            ->whereIn('rapid_test_details.status_sack', [97, 96])
-                            // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                            ->select('rapid_test_details.*')
-                            ->first();
-                        $countTotalWeightToday += $dataRapidDetails->sack_weight;
+                    $dataRapidDetails = DB::table('rapid_test_details')
+                        ->where('rapid_test_details.id', $getDataMushroomToday->id)
+                        ->select('rapid_test_details.*')
+                        ->first();
+                    if ($dataRapidDetails) {
+                        $countTotalWeightMushroomToday += $dataRapidDetails->sack_weight_after_reprocess;
                     } else {
-                        $countTotalWeightToday += DB::table('shipment_details')
-                            ->join('plug_sample_details', 'plug_sample_details.id', 'shipment_details.id_plug_sample_detail')
-                            ->where('shipment_details.id_plug_sample_detail', $getDataMushroomToday->id_plug_sample_detail)
-                            ->where('shipment_details.id_ultraviolet', $getDataMushroomToday->id_ultraviolet)
-                            ->where('plug_sample_details.id', $getDataMushroomToday->id_plug_sample_detail)
-                            ->where('plug_sample_details.id_ultraviolet', $getDataMushroomToday->id_ultraviolet)
-                            // ->where(DB::raw("DATE_FORMAT(shipment_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
-                            ->pluck('plug_sample_details.hasil_sampel')
-                            ->first();
+                        $countTotalWeightMushroomToday += 0;
                     }
                 }
-                $getWeightMushroomToday = $countTotalWeightToday;
+                $getWeightMushroomToday = $countTotalWeightMushroomToday;
             }
 
             $getDateUltraviolet = date('Y-m-d', strtotime($dataUltraviolet->created_at));
@@ -565,8 +554,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             }
             $countAllTotalWeight += $sumNettoYesterday;
             $sumAllNettoUltravioletToday += $getNettoUltravioletToday;
+            $sumAllNettoSampleToday += $dataSampling;
+            $sumAllNettoMushroomToday += $getWeightMushroomToday;
             $sumAllNettoShipmentToday += $getWeightShipmentToday - $dataSampling;
             $sumAllLastNettoUltravioletToday += $sumNettoToday - $dataSampling;
+
             array_push($dataArrayUltraviolet, [
                 'key' => $keys + 1,
                 'product' => $dataUltraviolet->produk_bahan_baku,
@@ -731,6 +723,8 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             'lastAllNettoRawToday' => number_format($lastAllNettoRawToday, 2),
             'countAllTotalWeight' => number_format($countAllTotalWeight, 2),
             'sumAllNettoUltravioletToday' => number_format($sumAllNettoUltravioletToday, 2),
+            'sumAllNettoSampleToday' => number_format($sumAllNettoSampleToday, 2),
+            'sumAllNettoMushroomToday' => number_format($sumAllNettoMushroomToday, 2),
             'sumAllNettoShipmentToday' => number_format($sumAllNettoShipmentToday, 2),
             'sumAllLastNettoUltravioletToday' => number_format($sumAllLastNettoUltravioletToday, 2),
             'countAllTotalWeightReject' => number_format($countAllTotalWeightReject, 2),
