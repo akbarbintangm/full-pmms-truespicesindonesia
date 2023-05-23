@@ -390,21 +390,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
             $getWeightMushroomBeforeToday = number_format(0, 2);
             $countTotalWeightMushroomYesterday = number_format(0, 2);
             $getWeightMushroomYesterday = number_format(0, 2);
-            /* $dataRapidDetails = DB::table('rapid_test_details')
-                ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
-                ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
-                ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
-                ->whereIn('rapid_test_details.status_sack', [97, 96])
-                ->select('rapid_test_details.*')
-                ->get();
-            foreach ($dataRapidDetails as $key => $dataRapidDetails) {
-                $minusCountWeightYesterday += number_format($countTotalWeightYesterday - $dataRapidDetails->sack_weight_after_reprocess, 2);
-                $minusCountWeightBeforeToday += number_format($countTotalWeightBeforeToday - $dataRapidDetails->sack_weight_after_reprocess, 2);
-                $minusCountWeightToday += number_format($countTotalWeightYesterday - $dataRapidDetails->sack_weight_after_reprocess, 2);
-            }
-            $countTotalWeightToday -= $minusCountWeightYesterday;
-            $countTotalWeightBeforeToday -= $minusCountWeightBeforeToday;
-            $countTotalWeightYesterday -= $minusCountWeightToday; */
             $getDataRapidTest = DB::table('rapid_test_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
@@ -549,11 +534,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->select('rapid_test_details.*')
                             ->first();
                         if ($dataRapidDetails) {
-                            /* if ($dataRapidDetails->sack_weight_after_reprocess == null) {
-                                $countTotalWeightToday += $dataRapidDetails->sack_weight;
-                            } else {
-                                $countTotalWeightToday += $dataRapidDetails->sack_weight;
-                            } */
                             $countTotalWeightToday += $dataRapidDetails->sack_weight;
                         }
                     } else {
@@ -584,11 +564,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->select('rapid_test_details.*')
                             ->first();
                         if ($dataRapidDetails) {
-                            /* if ($dataRapidDetails->sack_weight_after_reprocess == null) {
-                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight;
-                            } else {
-                                $countTotalWeightYesterday += $dataRapidDetails->sack_weight;
-                            } */
                             $countTotalWeightYesterday += $dataRapidDetails->sack_weight;
                         }
                     } else {
@@ -619,11 +594,6 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                             ->select('rapid_test_details.*')
                             ->first();
                         if ($dataRapidDetails) {
-                            /* if ($dataRapidDetails->sack_weight_after_reprocess == null) {
-                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight;
-                            } else {
-                                $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight;
-                            } */
                             $countTotalWeightBeforeToday += $dataRapidDetails->sack_weight;
                         }
                     } else {
@@ -646,7 +616,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
             } else if ($dateNow >= $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday - ($getWeightMushroomYesterday + $getWeightMushroomBeforeToday) - ($dataSamplingYesterday + $dataSamplingBeforeToday);
-                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
             } else if ($dateNow <= $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
                 $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
