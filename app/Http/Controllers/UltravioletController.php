@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Abbreviation;
 use DataTables;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -4433,7 +4432,7 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id', $addUltraviolet)
                             ->pluck('ultraviolets.produk_bahan_baku')
                             ->first();
-                        $pluckProductName = Abbreviation::make($productLabel);
+                        $pluckProductName = $productLabel;
                         $setProductCode = Str::upper($pluckProductName);
                         if ($pluckDataFromSorting->status_sorting == 1) {
                             $setCodeFinish = 'Y';
@@ -4556,7 +4555,7 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id', $addUltraviolet)
                             ->pluck('ultraviolets.produk_bahan_baku')
                             ->first();
-                        $pluckProductName = Abbreviation::make($productLabel);
+                        $pluckProductName = $productLabel;
                         $setProductCode = Str::upper($pluckProductName);
                         if ($pluckDataFromCutting->status_sorting == 1) {
                             $setCodeFinish = 'Y';
@@ -4676,7 +4675,7 @@ class UltravioletController extends Controller
                 } else {
                     if ($request['data_finish'] != null || $request['data_finish']) {
                         foreach ($viewPrintAllFinishLabel as $key => $viewPrintAllFinishLabel) {
-                            $pluckProductName = Abbreviation::make($viewPrintAllFinishLabel->produk_bahan_baku);
+                            $pluckProductName = $viewPrintAllFinishLabel->produk_bahan_baku;
                             $setProductCode = Str::upper($pluckProductName);
                             $setCodeFinish = 'Y';
                             $pluckLabel = DB::table('labels')
@@ -5398,7 +5397,7 @@ class UltravioletController extends Controller
                                 ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
                                 ->pluck('ultraviolets.produk_bahan_baku')
                                 ->first();
-                            $pluckProductName = Abbreviation::make($savePrintRejectLabel->produk_bahan_baku);
+                            $pluckProductName = $savePrintRejectLabel->produk_bahan_baku;
                             $setProductCode = Str::upper($pluckProductName);
                             $setCodeFinish = 'Z';
                             $pluckLabel = DB::table('labels')
