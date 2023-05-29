@@ -5,6 +5,7 @@
         <select name="sack-deviation" class="form-select sack-deviation-select form-control" id="">
             <option value="0.00" selected disabled>Pilih Berat Sak</option>
             <optgroup label="Bunga Pala / Mace"></optgroup>
+            <option value="10.00">10 Kg</option>
             <option value="10.04">10,04 Kg</option>
             <optgroup label="Nutmeg Fruit"></optgroup>
             <option value="10.05">10,05 Kg</option>
