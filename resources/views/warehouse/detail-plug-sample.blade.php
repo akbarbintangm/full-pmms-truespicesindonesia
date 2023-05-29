@@ -214,6 +214,7 @@
                                                 <optgroup label="Tanpa Karung"></optgroup>
                                                 <option value="0.00">0 Kg</option>
                                                 <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                <option value="10.00">10 Kg</option>
                                                 <option value="10.04">10,04 Kg</option>
                                                 <optgroup label="Nutmeg Fruit"></optgroup>
                                                 <option value="10.05">10,05 Kg</option>
@@ -313,6 +314,7 @@
                                                 <optgroup label="Tanpa Karung"></optgroup>
                                                 <option value="0.00">0 Kg</option>
                                                 <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                <option value="10.00">10 Kg</option>
                                                 <option value="10.04">10,04 Kg</option>
                                                 <optgroup label="Nutmeg Fruit"></optgroup>
                                                 <option value="10.05">10,05 Kg</option>

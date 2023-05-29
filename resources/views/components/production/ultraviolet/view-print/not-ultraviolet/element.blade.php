@@ -5,12 +5,15 @@
                 <div class="col-lg-9">
                     <h3>
                         <em class="icon ni ni-scan mr-2"></em>
-                        <span class="data-label-finish d-inline-block">{{ $set_code_finish }}.</span><span class="code-label d-inline-block">KDBR</span><span class="last-code-label d-inline-block">{{ $new_label }}</span>
+                        <span class="data-label-finish d-inline-block">{{ $set_code_finish }}.</span><span
+                            class="code-label d-inline-block">KDBR</span><span
+                            class="last-code-label d-inline-block">{{ $new_label }}</span>
                     </h3>
                 </div>
                 <div class="col-lg-3 text-right">
                     <h3>
-                        <em class="icon ni ni-scan mr-2"></em><b class="total-weights-not-ultraviolet">{{ $total_weights }}</b> Kg
+                        <em class="icon ni ni-scan mr-2"></em><b
+                            class="total-weights-not-ultraviolet">{{ $total_weights }}</b> Kg
                     </h3>
                 </div>
             </div>
@@ -29,7 +32,9 @@
                     <div class="form-group">
                         <label class="form-label">Kode Produk</label>
                         <div class="input-group">
-                            <input class="code-product-not-ultraviolet form-control" id="code-product-not-ultraviolet- {{ $id_loop }}" name="code-product-not-ultraviolet" style="text-transform: uppercase" type="text">
+                            <input class="code-product-not-ultraviolet form-control"
+                                id="code-product-not-ultraviolet- {{ $id_loop }}"
+                                name="code-product-not-ultraviolet" style="text-transform: uppercase" type="text">
                         </div>
                     </div>
                 </div>
@@ -37,11 +42,14 @@
                     <div class="form-group">
                         <label class="form-label">Ketentuan Karung (Kg)</label>
                         <div class="form-control-wrap">
-                            <select class="form-select form-control sack-select-not-ultraviolet" data-search="on" id="sack-select-not-ultraviolet- {{ $id_loop }}">
-                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung - </option>
+                            <select class="form-select form-control sack-select-not-ultraviolet" data-search="on"
+                                id="sack-select-not-ultraviolet- {{ $id_loop }}">
+                                <option disabled selected value="- Pilih Berat Karung - ">- Pilih Berat Karung -
+                                </option>
                                 <optgroup label="Tanpa Karung"></optgroup>
                                 <option value="0.00">0 Kg</option>
                                 <optgroup label="Bunga Pala / Mace"></optgroup>
+                                <option value="10.00">10 Kg</option>
                                 <option value="10.04">10,04 Kg</option>
                                 <optgroup label="Nutmeg Fruit"></optgroup>
                                 <option value="10.05">10,05 Kg</option>
@@ -58,7 +66,9 @@
                     <div class="form-group">
                         <label class="form-label">Hasil Pembagian</label>
                         <div class="input-group">
-                            <input class="total-sack-not-ultraviolet form-control" id="total-sack-not-ultraviolet- {{ $id_loop }}" name="total_sack" placeholder="0" readonly type="number">
+                            <input class="total-sack-not-ultraviolet form-control"
+                                id="total-sack-not-ultraviolet- {{ $id_loop }}" name="total_sack" placeholder="0"
+                                readonly type="number">
                             <div class="input-group-append">
                                 <span class="input-group-text">Karung
                                 </span>
@@ -69,11 +79,13 @@
             </div>
             <br>
             <div class="form-group">
-                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip"
+                            title="Sisa Hasil akan"></em></span></label>
                 <div class="card card-preview text-light bg-transparent">
                     <div class="card-inner text-light text-center">
                         <h3 class="text-light">
-                            <span class="h4 text-secondary labelDisabled"><b class="residual-quotient-not-ultraviolet">0</b> Kg</span>
+                            <span class="h4 text-secondary labelDisabled"><b
+                                    class="residual-quotient-not-ultraviolet">0</b> Kg</span>
                         </h3>
                     </div>
                 </div>
@@ -87,12 +99,15 @@
                 <div class="col-lg-9">
                     <h3>
                         <em class="icon ni ni-scan mr-2"></em>
-                        <span class="data-label-finish d-inline-block">{{ $set_code_finish }}.</span><span class="code-label d-inline-block">KDBR</span><span class="last-code-label d-inline-block">{{ $new_label }}</span>
+                        <span class="data-label-finish d-inline-block">{{ $set_code_finish }}.</span><span
+                            class="code-label d-inline-block">KDBR</span><span
+                            class="last-code-label d-inline-block">{{ $new_label }}</span>
                     </h3>
                 </div>
                 <div class="col-lg-3 text-right">
                     <h3>
-                        <em class="icon ni ni-scan mr-2"></em><b class="total-weights-not-ultraviolet">{{ $total_weights }}</b> Kg
+                        <em class="icon ni ni-scan mr-2"></em><b
+                            class="total-weights-not-ultraviolet">{{ $total_weights }}</b> Kg
                     </h3>
                 </div>
             </div>
@@ -106,7 +121,9 @@
                     <div class="form-group">
                         <label class="form-label">Kode Produk</label>
                         <div class="input-group">
-                            <input class="code-product-not-ultraviolet form-control" id="code-product-not-ultraviolet-{{ $id_loop }}" name="code-product-not-ultraviolet" style="text-transform: uppercase" type="text">
+                            <input class="code-product-not-ultraviolet form-control"
+                                id="code-product-not-ultraviolet-{{ $id_loop }}"
+                                name="code-product-not-ultraviolet" style="text-transform: uppercase" type="text">
                         </div>
                     </div>
                 </div>
