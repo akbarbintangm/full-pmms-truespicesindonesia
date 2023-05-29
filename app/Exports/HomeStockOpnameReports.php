@@ -616,7 +616,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
             } else if ($dateNow >= $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday - ($getWeightMushroomYesterday + $getWeightMushroomBeforeToday) - ($dataSamplingYesterday + $dataSamplingBeforeToday);
-                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday /* + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday) */;
             } else if ($dateNow <= $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
                 $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
