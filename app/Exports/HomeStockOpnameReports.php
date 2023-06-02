@@ -40,7 +40,7 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
     {
         $sheet->getColumnDimension('A')->setAutoSize(true);
         $sheet->getRowDimension('6')->setRowHeight(43);
-        foreach (range('B', 'N') as $column) {
+        foreach (range('B', 'P') as $column) {
             $sheet->getColumnDimension($column)->setWidth(12);
         }
         $dataIncoming = DB::table('labels')
@@ -60,6 +60,11 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
         $sheet
             ->fromArray([], null, 'B6', false, false)
             ->getStyle('B6')
+            ->getAlignment()
+            ->setWrapText(true);
+            $sheet
+            ->fromArray([], null, 'P6', false, false)
+            ->getStyle('P6')
             ->getAlignment()
             ->setWrapText(true);
         $sheet
