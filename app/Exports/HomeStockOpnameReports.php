@@ -443,21 +443,21 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->whereIn('rapid_test_details.status_sack', [96, 97])
-                ->where(DB::raw("DATE_FORMAT(rapid_test_details.created_at, '%Y-%m-%d')"), '=', $dateNow)
+                ->where(DB::raw("DATE_FORMAT(rapid_test_details.updated_at, '%Y-%m-%d')"), '=', $dateNow)
                 ->select('rapid_test_details.*')
                 ->get();
             $getDataMushroomBeforeToday = DB::table('rapid_test_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->whereIn('rapid_test_details.status_sack', [96, 97])
-                ->where(DB::raw("DATE_FORMAT(rapid_test_details.created_at, '%Y-%m-%d')"), '<', $dateNow)
+                ->where(DB::raw("DATE_FORMAT(rapid_test_details.updated_at, '%Y-%m-%d')"), '<', $dateNow)
                 ->select('rapid_test_details.*')
                 ->get();
             $getDataMushroomYesterday = DB::table('rapid_test_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->where('ultraviolets.produk_bahan_baku', $dataUltraviolet->produk_bahan_baku)
                 ->whereIn('rapid_test_details.status_sack', [96, 97])
-                ->where(DB::raw("DATE_FORMAT(rapid_test_details.created_at, '%Y-%m-%d')"), '<', $dateYesterday)
+                ->where(DB::raw("DATE_FORMAT(rapid_test_details.updated_at, '%Y-%m-%d')"), '<', $dateYesterday)
                 ->select('rapid_test_details.*')
                 ->get();
             if ($getDataMushroomToday) {
@@ -611,15 +611,25 @@ class HomeStockOpnameReports implements FromView, WithStyles, WithDrawings
                 $getWeightShipmentBeforeToday = $countTotalWeightBeforeToday;
             }
             $getDateUltraviolet = date('Y-m-d', strtotime($dataUltraviolet->created_at));
+            // if ($dateNow == $getDateUltraviolet) {
+            //     $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+            //     $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+            // } else if ($dateNow >= $getDateUltraviolet) {
+            //     $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday - ($getWeightMushroomYesterday + $getWeightMushroomBeforeToday) - ($dataSamplingYesterday + $dataSamplingBeforeToday);
+            //     $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+            // } else if ($dateNow <= $getDateUltraviolet) {
+            //     $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+            //     $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
+            // }
             if ($dateNow == $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
                 $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
             } else if ($dateNow >= $getDateUltraviolet) {
-                $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday - ($getWeightMushroomYesterday + $getWeightMushroomBeforeToday) - ($dataSamplingYesterday + $dataSamplingBeforeToday);
-                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday /* + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday) */;
+                $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getWeightShipmentBeforeToday - ($getWeightMushroomBeforeToday) - ($dataSamplingBeforeToday);
+                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday + (($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) - ($dataSamplingYesterday - $dataSamplingBeforeToday)) - (($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) - ($dataSamplingYesterday - $dataSamplingBeforeToday));
             } else if ($dateNow <= $getDateUltraviolet) {
                 $sumNettoYesterday = $getNettoUltravioletBeforeToday - $getNettoUltravioletYesterday - $getWeightShipmentYesterday + ($getWeightMushroomYesterday - $getWeightMushroomBeforeToday) + ($dataSamplingYesterday - $dataSamplingBeforeToday);
-                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday;
+                $sumNettoToday = $sumNettoYesterday + $getNettoUltravioletToday - $getWeightShipmentToday - ($getWeightMushroomYesterday - $getWeightMushroomToday) - ($dataSamplingYesterday - $dataSamplingToday);
             }
             $countAllTotalWeight += $sumNettoYesterday;
             $sumAllNettoUltravioletToday += $getNettoUltravioletToday;
