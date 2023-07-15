@@ -57,6 +57,60 @@ class ProductionReportsByLine implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
+        $getLineIDName = DB::table('lines')
+            ->where('line', $this->line)
+            ->pluck('lines.line')
+            ->first();
+
+
+        $count_product = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', '=', 'sortings.id_share_line')
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting', [1])
+            ->whereNotIn('sortings.status', [92, 93, 94, 95, 96, 97, 98, 99])
+            ->where('share_lines.line', $getLineIDName)
+            ->where('share_lines.shift', '=', $this->shift)
+            ->where('share_lines.id_supervisor', '=', $this->supervisor)
+            ->count();
+
+        $count_byproduct = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', '=', 'sortings.id_share_line')
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting', [0])
+            ->whereNotIn('sortings.status', [92, 93, 94, 95, 96, 97, 98, 99])
+            ->where('share_lines.line', $getLineIDName)
+            ->where('share_lines.shift', '=', $this->shift)
+            ->where('share_lines.id_supervisor', '=', $this->supervisor)
+            ->count();
+
+        for ($c = 21; $c <= 20 + $count_product; $c++) {
+            $sheet->setCellValue('D' . $c, '=(C' . $c . '/B19)');
+            $sheet->getStyle('D' . $c)->getNumberFormat()->setFormatCode('0.00%');
+        }
+
+        $sheet->setCellValue('D' . 21 + $count_product, '=SUM(D' . 21 . ':D' . 20 + $count_product . ')');
+        $sheet->getStyle('D' . 21 + $count_product)->getNumberFormat()->setFormatCode('0.00%');
+
+        for ($d = 23 + $count_product; $d <= 22 + $count_product + $count_byproduct; $d++) {
+            $sheet->setCellValue('D' . $d, '=(C' . $d . '/B19)');
+            $sheet->setCellValue('D' . $d + 2, '=(C' . $d + 2 . '/B19)');
+            $sheet->getStyle('D' . $d)->getNumberFormat()->setFormatCode('0.00%');
+            $sheet->getStyle('D' . $d + 2)->getNumberFormat()->setFormatCode('0.00%');
+
+        }
+
+        $sheet->setCellValue('D' . 23 + $count_product + $count_byproduct, '=SUM(D' . 23 + $count_product . ':D' . 22 + $count_product + $count_byproduct . ')');
+        $sheet->getStyle('D' . 23 + $count_product + $count_byproduct)->getNumberFormat()->setFormatCode('0.00%');
+        $sheet->setCellValue('C' . 24 + $count_product + $count_byproduct, '=B19-(C' . 21 + $count_product . '+C' . 23 + $count_product + $count_byproduct.')');
+
+        // $sheet->setCellValue('D' . 24 + $count_product + $count_byproduct, '=(C' . 24 + $count_product + $count_byproduct . '/B19)*100)');
+        // SUSUT
+
+        // dd(24 + $count_product + $count_byproduct);
+        // dd(22 + $count_product + $count_byproduct);
+
         $sheet
             ->getStyle('A1')
             ->getFont()
@@ -107,7 +161,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
 
-        $sheet->setTitle('PROD. NMSA - 1 | '.date('d-m-Y'));
+        $sheet->setTitle('PROD. NMSA - 1 | ' . date('d-m-Y'));
 
         return $sheet;
     }
@@ -425,7 +479,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             // ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
-            ->whereIn('sortings.status', [/* 0, */ 1])
+            ->whereIn('sortings.status', [ /* 0, */1])
             ->whereNot('sortings.berat_bruto_sorting', 0)
             ->whereNot('sortings.berat_keranjang_sorting', 0)
             ->whereNot('sortings.berat_netto_sorting', 0)
@@ -1531,7 +1585,7 @@ class ProductionReportsByLine implements FromView, WithStyles
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting', [0])
             // ->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet', [/* 95, */ 96, 97, 98, 99])
+            ->whereNotIn('ultraviolets.status_ultraviolet', [ /* 95, */96, 97, 98, 99])
             ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur%')
             ->where('share_lines.line', $getLineIDName)
             ->where('share_lines.shift', $this->shift)
