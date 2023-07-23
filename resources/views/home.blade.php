@@ -115,12 +115,16 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -131,31 +135,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
@@ -166,16 +175,24 @@
                                             <div class="col-md-12">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active" data-toggle="tab" href="#stock-opname">Stock Opname</a>
+                                                        <a class="nav-link active" data-toggle="tab"
+                                                            href="#stock-opname">Stock Opname</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link" data-toggle="tab" href="#incoming">Incoming</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#produktivitas">Produktivitas</a>
+                                                        <a class="nav-link" data-toggle="tab"
+                                                            href="#produktivitas">Produktivitas</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan"><em class="ni ni-alert mr-1"></em>Penyusutan <span class="count-tab ml-1">(0)</span></a>
+                                                        <a class="nav-link" data-toggle="tab" href="#penyusutan"><em
+                                                                class="ni ni-alert mr-1"></em>Penyusutan <span
+                                                                class="count-tab ml-1">(0)</span></a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-toggle="tab" href="#tracking"><em
+                                                                class="ni ni-alert mr-1"></em>Tracking</a>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -186,19 +203,26 @@
                                                             <div class="col-lg-8 col-sm-12">
                                                                 <ul class="nav nav-tabs">
                                                                     <li class="nav-item">
-                                                                        <a class="nav-link active" data-toggle="tab" href="#raw-materials">Raw Materials (X)</a>
+                                                                        <a class="nav-link active" data-toggle="tab"
+                                                                            href="#raw-materials">Raw Materials (X)</a>
                                                                     </li>
                                                                     <li class="nav-item">
-                                                                        <a class="nav-link" data-toggle="tab" href="#finish-goods">Finish Goods (Y)</a>
+                                                                        <a class="nav-link" data-toggle="tab"
+                                                                            href="#finish-goods">Finish Goods (Y)</a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
                                                             <div class="col-lg-4 col-sm-12 text-sm-center pt-3 text-right">
-                                                                <button class="btn btn-secondary w-100 text-center" data-target="#print-stock-opname" data-toggle="modal"><em class="ni ni-printer mr-1"></em>Export Laporan Stock Opname</button>
+                                                                <button class="btn btn-secondary w-100 text-center"
+                                                                    data-target="#print-stock-opname"
+                                                                    data-toggle="modal"><em
+                                                                        class="ni ni-printer mr-1"></em>Export Laporan
+                                                                    Stock Opname</button>
                                                             </div>
                                                         </div>
                                                         <div class="tab-content">
-                                                            <div class="tab-pane active" id="raw-materials" role="tabpanel">
+                                                            <div class="tab-pane active" id="raw-materials"
+                                                                role="tabpanel">
                                                                 <div class="text-lg-left text-center">
                                                                     <h4 class="mt-4 mb-2">Stok Bahan Baku (X)</h4>
                                                                 </div>
@@ -219,25 +243,38 @@
                                                                         <div class="row my-2">
                                                                             <div class="col-lg-5">
                                                                                 <div class="form-group">
-                                                                                    <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
+                                                                                    <input class="form-control"
+                                                                                        id="product-finish"
+                                                                                        placeholder="Cari Finish Goods.."
+                                                                                        type="text">
                                                                                 </div>
                                                                             </div>
                                                                             <div class="col-lg-5">
                                                                                 <div class="form-group">
                                                                                     <div class="form-control-wrap">
-                                                                                        <div class="input-daterange date-picker-range input-group">
-                                                                                            <input class="form-control" id="min-date-finish" type="text" />
-                                                                                            <div class="input-group-addon">TO</div>
-                                                                                            <input class="form-control" id="max-date-finish" type="text" />
+                                                                                        <div
+                                                                                            class="input-daterange date-picker-range input-group">
+                                                                                            <input class="form-control"
+                                                                                                id="min-date-finish"
+                                                                                                type="text" />
+                                                                                            <div class="input-group-addon">
+                                                                                                TO</div>
+                                                                                            <input class="form-control"
+                                                                                                id="max-date-finish"
+                                                                                                type="text" />
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="col-lg-2 text-right">
-                                                                                <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                                <button
+                                                                                    class="btn btn-primary btn-search-finish btn-md w-100"><em
+                                                                                        class="ni ni-search mr-1"></em>
+                                                                                    Search</button>
                                                                             </div>
                                                                         </div>
-                                                                        <table class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
+                                                                        <table
+                                                                            class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th>No.</th>
@@ -261,9 +298,13 @@
                                                                     <div class="card card-bordered h-100">
                                                                         <div class="card-inner">
                                                                             <div class="card-title-group g-2 pb-3">
-                                                                                <div class="card-title card-title-sm mx-auto">
-                                                                                    <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}">
-                                                                                    <h5 class="text-center">Belum Ada Aktivitas</h5>
+                                                                                <div
+                                                                                    class="card-title card-title-sm mx-auto">
+                                                                                    <img alt=""
+                                                                                        class="img-fluid p-3"
+                                                                                        src="{{ asset('lib/images/empty.svg') }}">
+                                                                                    <h5 class="text-center">Belum Ada
+                                                                                        Aktivitas</h5>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -278,18 +319,22 @@
                                                                             <div class="card card-bordered h-100">
                                                                                 <div class="card-inner">
                                                                                     <div class="card-title-group g-2 pb-3">
-                                                                                        <div class="card-title card-title-sm">
-                                                                                            <h3>{{ $incomingCarousel->label }}</h3>
+                                                                                        <div
+                                                                                            class="card-title card-title-sm">
+                                                                                            <h3>{{ $incomingCarousel->label }}
+                                                                                            </h3>
                                                                                             <div class="row">
                                                                                                 <span class="ml-3">
-                                                                                                    <h6><em class="icon ni ni-bag mr-1"></em>
+                                                                                                    <h6><em
+                                                                                                            class="icon ni ni-bag mr-1"></em>
                                                                                                         {{ $incomingCarousel->kode_bahan_baku }}
                                                                                                         -
                                                                                                         {{ $incomingCarousel->nama_bahan_baku }}
                                                                                                     </h6>
                                                                                                 </span>
                                                                                                 <span class="ml-3">
-                                                                                                    <h6><em class="icon ni ni-users mr-1"></em>
+                                                                                                    <h6><em
+                                                                                                            class="icon ni ni-users mr-1"></em>
                                                                                                         {{ $incomingCarousel->kode_supplier }}
                                                                                                         -
                                                                                                         {{ $incomingCarousel->nama_supplier }}
@@ -297,8 +342,10 @@
                                                                                                 </span>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                        <div
+                                                                                            class="card-tools d-none d-sm-block shrink-0">
+                                                                                            <ul
+                                                                                                class="nav nav-switch-s2 nav-tabs bg-white">
                                                                                                 <li class="nav-item">
                                                                                                     <a class="nav-link">
                                                                                                         {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
@@ -310,22 +357,43 @@
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="analytic-ov">
-                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-archived mr-1"></em>Total Karung</div>
-                                                                                                <div class="amount">{{ $incomingCarousel->total_karung }} Karung</div>
+                                                                                        <div
+                                                                                            class="analytic-data-group analytic-ov-group g-3">
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-archived mr-1"></em>Total
+                                                                                                    Karung</div>
+                                                                                                <div class="amount">
+                                                                                                    {{ $incomingCarousel->total_karung }}
+                                                                                                    Karung</div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total Berat Aktual</div>
-                                                                                                <div class="amount">{{ $incomingCarousel->total_aktual }} Kg</div>
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-card-view mr-1"></em>Total
+                                                                                                    Berat Aktual</div>
+                                                                                                <div class="amount">
+                                                                                                    {{ $incomingCarousel->total_aktual }}
+                                                                                                    Kg</div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total Sudah Ditransfer</div>
-                                                                                                <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span> Karung</div>
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                                    Sudah Ditransfer</div>
+                                                                                                <div class="amount"><span
+                                                                                                        class="text-success">{{ $incomingCarousel->total_transfer }}</span>
+                                                                                                    Karung</div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total Belum Ditransfer</div>
-                                                                                                <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span> Karung</div>
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                                    Belum Ditransfer</div>
+                                                                                                <div class="amount"><span
+                                                                                                        class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span>
+                                                                                                    Karung</div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -342,25 +410,36 @@
                                                                 <div class="row my-2">
                                                                     <div class="col-lg-5 my-1">
                                                                         <div class="form-group">
-                                                                            <input class="form-control" id="product-raw" placeholder="Cari Raw Materials.." type="text">
+                                                                            <input class="form-control" id="product-raw"
+                                                                                placeholder="Cari Raw Materials.."
+                                                                                type="text">
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-lg-5 my-1">
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <div class="input-daterange date-picker-range input-group">
-                                                                                    <input class="form-control" id="min-date-raw" type="text" />
+                                                                                <div
+                                                                                    class="input-daterange date-picker-range input-group">
+                                                                                    <input class="form-control"
+                                                                                        id="min-date-raw"
+                                                                                        type="text" />
                                                                                     <div class="input-group-addon">TO</div>
-                                                                                    <input class="form-control" id="max-date-raw" type="text" />
+                                                                                    <input class="form-control"
+                                                                                        id="max-date-raw"
+                                                                                        type="text" />
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-lg-2 my-1 text-right">
-                                                                        <button class="btn btn-primary btn-search-raw btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                        <button
+                                                                            class="btn btn-primary btn-search-raw btn-md w-100"><em
+                                                                                class="ni ni-search mr-1"></em>
+                                                                            Search</button>
                                                                     </div>
                                                                 </div>
-                                                                <table class="table-raw w-100 table-responsive-lg table-responsive-sm table">
+                                                                <table
+                                                                    class="table-raw w-100 table-responsive-lg table-responsive-sm table">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>No.</th>
@@ -382,9 +461,13 @@
                                                                     <div class="card card-bordered h-100">
                                                                         <div class="card-inner">
                                                                             <div class="card-title-group g-2 pb-3">
-                                                                                <div class="card-title card-title-sm mx-auto">
-                                                                                    <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}">
-                                                                                    <h5 class="text-center">Belum Ada Aktivitas
+                                                                                <div
+                                                                                    class="card-title card-title-sm mx-auto">
+                                                                                    <img alt=""
+                                                                                        class="img-fluid p-3"
+                                                                                        src="{{ asset('lib/images/empty.svg') }}">
+                                                                                    <h5 class="text-center">Belum Ada
+                                                                                        Aktivitas
                                                                                     </h5>
                                                                                 </div>
                                                                             </div>
@@ -400,18 +483,22 @@
                                                                             <div class="card card-bordered h-100">
                                                                                 <div class="card-inner">
                                                                                     <div class="card-title-group g-2 pb-3">
-                                                                                        <div class="card-title card-title-sm">
-                                                                                            <h3>{{ $productivityCarousel->label }}</h3>
+                                                                                        <div
+                                                                                            class="card-title card-title-sm">
+                                                                                            <h3>{{ $productivityCarousel->label }}
+                                                                                            </h3>
                                                                                             <div class="row">
                                                                                                 <span class="ml-3">
-                                                                                                    <h6><em class="icon ni ni-bag mr-2"></em>
+                                                                                                    <h6><em
+                                                                                                            class="icon ni ni-bag mr-2"></em>
                                                                                                         {{ $productivityCarousel->kode_bahan_baku }}
                                                                                                         -
                                                                                                         {{ $productivityCarousel->nama_bahan_baku }}
                                                                                                     </h6>
                                                                                                 </span>
                                                                                                 <span class="mx-5">
-                                                                                                    <h6><em class="icon ni ni-users mr-2"></em>
+                                                                                                    <h6><em
+                                                                                                            class="icon ni ni-users mr-2"></em>
                                                                                                         {{ $productivityCarousel->kode_supplier }}
                                                                                                         -
                                                                                                         {{ $productivityCarousel->nama_supplier }}
@@ -419,8 +506,10 @@
                                                                                                 </span>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="card-tools d-none d-sm-block shrink-0">
-                                                                                            <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                                        <div
+                                                                                            class="card-tools d-none d-sm-block shrink-0">
+                                                                                            <ul
+                                                                                                class="nav nav-switch-s2 nav-tabs bg-white">
                                                                                                 <li class="nav-item">
                                                                                                     <a class="nav-link">
                                                                                                         {{ date('d F Y', strtotime($productivityCarousel->created_at)) }}
@@ -432,34 +521,60 @@
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="analytic-ov">
-                                                                                        <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
+                                                                                        <div
+                                                                                            class="analytic-data-group analytic-ov-group g-3">
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-archived mr-1"></em>Total
                                                                                                     Karung</div>
                                                                                                 <div class="amount">
                                                                                                     {{ $productivityCarousel->total_karung }}
                                                                                                     Karung</div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-card-view mr-1"></em>Total
                                                                                                     Berat Aktual</div>
                                                                                                 <div class="amount">
                                                                                                     {{ $productivityCarousel->total_aktual }}
                                                                                                     Kg</div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-check-circle-cut mr-1"></em>Total
-                                                                                                    Berat Finish Goods (Y)</div>
-                                                                                                <div class="amount"><span class="text-success">{{ $productivityCarousel->total_finish }}</span>
-                                                                                                    Karung<span><button class="view-productivity btn btn-primary btn-sm ml-2" data-id-label="{{ $productivityCarousel->id_label }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id="{{ $productivityCarousel->id }}" data-target="#view-table" data-toggle="modal"><em class="icon ni ni-search"></em></button></span>
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-check-circle-cut mr-1"></em>Total
+                                                                                                    Berat Finish Goods (Y)
+                                                                                                </div>
+                                                                                                <div class="amount"><span
+                                                                                                        class="text-success">{{ $productivityCarousel->total_finish }}</span>
+                                                                                                    Karung<span><button
+                                                                                                            class="view-productivity btn btn-primary btn-sm ml-2"
+                                                                                                            data-id-label="{{ $productivityCarousel->id_label }}"
+                                                                                                            data-id-production="{{ $productivityCarousel->id_production }}"
+                                                                                                            data-id="{{ $productivityCarousel->id }}"
+                                                                                                            data-target="#view-table"
+                                                                                                            data-toggle="modal"><em
+                                                                                                                class="icon ni ni-search"></em></button></span>
                                                                                                 </div>
                                                                                             </div>
-                                                                                            <div class="analytic-data analytic-ov-data">
-                                                                                                <div class="title"><em class="icon ni ni-na mr-1"></em>Total
+                                                                                            <div
+                                                                                                class="analytic-data analytic-ov-data">
+                                                                                                <div class="title"><em
+                                                                                                        class="icon ni ni-na mr-1"></em>Total
                                                                                                     Berat Reject (Z)</div>
-                                                                                                <div class="amount"><span class="text-danger">{{ $productivityCarousel->total_reject }}</span>
+                                                                                                <div class="amount"><span
+                                                                                                        class="text-danger">{{ $productivityCarousel->total_reject }}</span>
                                                                                                     Karung
-                                                                                                    <span><button class="view-productivity btn btn-primary btn-sm ml-2" data-id-label="{{ $productivityCarousel->id_label }}" data-id-production="{{ $productivityCarousel->id_production }}" data-id="{{ $productivityCarousel->id }}" data-target="#view-table" data-toggle="modal"><em class="icon ni ni-search"></em></button></span>
+                                                                                                    <span><button
+                                                                                                            class="view-productivity btn btn-primary btn-sm ml-2"
+                                                                                                            data-id-label="{{ $productivityCarousel->id_label }}"
+                                                                                                            data-id-production="{{ $productivityCarousel->id_production }}"
+                                                                                                            data-id="{{ $productivityCarousel->id }}"
+                                                                                                            data-target="#view-table"
+                                                                                                            data-toggle="modal"><em
+                                                                                                                class="icon ni ni-search"></em></button></span>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -477,25 +592,38 @@
                                                                     <div class="row my-2">
                                                                         <div class="col-lg-5 my-1">
                                                                             <div class="form-group">
-                                                                                <input class="form-control" id="product-finish" placeholder="Cari Finish Goods.." type="text">
+                                                                                <input class="form-control"
+                                                                                    id="product-finish"
+                                                                                    placeholder="Cari Finish Goods.."
+                                                                                    type="text">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-5 my-1">
                                                                             <div class="form-group">
                                                                                 <div class="form-control-wrap">
-                                                                                    <div class="input-daterange date-picker-range input-group">
-                                                                                        <input class="form-control" id="min-date-finish" type="text" />
-                                                                                        <div class="input-group-addon">TO</div>
-                                                                                        <input class="form-control" id="max-date-finish" type="text" />
+                                                                                    <div
+                                                                                        class="input-daterange date-picker-range input-group">
+                                                                                        <input class="form-control"
+                                                                                            id="min-date-finish"
+                                                                                            type="text" />
+                                                                                        <div class="input-group-addon">TO
+                                                                                        </div>
+                                                                                        <input class="form-control"
+                                                                                            id="max-date-finish"
+                                                                                            type="text" />
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-2 my-1 text-right">
-                                                                            <button class="btn btn-primary btn-search-finish btn-md w-100"><em class="ni ni-search mr-1"></em> Search</button>
+                                                                            <button
+                                                                                class="btn btn-primary btn-search-finish btn-md w-100"><em
+                                                                                    class="ni ni-search mr-1"></em>
+                                                                                Search</button>
                                                                         </div>
                                                                     </div>
-                                                                    <table class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
+                                                                    <table
+                                                                        class="table-finish-goods table-responsive-lg table-responsive-sm w-100 table">
                                                                         <thead>
                                                                             <tr>
                                                                                 <th>No.</th>
@@ -520,10 +648,12 @@
                                                                             <p>Daftar Susut Harian Produksi Diatas 1%.</p>
                                                                         </div>
                                                                         <div class="col-lg-2 col-2 text-right">
-                                                                            <a href="{{ route('reset') }}" class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
+                                                                            <a href="{{ route('reset') }}"
+                                                                                class="btn btn-white btn-sm d-lg-block d-sm-none d-none">
                                                                                 <em class="ni ni-undo mr-1"></em>Reload
                                                                             </a>
-                                                                            <a href="{{ route('reset') }}" class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
+                                                                            <a href="{{ route('reset') }}"
+                                                                                class="btn btn-white btn-sm d-lg-none d-sm-block d-block">
                                                                                 <h5><em class="ni ni-undo"></em></h5>
                                                                             </a>
                                                                         </div>
@@ -536,9 +666,15 @@
                                                                         <div class="card card-bordered h-100">
                                                                             <div class="card-inner">
                                                                                 <div class="card-title-group g-2 pb-3">
-                                                                                    <div class="card-title card-title-sm mx-auto text-center">
-                                                                                        <img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}" width="50%">
-                                                                                        <h5 class="text-center">Tidak Ada Penyusutan lebih dari 1% Hari ini.</h5>
+                                                                                    <div
+                                                                                        class="card-title card-title-sm mx-auto text-center">
+                                                                                        <img alt=""
+                                                                                            class="img-fluid p-3"
+                                                                                            src="{{ asset('lib/images/empty.svg') }}"
+                                                                                            width="50%">
+                                                                                        <h5 class="text-center">Tidak Ada
+                                                                                            Penyusutan lebih dari 1% Hari
+                                                                                            ini.</h5>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -550,6 +686,292 @@
                                                                 </div>
                                                             @endif
                                                         </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tracking" role="tabpanel">
+                                                        <div class="text-lg-left text-center">
+                                                            <h4 class="mt-4 mb-2">Tracking Label (Y)</h4>
+                                                        </div>
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item"> <a class="nav-link active"
+                                                                    data-toggle="tab" href="#sample"><em
+                                                                        class="icon ni ni-policy-fill"></em><span>Sample
+                                                                        QC</span></a>
+                                                            </li>
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                                    href="#md"><em
+                                                                        class="icon ni ni-activity-round-fill"></em><span>Metal Detector</span></a>
+                                                            </li>
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                                    href="#rapid"><em
+                                                                        class="icon ni ni-centos"></em><span>Rapid Test</span></a>
+                                                            </li>
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                                    href="#racking"><em
+                                                                        class="icon ni ni-row-view"></em><span>Racking</span></a>
+                                                            </li>
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                                href="#okkpd"><em
+                                                                    class="icon ni ni-link-group"></em><span>OKKPD</span></a>
+                                                        </li>
+                                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                            href="#shipment"><em
+                                                                class="icon ni ni-truck"></em><span>Shipment</span></a>
+                                                    </li>
+                                                        </ul>
+                                                        <div class="tab-content">
+                                                            <div class="tab-pane active" id="sample">
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner table-responsive-xl">
+                                                                        <table
+                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Label</th>
+                                                                                    <th>Netto (Kg)</th>
+                                                                                    <th>Status Tracking</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($trackSampleQC as $key => $ts)
+                                                                                    <tr>
+                                                                                        <td>{{ $key + 1 }}</td>
+                                                                                        <td>{{ $ts->label_sample }}</td>
+                                                                                        <td>{{ $ts->berat_sampel }} Kg</td>
+                                                                                        <td>
+                                                                                            @if ($ts->status == 0)
+                                                                                            <span class="badge badge-pill badge-warning">Sample QC</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @endforeach
+
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane" id="md">
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner table-responsive-xl">
+                                                                        <table
+                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Label</th>
+                                                                                    <th>Netto (Kg)</th>
+                                                                                    <th>Status Tracking</th>
+                                                                                    <th>Status Karung</th>
+                                                                                    <th>Status Sample</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($trackMD as $key => $tm)
+                                                                                    <tr>
+                                                                                        <td>{{ $key + 1 }}</td>
+                                                                                        <td>{{ $tm->label_sample }}</td>
+                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
+                                                                                        <td>
+                                                                                            @if ($tm->status == 0)
+                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sack == 1)
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == "")
+                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+
+
+                                                                                    </tr>
+                                                                                @endforeach
+
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane" id="rapid">
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner table-responsive-xl">
+                                                                        <table
+                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Label</th>
+                                                                                    <th>Netto (Kg)</th>
+                                                                                    <th>Status Tracking</th>
+                                                                                    <th>Status Karung</th>
+                                                                                    <th>Status Sample</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($trackMD as $key => $tm)
+                                                                                    <tr>
+                                                                                        <td>{{ $key + 1 }}</td>
+                                                                                        <td>{{ $tm->label_sample }}</td>
+                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
+                                                                                        <td>
+                                                                                            @if ($tm->status == 0)
+                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sack == 1)
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == "")
+                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+
+
+                                                                                    </tr>
+                                                                                @endforeach
+
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane" id="okkpd">
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner table-responsive-xl">
+                                                                        <table
+                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Label</th>
+                                                                                    <th>Netto (Kg)</th>
+                                                                                    <th>Status Tracking</th>
+                                                                                    <th>Status Karung</th>
+                                                                                    <th>Status Sample</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($trackMD as $key => $tm)
+                                                                                    <tr>
+                                                                                        <td>{{ $key + 1 }}</td>
+                                                                                        <td>{{ $tm->label_sample }}</td>
+                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
+                                                                                        <td>
+                                                                                            @if ($tm->status == 0)
+                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sack == 1)
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == "")
+                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+
+
+                                                                                    </tr>
+                                                                                @endforeach
+
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="tab-pane" id="shipment">
+                                                                <div class="card card-preview">
+                                                                    <div class="card-inner table-responsive-xl">
+                                                                        <table
+                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>No.</th>
+                                                                                    <th>Label</th>
+                                                                                    <th>Netto (Kg)</th>
+                                                                                    <th>Status Tracking</th>
+                                                                                    <th>Status Karung</th>
+                                                                                    <th>Status Sample</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($trackMD as $key => $tm)
+                                                                                    <tr>
+                                                                                        <td>{{ $key + 1 }}</td>
+                                                                                        <td>{{ $tm->label_sample }}</td>
+                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
+                                                                                        <td>
+                                                                                            @if ($tm->status == 0)
+                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sack == 1)
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == "")
+                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
+                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @else
+                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                            @endif
+                                                                                        </td>
+
+
+                                                                                    </tr>
+                                                                                @endforeach
+
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -584,7 +1006,8 @@
                                         <div class="form-icon form-icon-left">
                                             <em class="icon ni ni-calendar"></em>
                                         </div>
-                                        <input class="form-control date-picker date-stock" data-date-format="dd-mm-yyyy" placeholder="{{ date('d-m-Y') }}" type="text">
+                                        <input class="form-control date-picker date-stock" data-date-format="dd-mm-yyyy"
+                                            placeholder="{{ date('d-m-Y') }}" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -594,7 +1017,8 @@
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-print-stok-opname btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-print-stok-opname btn btn-lg btn-success" type="submit"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -616,6 +1040,10 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.3.0/js/dataTables.dateTime.min.js"></script>
     <script>
+        $(document).ready(function() {
+            $('.table-tracking').DataTable();
+        });
+
         function reloadCarouselRaw(data) {
             $.ajaxSetup({
                 headers: {
@@ -642,9 +1070,14 @@
                     var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.code_raw + ' - ' + item.name_raw + '</h5></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3""><div class="analytic-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' +
+                                item.code_raw + ' - ' + item.name_raw +
+                                '</h5></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3""><div class="analytic-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' +
+                                item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
                         } else if (item.code == 0) {
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
                             // $(html).insertAfter('#owl-raw');
                         }
                     });
@@ -788,9 +1221,14 @@
                     var html = "";
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
-                            html += '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' + item.name_raw + '</h5></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3"><div class="analytic-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' + item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item item-owl-raw"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-1"><div class="card-title card-title-sm"><h5>' +
+                                item.name_raw +
+                                '</h5></div></div></div><div class="analytic-ov"><div class="analytic-data-group analytic-ov-group g-3"><div class="analytic-data"><div class="title mx-4"><em class="icon ni ni-card-view mr-1"></em>Stock Akhir Netto</div><div class="amount card-amount mx-4 mb-3">' +
+                                item.last_netto + ' Kg</div></div></div></div></div></div></div></div>';
                         } else if (item.code == 0) {
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="card-title-group g-2 pb-3"><div class="card-title card-title-sm mx-auto"><img alt="" class="img-fluid p-3" src="{{ asset('lib/images/empty.svg') }}"><h5 class="text-center">Belum Ada Aktivitas</h5></div></div></div></div></div></div>';
                         }
                     });
                     $('#owl-finish').html(html);
@@ -927,10 +1365,28 @@
                     $.each(data, function(index, item) {
                         if (item.code == 1) {
                             $('.count-tab').html('(' + item.count + ')');
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' + item.code_raw + '</h6><span style="font-size: .675rem"><em class="ni ni-user mr-1"></em>' + item.created_by + ' - <span class="badge badge-outline-secondary text-secondary">' + item.shift + '</span> </span> <br><small class="text-secondary my-2" style="font-size: 75%"><em class="ni ni-calendar mr-1"></em>' + item.created_at + ' WIB</small></div><div class="progress-amount d-none d-sm-none d-lg-blok d-md-block"> <h5 class="text-right">' + item.percent + ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"><div class="progress-amount mx-auto my-1 d-block d-sm-block d-lg-none d-md-none"> <h5 class="text-center">' + item.percent + ' %</h5></div></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' + item.id_label + '" data-id-production="' + item.id_production + '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item.id_supervisor + '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div class="progress-label"> <h6>' +
+                                item.code_raw +
+                                '</h6><span style="font-size: .675rem"><em class="ni ni-user mr-1"></em>' +
+                                item.created_by +
+                                ' - <span class="badge badge-outline-secondary text-secondary">' + item
+                                .shift +
+                                '</span> </span> <br><small class="text-secondary my-2" style="font-size: 75%"><em class="ni ni-calendar mr-1"></em>' +
+                                item.created_at +
+                                ' WIB</small></div><div class="progress-amount d-none d-sm-none d-lg-blok d-md-block"> <h5 class="text-right">' +
+                                item.percent +
+                                ' %</h5></div></div><div class="row"><div class="col-lg-8 col-12"><div class="progress-amount mx-auto my-1 d-block d-sm-block d-lg-none d-md-none"> <h5 class="text-center">' +
+                                item.percent +
+                                ' %</h5></div></div><div class="col-lg-4 col-12 text-right"> <button class="btn btn-secondary btn-sm w-100 text-center btn-summary-print" data-id-label="' +
+                                item.id_label + '" data-id-production="' + item.id_production +
+                                '" data-id-shift="' + item.id_shift + '" data-id-supervisor="' + item
+                                .id_supervisor +
+                                '"><em class="ni ni-printer mr-1"></em>Export</button></div></div></div></div></div></div></div></div>';
 
                         } else if (item.code == 0) {
-                            html += '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div></div></div></div></div></div>';
+                            html +=
+                                '<div class="item"><div class="img-box"><div class="card card-bordered h-100"><div class="card-inner"><div class="progress-list"><div class="progress-wrap"><div class="progress-text"><div style="text-align: center"><h6 class="my-2 text-center">Tidak asa penyusutan hari ini.</h6></div></div></div></div></div></div></div></div>';
                         }
                     });
                     $('#owl-shrink').html(html);
@@ -1091,7 +1547,8 @@
                 var shift = $(this).data('id-shift');
                 var label = $(this).data('id-label');
                 var supervisor = $(this).data('id-supervisor');
-                var url = '{{ route('production-summary-home') }}?production=:production&label=:label&shift=:shift&supervisor=:supervisor';
+                var url =
+                    '{{ route('production-summary-home') }}?production=:production&label=:label&shift=:shift&supervisor=:supervisor';
                 url = url.replace(':production', production);
                 url = url.replace(':label', label);
                 url = url.replace(':shift', shift);
