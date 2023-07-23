@@ -191,8 +191,7 @@
                                                                 class="count-tab ml-1">(0)</span></a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#tracking"><em
-                                                                class="ni ni-alert mr-1"></em>Tracking</a>
+                                                        <a class="nav-link" data-toggle="tab" href="#tracking">Tracking</a>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -699,24 +698,26 @@
                                                             </li>
                                                             <li class="nav-item"> <a class="nav-link" data-toggle="tab"
                                                                     href="#md"><em
-                                                                        class="icon ni ni-activity-round-fill"></em><span>Metal Detector</span></a>
+                                                                        class="icon ni ni-activity-round-fill"></em><span>Metal
+                                                                        Detector</span></a>
                                                             </li>
                                                             <li class="nav-item"> <a class="nav-link" data-toggle="tab"
                                                                     href="#rapid"><em
-                                                                        class="icon ni ni-centos"></em><span>Rapid Test</span></a>
+                                                                        class="icon ni ni-centos"></em><span>Rapid
+                                                                        Test</span></a>
                                                             </li>
                                                             <li class="nav-item"> <a class="nav-link" data-toggle="tab"
                                                                     href="#racking"><em
                                                                         class="icon ni ni-row-view"></em><span>Racking</span></a>
                                                             </li>
                                                             <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                href="#okkpd"><em
-                                                                    class="icon ni ni-link-group"></em><span>OKKPD</span></a>
-                                                        </li>
-                                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                            href="#shipment"><em
-                                                                class="icon ni ni-truck"></em><span>Shipment</span></a>
-                                                    </li>
+                                                                    href="#okkpd"><em
+                                                                        class="icon ni ni-link-group"></em><span>OKKPD</span></a>
+                                                            </li>
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
+                                                                    href="#shipment"><em
+                                                                        class="icon ni ni-truck"></em><span>Shipment</span></a>
+                                                            </li>
                                                         </ul>
                                                         <div class="tab-content">
                                                             <div class="tab-pane active" id="sample">
@@ -740,9 +741,13 @@
                                                                                         <td>{{ $ts->berat_sampel }} Kg</td>
                                                                                         <td>
                                                                                             @if ($ts->status == 0)
-                                                                                            <span class="badge badge-pill badge-warning">Sample QC</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-warning">Sample
+                                                                                                    QC</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-primary">Metal
+                                                                                                    Detector</span>
                                                                                             @endif
                                                                                         </td>
                                                                                     </tr>
@@ -776,25 +781,37 @@
                                                                                         <td>{{ $tm->berat_sampel }} Kg</td>
                                                                                         <td>
                                                                                             @if ($tm->status == 0)
-                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-primary">Metal
+                                                                                                    Detector</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-warning">Rapid
+                                                                                                    Test</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
                                                                                             @if ($tm->status_sack == 1)
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == "")
-                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-secondary">Belum
+                                                                                                    Diproses</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
 
@@ -830,25 +847,37 @@
                                                                                         <td>{{ $tm->berat_sampel }} Kg</td>
                                                                                         <td>
                                                                                             @if ($tm->status == 0)
-                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-primary">Metal
+                                                                                                    Detector</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-warning">Rapid
+                                                                                                    Test</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
                                                                                             @if ($tm->status_sack == 1)
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == "")
-                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-secondary">Belum
+                                                                                                    Diproses</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
 
@@ -884,25 +913,37 @@
                                                                                         <td>{{ $tm->berat_sampel }} Kg</td>
                                                                                         <td>
                                                                                             @if ($tm->status == 0)
-                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-primary">Metal
+                                                                                                    Detector</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-warning">Rapid
+                                                                                                    Test</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
                                                                                             @if ($tm->status_sack == 1)
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == "")
-                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-secondary">Belum
+                                                                                                    Diproses</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
 
@@ -939,25 +980,37 @@
                                                                                         <td>{{ $tm->berat_sampel }} Kg</td>
                                                                                         <td>
                                                                                             @if ($tm->status == 0)
-                                                                                            <span class="badge badge-pill badge-primary">Metal Detector</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-primary">Metal
+                                                                                                    Detector</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-warning">Rapid Test</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-warning">Rapid
+                                                                                                    Test</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
                                                                                             @if ($tm->status_sack == 1)
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == "")
-                                                                                            <span class="badge badge-pill badge-secondary">Belum Diproses</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @elseif($tm->status_sack == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-secondary">Belum
+                                                                                                    Diproses</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
                                                                                         <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == "")
-                                                                                            <span class="badge badge-pill badge-success">Lolos</span>
+                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-success">Lolos</span>
                                                                                             @else
-                                                                                            <span class="badge badge-pill badge-danger">Tidak Lolos</span>
+                                                                                                <span
+                                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                                    Lolos</span>
                                                                                             @endif
                                                                                         </td>
 
