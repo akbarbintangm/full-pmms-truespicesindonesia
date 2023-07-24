@@ -693,30 +693,7 @@
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item"> <a class="nav-link active"
                                                                     data-toggle="tab" href="#sample"><em
-                                                                        class="icon ni ni-policy-fill"></em><span>Sample
-                                                                        QC</span></a>
-                                                            </li>
-                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                    href="#md"><em
-                                                                        class="icon ni ni-activity-round-fill"></em><span>Metal
-                                                                        Detector</span></a>
-                                                            </li>
-                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                    href="#rapid"><em
-                                                                        class="icon ni ni-centos"></em><span>Rapid
-                                                                        Test</span></a>
-                                                            </li>
-                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                    href="#racking"><em
-                                                                        class="icon ni ni-row-view"></em><span>Racking</span></a>
-                                                            </li>
-                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                    href="#okkpd"><em
-                                                                        class="icon ni ni-link-group"></em><span>OKKPD</span></a>
-                                                            </li>
-                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab"
-                                                                    href="#shipment"><em
-                                                                        class="icon ni ni-truck"></em><span>Shipment</span></a>
+                                                                        class="icon ni ni-policy-fill"></em><span>Posisi Label (Y)</span></a>
                                                             </li>
                                                         </ul>
                                                         <div class="tab-content">
@@ -729,26 +706,32 @@
                                                                                 <tr>
                                                                                     <th>No.</th>
                                                                                     <th>Label</th>
-                                                                                    <th>Netto (Kg)</th>
+                                                                                    {{-- <th>Netto (Kg)</th> --}}
                                                                                     <th>Status Tracking</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
-                                                                                @foreach ($trackSampleQC as $key => $ts)
+                                                                                @foreach ($tracking_status as $key => $ts)
                                                                                     <tr>
                                                                                         <td>{{ $key + 1 }}</td>
                                                                                         <td>{{ $ts->label_sample }}</td>
-                                                                                        <td>{{ $ts->berat_sampel }} Kg</td>
+                                                                                        {{-- <td>{{ $ts->berat_sampel }} Kg</td> --}}
                                                                                         <td>
-                                                                                            @if ($ts->status == 0)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-warning">Sample
-                                                                                                    QC</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-primary">Metal
-                                                                                                    Detector</span>
-                                                                                            @endif
+@if ($ts->track_status == "Sample QC")
+<span class="badge badge-pill badge-warning">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "Metal Detector")
+<span class="badge badge-pill badge-secondary">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "Rapid Test")
+<span class="badge badge-pill badge-danger">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "Racking")
+<span class="badge badge-pill badge-info">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "OKKPD")
+<span class="badge badge-pill badge-success">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "Shipment")
+<span class="badge badge-pill badge-primary">{{ $ts->track_status }}</span>
+@elseif ($ts->track_status == "Ready to Shipment")
+<span class="badge badge-pill badge-dark">{{ $ts->track_status }}</span>
+@endif
                                                                                         </td>
                                                                                     </tr>
                                                                                 @endforeach
@@ -758,271 +741,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="tab-pane" id="md">
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner table-responsive-xl">
-                                                                        <table
-                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Label</th>
-                                                                                    <th>Netto (Kg)</th>
-                                                                                    <th>Status Tracking</th>
-                                                                                    <th>Status Karung</th>
-                                                                                    <th>Status Sample</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach ($trackMD as $key => $tm)
-                                                                                    <tr>
-                                                                                        <td>{{ $key + 1 }}</td>
-                                                                                        <td>{{ $tm->label_sample }}</td>
-                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
-                                                                                        <td>
-                                                                                            @if ($tm->status == 0)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-primary">Metal
-                                                                                                    Detector</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-warning">Rapid
-                                                                                                    Test</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sack == 1)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-secondary">Belum
-                                                                                                    Diproses</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
 
-
-                                                                                    </tr>
-                                                                                @endforeach
-
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="tab-pane" id="rapid">
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner table-responsive-xl">
-                                                                        <table
-                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Label</th>
-                                                                                    <th>Netto (Kg)</th>
-                                                                                    <th>Status Tracking</th>
-                                                                                    <th>Status Karung</th>
-                                                                                    <th>Status Sample</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach ($trackMD as $key => $tm)
-                                                                                    <tr>
-                                                                                        <td>{{ $key + 1 }}</td>
-                                                                                        <td>{{ $tm->label_sample }}</td>
-                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
-                                                                                        <td>
-                                                                                            @if ($tm->status == 0)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-primary">Metal
-                                                                                                    Detector</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-warning">Rapid
-                                                                                                    Test</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sack == 1)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-secondary">Belum
-                                                                                                    Diproses</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-
-
-                                                                                    </tr>
-                                                                                @endforeach
-
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="tab-pane" id="okkpd">
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner table-responsive-xl">
-                                                                        <table
-                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Label</th>
-                                                                                    <th>Netto (Kg)</th>
-                                                                                    <th>Status Tracking</th>
-                                                                                    <th>Status Karung</th>
-                                                                                    <th>Status Sample</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach ($trackMD as $key => $tm)
-                                                                                    <tr>
-                                                                                        <td>{{ $key + 1 }}</td>
-                                                                                        <td>{{ $tm->label_sample }}</td>
-                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
-                                                                                        <td>
-                                                                                            @if ($tm->status == 0)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-primary">Metal
-                                                                                                    Detector</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-warning">Rapid
-                                                                                                    Test</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sack == 1)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-secondary">Belum
-                                                                                                    Diproses</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-
-
-                                                                                    </tr>
-                                                                                @endforeach
-
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="tab-pane" id="shipment">
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner table-responsive-xl">
-                                                                        <table
-                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Label</th>
-                                                                                    <th>Netto (Kg)</th>
-                                                                                    <th>Status Tracking</th>
-                                                                                    <th>Status Karung</th>
-                                                                                    <th>Status Sample</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach ($trackMD as $key => $tm)
-                                                                                    <tr>
-                                                                                        <td>{{ $key + 1 }}</td>
-                                                                                        <td>{{ $tm->label_sample }}</td>
-                                                                                        <td>{{ $tm->berat_sampel }} Kg</td>
-                                                                                        <td>
-                                                                                            @if ($tm->status == 0)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-primary">Metal
-                                                                                                    Detector</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-warning">Rapid
-                                                                                                    Test</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sack == 1)
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @elseif($tm->status_sack == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-secondary">Belum
-                                                                                                    Diproses</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            @if ($tm->status_sample == 0 || $tm->status_sample == '')
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-success">Lolos</span>
-                                                                                            @else
-                                                                                                <span
-                                                                                                    class="badge badge-pill badge-danger">Tidak
-                                                                                                    Lolos</span>
-                                                                                            @endif
-                                                                                        </td>
-
-
-                                                                                    </tr>
-                                                                                @endforeach
-
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
                                                         </div>
 
                                                     </div>

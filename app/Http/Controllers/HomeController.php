@@ -56,17 +56,109 @@ class HomeController extends Controller
 
             $trackSampleQC = DB::table('plug_sample_details')
                 ->select('label_sample', 'berat_sampel', 'status')
-                ->whereNotIn('status', [1])
+                // ->whereNotIn('status', [1])
                 ->groupBy('label_sample')
                 ->get();
-                $trackMD = DB::table('plug_sample_details as a')
+
+            $trackMD = DB::table('plug_sample_details as a')
                 ->join('metal_detector_details as b', 'b.id_ultraviolet', '=', 'a.id_ultraviolet')
                 ->select('a.label_sample', 'a.berat_sampel', 'b.status_sack', 'b.status', 'b.status_sample')
                 // ->whereNotIn('b.status', [1])
                 ->groupBy('a.label_sample')
                 ->get();
 
-            return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'trackSampleQC', 'trackMD'));
+            $trackRapid = DB::table('plug_sample_details as a')
+                ->join('metal_detector_details as b', 'b.id_ultraviolet', '=', 'a.id_ultraviolet')
+                ->join('rapid_test_details as c', 'c.id_ultraviolet', '=', 'b.id_ultraviolet')
+                ->select('a.label_sample', 'c.sack_weight', 'c.status_sack', 'c.status')
+                // ->whereNotIn('b.status', [1])
+                ->groupBy('a.label_sample')
+                ->get();
+
+            $trackRacking = DB::table('plug_sample_details as a')
+                ->join('metal_detector_details as b', 'b.id_ultraviolet', '=', 'a.id_ultraviolet')
+                ->join('rapid_test_details as c', 'c.id_ultraviolet', '=', 'b.id_ultraviolet')
+                ->join('racking_details as d', 'd.id_ultraviolet', '=', 'c.id_ultraviolet')
+                ->select('a.label_sample', 'c.sack_weight', 'd.status_sack', 'd.status')
+                // ->whereNotIn('b.status', [1])
+                ->groupBy('a.label_sample')
+                ->get();
+
+            $query = "SELECT a.id_ultraviolet, MAX(a.label_sample) AS label_sample, MAX(a.track_status) AS track_status FROM
+(
+  SELECT
+    id_ultraviolet,
+    label_sample,
+    CASE
+      WHEN status = 0 THEN 'Sample QC'
+      ELSE 'Metal Detector'
+    END AS track_status
+  FROM
+    plug_sample_details
+  UNION ALL
+  SELECT
+    id_ultraviolet,
+    NULL AS label_sample,
+    CASE
+      WHEN status = 0 THEN 'Metal Detector'
+      WHEN status = 1 THEN 'Rapid Test'
+      ELSE 'Racking'
+    END AS track_status
+  FROM
+    metal_detector_details
+  UNION ALL
+  SELECT
+    id_ultraviolet,
+    NULL AS label_sample,
+    CASE
+      WHEN status = 0 THEN 'Rapid Test'
+      ELSE 'Racking'
+    END AS track_status
+  FROM
+    rapid_test_details
+
+  UNION ALL
+
+  SELECT
+    id_ultraviolet,
+    NULL AS label_sample,
+    CASE
+      WHEN status = 0 THEN 'Racking'
+      WHEN status = 1 THEN 'OKKPD'
+      ELSE 'Shipment'
+    END AS track_status
+  FROM
+    racking_details
+
+  UNION ALL
+
+  SELECT
+    id_ultraviolet,
+    NULL AS label_sample,
+    CASE
+      WHEN status = 0 THEN 'OKKPD'
+      ELSE 'Shipment'
+    END AS track_status
+  FROM
+    authority_product_details
+
+    UNION ALL
+
+  SELECT
+    id_ultraviolet,
+    NULL AS label_sample,
+    CASE
+      WHEN status = 0 THEN 'Shipment'
+      ELSE 'Ready to Shipment'
+    END AS track_status
+  FROM
+    shipment_details
+) a
+GROUP BY
+a.id_ultraviolet";
+            $tracking_status = DB::select($query);
+
+            return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'trackSampleQC', 'trackMD', 'trackRapid', 'trackRacking', 'tracking_status'));
         } elseif ($this->role() == 'redirect') {
             return redirect()
                 ->route('transfer-produksi')
