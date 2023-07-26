@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    TrackingLabel (Y)
+    Tracking Label (Y)
 @endsection
 
 @section('body')
@@ -109,13 +109,15 @@
                                                                     <th>Label</th>
                                                                     <th>Netto (Kg)</th>
                                                                     <th>Status Tracking</th>
+                                                                    <th>Status Karung</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 @foreach ($tracking_status as $key => $ts)
                                                                     <tr>
-                                                                        <td>P/{{ $ts->id_pallet_production }}</td>
-                                                                        <td>{{ isset($ts->label_sample) ? $ts->label_sample : 'Tidak Ada Label' }}</td>
+                                                                        <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>{{ $ts->pallet_code }}</span></td>
+                                                                        <td>{{ isset($ts->label_sample) ? $ts->label_sample : 'Tidak Ada Label' }}
+                                                                        </td>
                                                                         <td>{{ $ts->sack_weight }} Kg</td>
                                                                         <td>
                                                                             @if ($ts->track_status == 'Sample QC')
@@ -141,6 +143,23 @@
                                                                                     class="badge badge-pill badge-dark">{{ $ts->track_status }}</span>
                                                                             @endif
                                                                         </td>
+                                                                        <td>
+                                                                            @if ($ts->status_sack == 0)
+                                                                                <span
+                                                                                    class="badge badge-pill badge-danger">Tidak
+                                                                                    Lolos</span>
+                                                                            @elseif ($ts->status_sack == 1)
+                                                                                <span
+                                                                                    class="badge badge-pill badge-success">Lolos</span>
+                                                                            @elseif ($ts->status_sack == 10)
+                                                                                <span
+                                                                                    class="badge badge-pill badge-secondary">Belum
+                                                                                    Diproses</span>
+                                                                            @else
+                                                                                -
+                                                                            @endif
+                                                                        </td>
+
                                                                     </tr>
                                                                 @endforeach
 

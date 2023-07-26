@@ -39,22 +39,29 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('authority-product') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail OKKPD
+                                            <a href="{{ route('authority-product') }}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a> Detail OKKPD
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="btn btn-secondary text-white" data-target="#print-okkpd" data-toggle="modal"><em class="icon ni ni-printer mr-2">
+                                                            <a class="btn btn-secondary text-white"
+                                                                data-target="#print-okkpd" data-toggle="modal"><em
+                                                                    class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -70,8 +77,10 @@
                                         <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
-                                                        <em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}
+                                                    <div
+                                                        class="card-header border-bottom text-primary font-weight-bold bg-white">
+                                                        <em
+                                                            class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="my-3">
@@ -87,12 +96,15 @@
                                                                     </div>
                                                                 </div> --}}
                                                                 <div class="col-sm-6">
-                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-sack">0</b>
-                                                                            <small class="currenct currency-usd">Karung</small>
+                                                                            <small
+                                                                                class="currenct currency-usd">Karung</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-stack-overflow"></em>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-stack-overflow"></em>
                                                                             Total Karung</div>
                                                                     </div>
                                                                 </div>
@@ -106,8 +118,11 @@
                                                         </div>
                                                         <div class="col-xl-8">
                                                             <p class="card-text my-1 text-right">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataAuthorityProduct->created_by }}
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataAuthorityProduct->created_at)) }} WIB
+                                                                <em
+                                                                    class="icon ni ni-user-alt mr-2"></em>{{ $dataAuthorityProduct->created_by }}
+                                                                <br><em
+                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataAuthorityProduct->created_at)) }}
+                                                                WIB
                                                             </p>
                                                         </div>
                                                     </div>
@@ -122,13 +137,18 @@
                                             <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                 <div class="alert-text">
                                                     <h6>Attention</h6>
-                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Pallet Barcode</strong> di field input dibawah ini.</small>
+                                                    <small class="text-secondary"><em
+                                                            class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Pallet
+                                                            Barcode</strong> di field input dibawah ini.</small>
                                                     <div class="row">
                                                         <div class="col-lg-10">
-                                                            <input class="input-scan-authority-product form-control my-3" type="text">
+                                                            <input class="input-scan-authority-product form-control my-3"
+                                                                type="text">
                                                         </div>
                                                         <div class="col-lg-2 mt-2">
-                                                            <button class="button-scan-authority-product btn btn-secondary btn-lg btn-block px-4"><i class="ni ni-scan"></i></button>
+                                                            <button
+                                                                class="button-scan-authority-product btn btn-secondary btn-lg btn-block px-4"><i
+                                                                    class="ni ni-scan"></i></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -137,52 +157,78 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                     <div class="row">
                                                         <div class="col-lg-9">
-                                                            <select class="form-control racking-select form-control-lg rounded" data-search="on" style="cursor: pointer;"></select>
+                                                            <select
+                                                                class="form-control racking-select form-control-lg rounded"
+                                                                data-search="on" style="cursor: pointer;"></select>
                                                         </div>
                                                         <div class="col-lg-3">
-                                                            <button aria-expanded="false" class="button-racking-authority-product btn btn-lg btn-outline-secondary btn-block" type="button"><em class="ni ni-check"></em></button>
+                                                            <button aria-expanded="false"
+                                                                class="button-racking-authority-product btn btn-lg btn-outline-secondary btn-block"
+                                                                type="button"><em class="ni ni-check"></em></button>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-left">
                                                     <div class="input-group form-control-select">
                                                         @if (empty($dataDetailAuthorityProduct))
-                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                                <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                            <select
+                                                                class="form-control select-status-authority-product form-control-lg rounded"
+                                                                data-search="on" style="cursor: pointer;">
+                                                                <option disabled="disabled" selected="selected"
+                                                                    value="default_option">- Pilih Status -</option>
+                                                                <option value="10">Belum Diproses</option>
                                                                 <option value="0">Tidak Lolos</option>
                                                                 <option value="1">Lolos</option>
                                                             </select>
                                                             <div class="input-group-append">
-                                                                <button aria-expanded="false" class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                                <button aria-expanded="false"
+                                                                    class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4"
+                                                                    type="button"><em class="ni ni-check"></em></button>
                                                             </div>
                                                         @elseif ($dataDetailAuthorityProduct->status_sack == null || $dataDetailAuthorityProduct->status_sack == '')
-                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" style="cursor: pointer;">
-                                                                <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                            <select
+                                                                class="form-control select-status-authority-product form-control-lg rounded"
+                                                                data-search="on" style="cursor: pointer;">
+                                                                <option disabled="disabled" selected="selected"
+                                                                    value="default_option">- Pilih Status -</option>
+                                                                <option value="10">Belum Diproses</option>
                                                                 <option value="0">Tidak Lolos</option>
                                                                 <option value="1">Lolos</option>
                                                             </select>
                                                             <div class="input-group-append">
-                                                                <button aria-expanded="false" class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                                <button aria-expanded="false"
+                                                                    class="button-save-status-authority-product btn btn-lg btn-outline-secondary px-4"
+                                                                    type="button"><em class="ni ni-check"></em></button>
                                                             </div>
                                                         @else
-                                                            <select class="form-control select-status-authority-product form-control-lg rounded" data-search="on" disabled style="cursor: pointer;">
+                                                            <select
+                                                                class="form-control select-status-authority-product form-control-lg rounded"
+                                                                data-search="on" disabled style="cursor: pointer;">
                                                                 @if ($dataDetailAuthorityProduct->status_sack == 1)
                                                                     <option>Lolos</option>
-                                                                @else
+                                                                @elseif($dataDetailAuthorityProduct->status_sack == 0)
                                                                     <option>Tidak Lolos</option>
+                                                                @else
+                                                                    <option>Draft</option>
                                                                 @endif
                                                             </select>
                                                             <div class="input-group-append">
-                                                                <button aria-expanded="false" class="button-undo-status-authority-product btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-undo"></em></button>
+                                                                <button aria-expanded="false"
+                                                                    class="button-undo-status-authority-product btn btn-lg btn-outline-secondary px-4"
+                                                                    type="button"><em class="ni ni-undo"></em></button>
                                                             </div>
                                                         @endif
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-2 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-authority-product btn btn-primary btn-lg btn-block"><i class="ni ni-check mr-2"></i> Selesaikan</button>
+                                                    <button
+                                                        class="button-finish-authority-product btn btn-primary btn-lg btn-block"><i
+                                                            class="ni ni-check mr-2"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-3 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-authority-product btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
+                                                    <button
+                                                        class="button-destroy-authority-product btn btn-danger btn-lg btn-block"
+                                                        disabled><i class="ni ni-trash mr-2"></i> Hapus Pallet</button>
                                                 </div>
                                             </div>
                                             <div class="table-responsive-xl">
@@ -190,9 +236,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
+                                                                <div
+                                                                    class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off"
+                                                                        class="custom-control-input check-all form-control"
+                                                                        id="check-all" type="checkbox">
+                                                                    <label class="custom-control-label"
+                                                                        for="check-all"></label>
                                                                 </div>
                                                             </th>
                                                             <th>Pallet</th>
@@ -229,7 +279,9 @@
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label">Cetak Laporan OKKPD <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-calendar mr-1"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}</span>
+                            <label class="form-label">Cetak Laporan OKKPD <span
+                                    class="badge badge-dim bg-transparent p-1"><em
+                                        class="icon ni ni-calendar mr-1"></em>{{ date('l, d F Y', strtotime($dataAuthorityProduct->date_authority_product)) }}</span>
                                 ini?</label>
                         </div>
                         <div class="row text-right">
@@ -242,7 +294,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="button-print-authority-product btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="button-print-authority-product btn btn-lg btn-success"
+                                        type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -433,7 +486,8 @@
                 var barcode = $('.input-scan-authority-product').val();
                 var barcode_length = $('.input-scan-authority-product').val().length;
                 if (barcode != '' || barcode_length != 0) {
-                    var url_barcode = '{{ route('add-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
+                    var url_barcode =
+                        '{{ route('add-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
                     $.ajax({
                         url: url_barcode,
                         type: 'GET',
@@ -526,7 +580,8 @@
             $(document).on('click', '.button-save-status-authority-product', function(e) {
                 e.preventDefault();
                 var status_sack = $('.select-status-authority-product').val();
-                var url = '{{ route('update-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
+                var url =
+                    '{{ route('update-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
                 Swal.fire({
                     title: 'Update Status',
                     text: "Apakah Anda yakin untuk mengubah status OKKPD ini??",
@@ -577,8 +632,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    $('.select-status-authority-product').attr('disabled', 'disabled');
-                                    $('.button-save-status-authority-product').removeClass('button-save-status-authority-product').addClass('button-undo-status-authority-product').html('<em class="ni ni-undo"></em>');
+                                    $('.select-status-authority-product').attr(
+                                        'disabled', 'disabled');
+                                    $('.button-save-status-authority-product')
+                                        .removeClass(
+                                            'button-save-status-authority-product')
+                                        .addClass(
+                                            'button-undo-status-authority-product')
+                                        .html('<em class="ni ni-undo"></em>');
                                     //success.play();
                                     //clearconsole();
                                 }
@@ -593,8 +654,12 @@
             });
             $(document).on('click', '.button-undo-status-authority-product', function(e) {
                 e.preventDefault();
-                $('.select-status-authority-product').removeAttr('disabled', 'disabled').html('<option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option><option value="0">Tidak Lolos</option><option value="1">Lolos</option>');
-                $('.button-undo-status-authority-product').removeClass('button-undo-status-authority-product').addClass('button-save-status-authority-product').html('<em class="ni ni-check"></em>');
+                $('.select-status-authority-product').removeAttr('disabled', 'disabled').html(
+                    '<option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option><option value="0">Tidak Lolos</option><option value="1">Lolos</option>'
+                );
+                $('.button-undo-status-authority-product').removeClass(
+                    'button-undo-status-authority-product').addClass(
+                    'button-save-status-authority-product').html('<em class="ni ni-check"></em>');
             });
             $(document).on('click', '.button-racking-authority-product', function(e) {
                 e.preventDefault();
@@ -605,7 +670,8 @@
                     pallet.push($(this).data('id'));
                     racking.push($(this).data('rack'));
                 });
-                var url_move_authority_product = "{{ route('save-racking-detail-authority-product', [':id', ':pid', ':rid']) }}";
+                var url_move_authority_product =
+                    "{{ route('save-racking-detail-authority-product', [':id', ':pid', ':rid']) }}";
                 separator = '-';
                 var new_pallet = pallet.join(separator);
                 var new_racking = racking.join(separator);
@@ -685,7 +751,8 @@
                     pallet.push($(this).data('id'));
                     racking.push($(this).data('rack'));
                 });
-                var url_destroy_authority_product = "{{ route('destroy-detail-authority-product', [':id', ':pid', ':rid']) }}";
+                var url_destroy_authority_product =
+                    "{{ route('destroy-detail-authority-product', [':id', ':pid', ':rid']) }}";
                 separator = '-';
                 var new_pallet = pallet.join(separator);
                 var new_racking = racking.join(separator);
@@ -757,7 +824,8 @@
             });
             $(document).on('click', '.button-finish-authority-product', function(e) {
                 e.preventDefault();
-                var url_finish_authority_product = '{{ route('finish-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
+                var url_finish_authority_product =
+                    '{{ route('finish-detail-authority-product', ['id' => $dataAuthorityProduct->id]) }}';
                 var url_back_authority_product = '{{ route('authority-product') }}';
                 Swal.fire({
                     title: 'Apakah Anda ingin mengakhiri OKKPD ini?',

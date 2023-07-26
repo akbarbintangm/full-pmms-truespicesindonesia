@@ -1,4 +1,4 @@
-@if ($status_sack == '')
+@if ($status_sack == 10)
     <span class="badge badge-circle badge-dark text-light">Draft</span>
 @elseif($status_sack == 1)
     <span class="badge badge-circle badge-success text-light">Lolos</span>

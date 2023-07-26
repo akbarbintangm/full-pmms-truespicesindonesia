@@ -190,9 +190,6 @@
                                                                 class="ni ni-alert mr-1"></em>Penyusutan <span
                                                                 class="count-tab ml-1">(0)</span></a>
                                                     </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#tracking">Tracking</a>
-                                                    </li>
                                                 </ul>
                                             </div>
                                             <div class="col-md-12">

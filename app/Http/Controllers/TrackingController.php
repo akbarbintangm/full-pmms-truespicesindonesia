@@ -38,15 +38,18 @@ class TrackingController extends Controller
 
             $query = "SELECT
             a.id_pallet_production,
+            a.pallet_code,
             a.id_ultraviolet,
             a.id_plug_sample_detail,
             MAX(a.sack_weight) AS sack_weight,
             MAX(a.label_sample) AS label_sample,
-            MAX(a.track_status) AS track_status
+            MAX(a.track_status) AS track_status,
+            MAX(a.status_sack) AS status_sack
           FROM
             (
               SELECT
                 a.id_pallet_production,
+                c.pallet_code,
                 a.id_ultraviolet,
                 a.id_plug_sample_detail,
                 b.label_sample AS label_sample,
@@ -54,13 +57,16 @@ class TrackingController extends Controller
                 CASE
                   WHEN a.status = 0 THEN 'Rapid Test'
                   ELSE 'Racking'
-                END AS track_status
+                END AS track_status,
+                a.status_sack
               FROM
                 rapid_test_details a
                 LEFT JOIN plug_sample_details b ON b.id = a.id_plug_sample_detail
+                LEFT JOIN pallet_productions c ON c.id = a.id_pallet_production
               UNION ALL
               SELECT
                 a.id_pallet_production,
+                c.pallet_code,
                 a.id_ultraviolet,
                 a.id_plug_sample_detail,
                 b.label_sample AS label_sample,
@@ -69,13 +75,16 @@ class TrackingController extends Controller
                   WHEN a.status = 0 THEN 'Racking'
                   WHEN a.status = 1 THEN 'OKKPD'
                   ELSE 'Shipment'
-                END AS track_status
+                END AS track_status,
+                '-' AS status_sack
               FROM
                 racking_details a
                 LEFT JOIN plug_sample_details b ON b.id = a.id_plug_sample_detail
+                LEFT JOIN pallet_productions c ON c.id = a.id_pallet_production
               UNION ALL
               SELECT
                 c.id_pallet_production,
+                d.pallet_code,
                 a.id_ultraviolet,
                 a.id_plug_sample_detail,
                 b.label_sample AS label_sample,
@@ -83,14 +92,17 @@ class TrackingController extends Controller
                 CASE
                   WHEN a.status = 0 THEN 'OKKPD'
                   ELSE 'Shipment'
-                END AS track_status
+                END AS track_status,
+                a.status_sack
               FROM
                 authority_product_details a
                 LEFT JOIN plug_sample_details b ON b.id = a.id_plug_sample_detail
                 LEFT JOIN racking_details c ON c.id = a.id_racking_detail
+                LEFT JOIN pallet_productions d ON d.id = c.id_pallet_production
               UNION ALL
               SELECT
                 c.id_pallet_production,
+                d.pallet_code,
                 a.id_ultraviolet,
                 a.id_plug_sample_detail,
                 b.label_sample AS label_sample,
@@ -98,14 +110,17 @@ class TrackingController extends Controller
                 CASE
                   WHEN a.status = 0 THEN 'Shipment'
                   ELSE 'Ready to Shipment'
-                END AS track_status
+                END AS track_status,
+                '-' AS status_sack
               FROM
                 shipment_details a
                 LEFT JOIN plug_sample_details b ON b.id = a.id_plug_sample_detail
                 LEFT JOIN racking_details c ON c.id = a.id_racking_detail
+                LEFT JOIN pallet_productions d ON d.id = c.id_pallet_production
             ) a
           GROUP BY
             a.id_pallet_production,
+            a.pallet_code,
             a.id_ultraviolet,
             a.id_plug_sample_detail";
             $tracking_status = DB::select($query);
