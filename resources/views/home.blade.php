@@ -686,65 +686,7 @@
                                                             @endif
                                                         </div>
                                                     </div>
-                                                    <div class="tab-pane" id="tracking" role="tabpanel">
-                                                        <div class="text-lg-left text-center">
-                                                            <h4 class="mt-4 mb-2">Tracking Label (Y)</h4>
-                                                        </div>
-                                                        <ul class="nav nav-tabs">
-                                                            <li class="nav-item"> <a class="nav-link active"
-                                                                    data-toggle="tab" href="#sample"><em
-                                                                        class="icon ni ni-policy-fill"></em><span>Posisi Label (Y)</span></a>
-                                                            </li>
-                                                        </ul>
-                                                        <div class="tab-content">
-                                                            <div class="tab-pane active" id="sample">
-                                                                <div class="card card-preview">
-                                                                    <div class="card-inner table-responsive-xl">
-                                                                        <table
-                                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>No.</th>
-                                                                                    <th>Label</th>
-                                                                                    {{-- <th>Netto (Kg)</th> --}}
-                                                                                    <th>Status Tracking</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach ($tracking_status as $key => $ts)
-                                                                                    <tr>
-                                                                                        <td>{{ $key + 1 }}</td>
-                                                                                        <td>{{ $ts->label_sample }}</td>
-                                                                                        {{-- <td>{{ $ts->berat_sampel }} Kg</td> --}}
-                                                                                        <td>
-@if ($ts->track_status == "Sample QC")
-<span class="badge badge-pill badge-warning">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "Metal Detector")
-<span class="badge badge-pill badge-secondary">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "Rapid Test")
-<span class="badge badge-pill badge-danger">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "Racking")
-<span class="badge badge-pill badge-info">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "OKKPD")
-<span class="badge badge-pill badge-success">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "Shipment")
-<span class="badge badge-pill badge-primary">{{ $ts->track_status }}</span>
-@elseif ($ts->track_status == "Ready to Shipment")
-<span class="badge badge-pill badge-dark">{{ $ts->track_status }}</span>
-@endif
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                @endforeach
 
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

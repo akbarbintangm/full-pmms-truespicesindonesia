@@ -34,6 +34,7 @@ use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\ShipmentDetailController;
 use App\Http\Controllers\SortingController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WorkInProgressController;
@@ -646,6 +647,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');
         Route::get('/shipment/{id}/detail-shipment/destroy', 'destroy_detail_shipment')->name('destroy-detail-shipment');
     });
+    /* Tracking Product */
+    Route::controller(TrackingController::class)->group(function () {
+        Route::get('/tracking', 'index')->name('tracking');
+    });
+
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
         /* Dashboard */

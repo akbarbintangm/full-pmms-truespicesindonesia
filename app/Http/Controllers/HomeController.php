@@ -84,78 +84,85 @@ class HomeController extends Controller
                 ->groupBy('a.label_sample')
                 ->get();
 
-            $query = "SELECT a.id_ultraviolet, MAX(a.label_sample) AS label_sample, MAX(a.track_status) AS track_status FROM
-(
-  SELECT
-    id_ultraviolet,
-    label_sample,
-    CASE
-      WHEN status = 0 THEN 'Sample QC'
-      ELSE 'Metal Detector'
-    END AS track_status
-  FROM
-    plug_sample_details
-  UNION ALL
-  SELECT
-    id_ultraviolet,
-    NULL AS label_sample,
-    CASE
-      WHEN status = 0 THEN 'Metal Detector'
-      WHEN status = 1 THEN 'Rapid Test'
-      ELSE 'Racking'
-    END AS track_status
-  FROM
-    metal_detector_details
-  UNION ALL
-  SELECT
-    id_ultraviolet,
-    NULL AS label_sample,
-    CASE
-      WHEN status = 0 THEN 'Rapid Test'
-      ELSE 'Racking'
-    END AS track_status
-  FROM
-    rapid_test_details
-
-  UNION ALL
-
-  SELECT
-    id_ultraviolet,
-    NULL AS label_sample,
-    CASE
-      WHEN status = 0 THEN 'Racking'
-      WHEN status = 1 THEN 'OKKPD'
-      ELSE 'Shipment'
-    END AS track_status
-  FROM
-    racking_details
-
-  UNION ALL
-
-  SELECT
-    id_ultraviolet,
-    NULL AS label_sample,
-    CASE
-      WHEN status = 0 THEN 'OKKPD'
-      ELSE 'Shipment'
-    END AS track_status
-  FROM
-    authority_product_details
-
-    UNION ALL
-
-  SELECT
-    id_ultraviolet,
-    NULL AS label_sample,
-    CASE
-      WHEN status = 0 THEN 'Shipment'
-      ELSE 'Ready to Shipment'
-    END AS track_status
-  FROM
-    shipment_details
-) a
-GROUP BY
-a.id_ultraviolet";
+            $query = "SELECT
+            a.id_ultraviolet,
+            a.id_plug_sample_detail,
+            MAX(a.label_sample) AS label_sample,
+            MAX(a.track_status) AS track_status
+          FROM
+            (
+              SELECT
+                id_ultraviolet,
+                id as id_plug_sample_detail,
+                label_sample,
+                CASE
+                  WHEN status = 0 THEN 'Sample QC'
+                  WHEN status = 1 THEN 'Metal Detector'
+                  ELSE 'Metal Detector'
+                END AS track_status
+              FROM
+                plug_sample_details
+              UNION ALL
+              SELECT
+                id_ultraviolet,
+                id_plug_sample_detail,
+                NULL AS label_sample,
+                CASE
+                  WHEN status = 0 THEN 'Metal Detector'
+                  WHEN status = 1 THEN 'Rapid Test'
+                  ELSE 'Racking'
+                END AS track_status
+              FROM
+                metal_detector_details
+              UNION ALL
+              SELECT
+                id_ultraviolet,
+                id_plug_sample_detail,
+                NULL AS label_sample,
+                CASE
+                  WHEN status = 0 THEN 'Rapid Test'
+                  ELSE 'Racking'
+                END AS track_status
+              FROM
+                rapid_test_details
+              UNION ALL
+              SELECT
+                id_ultraviolet,
+                id_plug_sample_detail,
+                NULL AS label_sample,
+                CASE
+                  WHEN status = 0 THEN 'Racking'
+                  WHEN status = 1 THEN 'OKKPD'
+                  ELSE 'Shipment'
+                END AS track_status
+              FROM
+                racking_details
+              UNION ALL
+              SELECT
+                id_ultraviolet,
+                id_plug_sample_detail,
+                NULL AS label_sample,
+                CASE
+                  WHEN status = 0 THEN 'OKKPD'
+                  ELSE 'Shipment'
+                END AS track_status
+              FROM
+                authority_product_details
+              UNION ALL
+              SELECT
+                id_ultraviolet,
+                id_plug_sample_detail,
+                NULL AS label_sample,
+                CASE
+                  WHEN status = 0 THEN 'Shipment'
+                  ELSE 'Ready to Shipment'
+                END AS track_status
+              FROM
+                shipment_details
+            ) a
+          GROUP BY
+            a.id_ultraviolet,
+            a.id_plug_sample_detail;";
             $tracking_status = DB::select($query);
 
             return view('home', compact('firstName', 'lastName', 'checkIncomingCarousel', 'checkProductivityCarousel', 'incomingCarousel', 'productivityCarousel', 'trackSampleQC', 'trackMD', 'trackRapid', 'trackRacking', 'tracking_status'));

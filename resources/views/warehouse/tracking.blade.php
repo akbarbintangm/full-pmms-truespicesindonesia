@@ -1,0 +1,178 @@
+@extends('layouts.app')
+
+@section('title-page')
+    TrackingLabel (Y)
+@endsection
+
+@section('body')
+    ui-rounder npc-default has-sidebar
+@endsection
+
+@section('wip-menu-item')
+    active current-page
+@endsection
+@section('wip-menu-content')
+    menu-active
+@endsection
+@section('wip-menu')
+    active
+@endsection
+@section('wip-data-menu-item')
+@endsection
+@section('tl-menu-item')
+    active current-page
+@endsection
+
+@section('meta-link')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/datetime/1.3.0/css/dataTables.dateTime.min.css" rel="stylesheet">
+@endsection
+
+@section('content')
+    @include('layouts.sidebar')
+    <div class="nk-main">
+        <div class="nk-wrap">
+            @include('layouts.header')
+            <div class="nk-content">
+                <div class="container-fluid">
+                    <div class="nk-content-inner">
+                        <div class="nk-content-body">
+                            <div class="nk-block-head nk-block-head-sm">
+                                <div class="nk-block-between">
+                                    <div class="nk-block-head-content">
+                                        <h3 class="nk-block-title page-title">Data Tracking Label (Y)</h3>
+                                        <div class="nk-block-des text-soft">
+                                        </div>
+                                    </div>
+                                    <div class="nk-block-head-content">
+                                        <div class="toggle-wrap nk-block-tools-toggle">
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <div class="toggle-expand-content" data-content="pageMenu">
+                                                <ul class="nk-block-tools g-3">
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                        </div>
+                                                    </li>
+
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="nk-block">
+                                <div class="row g-gs">
+                                    <div class="col-xxl-12 col-sm-12">
+                                        <div class="card">
+                                            <div class="nk-ecwg nk-ecwg6">
+                                                <div class="card-inner">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Total Label (Y)</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="data">
+                                                        <div class="data-group">
+                                                            <div class="amount">{{ count($tracking_status) }} Label</div>
+                                                            <div class="nk-ecwg6-ck">
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-12">
+                                        <div class="card card-preview">
+                                            <div class="card-inner table-responsive-xl">
+                                                <ul class="nav nav-tabs">
+                                                    <li class="nav-item">
+                                                        <a class="nav-link active all tab-all" data-toggle="tab"
+                                                            href="#all">All</a>
+                                                    </li>
+
+                                                </ul>
+                                                <div class="tab-content">
+                                                    <div class="tab-pane table-responsive-lg active" id="all">
+                                                        <table
+                                                            class="table-tracking table-responsive-lg table-responsive-sm w-100 table datatable-init-export">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Pallet</th>
+                                                                    <th>Label</th>
+                                                                    <th>Netto (Kg)</th>
+                                                                    <th>Status Tracking</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @foreach ($tracking_status as $key => $ts)
+                                                                    <tr>
+                                                                        <td>P/{{ $ts->id_pallet_production }}</td>
+                                                                        <td>{{ isset($ts->label_sample) ? $ts->label_sample : 'Tidak Ada Label' }}</td>
+                                                                        <td>{{ $ts->sack_weight }} Kg</td>
+                                                                        <td>
+                                                                            @if ($ts->track_status == 'Sample QC')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-warning">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'Metal Detector')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-secondary">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'Rapid Test')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-danger">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'Racking')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-info">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'OKKPD')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-success">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'Shipment')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-primary">{{ $ts->track_status }}</span>
+                                                                            @elseif ($ts->track_status == 'Ready to Shipment')
+                                                                                <span
+                                                                                    class="badge badge-pill badge-dark">{{ $ts->track_status }}</span>
+                                                                            @endif
+                                                                        </td>
+                                                                    </tr>
+                                                                @endforeach
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @include('layouts.footer')
+        </div>
+    </div>
+@endsection
+
+@section('script')
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.min.js') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.min.js?ver=2.9.1') }}"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.2/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.3.0/js/dataTables.dateTime.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.table-tracking').DataTable();
+        });
+    </script>
+@endsection

@@ -317,6 +317,14 @@
                                 </a>
                             </li>
                         @endif
+                        @if (Auth::user()->role == 'SA' || Auth::user()->role == 'FIN' || Auth::user()->role == 'DU' || Auth::user()->role == 'MO' || Auth::user()->role == 'HRD' || Auth::user()->role == 'AUD' || Auth::user()->role == 'KW' || Auth::user()->role == 'AWH')
+                            <li class="nk-menu-item @yield('tl-menu-item')">
+                                <a class="nk-menu-link" href="{{ route('tracking') }}">
+                                    <span class="nk-menu-icon"><em class="icon ni ni-truck"></em></span>
+                                    <span class="nk-menu-text">Tracking Label (Y)</span>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </div>
             @elseif (Auth::user()->role == 'AP')
