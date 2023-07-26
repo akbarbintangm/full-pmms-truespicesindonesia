@@ -56,6 +56,10 @@
                                                                 data-toggle="dropdown" href="#"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <button data-target="#print-tracking" data-toggle="modal"
+                                                                class="btn btn-danger"><em
+                                                                    class="icon-copy ni ni-file-pdf mr-1"></em> Print
+                                                                PDF</button>
                                                         </div>
                                                     </li>
 
@@ -92,12 +96,11 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
-                                                <ul class="nav nav-tabs">
+                                                <ul class="nav nav-tabs justify-content-lg-between">
                                                     <li class="nav-item">
                                                         <a class="nav-link active all tab-all" data-toggle="tab"
                                                             href="#all">All</a>
                                                     </li>
-
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane table-responsive-lg active" id="all">
@@ -110,12 +113,16 @@
                                                                     <th>Netto (Kg)</th>
                                                                     <th>Status Tracking</th>
                                                                     <th>Status Karung</th>
+                                                                    <th>Last Updated</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 @foreach ($tracking_status as $key => $ts)
                                                                     <tr>
-                                                                        <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>{{ $ts->pallet_code }}</span></td>
+                                                                        <td><span
+                                                                                class="badge badge-dim bg-transparent p-1"><em
+                                                                                    class="icon ni ni-layer mr-1"></em>{{ $ts->pallet_code }}</span>
+                                                                        </td>
                                                                         <td>{{ isset($ts->label_sample) ? $ts->label_sample : 'Tidak Ada Label' }}
                                                                         </td>
                                                                         <td>{{ $ts->sack_weight }} Kg</td>
@@ -159,10 +166,9 @@
                                                                                 -
                                                                             @endif
                                                                         </td>
-
+                                                                        <td>{{ date('d M Y H:i:s', strtotime($ts->updated_at)) }} WIB</td>
                                                                     </tr>
                                                                 @endforeach
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -180,6 +186,45 @@
             @include('layouts.footer')
         </div>
     </div>
+
+    <div class="modal fade" id="print-tracking">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report Tracking Label (Y)</h5>
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter" action="{{ route('tracking-pdf') }}" method="POST">
+                        @csrf
+                        <div class="form-group">
+                            <label class="form-label">Status Track</label>
+                            <select name="track" class="form-control tracking-select" id="">
+                                <option value="Rapid Test">Rapid Test</option>
+                                <option value="OKKPD">OKKPD</option>
+                                <option value="Shipment">Shipment</option>
+                            </select>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-group mt-3 text-right">
+                                    <button class="btn-global-print btn btn-lg btn-danger" type="submit"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -192,6 +237,7 @@
     <script>
         $(document).ready(function() {
             $('.table-tracking').DataTable();
+            $('.tracking-select').select2({});
         });
     </script>
 @endsection

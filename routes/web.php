@@ -650,6 +650,8 @@ Route::middleware(['auth'])->group(function () {
     /* Tracking Product */
     Route::controller(TrackingController::class)->group(function () {
         Route::get('/tracking', 'index')->name('tracking');
+        // Route::get('/tracking-pdf', 'export_pdf')->name('tracking-pdf');
+        Route::post('/tracking-pdf', 'export_pdf')->name('tracking-pdf');
     });
 
     /* Reports */
