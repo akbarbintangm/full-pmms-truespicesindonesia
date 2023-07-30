@@ -166,7 +166,8 @@
                                                                                 -
                                                                             @endif
                                                                         </td>
-                                                                        <td>{{ date('d M Y H:i:s', strtotime($ts->updated_at)) }} WIB</td>
+                                                                        <td>{{ date('d M Y H:i:s', strtotime($ts->updated_at)) }}
+                                                                            WIB</td>
                                                                     </tr>
                                                                 @endforeach
                                                             </tbody>
@@ -197,7 +198,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form class="form-validate is-alter" action="{{ route('tracking-pdf') }}" method="POST">
+                    <form class="form-validate is-alter" action="{{ route('tracking-pdf') }}" method="POST" id="myForm">
                         @csrf
                         <div class="form-group">
                             <label class="form-label">Status Track</label>
@@ -212,7 +213,7 @@
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-global-print btn btn-lg btn-danger" type="submit"><em
+                                    <button class="btn-global-print btn btn-lg btn-danger" onclick="submitForm()" type="submit"><em
                                             class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
                             </div>
@@ -238,6 +239,20 @@
         $(document).ready(function() {
             $('.table-tracking').DataTable();
             $('.tracking-select').select2({});
+
+            function submitForm() {
+                // Get the form element by its ID
+                const form = document.getElementById('myForm');
+
+                // Get the selected value from the select element
+                const selectedValue = document.querySelector('.tracking-select').value;
+
+                // Create a new URL with the form action and track parameter
+                const url = `${form.action}?track=${encodeURIComponent(selectedValue)}`;
+
+                // Open the URL in a new tab
+                window.open(url, '_blank');
+            }
         });
     </script>
 @endsection
