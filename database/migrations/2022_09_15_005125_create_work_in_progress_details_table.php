@@ -18,8 +18,8 @@ return new class extends Migration
             $table->bigInteger('id_work_in_progress');
             $table->bigInteger('id_pallet_production');
             $table->bigInteger('id_ultraviolet');
-            $table->string('label_wip');
-            $table->string('shift');
+            $table->string('label_wip')->nullable();
+            $table->string('shift')->nullable();
             $table->integer('no_bagian');
             $table->float('sampel', 10, 2);
             $table->float('hasil_sampel', 10, 2);

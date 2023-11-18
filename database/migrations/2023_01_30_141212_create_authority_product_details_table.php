@@ -28,6 +28,7 @@ return new class extends Migration
             $table->integer('status_sack')->nullable();
             $table->integer('status_move');
             $table->integer('status');
+            $table->integer('status_lab');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

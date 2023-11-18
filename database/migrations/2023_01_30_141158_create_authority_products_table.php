@@ -17,6 +17,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->integer('row_excel')->nullable();
             $table->date('date_authority_product');
+            $table->string('product_finish_good')->nullable();
+            $table->string('no_lot')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
